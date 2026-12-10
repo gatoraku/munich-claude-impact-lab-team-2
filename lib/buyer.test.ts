@@ -12,7 +12,7 @@ const tender: Tender = {
 };
 const hurdle = (over: object) => ({ requirement: "r", quote: turnoverQuote, kind: "turnover", effect: "low", why: "w", suggestion: "s", wordingDe: "d", minimumTurnoverEur: null, lawTopic: "none", ...over });
 const run = (hurdles: object[], { awards = [], good = [], of = tender }: { awards?: Award[]; good?: object[]; of?: Tender } = {}) =>
-  checkTenderForBuyer(of, { ask: (async () => ({ isIt: false, summary: "An eligible firm.", hurdles, alreadyGood: good })) as never, awards });
+  checkTenderForBuyer(of, { ask: (async () => ({ isIt: false, headline: "Fairly open", summary: "An eligible firm.", hurdles, alreadyGood: good })) as never, awards });
 
 describe("checkTenderForBuyer", () => {
   test("drops rules and good points that are not in the tender, and puts the biggest effect first", async () => {
@@ -41,7 +41,7 @@ describe("checkTenderForBuyer", () => {
   test("compares a draft with past IT contracts only if it is about IT", async () => {
     const draft = { ...tender, cpv: [], title: "Pflege der Grünanlagen und Webseite" };
     const awards: Award[] = [{ id: "a", title: "Pflege der Webseite", buyer: "Stadt", publishedAt: "2026-01-01", cpv: [], bidCounts: [2], url: "", winners: [{ name: "Klein GmbH", size: "small", city: null }] }];
-    const small = async (isIt: boolean) => (await checkTenderForBuyer(draft, { awards, ask: (async () => ({ isIt, summary: "", hurdles: [], alreadyGood: [] })) as never })).market.winners.small;
+    const small = async (isIt: boolean) => (await checkTenderForBuyer(draft, { awards, ask: (async () => ({ isIt, headline: "", summary: "", hurdles: [], alreadyGood: [] })) as never })).market.winners.small;
     expect([await small(true), await small(false)]).toEqual([1, 0]);
   });
 

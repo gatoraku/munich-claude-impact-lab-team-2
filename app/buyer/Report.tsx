@@ -6,6 +6,7 @@ import { buyerReport, EFFECT, EQUAL_NOTE, LEVEL, LIST_NOTES, SIZE } from "@/lib/
 import { Icon } from "../ui/Icon";
 import ui from "../ui/theme.module.css";
 import css from "./buyer.module.css";
+import { SIGN } from "./Rules";
 
 export function Report({ check, chosen, fits, waiting, onToggle }: { check: BuyerCheck; chosen: Hurdle[]; fits: BestFits | null; waiting: boolean; onToggle: (quote: string) => void }) {
   function download() {
@@ -15,20 +16,18 @@ export function Report({ check, chosen, fits, waiting, onToggle }: { check: Buye
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return (
-    <>
+    <div className={css.groups}>
+      <fieldset className={`${ui.box} ${css.choose}`}>
+        <legend>What goes in?</legend>
+        {check.hurdles.map((h) => <label key={h.quote} className={css.check}><input type="checkbox" checked={chosen.includes(h)} onChange={() => onToggle(h.quote)} /><Icon of={SIGN[h.effect]} />{h.requirement}</label>)}
+        <p className={ui.note}>{waiting ? "The best fits are still loading." : "The numbers and best fits are always in."}</p>
+      </fieldset>
       <div className={css.actions}>
         <button type="button" className={ui.button} disabled={waiting} onClick={download}><Icon of={FileDown} />Download report</button>
         <button type="button" className={ui.second} disabled={waiting} onClick={() => window.print()}><Icon of={Printer} />Print</button>
-        <span className={ui.note}>{waiting ? "Best fits are still loading." : "With numbers, rules and best fits."}</span>
       </div>
-      {check.hurdles.length > 0 && (
-        <fieldset className={css.choose}>
-          <legend>Rules in the report: {chosen.length} of {check.hurdles.length}</legend>
-          {check.hurdles.map((h) => <label key={h.quote} className={css.check}><input type="checkbox" checked={chosen.includes(h)} onChange={() => onToggle(h.quote)} />{h.requirement}</label>)}
-        </fieldset>
-      )}
-      <p className={ui.note}>A suggestion, not legal advice. The office decides.</p>
-    </>
+      <p className={ui.note}>This is a suggestion, not legal advice. You decide.</p>
+    </div>
   );
 }
 
@@ -37,7 +36,7 @@ export function Paper({ check, chosen, fits }: { check: BuyerCheck; chosen: Hurd
     <article className={css.paper}>
       <h1>{check.tender.title}</h1>
       <p>{[check.tender.buyer, check.tender.url].filter(Boolean).join(" · ")}</p>
-      <p>{check.summary}</p>
+      <p><b>{check.headline}.</b> {check.summary}</p>
       <h2>Rules to check</h2>
       {chosen.map((h) => (
         <section key={h.quote}>
