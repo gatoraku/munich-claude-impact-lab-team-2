@@ -1,8 +1,58 @@
 /** Pure helpers for the analysis graph. No network, no rendering. */
 
-export interface GraphItemLike { id: string; t: string; f: string; d: string; h: number[] }
+/** Programme type from the snapshot: grant, tender or cascade call. Drives the node SHAPE. */
+export type ItemType = "g" | "t" | "c";
+export interface GraphItemLike { id: string; t: string; f: string; d: string; h: number[]; k?: ItemType }
 export interface GraphHubLike { id: string; label: string; kind: string }
 export interface MembershipLike { item: GraphItemLike; hub: string }
+
+/**
+ * Ten theme-hue fills for the REST state, chosen for perceptual separation at low saturation
+ * (see docs/ui-notes/database-view-proposal.md §3). These group by theme family; they are never
+ * a ranking. The blue relevance heat (cluster.module.css .heat0–3) overrides them when a node is
+ * in the result. Keyed by the theme hub LABEL so Analysis can look a node's hue up by its hub.
+ */
+export const THEME_HUES: Record<string, string> = {
+  "Digital & IT": "#2E6F9E",
+  "Research & innovation": "#5B4B9E",
+  "Energy & environment": "#2F7D57",
+  "Consulting & services": "#9E6B2F",
+  "Training & education": "#8A4F7D",
+  "Founding": "#B05545",
+  "Investment & equipment": "#4A7A2E",
+  "Hiring & staff": "#2F7E86",
+  "Export & markets": "#9E8A2E",
+  "Other supplies & services": "#6B7280",
+};
+/** The catch-all hue, used when a hub label is not one of the ten themes. */
+export const THEME_HUE_FALLBACK = "#6B7280";
+export const themeHue = (label: string): string => THEME_HUES[label] ?? THEME_HUE_FALLBACK;
+
+/** One aggregated cross-theme edge: N programmes sit in BOTH `a` and `b`. Honest by construction. */
+export interface BackboneEdge { a: string; b: string; weight: number }
+
+/**
+ * The real cross-theme backbone: one edge per distinct theme-pair, weight = number of items that
+ * sit in both themes. Place hubs are excluded (this graph is theme-only), so this returns the 35
+ * theme-pair edges measured in the proposal doc, never one line per shared item. Deterministic:
+ * sorted heaviest-first so stroke-width scaling and screenshots are reproducible.
+ */
+export function backboneEdges(items: GraphItemLike[], hubs: GraphHubLike[]): BackboneEdge[] {
+  const labelOf = new Map<number, string>();
+  hubs.forEach((h, i) => { if (h.kind === "theme") labelOf.set(i, h.label); });
+  const weight = new Map<string, number>();
+  for (const it of items) {
+    const themes = [...new Set(it.h.filter((i) => labelOf.has(i)))].sort((x, y) => x - y);
+    for (let a = 0; a < themes.length; a++)
+      for (let b = a + 1; b < themes.length; b++) {
+        const key = themes[a] + "," + themes[b];
+        weight.set(key, (weight.get(key) ?? 0) + 1);
+      }
+  }
+  return [...weight.entries()]
+    .map(([key, w]) => { const [a, b] = key.split(",").map(Number); return { a: labelOf.get(a)!, b: labelOf.get(b)!, weight: w }; })
+    .sort((x, y) => y.weight - x.weight);
+}
 
 const membershipKey = (m: MembershipLike) => `${m.item.id}::${m.hub}`;
 

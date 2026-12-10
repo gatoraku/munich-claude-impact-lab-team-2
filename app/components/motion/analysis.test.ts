@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { matchedThemesForServices, pipelineStats, relevanceTier, sampleMemberships, topLabels } from "./analysisData";
+import { backboneEdges, matchedThemesForServices, pipelineStats, relevanceTier, sampleMemberships, themeHue, topLabels, THEME_HUES } from "./analysisData";
 
 const hubs = [
   { id: "theme:digital", label: "Digital & IT", kind: "theme" },
@@ -38,4 +38,30 @@ test("relevance grades matched, keyword, hub-neighbour and the rest", () => {
 test("only the three strongest highlights get labels", () => {
   const hs = [{ fit: "unlikely" }, { fit: "likely" }, { fit: "possible" }, { fit: "unknown" }, { fit: "likely" }];
   expect(topLabels(hs).map((h) => h.fit)).toEqual(["likely", "likely", "possible"]);
+});
+
+test("backbone aggregates one weighted edge per theme pair, place hubs excluded, heaviest first", () => {
+  const items = [
+    { id: "a", t: "", f: "", d: "", h: [0, 1] }, // digital + research
+    { id: "b", t: "", f: "", d: "", h: [0, 1] }, // digital + research
+    { id: "c", t: "", f: "", d: "", h: [0, 2] }, // digital + place -> no theme pair
+    { id: "d", t: "", f: "", d: "", h: [1] },     // one theme only -> no pair
+  ];
+  const edges = backboneEdges(items, hubs);
+  expect(edges).toEqual([{ a: "Digital & IT", b: "Research & innovation", weight: 2 }]);
+});
+
+test("backbone gives the 35 measured theme pairs on the real snapshot, 167 heaviest", async () => {
+  const d = (await import("../../../public/data/graph.json")) as unknown as { hubs: typeof hubs; items: { id: string; t: string; f: string; d: string; h: number[] }[] };
+  const edges = backboneEdges(d.items, d.hubs);
+  expect(edges.length).toBe(35);
+  expect(edges[0].weight).toBe(167);
+  expect(edges[0].a === "Founding" || edges[0].b === "Founding").toBe(true);
+  expect(edges[edges.length - 1].weight).toBeGreaterThanOrEqual(1);
+});
+
+test("theme hue is a stable family colour, catch-all for anything unknown", () => {
+  expect(themeHue("Digital & IT")).toBe(THEME_HUES["Digital & IT"]);
+  expect(themeHue("Not a theme")).toBe("#6B7280");
+  expect(Object.keys(THEME_HUES).length).toBe(10);
 });

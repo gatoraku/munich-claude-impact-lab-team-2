@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { MatrixRow } from "@/lib/matrix";
 import { ClusterGraph, type ClusterNode } from "./motion/ClusterGraph";
-import { matchedThemesForServices, pipelineStats, relevanceTier, themeHubsOf, topLabels, type GraphHubLike, type GraphItemLike } from "./motion/analysisData";
+import { backboneEdges, matchedThemesForServices, pipelineStats, relevanceTier, themeHubsOf, topLabels, type BackboneEdge, type GraphHubLike, type GraphItemLike, type ItemType } from "./motion/analysisData";
 
 interface GraphFile { built: string; counts: { grants: number; cascade: number; tenders: number }; hubs: GraphHubLike[]; items: GraphItemLike[] }
 
@@ -20,7 +20,11 @@ function useGraph() {
   return { data, failed };
 }
 
-const NODE_CAP = 850;
+const NODE_CAP = 900;
+/** A ghost mark in the far field: every item not in the near-field sample, carrying only its hub for layout. */
+export interface GhostNode { id: string; hub: string; type: ItemType }
+const typeOf = (it: GraphItemLike): ItemType => (it.k === "t" || it.k === "c" ? it.k : "g");
+
 function buildNodes(data: GraphFile, services: string[], rowById: Map<string, MatrixRow>) {
   const matchedIds = new Set([...rowById.keys()].filter((id) => data.items.some((i) => i.id === id)));
   const matchedHubs = new Set(data.items.filter((i) => matchedIds.has(i.id)).flatMap((i) => themeHubsOf(i, data.hubs)));
@@ -30,15 +34,21 @@ function buildNodes(data: GraphFile, services: string[], rowById: Map<string, Ma
   for (const it of data.items) (groups.get(primary(it)) ?? groups.set(primary(it), []).get(primary(it))!).push(it);
   const picked: GraphItemLike[] = []; const seen = new Set<string>();
   const take = (it: GraphItemLike) => { if (picked.length < NODE_CAP && !seen.has(it.id)) { picked.push(it); seen.add(it.id); } };
+  // Matched programmes first so their edges always have an endpoint...
   for (const it of data.items.filter((i) => matchedIds.has(i.id))) take(it);
+  // ...then round-robin per hub so no theme is silently emptied.
   let added = true;
   while (picked.length < NODE_CAP && added) { added = false; for (const g of groups.values()) { const n = g.find((i) => !seen.has(i.id)); if (n && picked.length < NODE_CAP) { take(n); added = true; } } }
   const nodes: ClusterNode[] = picked.map((it) => {
     const row = rowById.get(it.id);
-    return { id: it.id, title: it.t, hub: primary(it), hubs: allHubs(it), funder: it.f, deadline: it.d || null, heat: relevanceTier(it, data.hubs, services, matchedIds, matchedHubs), matched: Boolean(row), fit: row?.fit };
+    return { id: it.id, title: it.t, hub: primary(it), hubs: allHubs(it), type: typeOf(it), funder: it.f, deadline: it.d || null, heat: relevanceTier(it, data.hubs, services, matchedIds, matchedHubs), matched: Boolean(row), fit: row?.fit };
   });
-  const hubLabels = data.hubs.filter((h) => h.kind === "theme").map((h) => h.label).filter((l) => nodes.some((n) => n.hub === l));
-  return { nodes, hubLabels, inGraph: matchedIds.size };
+  // Far field: every remaining item as a ghost mark, so all items (not just the sample) stay on stage.
+  const ghosts: GhostNode[] = data.items.filter((it) => !seen.has(it.id)).map((it) => ({ id: it.id, hub: primary(it), type: typeOf(it) }));
+  // Draw ALL ten theme hubs, in snapshot order, so every backbone edge has both endpoints even if a hub's sampled dots are few.
+  const hubLabels = data.hubs.filter((h) => h.kind === "theme").map((h) => h.label);
+  const backbone = backboneEdges(data.items, data.hubs);
+  return { nodes, ghosts, hubLabels, backbone, inGraph: matchedIds.size };
 }
 
 const MARK_WORD: Record<string, string> = { met: "Met", ask: "To confirm", missing: "Not met" };
@@ -54,7 +64,19 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
   const rowById = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
   const view = useMemo(() => (data ? buildNodes(data, serviceList, rowById) : null), [data, serviceList, rowById]);
   const tourIds = useMemo(() => topLabels(rows.filter((r) => view?.nodes.some((n) => n.id === r.id)), 3).map((r) => r.id), [rows, view]);
+  const tourRows = useMemo(() => tourIds.map((id) => rowById.get(id)).filter((r): r is MatrixRow => Boolean(r)), [tourIds, rowById]);
   const selRow = selected ? rowById.get(selected.id) : undefined;
+
+  // The pre-filter the lit sub-web represents, honest: Fit → "fits" only if every matched row is likely/possible;
+  // Type → stays "all" when the result has both grants and tenders, else the single kind. Never a state the result does not satisfy.
+  const chipSync = useMemo(() => {
+    if (!view || view.inGraph === 0) return null;
+    const inGraph = rows.filter((r) => view.nodes.some((n) => n.id === r.id));
+    const fits = inGraph.length > 0 && inGraph.every((r) => r.fit === "likely" || r.fit === "possible");
+    const kinds = new Set(inGraph.map((r) => r.kind));
+    const type = kinds.size === 1 ? [...kinds][0] : "all";
+    return { fit: fits ? "fits" : "all", type };
+  }, [rows, view]);
 
   return (
     <section className="analysis" aria-labelledby="analysis-head">
@@ -69,10 +91,27 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
       {data && view && (
         <>
           <ClusterGraph
-            nodes={view.nodes} hubs={view.hubLabels} companyName={company || "Your company"} tourIds={tourIds} litId={litId}
+            nodes={view.nodes} ghosts={view.ghosts} backbone={view.backbone} hubs={view.hubLabels} companyName={company || "Your company"} tourIds={tourIds} litId={litId}
+            totalItems={data.items.length} chipSync={chipSync}
             onSelect={setSelected}
-            caption={`The whole snapshot as one cluster: ${view.nodes.length} of ${data.items.length.toLocaleString("en-GB")} programme nodes drawn (snapshot built ${data.built}: ${data.counts.grants.toLocaleString("en-GB")} grants, ${data.counts.cascade} cascade calls, ${data.counts.tenders} tenders), grouped around their theme hubs with soft edges. Your company node sits in the middle; edges grow to the ${view.inGraph} of ${rows.length} matched programmes in the snapshot, then to the themes your services match. Dot colour grades keyword closeness to your services, strongest for programmes in your result; it is not the checked fit in the table, and pale dots were still searched. Max lands on the three strongest matches; he is a guide, never a rating. Snapshot, not a live count.`}
+            caption={`The whole snapshot as one cluster: all ${data.items.length.toLocaleString("en-GB")} programmes are on stage, ${view.nodes.length} of them in crisp focus and the rest drawn as a faint far-field so the full database stays visible (snapshot built ${data.built}: ${data.counts.grants.toLocaleString("en-GB")} grants, ${data.counts.cascade} cascade calls, ${data.counts.tenders} tenders). Shape shows the type — circle grant, square tender, triangle cascade call. At rest colour groups each dot by its theme family; in your result it re-grades to the blue closeness heat. The ${view.backbone.length} curved backbone edges join theme pairs that share programmes (heavier = more shared). Your company node sits in the middle; edges grow to the ${view.inGraph} of ${rows.length} matched programmes, which light to blue heat while the rest fade to a faint theme hue — faded means not in your result, not rejected, and pale dots were still searched. Max lands on the three strongest matches; he is a guide, never a rating. Snapshot, not a live count.`}
           />
+          {tourRows.length > 0 && (
+            <div className="match-stack" aria-label="Strongest matches Max lands on">
+              <p className="match-stack-head">Strongest {tourRows.length === 1 ? "match" : "matches"} — the {tourRows.length} Max lands on. In your result, not a rating.</p>
+              <div className="match-stack-cards">
+                {tourRows.map((r, i) => (
+                  <article key={r.id} className="match-card" style={{ "--stack-i": i } as CSSProperties}
+                    onMouseEnter={() => onLit?.(r.id)} onMouseLeave={() => onLit?.(null)}>
+                    <p className="match-card-kind">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? ` · ${r.level}` : ""} · {r.org}</p>
+                    <h3>{r.title}</h3>
+                    <p>{r.headline}</p>
+                    <p className="match-card-meta">{r.deadline ? `Deadline ${r.deadline}` : "No deadline given"} · <a href="#matrix-table">See it in the table</a></p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
           {selected && (
             <aside className="analysis-panel" aria-label="Programme in the graph">
               <h3>{selected.title}</h3>
@@ -133,8 +172,8 @@ export function LookingMap({ company, services }: { company?: string; services?:
     <div className="analysis-looking">
       <p className="load-caption">Where we are looking</p>
       <ClusterGraph
-        nodes={view.nodes} hubs={view.hubLabels} mode="searching"
-        caption={`Max is looking through the snapshot cluster (${view.nodes.length} nodes drawn from ${data.items.length.toLocaleString("en-GB")}, built ${data.built}) while the real check runs. This picture shows where we look, not how far the check has got: nothing here is progress. ${matched.length ? "Themes matched by your service words: " + matched.join(", ") + "." : "No theme matched your service words by keyword; the search still covers every theme."}`}
+        nodes={view.nodes} ghosts={view.ghosts} backbone={view.backbone} hubs={view.hubLabels} mode="searching" totalItems={data.items.length}
+        caption={`Max is looking through the snapshot cluster (all ${data.items.length.toLocaleString("en-GB")} programmes on stage, ${view.nodes.length} in crisp focus, the rest a faint far-field) while the real check runs. This picture shows where we look, not how far the check has got: nothing here is progress. ${matched.length ? "Themes matched by your service words: " + matched.join(", ") + "." : "No theme matched your service words by keyword; the search still covers every theme."}`}
       />
     </div>
   );
