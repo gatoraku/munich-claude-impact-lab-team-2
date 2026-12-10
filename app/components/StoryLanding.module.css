@@ -30,7 +30,7 @@
 .heroForm :global(.btn.hero-btn) { border-radius: 11px; min-height: 56px; margin: 0; background: var(--accent); border-color: var(--accent); color: #fff; }
 .heroForm :global(.btn.hero-btn):hover { background: #26475C; color: #fff; }
 .heroForm :global(.example) { border-color: var(--c-line); border-radius: 12px; background: #fff; }
-.heroForm :global(.start-aside) { display: none; }
+.heroForm :global(.start-aside) { margin-top: 1.25rem; padding: 1rem 1.25rem; border-color: var(--c-line); border-radius: 14px; background: #fff; font-size: 0.875rem; }
 .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 0; padding: 0; }
 .facts li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; border: 1px solid var(--c-line); border-radius: 999px; background: #fff; font-size: 0.875rem; color: var(--ink); }
 .facts svg { color: var(--accent); flex: none; }
