@@ -40,7 +40,7 @@ POST /api/matrix takes the same body as /api/grants: {profile, goal?}. It return
 
 ## Trust and privacy
 
-- Only public website text is sent to a model. The website address is also sent to the Jina Reader API (a third party), so this is for public sites only. Say this on screen 1.
+- What leaves the server, and to whom: the website address goes to the Jina Reader API (third party). The text of the site, the profile fields the user edits (including summary, references and the answers to the four questions) and the search purpose go to Anthropic's Claude (or to OpenRouter and its model provider when LLM_PROVIDER=openrouter). Screen 1 and screen 2 say this in plain words and tell the user not to enter confidential details. Public sites only.
 - Original grant text is CC BY-ND: shown verbatim with source link. Our summary is visibly separate.
 - Keys stay in .env and are never printed or committed. The model is Haiku or Sonnet, never Opus.
 - Personal data of people (managing directors) is not extracted.
@@ -77,7 +77,29 @@ Three headings: Ran and saw (with pass counts pasted), Inferred, Not verified. A
 - The keyword fallback casts the keyword matcher's thinner match type to fill the row. Accepted for the demo. Owner: Claude session. Follow-up: a proper adapter once Vahid's two GrantMatch types are merged into one.
 - Expert-view columns come from grouping Vahid's free-text requirement marks with regular expressions. A mark can land under the wrong column. Accepted, because the original text and quote are one click away. Owner: Claude session, follow-up: ask Vahid to give marks a category field.
 - The 60 second reader and model latency (5 to 14 seconds in our tests, longer for the matrix) is not measured for the matrix yet. Owner: Claude session.
-- Public hosting, the Claude key on the host and the rate limit are Vahid's issue #6. Owner: Vahid.
+- Public hosting, the Claude key on the host, a shared rate limit and a trusted client identity are Vahid's issue #6. Owner: Vahid. Until then the demo runs from a laptop.
+- Jina Reader follows redirects on its own servers. We refuse IP literals and non-public DNS answers before sending a URL, but cannot see where a redirect ends. Accepted for public sites; the risk falls on Jina's network, not ours. Owner: Claude session, follow-up: read Jina's documentation on redirect handling.
+- Findings 6 and 7 above stay open until Vahid changes his files.
+
+## Gate record: Codex red-team, 10 Dec 2026, verdict NO-GO on spec at 3d4c43f
+
+Reviewer: Codex (a different model from the author). Review was read-only. Eleven findings, five P1.
+
+| # | Finding | Resolution |
+|---|---|---|
+| 1 P1 | The demo flow is not built yet | True, it is the build. Opus builds it on build/matrix-ui. Status: in progress |
+| 2 P1 | Privacy promise said only public site text goes to a model | Fixed in this spec (Trust and privacy). The screens must say it. Brief to the builder updated |
+| 3 P1 | IP literals and redirects reach the reader | Fixed in lib/reader.ts: IP literals and non-public DNS answers are refused before any request, with tests. Redirects inside Jina are not under our control: accepted risk below |
+| 4 P1 | One matrix request can make up to 14 model calls, and the rate limit trusts x-forwarded-for | Partly fixed: limit cut to 5 per list, so at most 12 calls. The shared quota and a trusted client identity are in Vahid's lib/http.ts and issue 6: owner Vahid, needed before a public host |
+| 5 P1 | Reader reads whole pages and has no total deadline | Fixed in lib/reader.ts: 80,000 byte cap per page, one 40 second deadline, Impressum paths tried at the same time. Route time budget on the target host still to be checked |
+| 6 P2 | Valid profiles can exceed the 100,000 character body cap | Not fixed. Vahid's lib/requests.ts and lib/http.ts. Owner Vahid |
+| 7 P2 | Failed per-item checks silently remove rows | Not fixed. Needs a change in Vahid's lib/pipeline.ts to report skipped items. Owner Vahid. The screen says "some checks may be missing" whenever the model was used |
+| 8 P2 | Empty marks look like "no requirements" | Handled in lib/matrix.ts: no marks always shows "Not checked yet", never a pass |
+| 9 P2 | Regex grouping puts marks under misleading columns | Improved: applicant pattern first, "already" no longer means timing, a test with Codex's two examples. Still approximate, so the expert view is labelled "grouped automatically" on screen. Follow-up: a category field on each mark, owner Vahid |
+| 10 P2 | "Original text" left out the description | Fixed: summary, description and requirements are all shown |
+| 11 P3 | Rendering and links cannot be reviewed yet | Rule added to the builder brief: text only, never raw HTML, links only with http or https |
+
+Round 2: Codex re-reviews after the fixes and the screens exist. Review rounds are capped at two for today, then scope is frozen.
 
 ## Open owner decisions
 

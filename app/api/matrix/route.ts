@@ -7,7 +7,7 @@ import { readMatchRequest } from "@/lib/requests";
 import type { Grant } from "@/lib/types";
 
 export const maxDuration = 120;
-const LIMIT = 6;
+const LIMIT = 5; // up to 2 shortlist calls + 2 x 5 checks = 12 model calls at most per request
 
 /** Grants and tenders for one profile, as rows of one table. If the model fails, grants fall back to the keyword matcher. */
 export function POST(req: Request) {
