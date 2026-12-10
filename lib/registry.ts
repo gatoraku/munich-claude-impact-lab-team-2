@@ -24,14 +24,16 @@ export interface Company extends z.infer<typeof Entry> {
 }
 type Stored = Company & { key: string }; // the key lets the browser that published a profile remove it
 
-const FILE = process.env.COMPANIES_FILE || join(process.cwd(), "data/local/companies.json");
+
+/** Read when it is needed, so that a test can choose its own file. */
+const place = () => process.env.COMPANIES_FILE || join(process.cwd(), "data/local/companies.json");
 const MAX_COMPANIES = 300;
 
 // Kept on globalThis, because Next.js may load this file once per route.
 const memory = globalThis as typeof globalThis & { joinedCompanies?: Stored[]; companyQueue?: Promise<unknown> };
 
 async function read(): Promise<Stored[]> {
-  return (memory.joinedCompanies ??= await readFile(FILE, "utf8").then((text) => JSON.parse(text) as Stored[]).catch(() => []));
+  return (memory.joinedCompanies ??= await readFile(place(), "utf8").then((text) => JSON.parse(text) as Stored[]).catch(() => []));
 }
 
 /** One change at a time, so two companies that join together are both kept. */
@@ -39,10 +41,11 @@ function change<T>(edit: (all: Stored[]) => { next: Stored[]; result: T }): Prom
   const run = (memory.companyQueue ?? Promise.resolve()).catch(() => {}).then(async () => {
     const { next, result } = edit(await read());
     memory.joinedCompanies = next;
+    const file = place();
     try {
-      await mkdir(dirname(FILE), { recursive: true });
-      await writeFile(`${FILE}.new`, JSON.stringify(next, null, 1));
-      await rename(`${FILE}.new`, FILE);
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(`${file}.new`, JSON.stringify(next, null, 1));
+      await rename(`${file}.new`, file);
     } catch (error) {
       console.error("Profiles are only kept in memory:", (error as Error).message);
     }
