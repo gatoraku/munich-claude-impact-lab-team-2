@@ -19,7 +19,7 @@ _For issue #89, 10 Dec 2026. Based on Christoph's draft. Live site: https://gran
 |---|---|---|
 | **0:00** | Tab 1 | "In our data, 35% of IT contracts got only one bid. Small companies stay away, because the rules are long, and one missing proof is enough to lose. GrantMax changes that." |
 | **0:15** | Type **aware7.de**, click **Read the website** | "AWARE7 is a small IT security company. We enter only the website. Claude reads it and drafts the profile." |
-| **0:30** | Tab 2, the table | "Grants and tenders in one table. A question mark is never a pass. At the top is the research tax credit. It's a legal entitlement, and claims for 2022 end in three weeks." |
+| **0:30** | Tab 2, the table | "Grants and tenders in one table. A question mark is never a pass. First row: the research tax credit. It's not a competition, it's a legal entitlement: every company taxed in Germany that does R&D gets it, even without profit. AWARE7's website names research projects, so it **may be worth a claim**. And if they did R&D in 2022, that claim ends on **31 December**, in three weeks." |
 | **0:45** | The open Bundesbank row, the tick | "And here: the Bundesbank needs penetration tests. One point is proven, because AWARE7 has won such contracts before. The rest is still to confirm. Behind every point is the official sentence, and our code drops any quote that isn't really there." |
 | **1:05** | **Ask the office**, click **One reference in English** | "One rule asks for a project done in English. Most small companies give up here. But bidders may ask the office. One click, and GrantMax writes the question in German, with a fairer rule." |
 | **1:25** | **See the office's side** (or tab 3) | "And this is the same tender from the Bundesbank's side. Before an office publishes, it sees which rules keep small companies away. Fairer rules can mean more bids." |
@@ -32,7 +32,8 @@ _For issue #89, 10 Dec 2026. Based on Christoph's draft. Live site: https://gran
 
 - Say **"may fit"** and **"estimate"**, never "you are eligible" or "you qualify". Only the office or the funding body decides.
 - Say **"we found no other"**, never "first" or "only".
-- "35%" means IT lots in our sample where the number of bids is known.
+- "35%" means IT lots in our sample where the number of bids is known (6,650 lots, checked 10 Dec; other fields 23%).
+- The tax credit row says **"To confirm"** for AWARE7, so say "may be worth a claim", never that AWARE7 gets it. The 31 December date is not on screen in the saved result: say it, don't point at it. The claim also needs the certificate from the BSFZ first.
 - AWARE7 and the Bundesbank are examples from public data. Nobody there asked for this check, and we sent them nothing.
 - We suggest fairer rules. We don't say that a rule is unlawful.
 
@@ -53,7 +54,8 @@ _For issue #89, 10 Dec 2026. Based on Christoph's draft. Live site: https://gran
 | "Others do this for €39 a month. Why you?" | "They cover more. We found no German federal or state grants in their sources. That is where we start, with the official text behind every point, and with both sides." |
 | "Is a question to the office really allowed?" | "Yes, it's a normal step in German procurement. The company sends it itself, before the deadline." |
 | "How do you stop fake offices?" | "New sign-ups are closed today. Next are verified office accounts." |
-| "Does the list of fitting companies treat bidders equally?" | "The tender stays open to everyone. The list only shows an office whether its rules are too narrow. A lawyer should check it before real use." |
+| "Does the list of fitting companies treat bidders equally?" | "Offices may explore the market before they publish (section 28 VgV), as long as competition isn't distorted. The tender stays open to everyone, and we contact no one. A lawyer should check it before real use." |
+| "How do you know AWARE7 can claim the tax credit?" | "We don't decide that. We show the legal conditions and the official text. The certificate office (BSFZ) and the tax office decide." |
 | "Why open source?" | "Public contracts are paid with public money, so the tool should be open too. A city or a chamber can run its own copy, and anyone can install our plugin in Claude Code." |
 | "Can it help with the application itself?" | Open **Score** and click the first example: "Like a CV check. This draft gets 40 of 100. Three fixes bring it to 90, and each one shows the official sentence. It's not a winning chance." |
 | "What does one check cost?" | "About 25 cents and 15 seconds. The search in our database costs nothing: code picks up to 80 tenders, and Claude reads only the best ones in full." |
