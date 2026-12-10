@@ -1,0 +1,108 @@
+/* The look of every page. `Page.tsx` puts .theme around it.
+   Like an app: the window never scrolls, only .content or a panel inside it. */
+.theme { --bg: #faf8f3; --surface: #fff; --ink: #14213d; --ink-2: #5b6475; --line: #d9d5c9; --field: #8c93a3;
+  --accent: #1f3f8f; --accent-soft: #e8edf7;
+  --met: #1f6f43; --met-bg: #e6f1ea; --ask: #8a5a00; --ask-bg: #fbf0d9; --miss: #9b2c2c; --miss-bg: #f8e3e1;
+  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: var(--font-serif), "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+.theme, .theme *, .theme *::before { box-sizing: border-box; }
+.theme [hidden] { display: none; }
+.main { display: flex; flex: 1; flex-direction: column; width: 100%; max-width: 1360px; min-height: 0; margin: 0 auto; }
+.content { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: 18px clamp(16px, 4vw, 48px) 0; overflow: auto; }
+
+/* :where keeps these weak, so any class on a page can change them. */
+:where(.theme) h1 { margin: 0; font: 600 32px/1.125 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+:where(.theme) h2 { margin: 0; font: 600 22px/1.27 var(--serif); overflow-wrap: anywhere; }
+:where(.theme) h3 { margin: 24px 0 8px; font: 600 16px/1.4 var(--sans); }
+:where(.theme) p { margin: 0; }
+:where(.theme) a { color: var(--accent); text-underline-offset: 3px; }
+:where(.theme) q, :where(.theme) blockquote { margin: 0; font: 400 15px/1.47 var(--serif); overflow-wrap: anywhere; }
+:where(.theme) button, :where(.theme) input, :where(.theme) textarea, :where(.theme) select { font: inherit; color: inherit; }
+:where(.theme) button { cursor: pointer; } :where(.theme) button:disabled { cursor: not-allowed; opacity: .55; }
+.theme :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Navigation: at the top, and at the bottom on phones. */
+.nav { flex: none; border-bottom: 1px solid var(--line); }
+.nav > div { display: flex; gap: 4px; width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.nav a { display: flex; gap: 8px; align-items: center; height: 52px; padding: 0 14px; border-bottom: 3px solid transparent; color: var(--ink-2); font-size: 15px; font-weight: 500; text-decoration: none; }
+.nav a:first-child { margin-left: -14px; }
+.nav a:hover { color: var(--ink); } .nav a[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.theme .nav a:focus-visible { outline-offset: -3px; }
+.foot { display: flex; flex: none; flex-wrap: wrap; gap: 2px 24px; padding: 8px clamp(16px, 4vw, 48px); color: var(--ink-2); font-size: 13px; }
+
+/* Tabs.tsx. In a column with a fixed height, the open panel scrolls. */
+.tabs { display: flex; flex: none; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.tabs button { display: flex; gap: 8px; align-items: center; min-height: 46px; padding: 0 14px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-2); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.tabs button:hover { color: var(--ink); } .tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.theme .tabs button:focus-visible, .theme .panel:focus-visible { outline-offset: -3px; }
+.tabs i { min-width: 22px; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-style: normal; text-align: center; }
+.panel { flex: 1; min-height: 0; padding: 16px 0; overflow: auto; }
+
+/* Split.tsx: a list on the left, one result on the right. On a phone the result covers the list. */
+.split { display: grid; flex: 1; grid-template: minmax(0, 1fr) / minmax(280px, 360px) minmax(0, 1fr); gap: 20px; min-height: 0; }
+.list { min-height: 0; overflow: auto; }
+.detail { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 16px 20px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.back { display: none; }
+
+/* Dialog.tsx */
+.dialog { width: min(640px, calc(100vw - 32px)); max-height: min(85vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog::backdrop { background: rgb(20 33 61 / .45); }
+.dialog > header { display: flex; gap: 12px; align-items: center; padding: 10px 10px 10px 20px; border-bottom: 1px solid var(--line); }
+.dialog > header h2 { flex: 1; font-size: 20px; } .dialog > header > svg { color: var(--accent); }
+.dialog > div { flex: 1; padding: 18px 20px 24px; overflow: auto; overscroll-behavior: contain; }
+.close { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--accent); font-weight: 600; } .close:hover { background: var(--accent-soft); }
+
+/* Small parts for every page. */
+.button, .second { display: inline-flex; gap: 8px; align-items: center; justify-content: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent); border-radius: 8px; font-weight: 600; text-decoration: none; }
+.button { background: var(--accent); color: #fff; } .button:hover:not(:disabled) { background: #17326f; }
+.second { background: var(--surface); color: var(--accent); } .second:hover:not(:disabled) { background: var(--accent-soft); }
+.field { display: grid; gap: 6px; align-content: start; min-width: 0; font-size: 14px; font-weight: 600; }
+.field > span { display: flex; gap: 8px; align-items: center; } .field small { color: var(--ink-2); font-size: 14px; font-weight: 400; }
+.field input, .field textarea, .field select { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--field); border-radius: 8px; background: var(--surface); font-size: 16px; font-weight: 400; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tag { display: inline-flex; gap: 6px; align-items: center; min-width: 0; padding: 3px 10px; border-radius: 4px; background: var(--accent-soft); font-size: 14px; overflow-wrap: anywhere; }
+.line { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; color: var(--ink-2); font-size: 14px; } .line > * { display: inline-flex; gap: 6px; align-items: center; }
+.note { color: var(--ink-2); font-size: 14px; }
+.error, .busy, .done { display: flex; flex: none; gap: 10px; align-items: center; margin: 4px 0; padding: 10px 14px; border-radius: 4px; font-weight: 500; }
+.error { background: var(--miss-bg); color: var(--miss); }
+.busy { background: var(--accent-soft); color: var(--accent); } .done { background: var(--met-bg); color: var(--met); }
+.busy svg { animation: turn 1s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+/* A coloured word: data-status="met", "ask" or "missing". */
+.status { display: inline-flex; gap: 6px; align-items: center; padding: 2px 8px; border-radius: 4px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.status[data-status="met"] { background: var(--met-bg); color: var(--met); }
+.status[data-status="ask"] { background: var(--ask-bg); color: var(--ask); }
+.status[data-status="missing"] { background: var(--miss-bg); color: var(--miss); }
+
+@media (prefers-reduced-motion: reduce) { .busy svg { animation: none; } }
+@media (max-width: 640px) {
+  :where(.theme) h1 { font-size: 26px; }
+  .main { overflow: auto; }
+  .content { flex: 1 0 auto; padding-top: 14px; overflow: visible; }
+  .panel { overflow: visible; }
+  .error { position: sticky; top: 8px; z-index: 3; }
+  .nav { order: 2; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); border-bottom: 0; background: var(--surface); }
+  .nav > div { gap: 0; padding: 0; }
+  .nav a, .nav a:first-child { flex: 1; flex-direction: column; gap: 2px; justify-content: center; height: 56px; margin: 0; padding: 0 4px; border: 0; font-size: 13px; line-height: 1.2; }
+  .foot { padding-top: 24px; padding-bottom: 16px; }
+  .dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+}
+/* Below this width, list and result do not fit side by side. */
+@media (max-width: 860px) {
+  .split { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .detail { display: none; position: fixed; inset: 53px 0 0; z-index: 4; padding: 6px 16px 0; border: 0; border-radius: 0; }
+  .split[data-open="true"] .detail { display: flex; } .split[data-open="true"] .list { visibility: hidden; }
+  .back { display: inline-flex; flex: none; align-self: start; margin-left: -12px; }
+}
+@media (max-width: 640px) {
+  .split { display: block; } .list { overflow: visible; } .detail .panel { overflow: auto; }
+  .detail { inset: 0 0 calc(57px + env(safe-area-inset-bottom)); }
+}
+/* A real phone needs no page about phones. */
+@media (max-width: 500px) { .nav a[href="/phone"] { display: none; } }
+@media print {
+  .theme, .main, .content, .panel, .detail, .split { display: block; position: static; overflow: visible; }
+  .nav, .foot, .tabs, .back { display: none; }
+}
