@@ -119,6 +119,7 @@ bun run dev
 | Vahid | Data / backend |
 | Hugo | Generalist / AI transformation |
 | Karolina | _tbd_ |
+| Bhavya | Funding research |
 
 ## Licence
 
