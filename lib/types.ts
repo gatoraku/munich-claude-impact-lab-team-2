@@ -151,6 +151,13 @@ export interface TenderMatch {
   tips: Tip[];
   competition: Competition;
   chance: Chance;
+  /** Worked out by code from the deadline and the marks. Missing in older saved results. */
+  timeLeft?: TimeLeft;
+}
+
+export interface TimeLeft {
+  days: number; // whole days until the deadline, 0 on the last day
+  note: string; // at most 8 words, such as "8 days left, 5 required points open"
 }
 
 /** One funding programme or EU call, checked against the profile. */
@@ -187,8 +194,18 @@ export interface AbroadInfo {
   note?: string; // beta, and a hint on rules for foreign companies
   credit?: string; // the licence asks for it
 }
-export interface MatchResponse extends AbroadInfo { matches: TenderMatch[] }
-export interface GrantsResponse extends AbroadInfo {
+/** How complete an answer is. All optional, so saved results stay valid. */
+export interface CheckStatus {
+  checked?: number; // how many we looked at in detail
+  weak?: number; // of those, left out because the work is about something else
+  notChecked?: number; // of those, failed or took too long
+  partial?: boolean; // true when something is missing from this answer; the server does not keep such an answer
+}
+export interface MatchResponse extends CheckStatus, AbroadInfo {
+  matches: TenderMatch[];
+  live?: boolean; // false when the live search gave nothing in time and only saved tenders were used
+}
+export interface GrantsResponse extends CheckStatus, AbroadInfo {
   grants: GrantMatch[];
   /** Four programmes our funding expert checks for every company, whatever the match says. */
   standard: StandardCheck[];

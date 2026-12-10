@@ -127,6 +127,7 @@ export async function findPartners(
     ].join("\n\n"),
     effort: "low",
     maxTokens: 6000,
+    timeoutMs: 9_000,
   });
 
   // Abroad we only have a few weeks of awards, so one win is already a sign.

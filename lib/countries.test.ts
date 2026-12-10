@@ -109,6 +109,7 @@ describe("no German rules or euros for a UK tender", () => {
     expect(await shortlist(profile, [priced], { ask, today, abroad: infoFor("UK").name })).toEqual([]);
     expect(calls[0]!.system).not.toMatch(GERMAN);
     expect(calls[0]!.system).toContain("Return fewer ids");
+    expect(calls[0]!.system).not.toContain("at most two with");
   });
   test("coach rules, pack, message and history", async () => {
     expect(coachRules("the United Kingdom")).not.toMatch(/Eignungsleihe|Bietergemeinschaft|[äöüß]|a German public/);
