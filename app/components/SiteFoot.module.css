@@ -25,3 +25,4 @@
 }
 @media (max-width: 640px) { .slim { margin: 16px 16px 0; padding: 16px 0; } .slim a { min-height: 44px; } .slim a:first-child { padding-left: 0; } }
 @media print { .foot, .slim { display: none; } }
+.foot .claim { color: var(--ink); font-size: 1.0625rem; } .facts li { display: flex; align-items: center; gap: 0.5rem; min-height: 30px; } .foot li svg { flex: none; color: var(--accent); }

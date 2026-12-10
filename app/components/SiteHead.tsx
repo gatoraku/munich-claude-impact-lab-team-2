@@ -3,7 +3,7 @@ import { Gauge, Landmark, Map, Search, UserPlus } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { HEAD_LINKS } from "./links";
-import { Stars } from "./Stars";
+import { Logo } from "./Logo";
 
 const ICONS = { "/": Search, "/score": Gauge, "/map": Map, "/join": UserPlus, "/buyer": Landmark };
 
@@ -14,7 +14,7 @@ export function SiteHead({ home = "/", children }: { home?: string; children?: R
     <>
       <header className="site-head">
         <a className="brand" href={home}>
-          <span className="brand-stars"><Stars size={40} /></span>
+          <span className="brand-stars"><Logo size={42} /></span>
           <span className="brand-name">GrantMax<small className="tagline">Grants and tenders that fit</small></span>
         </a>
         <nav className="head-links" aria-label="Pages">

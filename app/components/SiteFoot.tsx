@@ -1,8 +1,9 @@
-import { Database, Lock, Plug, Scale } from "lucide-react";
+import { Database, Gauge, Globe, Landmark, Lock, Map, MapPin, Plug, Scale, Search, UserPlus } from "lucide-react";
 import { HEAD_LINKS } from "./links";
-import { Stars } from "./Stars";
+import { Logo } from "./Logo";
 import css from "./SiteFoot.module.css";
 
+const ICONS = { "/": Search, "/score": Gauge, "/map": Map, "/join": UserPlus, "/buyer": Landmark };
 const REPO = "https://github.com/gatoraku/munich-claude-impact-lab-team-2";
 const DISCLAIMER = "Independent service. Not affiliated with the European Union or any public body. Results are a first reading, not advice.";
 
@@ -17,7 +18,7 @@ const GitHubMark = () => (
 export function SiteFoot({ slim = false }: { slim?: boolean }) {
   if (slim) return (
     <footer className={css.slim}>
-      <p><b><Stars size={24} />GrantMax</b><span>Independent service, not linked to any public body. A first reading, not advice.</span></p>
+      <p><b><Logo size={24} />GrantMax</b><span>Independent service, not linked to any public body. A first reading, not advice.</span></p>
       <nav aria-label="Legal"><a href="/imprint"><Scale size={16} aria-hidden="true" />Imprint</a><a href="/imprint#privacy"><Lock size={16} aria-hidden="true" />Privacy</a><a href={REPO}><GitHubMark />Source code</a></nav>
     </footer>
   );
@@ -25,13 +26,16 @@ export function SiteFoot({ slim = false }: { slim?: boolean }) {
     <footer className={css.foot}>
       <div className={css.columns}>
         <div className={css.about}>
-          <p className={css.name}><Stars size={36} />GrantMax</p>
-          <p>Public grants and tenders from Germany, the EU, the UK, the US and Canada.</p>
-          <p>Built at the Claude Impact Lab Munich, December 2026.</p>
+          <p className={css.name}><Logo size={44} />GrantMax</p>
+          <p className={css.claim}>Public money, easier to find.</p>
+          <ul className={css.facts}>
+            <li><Globe size={16} aria-hidden="true" />Germany, EU, UK, US and Canada</li>
+            <li><MapPin size={16} aria-hidden="true" />Built at the Claude Impact Lab Munich</li>
+          </ul>
         </div>
         <nav aria-label="Service">
           <h2>Service</h2>
-          <ul>{HEAD_LINKS.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
+          <ul>{HEAD_LINKS.map(([href, label]) => { const Icon = ICONS[href]; return <li key={href}><a href={href}><Icon size={16} aria-hidden="true" />{label}</a></li>; })}</ul>
         </nav>
         <nav aria-label="Open source">
           <h2>Open source</h2>
