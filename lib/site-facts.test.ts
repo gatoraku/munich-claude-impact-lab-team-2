@@ -39,6 +39,22 @@ test("finds nothing in a text without facts, and a future year is no founding ye
   expect(factLines(f)).toEqual([]);
 });
 
+test("an ISO number is not a postcode", () => {
+  const only = siteFacts("We are certified to ISO 27001 Managementsystem and work to ISO 14001 Umweltstandards.");
+  expect(only.postcode).toBeNull();
+  const withSeat = siteFacts("Zertifiziert nach ISO 27001 Managementsystem. Sitz: 45886 Gelsenkirchen, HRB 15389");
+  expect(withSeat.postcode).toBe("45886");
+  expect(withSeat.town).toBe("Gelsenkirchen");
+});
+
+test("certificate context prefers the sentence that says someone is certified", () => {
+  const f = siteFacts("Our hosting partner runs an ISO 27001 data centre. We advise clients on ISO 9001 audits. We are certified to ISO 9001 ourselves.");
+  expect(f.certifications).toEqual([
+    { name: "ISO 9001", context: "We are certified to ISO 9001 ourselves." },
+    { name: "ISO/IEC 27001", context: "Our hosting partner runs an ISO 27001 data centre." },
+  ]);
+});
+
 test("a founding sentence beats a later \"seit\"", () => {
   const f = siteFacts("Wir haben im Jahr 2007 das Unternehmen gegründet. Seit 2010 entwickeln wir BlueSpice.");
   expect(f.foundedYear).toBe(2007);
