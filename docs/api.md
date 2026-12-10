@@ -92,6 +92,18 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 Say "companies with a matching public record", not "partners who are available".
 
+## Buyer check, for public offices
+
+`POST /api/buyer-check` with `{ "tenderId" }`, or `{ "title", "text", "estimatedValueEur" }` for a draft. It takes about 7 seconds. `GET /api/buyer-check?q=cloud` finds open tenders to try, and also returns saved `examples`.
+
+| Field | What to show |
+|---|---|
+| `summary` | How open the tender is to small companies, in two sentences |
+| `hurdles` | Up to 5 rules that may keep small companies away, with the `quote`, a fairer `suggestion`, a German draft (`wordingDe`) and the `law` |
+| `alreadyGood` | What already helps small companies |
+| `market` | Bids and winners in similar past contracts, and the office's own history. Any part may be null |
+| `note` | Always show it: this is a suggestion, not a finding that a rule is unlawful |
+
 ## Application coach
 
 `POST /api/coach` with `{ "profile", "goal", "match", "question" }`. `match` is one unchanged tender or grant result. `goal` and `question` (up to 500 characters) are optional. It takes 10 to 15 seconds, so call it on a button click.

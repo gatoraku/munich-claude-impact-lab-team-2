@@ -42,6 +42,8 @@ Numbers are from 10 December 2026. Sources and terms are in [`data/README.md`](d
 
 **What it can't do:** it gives an estimate, not a legal decision. Only the buyer or funding body decides, and some requirements are only in the tender documents.
 
+**For public offices:** the same engine works from the other side. At `/buyer`, an office checks a tender before publishing it: which rules may keep small companies away, a fairer version in German, and the law behind it. In our sample of German IT contracts, 35% of lots with a known number of bids got only one.
+
 ## Demo
 
 No slides, everything live. Run `bun install` and `bun --bun next dev`, then open <http://localhost:3000/demo>:
@@ -50,7 +52,9 @@ No slides, everything live. Run `bun install` and `bun --bun next dev`, then ope
 2. See the Bundesbank's penetration-testing contract at the top, with each requirement and the official sentence behind it.
 3. See who won it last time. Answer "No" to the English-language reference, and companies with a public record of similar work appear.
 
-The results of three companies are saved in `data/examples.json`, so the demo also works without wifi.
+4. Switch to **For public offices** and open the same Bundesbank tender from the buyer's side.
+
+The results of three companies and two tenders are saved in `data/`, so the demo also works without wifi.
 
 ## How we built it with Claude
 
@@ -64,7 +68,7 @@ From a search tool to a platform where small companies win public contracts **to
 
 1. **Companies join,** so others can find them as partners. Today we only show public records and ask nobody.
 2. **Teams report whether they won and why.** Public data shows winners, but not why others lost.
-3. **Buyers check a tender before they publish it** and see which rules shut out small companies.
+3. **Public offices learn from results.** The check for buyers exists; next, offices see whether fairer rules really bring more bids.
 
 ## Run it locally
 
