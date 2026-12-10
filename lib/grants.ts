@@ -496,7 +496,7 @@ export async function shortlistGrants(
       `Today is ${today}. Pick up to ${Math.min(limit, candidates.length)} programmes.`,
     effort: "low",
     maxTokens: 4000,
-    timeoutMs: 6_000,
+    timeoutMs: 10_000,
   });
   const byId = new Map(candidates.map((g) => [g.id, g]));
   return [...new Set(ids.map((id) => id.trim()))].flatMap((id) => byId.get(id) ?? []).slice(0, limit);

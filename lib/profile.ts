@@ -75,7 +75,7 @@ export async function buildProfile(
   }
 
   const source = [siteText && wrap("website_text", siteText), text && wrap("company_description", text)].filter(Boolean).join("\n\n");
-  const draft = await ask({ schema: profileSchema, system: SYSTEM, user: `${source}\n\nDraft the company profile.`, timeoutMs: 9_000 });
+  const draft = await ask({ schema: profileSchema, system: SYSTEM, user: `${source}\n\nDraft the company profile.`, timeoutMs: 25_000 });
 
   return {
     ...draft,

@@ -9,9 +9,9 @@ const DAY = 86_400_000;
 const MAX_MARKS = 5; // short answers are fast answers: most of the waiting time is Claude writing
 const MAX_TIPS = 1; // the application coach gives the full list
 
-/** Limits for the two calls the user waits for. A check at normal speed took up to 8.7 seconds in our test. */
-export const SHORTLIST_MS = 4_000;
-export const CHECK_MS = 9_000;
+/** Limits for the two calls the user waits for, with room for Sonnet at normal speed. With the live search, one request stays under 40 seconds. */
+export const SHORTLIST_MS = 8_000;
+export const CHECK_MS = 25_000;
 
 // ---------- Shared helpers ----------
 
