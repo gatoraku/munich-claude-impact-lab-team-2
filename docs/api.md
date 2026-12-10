@@ -78,7 +78,7 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 ## Who won it last time
 
-`POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts for the same service by the same buyer, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
+`POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts by the same buyer that look similar, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
 
 ## Partner finder
 
@@ -92,6 +92,16 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 Say "companies with a matching public record", not "partners who are available".
 
+## Company profiles
+
+| Call | What it does |
+|---|---|
+| `GET /api/companies` | All published profiles, newest first, then our invented examples (`example: true`) |
+| `POST /api/companies` | Publishes a profile: `name`, `website`, `city`, `size`, `services`, `about`, `interests`, `references`, `certificates`, `openToPartners`, and `mayPublish: true`. Returns `{ company, key }` |
+| `DELETE /api/companies` | Removes it again, with `{ id, key }` |
+
+Profiles are public and written by the companies themselves, so show "not checked by us". Email addresses and phone numbers are refused.
+
 ## Buyer check, for public offices
 
 `POST /api/buyer-check` with `{ "tenderId" }`, or `{ "title", "text", "estimatedValueEur" }` for a draft. It takes about 7 seconds. `GET /api/buyer-check?q=cloud` finds open tenders to try, and also returns saved `examples`.
@@ -99,10 +109,20 @@ Say "companies with a matching public record", not "partners who are available".
 | Field | What to show |
 |---|---|
 | `summary` | How open the tender is to small companies, in two sentences |
-| `hurdles` | Up to 5 rules that may keep small companies away, with the `quote`, a fairer `suggestion`, a German draft (`wordingDe`) and the `law` |
+| `hurdles` | Up to 8 rules that may keep small companies away, with the `quote`, a fairer `suggestion`, a German draft (`wordingDe`) and the `law` |
 | `alreadyGood` | What already helps small companies |
 | `market` | Bids and winners in similar past contracts, and the office's own history. Any part may be null |
 | `note` | Always show it: this is a suggestion, not a finding that a rule is unlawful |
+
+### Best fits
+
+`POST /api/buyer-fits` takes the same body and finds companies that may fit. It takes about 5 seconds and is never cached, so a company that just joined shows up.
+
+| Field | What to show |
+|---|---|
+| `joined` | Companies that joined and are interested: what fits, with the tender's `quote` and the company's own line (`wrote`), and what is still open. Mark `example: true` as "Example" |
+| `notAsked` | Companies that won similar contracts but have not joined. Say that nobody asked them |
+| `problem` | A message when Claude could not check the joined companies, otherwise null |
 
 ## Application coach
 
@@ -138,4 +158,4 @@ bun run dev
 
 `bun run data` refreshes the tenders and past awards, and `bun run data:grants` the grants. Neither needs a key.
 
-Put screens in `app/` and `components/`. The logic lives in `lib/`.
+Put screens in `app/`. The logic lives in `lib/`.

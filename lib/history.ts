@@ -386,6 +386,8 @@ async function findRounds(tender: Tender, awards: Award[], fetchImpl: typeof fet
   const wanted = subject(tender.title);
   const initials = new Set((tender.title.match(/\b[A-ZÄÖÜ]{3,}\b/g) ?? []).map((w) => stem(fold(w))));
   const match = (title: string) => {
+    // "External support as part of the security tests" buys something around them, not the tests themselves.
+    if (/\bim Rahmen (der|des|von)\b/i.test(title) && !/\bim Rahmen (der|des|von)\b/i.test(tender.title)) return 0;
     const words = subject(title);
     const { share, shared } = compare(wanted, words, weights);
     if (share < SIMILAR || shared < MIN_SHARED) return 0;

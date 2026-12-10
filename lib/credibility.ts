@@ -321,7 +321,7 @@ interface Imprint {
 
 const LEGAL_FORM_WORD = "(?:gGmbH|GmbH|AG|SE|KGaA|KG|OHG|UG|eG|e\\.\\s?V\\.|Aktiengesellschaft)(?:\\s*&\\s*Co\\.?\\s*(?:KGaA|KG|OHG))?";
 /** From here on an Impressum names insurers, agencies and the like, with towns of their own. */
-const OTHER_PARTIES = /haftpflicht|versicherer|streitbeilegung|streitschlichtung|umsetzung|konzeption|webdesign|webagentur|realisierung|hosting|aufsichtsbehörde|datenschutzbeauftragt/i;
+const OTHER_PARTIES = /haftpflicht|versicherer|streitbeilegung|streitschlichtung|umsetzung|konzeption|webdesign|webagentur|realisierung|hosting|aufsichtsbehörde|datenschutzbeauftragt|data protection officer|supervisory authority|liability insurance|dispute resolution/i;
 const segmentsOf = (line: string) => line.split(/[|·•,;:–—]|\s-\s/).map((s) => s.replace(/^\s*(?:©|\(c\)|copyright|\d{4}|die|der)\s+/gi, "").trim()).filter(Boolean);
 /** The value when a page states exactly one, so that we never pick between two. */
 const only = (values: string[]) => (new Set(values).size === 1 ? values[0] : null);

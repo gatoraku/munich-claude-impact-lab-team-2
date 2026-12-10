@@ -46,8 +46,8 @@ const MAX_PARTNERS = 6;
 const MAX_PROOF = 3;
 
 const NOTE =
-  "These companies won public contracts with similar titles. We have not asked them. We don't know whether they hold exactly what you lack or want to bid, and they may bid against you. " +
-  "Anyone whose references you rely on must normally do that part of the work. Joint bids between competitors can raise competition-law questions, so please check the tender documents and get legal advice first.";
+  "They won similar public contracts. We have not asked them. They may also bid themselves. " +
+  "Check the tender rules on joint bids, and get legal advice first.";
 
 const Schema = z.object({
   gaps: z.array(z.object({
@@ -100,7 +100,10 @@ export async function findPartners(
 ): Promise<PartnersResponse> {
   const { tender } = match;
   // The match comes back from the browser, so its quotes are checked again.
-  const points = verifyQuotes(match.marks, tender).filter((m) => m.status !== "met");
+  // What the user said is missing comes first. Open questions only count when nothing is missing, or they would fill all the places.
+  const unshown = verifyQuotes(match.marks, tender).filter((m) => m.status !== "met");
+  const missing = unshown.filter((m) => m.status === "missing");
+  const points = missing.length ? missing : unshown;
   if (!points.length) return { gaps: [], partners: [], note: "We found no open requirement in this notice that a partner could help with. Please check the official documents." };
 
   const contracts = pastContracts(tender, points, goal?.purpose ?? "", awards)

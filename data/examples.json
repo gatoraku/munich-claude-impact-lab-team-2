@@ -1576,7 +1576,7 @@
      "summary": "AWARE7's penetration testing, NIS-2 compliance and training match Part 1 and Part 2 of this call closely. It serves the search goal; project length is not stated, so the 24-month wish cannot be checked.",
      "marks": [
       {
-       "requirement": "Applicant must be from an eligible country per call section 6",
+       "requirement": "Applicant must be from an accepted country per call section 6",
        "quote": "described in section 6 of the call document.",
        "mandatory": true,
        "evidence": "Company is based in Gelsenkirchen, Germany; exact accepted list not given here.",
@@ -1803,7 +1803,7 @@
        "status": "ask"
       },
       {
-       "requirement": "Other eligibility conditions per section 6, e.g. consortium rules",
+       "requirement": "Other conditions per section 6, e.g. consortium rules",
        "quote": "Other eligibility conditions",
        "mandatory": true,
        "evidence": "Profile does not say if the company has consortium partners.",
@@ -1885,7 +1885,7 @@
      "summary": "AWARE7's NIS-2 training, awareness and compliance work fits parts of this EU cybersecurity capacity call, though penetration testing is not its focus. Duration is not stated, so the 24-month preference cannot be checked.",
      "marks": [
       {
-       "requirement": "Applicant must be from an eligible country per call section 6",
+       "requirement": "Applicant must be from an accepted country per call section 6",
        "quote": "described in section 6 of the call document.",
        "mandatory": true,
        "evidence": "Company is based in Gelsenkirchen, Germany; call section 6 not shown.",
@@ -1899,7 +1899,7 @@
        "status": "ask"
       },
       {
-       "requirement": "Project must address at least one eligible cybersecurity law",
+       "requirement": "Project must address at least one accepted cybersecurity law",
        "quote": "Applications should address at least one of the eligible pieces of cybersecurity legislation",
        "mandatory": true,
        "evidence": "Profile shows NIS-2, DORA and DSGVO work, but no project is described.",
@@ -1989,7 +1989,7 @@
        "status": "ask"
       },
       {
-       "requirement": "Eligible R&D costs must have arisen, such as staff wages",
+       "requirement": "Fundable R&D costs must have arisen, such as staff wages",
        "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
        "mandatory": true,
        "evidence": "R&D staff costs are not stated in the profile.",
@@ -2428,24 +2428,6 @@
       "otherBidders": [],
       "bids": [
        24
-      ],
-      "valueEur": null,
-      "durationMonths": null,
-      "confidence": "same service"
-     },
-     {
-      "id": "230188-2021",
-      "publishedAt": "2021-05-07",
-      "buyer": "Deutsche Bundesbank",
-      "url": "https://ted.europa.eu/en/notice/-/detail/230188-2021",
-      "title": "Externe Unterstützung im Rahmen der IT-Sicherheitsuntersuchungen",
-      "winners": [
-       "Thinkproject Conclude GmbH"
-      ],
-      "winnersNotShown": 0,
-      "otherBidders": [],
-      "bids": [
-       1
       ],
       "valueEur": null,
       "durationMonths": null,
@@ -4137,7 +4119,7 @@
        "status": "ask"
       },
       {
-       "requirement": "Eligible costs must have been incurred, e.g. staff wages",
+       "requirement": "Fundable costs must have been incurred, e.g. staff wages",
        "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
        "mandatory": true,
        "evidence": "R&D staff costs are not stated in the profile.",
@@ -5668,7 +5650,7 @@
        "status": "ask"
       },
       {
-       "requirement": "Eligible R&D costs, such as staff wages, must have been incurred",
+       "requirement": "Fundable R&D costs, such as staff wages, must have been incurred",
        "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
        "mandatory": true,
        "evidence": "The profile does not state R&D staff or R&D costs.",
@@ -7027,7 +7009,7 @@
      "summary": "kiutra's helium-free cryostats fit the call's cryogenics and enabling-subsystem scope directly. The call serves the goal of funding helium-free cooling research; project length is not stated, so 36 months cannot be confirmed.",
      "marks": [
       {
-       "requirement": "Applicant must be from a possibly fitting country",
+       "requirement": "Applicant must be from an accepted country",
        "quote": "2. Eligible countries",
        "mandatory": true,
        "evidence": "kiutra is based in Munich, Germany, an EU member state.",
@@ -7235,7 +7217,7 @@
        "status": "ask"
       },
       {
-       "requirement": "fundable costs, such as staff wages, must have been incurred",
+       "requirement": "Fundable costs, such as staff wages, must have been incurred",
        "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
        "mandatory": true,
        "evidence": "Headcount and R&D staff costs are not stated.",
@@ -8730,7 +8712,7 @@
        "status": "ask"
       },
       {
-       "requirement": "fundable costs must have been incurred, e.g. staff wages",
+       "requirement": "Fundable costs must have been incurred, e.g. staff wages",
        "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
        "mandatory": true,
        "evidence": "Headcount and R&D wage costs are not stated in the profile.",
