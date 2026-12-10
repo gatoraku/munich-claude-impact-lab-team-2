@@ -1,4 +1,4 @@
-import { Database, Gauge, Globe, Landmark, Lock, Map, MapPin, Plug, Scale, Search, UserPlus } from "lucide-react";
+import { Database, Gauge, Globe, Landmark, Lock, Map, Plug, Scale, Search, Trophy, UserPlus } from "lucide-react";
 import { HEAD_LINKS } from "./links";
 import { Stars } from "./Stars";
 import css from "./SiteFoot.module.css";
@@ -24,7 +24,7 @@ export function SiteFoot() {
           <p className={css.claim}>Public money, easier to find.</p>
           <ul className={css.facts}>
             <li><Globe size={16} aria-hidden="true" />Germany, EU, UK, US and Canada</li>
-            <li><MapPin size={16} aria-hidden="true" />Built at the Claude Impact Lab Munich</li>
+            <li><Trophy size={16} aria-hidden="true" />Winning project, Claude Impact Lab Munich 2026</li>
           </ul>
         </div>
         <nav aria-label="Service">
