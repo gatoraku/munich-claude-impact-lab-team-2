@@ -158,7 +158,7 @@ export function Matrix({ rows, notes, company, purpose, onEdit }: { rows: Matrix
                     </th>
                     <td className="c-fit">
                       <span className={"fit fit-" + r.fit}>{r.headline}</span>
-                      <span className="score num">{r.score ?? "–"} / 100</span>
+                      {r.score != null ? <span className="score num">{r.score} / 100</span> : <span className="score-none">No score yet</span>}
                       <span className="scorebar" aria-hidden="true"><span style={{ width: (r.score ?? 0) + "%" }} /></span>
                     </td>
                     {cellsOf(r).map(([label, cell, k]) => (
@@ -190,8 +190,8 @@ export function Matrix({ rows, notes, company, purpose, onEdit }: { rows: Matrix
                 <span className="chev" aria-hidden="true">›</span><span className="title">{r.title}</span>
               </button>
               <p className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</p>
-              <p><span className={"fit fit-" + r.fit}>{r.headline}</span> <span className="score num">{r.score ?? "–"} / 100</span></p>
-              <p className="card-marks">{cellsOf(r).map(([label, cell]) => <span key={label} className="card-mark"><StatusMark cell={cell} /> {label}: {statusLabel(cell)}</span>)}</p>
+              <p><span className={"fit fit-" + r.fit}>{r.headline}</span> {r.score != null ? <span className="score num">{r.score} / 100</span> : <span className="score-none">No score yet</span>}</p>
+              {!isOpen && <p className="card-marks">{cellsOf(r).map(([label, cell]) => <span key={label} className="card-mark"><StatusMark cell={cell} /> {label}: {statusLabel(cell)}</span>)}</p>}
               <div id={detail} hidden={!isOpen}>{isOpen && renderDetail(r, detail)}</div>
             </article>
           );
