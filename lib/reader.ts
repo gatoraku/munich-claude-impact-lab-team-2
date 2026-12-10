@@ -222,6 +222,11 @@ export async function readScreenshotUncached(input: string): Promise<Screenshot>
     imageUrl = (await res.text()).trim().split(/\s/)[0] ?? "";
   }
   if (!/^https:\/\//.test(imageUrl)) throw new Error("no screenshot address");
+  // SSRF guard: the screenshot address comes back from the reader, so re-check it resolves to a
+  // public IP before we fetch it (same guard the page URL goes through), not just the https prefix.
+  let imageTarget: URL;
+  try { imageTarget = new URL(imageUrl); } catch { throw new Error("no screenshot address"); }
+  await assertPublic(imageTarget);
   return fetchImage(imageUrl, deadline);
 }
 
