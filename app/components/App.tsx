@@ -229,7 +229,7 @@ export function App() {
       <SiteHead home={demo ? "/?demo=1" : "/"}>
         <div className="head-right">
           <ol className="steps" aria-label="Progress">
-            {["Website", "Profile", "Matrix"].map((label, i) => (
+            {["Website", "Profile", "Results"].map((label, i) => (
               <li key={label} aria-current={i === stepIndex ? "step" : undefined} className={i <= stepIndex ? "step-lit" : "step-dim"}>
                 <Star size={12} /><span className="sr-only">Step {i + 1} of 3, </span>{label}
               </li>
@@ -281,7 +281,7 @@ export function App() {
                 {SAVED_EXAMPLES.map((ex) => (
                   <li key={ex.id} className="example">
                     <button type="button" className="chip" onClick={() => fillExample(ex)} aria-label={"Fill in " + ex.address.replace("https://", "")}>{ex.address.replace("https://", "")}</button>
-                    <button type="button" className="link-btn example-saved" onClick={() => showSaved(ex)} aria-label={"Saved result for " + ex.address.replace("https://", "")}>Saved result</button>
+                    <button type="button" className="btn btn-quiet example-saved" onClick={() => showSaved(ex)} aria-label={"See result for " + ex.address.replace("https://", "")}>See result</button>
                   </li>
                 ))}
               </ul>
@@ -398,7 +398,7 @@ export function App() {
               )}
               {prof.openQuestions.length > 0 && (
                 <section className="open-q" aria-labelledby="openq">
-                  <h3 id="openq">Still open</h3>
+                  <h3 id="openq">Good to know before applying</h3>
                   <ul>{prof.openQuestions.map((q) => <li key={q}>{q}</li>)}</ul>
                 </section>
               )}
@@ -407,7 +407,7 @@ export function App() {
           <div className="sticky-bar">
             <span className="sticky-note">Fields, answers and purpose go to {PROVIDER}. No confidential details.</span>
             <button type="button" className="btn btn-quiet" onClick={() => go("start")}>Back</button>
-            <Button type="submit" busy={(busy as string) === "matrix"}>Approve and match</Button>
+            <Button type="submit" busy={(busy as string) === "matrix"}>Find fits</Button>
           </div>
         </form>
         );

@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Cell, MatrixRow } from "@/lib/matrix";
-import { KEYWORD_HIT, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
+import { SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { langOf, licenceOf } from "./validate";
 import { Star } from "./Stars";
 import { findQuote } from "./quote";
@@ -163,7 +163,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
           {(["expert", "keyword"] as const).map((v) => (
             <button key={v} type="button" role="tab" id={"tab-" + v} aria-selected={view === v} tabIndex={view === v ? 0 : -1}
               className={"tab" + (view === v ? " tab-on" : "")} onClick={() => set("view", v, "expert")}>
-              {v === "expert" ? "✓ Expert check" : "⌕ Keywords only"}
+              {v === "expert" ? "Checked by AI" : "Keyword search"}
             </button>
           ))}
         </div>
@@ -175,11 +175,8 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
       </form>
       </div>
       {level !== "all" && <p className="hint view-note">Level applies to grants. Tenders are hidden while a level is chosen.</p>}
-      <p className="hint view-note keyword-warning">
-        <StatusMark cell={{ status: "met", note: KEYWORD_HIT }} keyword /> <strong>{KEYWORD_HIT}:</strong> a hit from keywords only, never a verified pass.
-        {view === "expert" ? " Expert columns are grouped automatically; a dash means not checked yet." : " Switch to Expert check for what the model verified against the text."}
-      </p>
-      <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown</p>
+      <p className="hint view-note">Best {rows.length} from 3,317 grants and tenders</p>
+      <p className="count" aria-live="polite">✓ Met · ? To confirm · – Not checked · ≈ Keyword hit only · <span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown</p>
 
       {rows.length === 0 ? <p className="empty-box">No results were returned for this profile.</p> : (
       <>
@@ -210,8 +207,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
                     </th>
                     <td className="c-fit">
                       <span className={"fit fit-" + r.fit}>{r.headline}</span>
-                      {r.score != null ? <span className="score num">{r.score} / 100</span> : <span className="score-none">No score yet</span>}
-                      <span className="scorebar" aria-hidden="true"><span style={{ width: (r.score ?? 0) + "%" }} /></span>
+                      {r.score != null && <><span className="score num">{r.score} / 100</span><span className="scorebar" aria-hidden="true"><span style={{ width: r.score + "%" }} /></span></>}
                     </td>
                     {cellsOf(r).map(([label, cell, k]) => (
                       <td key={label} className="c-cell">
@@ -242,7 +238,8 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
                 <span className="chev" aria-hidden="true">›</span><span className="title">{r.title}</span>
               </button>
               <p className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</p>
-              <p><span className={"fit fit-" + r.fit}>{r.headline}</span> {r.score != null ? <span className="score num">{r.score} / 100</span> : <span className="score-none">No score yet</span>}</p>
+              <p><span className={"fit fit-" + r.fit}>{r.headline}</span> {r.score != null && <span className="score num">{r.score} / 100</span>}</p>
+              <p className="card-deadline">Deadline: {r.deadline ?? "None given"}</p>
               {!isOpen && <p className="card-marks">{cellsOf(r).map(([label, cell]) => <span key={label} className="card-mark"><StatusMark cell={cell} keyword={kw} /> {label}: {statusLabel(cell, kw)}</span>)}</p>}
               <div id={detail} hidden={!isOpen}>{isOpen && renderDetail(r, detail)}</div>
             </article>
@@ -313,7 +310,7 @@ function Detail({ r, cells, keyword, detailId }: { r: MatrixRow; cells: readonly
   return (
     <div className="detail">
       {r.warning && <p className="warn"><strong>Prepare now, do not apply yet.</strong> {r.warning}</p>}
-      <div className="check-strip" role="group" aria-label={keyword ? "Keywords only" : "Expert check"}>
+      <div className="check-strip" role="group" aria-label={keyword ? "Keyword search" : "Checked by AI"}>
         {cells.map(([label, c]) => (
           <span key={label} className="check-cell"><StatusMark cell={c} keyword={keyword} /><span>{label}: {statusLabel(c, keyword)}</span></span>
         ))}
