@@ -4,7 +4,9 @@ import { useSearchParams } from "next/navigation";
 import type { MatrixRow } from "@/lib/matrix";
 import type { CompanySize, Profile, SearchGoal } from "@/lib/types";
 import { sampleProfile, sampleRows } from "./fixture";
+import { SAVED_EXAMPLES, SAVED_LABEL, type SavedExample } from "./saved/examples";
 import { Matrix } from "./Matrix";
+import { Star, Stars } from "./Stars";
 import { Button, SafeLink, setQuery } from "./ui";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
@@ -49,6 +51,8 @@ export function App() {
   const [seconds, setSeconds] = useState(0);
   const [error, setError] = useState("");
   const [askText, setAskText] = useState(false);
+  const [savedLabel, setSavedLabel] = useState("");
+  const [optionalOpen, setOptionalOpen] = useState(true);
 
   // The profile lives in the browser only (no accounts, no server storage), so a reload keeps the user's work.
   useEffect(() => {
@@ -70,6 +74,16 @@ export function App() {
   }, [busy]);
 
   const go = (next: string) => { setError(""); setQuery({ step: next === "start" ? null : next }, true); window.scrollTo(0, 0); };
+  const fillExample = (ex: SavedExample) => { setAskText(false); setSavedLabel(""); setStart({ url: ex.address, companyName: ex.profile.companyName }); };
+  const showSaved = (ex: SavedExample) => {
+    const [purpose, ...rest] = ex.goal.purpose.split(": ");
+    setS((p) => ({
+      ...p, profile: ex.profile, rows: ex.rows, notes: ex.notes,
+      start: { ...p.start, url: ex.address, companyName: ex.profile.companyName, purpose: PURPOSES.includes(purpose) ? purpose : "", purposeText: PURPOSES.includes(purpose) ? rest.join(": ") : ex.goal.purpose, duration: ex.goal.durationMonths ? String(ex.goal.durationMonths) : "" },
+    }));
+    setSavedLabel(SAVED_LABEL);
+    go("matrix");
+  };
   const start = s.start;
   const setStart = (patch: Partial<Start>) => setS((p) => ({ ...p, start: { ...p.start, ...patch } }));
   const setProfile = (patch: Partial<Profile>) => setS((p) => (p.profile ? { ...p, profile: { ...p.profile, ...patch } } : p));
@@ -129,15 +143,28 @@ export function App() {
   const progress = busy === "profile" ? "Reading the website and drafting a profile. This can take up to a minute."
     : busy === "matrix" ? "Checking grants and tenders against the profile. This can take up to two minutes." : "";
 
+  const stepIndex = screen === "matrix" ? 2 : screen === "review" ? 1 : 0;
   return (
     <main className="page">
       <header className="site-head">
-        <a className="brand" href={demo ? "/?demo=1" : "/"}>Funding and tender matrix</a>
-        <ol className="steps" aria-label="Progress">
-          {["Website", "Profile", "Matrix"].map((label, i) => (
-            <li key={label} aria-current={["start", "review", "matrix"][i] === screen ? "step" : undefined}>{label}</li>
-          ))}
-        </ol>
+        <a className="brand" href={demo ? "/?demo=1" : "/"}>
+          <span className="brand-stars"><Stars size={28} /></span>
+          <span>Funding and tender matrix<small className="tagline">Where companies and public offices meet.</small></span>
+        </a>
+        <nav className="head-links" aria-label="More">
+          <a href="/demo">Demo</a><a href="/buyer">For public offices</a><a href="/phone">Phone view</a>
+          <span className="head-link-disabled" aria-disabled="true">Database map — coming from the data team</span>
+        </nav>
+        <div className="head-right">
+          <ol className="steps" aria-label="Progress">
+            {["Website", "Profile", "Matrix"].map((label, i) => (
+              <li key={label} aria-current={i === stepIndex ? "step" : undefined} className={i <= stepIndex ? "step-lit" : "step-dim"}>
+                <Star size={12} /> {label}
+              </li>
+            ))}
+          </ol>
+          <p className="data-asof num">Data as of 10 Dec 2026</p>
+        </div>
       </header>
 
       <div className="live" aria-live="polite">
@@ -146,23 +173,42 @@ export function App() {
       </div>
 
       {screen === "start" && (
-        <form className="panel narrow" onSubmit={readSite}>
-          <h1>Which grants and tenders could fit your company?</h1>
-          <p className="lede">Give us your website. We draft a company profile, you correct it, and we compare it with funding programmes and public tenders.</p>
+        <div className="start-grid">
+        <form className="start-form" onSubmit={readSite}>
+          <h1 className="page-title">Which grants and tenders could fit your company?</h1>
+          <p className="lede">Enter a website. We draft the profile. You check it. We compare it with grants and tenders.</p>
           {!askText ? (
-            <label className="field">
-              <span>Website address</span>
-              <input type="url" required inputMode="url" autoComplete="url" placeholder="https://example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
-            </label>
+            <div className="hero-field">
+              <label className="field hero-label">
+                <span>Website address</span>
+                <input type="url" required inputMode="url" autoComplete="url" placeholder="https://example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
+              </label>
+              <Button type="submit" busy={busy === "profile"} className="hero-btn">Read the website</Button>
+            </div>
           ) : (
             <label className="field">
               <span>Short description of the company</span>
               <textarea required rows={6} value={start.text} onChange={(e) => setStart({ text: e.target.value })} placeholder="What the company does, where it is based, how many people work there." />
             </label>
           )}
+          {!askText && (
+            <div className="examples">
+              <span className="examples-label">Examples:</span>
+              {SAVED_EXAMPLES.map((ex) => (
+                <span key={ex.id} className="example">
+                  <button type="button" className="chip" onClick={() => fillExample(ex)}>{ex.address.replace("https://", "")}</button>
+                  <button type="button" className="link-btn example-saved" onClick={() => showSaved(ex)}>Show the saved result</button>
+                </span>
+              ))}
+            </div>
+          )}
           <button type="button" className="link-btn" onClick={() => { setAskText(!askText); setError(""); }}>
             {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
           </button>
+          <button type="button" className="disclosure-btn" aria-expanded={optionalOpen} aria-controls="optional-fields" onClick={() => setOptionalOpen(!optionalOpen)}>
+            {optionalOpen ? "▾" : "▸"} Optional details
+          </button>
+          <div id="optional-fields" hidden={!optionalOpen}>
           <label className="field">
             <span>Company name <small>optional</small></span>
             <input autoComplete="organization" value={start.companyName} onChange={(e) => setStart({ companyName: e.target.value })} />
@@ -182,13 +228,45 @@ export function App() {
           </div>
           <label className="field">
             <span>The project in your own words <small>optional</small></span>
-            <input value={start.purposeText} onChange={(e) => setStart({ purposeText: e.target.value })} placeholder="For example: a new sensor housing made of recycled aluminium" />
+            <input value={start.purposeText} maxLength={500} onChange={(e) => setStart({ purposeText: e.target.value })} placeholder="For example: a new sensor housing made of recycled aluminium" />
+            <small className="counter num">{start.purposeText.length} / 500</small>
           </label>
-          <p className="fineprint">
-            What leaves this page: the website address goes to a reader service (Jina Reader, a third party). The text of the site, the profile fields you edit, your answers and the purpose go to the AI model provider (Anthropic's Claude). Use public websites only and do not enter confidential details. Nothing is stored on our server; your profile stays in this browser tab.
-          </p>
-          <Button type="submit" busy={busy === "profile"}>{askText ? "Draft the profile" : "Read the website"}</Button>
+          </div>
+          <div className="fineprint" id="privacy">
+            <strong>What leaves this page</strong>
+            <ul className="short-list">
+              <li>Website address → the reader service Jina (Jina Reader, third party).</li>
+              <li>Site text, profile fields, answers, purpose → the model provider: Anthropic Claude, or OpenRouter and the model provider behind it when that is configured.</li>
+              <li>Public websites only. No confidential details.</li>
+              <li>Nothing stored on our server. The profile stays in this tab.</li>
+            </ul>
+          </div>
+          {askText && <Button type="submit" busy={busy === "profile"}>Draft the profile</Button>}
         </form>
+        <aside className="showpiece" aria-label="Example result">
+          <div className="showpiece-stars"><Stars size={360} /></div>
+          <div className="preview">
+            <p className="preview-label">Result preview <span>(example)</span></p>
+            {sampleRows.slice(0, 3).map((r) => (
+              <div key={r.id} className="preview-row">
+                <span className="preview-title">{r.title}</span>
+                <span className="preview-fit">{r.headline}</span>
+                <span className="preview-score num">{r.score != null ? "Score " + r.score : "Score —"}</span>
+              </div>
+            ))}
+          </div>
+        </aside>
+        <section className="sources" aria-label="Sources we read">
+          <h2 className="rule-title"><span>Sources we read</span></h2>
+          <p className="sources-line">TED · Förderdatenbank of the federal government · EU Funding &amp; Tenders Portal · State development banks</p>
+          <p className="sources-line num">Data as of 10 Dec 2026 · 1,531 grants · 351 tenders</p>
+        </section>
+        <section className="three-steps" aria-label="How it works">
+          {["Read the site", "Check the profile", "See the matrix"].map((t, i) => (
+            <div key={t} className="three-step"><Star size={14} /><strong>{i + 1}. {t}</strong></div>
+          ))}
+        </section>
+        </div>
       )}
 
       {screen === "review" && s.profile && (
@@ -255,8 +333,16 @@ export function App() {
       )}
 
       {screen === "matrix" && s.rows && s.profile && (
-        <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} onEdit={() => go("review")} />
+        <>
+          {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
+          <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} onEdit={() => go("review")} />
+        </>
       )}
+      <footer className="site-foot">
+        <div className="foot-stars" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Star key={i} size={10} />)}</div>
+        <p>Independent service. Not affiliated with the European Union or any funding body. Results are a first reading, not advice.</p>
+        <p className="foot-links"><a href="/imprint">Imprint</a> · <a href="/imprint#privacy">Privacy note</a></p>
+      </footer>
     </main>
   );
 }

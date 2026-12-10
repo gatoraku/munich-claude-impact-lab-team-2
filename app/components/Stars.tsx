@@ -1,0 +1,53 @@
+/**
+ * Our own star arc: seven uneven five-point stars on an open arc of about 240 degrees,
+ * with a visible gap at the bottom. Navy on paper via currentColor. Never a closed
+ * circle, never twelve stars, never gold, never on a blue field (docs/spec-design.md).
+ * Decorative only: always aria-hidden, meaning is carried by the text beside it.
+ */
+
+const BASE_SIZES = [10, 14, 18, 22, 18, 14, 10];
+const ANGLES = [180, 140, 100, 60, 20, -20, -60];
+const CENTER = 60;
+const RADIUS = 38;
+
+function starPoints(cx: number, cy: number, outer: number): string {
+  const inner = outer * 0.382;
+  const pts: string[] = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outer : inner;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    pts.push((cx + r * Math.cos(a)).toFixed(2) + "," + (cy + r * Math.sin(a)).toFixed(2));
+  }
+  return pts.join(" ");
+}
+
+const STARS = ANGLES.map((deg, i) => {
+  const a = (deg * Math.PI) / 180;
+  const cx = CENTER + RADIUS * Math.cos(a);
+  const cy = CENTER - RADIUS * Math.sin(a);
+  return { points: starPoints(cx, cy, BASE_SIZES[i] * 0.8), key: deg };
+});
+
+export function Stars({ size = 120, lit = 7, className }: { size?: number; lit?: number; className?: string }) {
+  const litCount = Math.max(0, Math.min(7, Math.round(lit)));
+  return (
+    <svg width={size} height={size} viewBox="0 0 120 120" className={className} aria-hidden="true" focusable="false" style={{ color: "inherit", display: "block" }}>
+      {STARS.map((s, i) =>
+        i < litCount ? (
+          <polygon key={s.key} points={s.points} fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" />
+        ) : (
+          <polygon key={s.key} points={s.points} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+        ),
+      )}
+    </svg>
+  );
+}
+
+/** The single-star small form, for bullets. Same shape as the stars in the arc. */
+export function Star({ size = 14, className }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden="true" focusable="false" style={{ color: "inherit", display: "inline-block", verticalAlign: "-0.12em" }}>
+      <polygon points={starPoints(12, 12, 10)} fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" />
+    </svg>
+  );
+}
