@@ -390,6 +390,8 @@ export function matchGrants(
     if (/neugruend|unternehmensgruend|existenzgruender|gruendungsk|start ?up|start zuschuss/.test(title) && !asked.some((n) => n.label === "founding")) score *= 0.2;
     if (/export|ausland/.test(title) && !asked.some((n) => n.label === "export" || n.label === "trade fairs")) score *= 0.3;
     if (/beratung/.test(title) && !asked.some((n) => n.label === "business advice")) score *= 0.5;
+    // Courses for the unemployed or for office holders are not training for a company's own staff.
+    if (/arbeitslos|beauftragte/.test(title) && !/arbeitslos|unemploy|beauftragt/.test(text)) score *= 0.2;
     if (/schiff|eisenbahn|schiene|seilbahn/.test(title) && !/schiff|ship|boat|bahn|rail|schiene/.test(text)) score *= 0.3;
     if (/gemeinsamem europaeischem interesse|konsortialkredit/.test(title)) score *= 0.3; // for very large projects
     if (/infrastruktur/.test(title) && !/infrastru/.test(text) && !asked.some((n) => n.find.some((f) => f.includes("infra")))) score *= 0.4;
