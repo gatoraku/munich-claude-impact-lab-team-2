@@ -52,6 +52,34 @@ describe("matchProfile keeps to its time", () => {
   });
 });
 
+describe("the same limits hold for the United Kingdom", () => {
+  const goal = { purpose: "office cleaning", durationMonths: null };
+  const uk = { country: "UK" as const, today, live: async () => { throw new Error("no live search abroad"); } };
+  test("a shortlist that hangs falls back to the search order: UK cleaning notices, marked as partial and not live", async () => {
+    const out = await matchProfile(profile, goal, 5, { ...uk, ask: fake(async () => plain, () => never), shortlistMs: 50, checkMs: 500 });
+    expect(out).toMatchObject({ checked: 7, weak: 0, notChecked: 0, live: false, partial: true, country: "UK" });
+    expect(out.matches).toHaveLength(5);
+    for (const m of out.matches) {
+      expect(m.tender.id).toStartWith("uk-");
+      expect(m.tender.title).toMatch(/clean/i);
+      expect(m.timeLeft!.days).toBeGreaterThan(0);
+    }
+    expect(out.credit).toContain("Open Government Licence");
+  });
+  test("an empty pick does not hide fitting notices", async () => {
+    const out = await matchProfile(profile, goal, 5, { ...uk, ask: fake(async () => plain, async () => ({ ids: [] })) });
+    expect(out).toMatchObject({ checked: 7, partial: false });
+    expect(out.matches).toHaveLength(5);
+    const none = await matchProfile(profile, goal, 5, { ...uk, ask: fake(async () => ({ ...plain, fit: "weak" }), async () => ({ ids: [] })) });
+    expect(none).toMatchObject({ matches: [], checked: 7, weak: 7 });
+  });
+  test("checks that hang are counted, a complete answer is not partial", async () => {
+    let n = 0;
+    expect(await matchProfile(profile, goal, 5, { ...uk, ask: fake(() => (n++ % 2 ? never : Promise.resolve(plain))), shortlistMs: 500, checkMs: 50 })).toMatchObject({ checked: 7, notChecked: 3, partial: true, live: false });
+    expect(await matchProfile(profile, goal, 5, { ...uk, ask: fake(async () => plain), shortlistMs: 500, checkMs: 500 })).toMatchObject({ notChecked: 0, partial: false, live: false });
+  });
+});
+
 describe("timeLeftFor", () => {
   const mark = (status: RequirementMark["status"], mandatory = true): RequirementMark => ({ requirement: "r", quote: "q", evidence: "e", status, mandatory });
   test("counts days and required points that are not met, in at most 8 words", () => {

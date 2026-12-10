@@ -1,6 +1,7 @@
 // What the browser may send to the matching endpoints.
 import { z } from "zod";
 import { UserError } from "./claude";
+import { COUNTRY_CODES, isCovered, type Country } from "./countries";
 import type { Profile, SearchGoal } from "./types";
 
 const short = z.string().max(2_000);
@@ -16,6 +17,14 @@ const ProfileInput: z.ZodType<Profile> = z.object({
 const MAX_PROFILE_CHARS = 20_000;
 
 const GoalInput = z.object({ purpose: z.string().trim().max(500), durationMonths: z.number().int().min(1).max(240).nullable() });
+
+/** Which country's tenders and grants to look at. Germany when nothing is sent. */
+export function readCountry(body: unknown): Country {
+  const input = z.object({ country: z.enum(COUNTRY_CODES).default("DE") }).safeParse(body);
+  if (!input.success) throw new UserError("We do not know this country.");
+  if (!isCovered(input.data.country)) throw new UserError("We do not have data for this country yet.");
+  return input.data.country;
+}
 
 export function readMatchRequest(body: unknown): { profile: Profile; goal?: SearchGoal } {
   const input = z.object({ profile: ProfileInput, goal: GoalInput.optional() }).safeParse(body);

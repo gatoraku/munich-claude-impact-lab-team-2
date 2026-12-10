@@ -6,12 +6,16 @@ import tenderData from "../data/tenders.json";
 import awardData from "../data/awards.json";
 import cascadeData from "../data/grants-cascade.json";
 import grantData from "../data/grants.json";
+import { competitionAbroad } from "./awards-en";
+import { dataFor, infoFor, tenderNote, type Country, type CountryAbroad, type CountryInfo } from "./countries";
+import { matchGrantsAbroad } from "./grants-abroad";
+import { searchEnglish } from "./search-en";
 import { bidsReason, competitionFor, withoutLegalForm } from "./competition";
 import { checkCompany, type CompanyCheck } from "./credibility";
 import { statusWarning } from "./facts";
 import { grantWarning, matchGrants } from "./grants";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
-import type { Award, Competition, Grant, Profile, SearchGoal, Tender } from "./types";
+import type { AbroadInfo, Award, Competition, Grant, Profile, SearchGoal, Tender } from "./types";
 
 export interface FirstLookTender {
   tender: Tender;
@@ -35,7 +39,7 @@ export interface DetailRequest {
   askedBy: number; // how many of the shown tenders mention it; 0 when only grants need it
 }
 
-export interface FirstLook {
+export interface FirstLook extends AbroadInfo {
   company: CompanyCheck;
   tenders: FirstLookTender[];
   /** matched: the words that led to this grant. general: a broad programme many firms can use, whatever the project. */
@@ -89,20 +93,54 @@ export function detailsNeeded(tenders: Tender[], grants: Grant[] = []): DetailRe
   return [...always, ...forTenders, ...(grants.length ? GRANT_QUESTIONS.map((q) => ({ ...q, askedBy: 0 })) : [])];
 }
 
+// ---------- Outside Germany ----------
+
+const REGIONAL = new Set(["Linked companies", "Earlier public funding"]); // these follow EU rules on small firms and state aid
+/** The same questions without German or EU rules, with amounts in the country's own currency. */
+export function detailsAbroad(tenders: Tender[], grants: Grant[], { currency }: CountryInfo): DetailRequest[] {
+  const asking = (pattern: RegExp) => tenders.filter((t) => [...t.selectionCriteria, ...t.descriptions].some((c) => pattern.test(c))).length;
+  const always = ALWAYS.filter((q) => !REGIONAL.has(q.topic)).map((q) => ({
+    ...q, ...(q.unit === "EUR" ? { unit: currency, why: "Some tenders set a minimum." } : {}), ...(q.topic === "Staff" ? { why: "Some tenders need a minimum team, and some grants are for small companies only." } : {}),
+    askedBy: q.topic === "Staff" ? asking(/\b(number of staff|employees|headcount)\b/i) : q.topic === "Yearly turnover" ? asking(/turnover|annual revenue/i) : 0,
+  }));
+  const forTenders: DetailRequest[] = ([
+    [/references?\b|case stud|similar (contracts?|projects?|services)|previous experience/i, { topic: "References", question: "Which similar projects did you finish in the last three years, for whom, and how large were they?", why: "Buyers often want comparable projects.", input: "text" }],
+    [/certificat|\biso ?\d{4}|cyber essentials|accredit/i, { topic: "Certificates", question: "Which certificates do you hold?", why: "A required certificate you don't have can rule you out.", input: "text" }],
+    [/insurance|indemnity/i, { topic: "Insurance", question: "What amount does your business liability insurance cover?", why: "Many tenders ask for proof of cover.", input: "number", unit: currency }],
+    [/security clearance|vetting|\bDBS\b|\bBPSS\b/i, { topic: "Security clearance", question: "Do your staff have the checks or clearance the notice names?", why: "Some public work needs it.", input: "choice", options: ["Yes", "No, but we could apply", "No"] }],
+  ] as [RegExp, Omit<DetailRequest, "askedBy">][]).map(([pattern, q]) => ({ ...q, askedBy: asking(pattern) })).filter((q) => q.askedBy > 0).sort((a, b) => b.askedBy - a.askedBy);
+  return [...always, ...forTenders, ...(grants.length ? GRANT_QUESTIONS.map((q) => ({ ...q, askedBy: 0 })) : [])];
+}
+
+async function firstLookAbroad(country: CountryAbroad, input: { companyName: string; website?: string | null; city?: string | null; vatId?: string | null } & SearchGoal, check: typeof checkCompany, limit: number, today: string): Promise<FirstLook> {
+  const info = infoFor(country);
+  const [checked, data] = await Promise.all([check({ name: input.companyName, website: input.website, city: input.city, vatId: input.vatId }), dataFor(country)]);
+  const rank = (t: FirstLookTender) => (t.view === "strong" ? 0 : durationFits(t.tender, input.durationMonths) === false ? 2 : 1);
+  const tenders = searchEnglish(input.purpose, data.tenders, { limit: limit + 3, today })
+    .map((hit) => view(hit.tender, hit.matched, input.companyName, input, data.awards, competitionAbroad)).sort((a, b) => rank(a) - rank(b)).slice(0, limit);
+  const grants = matchGrantsAbroad(country, input.purpose, data.grants, { city: input.city }, { today, limit }).map((hit) => ({ ...hit, warning: null }));
+  // German registers only help when the company's own site has a German legal notice.
+  const company = { ...checked, manualChecks: [...info.registers, ...(checked.imprint ? checked.manualChecks : [])] };
+  return {
+    company, tenders, grants, detailsNeeded: detailsAbroad(tenders.map((t) => t.tender), grants.map((g) => g.grant), info),
+    note: `${NOTE} ${tenderNote(info)}`, country, credit: info.credit,
+  };
+}
+
 /** null when either side is unknown. Within a third of the wanted length counts as a fit. */
 export function durationFits(tender: Tender, wanted: number | null): boolean | null {
   if (!wanted || !tender.durationMonths) return null;
   return Math.abs(tender.durationMonths - wanted) <= Math.max(3, wanted / 3);
 }
 
-function view(tender: Tender, matched: string[], companyName: string, goal: SearchGoal, awards: Award[]): FirstLookTender {
+function view(tender: Tender, matched: string[], companyName: string, goal: SearchGoal, awards: Award[], compete: typeof competitionFor = competitionFor): FirstLookTender {
   const own = withoutLegalForm(companyName);
-  const everyone = competitionFor(tender, awards);
+  const everyone = compete(tender, awards);
   const past = own ? everyone.competitors.find((c) => withoutLegalForm(c.name) === own) : undefined;
-  const competition = past ? competitionFor(tender, awards, { excludeCompany: companyName }) : everyone;
+  const competition = past ? compete(tender, awards, { excludeCompany: companyName }) : everyone;
 
   const reasons = past
-    ? [`A company with this name has won ${past.wins === 1 ? "a similar contract" : `${past.wins} similar contracts`} since 2025.`]
+    ? [`A company with this name has won ${past.wins === 1 ? "a similar contract" : `${past.wins} similar contracts`} since ${compete === competitionFor ? "2025" : "autumn 2026"}.`]
     : [matched.length ? `The notice mentions ${matched.slice(0, 3).map((w) => `"${w}"`).join(", ")}.` : "Found by searching for what you described."];
   const fits = durationFits(tender, goal.durationMonths);
   if (fits !== null) reasons.push(`It runs for ${tender.durationMonths} months${fits ? ", close to what you want." : `, but you asked for about ${goal.durationMonths}.`}`);
@@ -113,10 +151,11 @@ function view(tender: Tender, matched: string[], companyName: string, goal: Sear
 
 export async function firstLook(
   input: { companyName: string; website?: string | null; city?: string | null; vatId?: string | null } & SearchGoal,
-  deps: { check?: typeof checkCompany; search?: typeof searchTenders; awards?: Award[]; grants?: Grant[]; saved?: Tender[]; limit?: number; today?: string } = {},
+  deps: { check?: typeof checkCompany; search?: typeof searchTenders; awards?: Award[]; grants?: Grant[]; saved?: Tender[]; limit?: number; today?: string; country?: Country } = {},
 ): Promise<FirstLook> {
   const { check = checkCompany, search = searchTenders, awards = awardData as Award[], grants = savedGrants, saved = savedTenders, limit = 5 } = deps;
   const today = deps.today ?? new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+  if (deps.country && deps.country !== "DE") return firstLookAbroad(deps.country, input, check, limit, today);
   // Only the purpose steers the search, because we know nothing else about the company yet.
   const wanted: Profile = {
     companyName: input.companyName, website: null, summary: "", services: [input.purpose], technologies: [], city: input.city ?? null,
