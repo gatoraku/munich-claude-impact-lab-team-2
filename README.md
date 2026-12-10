@@ -71,7 +71,7 @@ Our **connector** lets an AI app search our tenders and grants for you. Technica
 | 🧩 **Other MCP apps** | Add a remote server of the type "Streamable HTTP" with the address |
 
 ```bash
-claude plugin marketplace add gatoraku/munich-claude-impact-lab-team-2
+claude plugin marketplace add https://github.com/gatoraku/munich-claude-impact-lab-team-2.git
 ```
 
 ```bash
