@@ -11,7 +11,7 @@ import { chanceFor, competitionFor } from "./competition";
 import { dataFor, grantNote, NO_GRANTS, infoFor, tenderNote, type Country, type CountryAbroad } from "./countries";
 import { inSameFields } from "./fields";
 import { eligibilityFor } from "./eligibility";
-import { moneyFor, statusWarning } from "./facts";
+import { entitlementKind, isProcessStep, moneyFor, statusWarning } from "./facts";
 import { recommendations, standardCheck, watchList } from "./funding";
 import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
 import { shortlistGrantsAbroad } from "./grants-abroad";
@@ -19,7 +19,7 @@ import { CHECK_MS, NO_REQUIREMENTS, SHORTLIST_MS, checkTender, shortlist } from 
 import { scoreMatch } from "./score";
 import { sameField, searchEnglish } from "./search-en";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
-import type { Award, Competition, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TimeLeft, TopicFit } from "./types";
+import type { Award, Competition, Eligibility, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TimeLeft, TopicFit } from "./types";
 
 const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[]), ...(euTenderData as Tender[])];
 const grants = [...(grantData as Grant[]), ...(cascadeData as Grant[])];
@@ -49,13 +49,15 @@ export function candidatesAbroad(profile: Profile, goal: SearchGoal | undefined,
 }
 
 const FIT_RANK: Record<TopicFit, number> = { strong: 0, partial: 1, weak: 2 };
-type Ranked = { fit: TopicFit; eligibility: { level: string } };
+/** Nothing checked yet comes after "possible"; a missing required condition comes last. */
+const LEVEL_RANK: Record<Eligibility["level"], number> = { likely: 0, possible: 0, unknown: 1, unlikely: 2 };
+type Ranked = { fit: TopicFit; eligibility: { level: Eligibility["level"] } };
 /**
- * Better topic first, then anything with a missing required condition last. Within that, the order of the
+ * Better topic first, then rows with nothing checked yet, then anything with a missing required condition last. Within that, the order of the
  * shortlist stays (the sort is stable): Claude picked best first, and a score built on open points is too rough to overrule it.
  */
-const bestFirst = (a: Ranked, b: Ranked) =>
-  FIT_RANK[a.fit] - FIT_RANK[b.fit] || Number(a.eligibility.level === "unlikely") - Number(b.eligibility.level === "unlikely");
+export const bestFirst = (a: Ranked, b: Ranked) =>
+  FIT_RANK[a.fit] - FIT_RANK[b.fit] || LEVEL_RANK[a.eligibility.level] - LEVEL_RANK[b.eligibility.level];
 
 /** Stops waiting after `ms`. The work itself has its own limit in lib/claude.ts; this one also holds if that fails. */
 const inTime = <T>(work: Promise<T>, ms: number): Promise<T> => {
@@ -81,11 +83,17 @@ export const checkableFirst = <M extends { marks: unknown[] }>(list: M[]): M[] =
 /** What tests replace: Claude, the live search and the time limits. */
 export interface MatchDeps { ask?: AskJson; live?: (profile: Profile) => Promise<Tender[] | null>; shortlistMs?: number; checkMs?: number; today?: string; country?: Country }
 
-/** The marks that count, shown or not, and what follows from them. */
-function judge(marks: RequirementMark[], unproven: RequirementMark[]) {
+/**
+ * The marks that count, shown or not, and what follows from them. For a grant, a score with as many open
+ * required points as met ones would look like a fit that nobody has checked, so there is none yet.
+ */
+export function judge(marks: RequirementMark[], unproven: RequirementMark[], kind: "tender" | "grant" = "tender") {
   const counted = marks.length ? [...marks, ...unproven] : [];
+  const must = counted.filter((m) => m.mandatory);
+  const points = must.length ? must : counted;
+  const mostlyOpen = kind === "grant" && !points.some((m) => m.status === "missing") && points.filter((m) => m.status === "ask").length >= points.filter((m) => m.status === "met").length;
   // With only open questions there is nothing to score yet.
-  const score = counted.some((m) => m.status !== "ask") ? scoreMatch(counted) : null;
+  const score = counted.some((m) => m.status !== "ask") && !mostlyOpen ? scoreMatch(counted) : null;
   return { counted, score, eligibility: eligibilityFor(counted) };
 }
 
@@ -179,6 +187,9 @@ async function pickAndCheck(
   };
 }
 
+/** Legal entitlements first, the rest in their order. */
+export const entitlementFirst = <M extends { kind?: string }>(list: M[]): M[] => [...list.filter((m) => m.kind), ...list.filter((m) => !m.kind)];
+
 /** Profile in, best grants out. A separate call, so the screen can load tenders and grants side by side. */
 export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5, { checkMs = CHECK_MS + SLACK_MS, country = "DE" }: Pick<MatchDeps, "checkMs" | "country"> = {}): Promise<GrantsResponse> {
   if (country !== "DE" && !(await dataFor(country)).grants.length) {
@@ -190,15 +201,21 @@ export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5
     ? await shortlistGrants(profile, openGrants, { limit: limit + SPARE, goal })
     : await shortlistGrantsAbroad(country, infoFor(country).name, profile, (await dataFor(country)).grants, { limit: limit + SPARE, goal });
   const results = await Promise.allSettled(picked.map((grant) => inTime((async (): Promise<GrantMatch> => {
-    const { fit, summary, marks, tips, unproven } = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
-    const { score, eligibility } = judge(marks, unproven);
-    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant) ?? statusWarning(grant.id), money: moneyFor(grant.id) };
+    const checked = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
+    const kind = entitlementKind(grant.id);
+    // A legal entitlement has no process steps or profit among its conditions; Claude sometimes reads them as such.
+    const marks = kind ? checked.marks.filter((m) => !isProcessStep(m)) : checked.marks;
+    const unproven = kind ? checked.unproven.filter((m) => !isProcessStep(m)) : checked.unproven;
+    const { fit, summary, tips } = checked;
+    const { score, eligibility } = judge(marks, unproven, "grant");
+    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant) ?? statusWarning(grant.id), money: moneyFor(grant.id), ...(kind && { kind }) };
   })(), checkMs)));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");
   const fitting = found.filter((g) => g.fit !== "weak");
   const result = {
-    grants: checkableFirst(fitting.sort(bestFirst)).slice(0, limit),
+    // A legal entitlement such as the Forschungszulage is the one plannable income, so it comes first (docs/funding-logic.md, standard check).
+    grants: entitlementFirst(checkableFirst(fitting.sort(bestFirst))).slice(0, limit),
     checked: picked.length,
     weak: found.length - fitting.length,
     notChecked: picked.length - found.length,

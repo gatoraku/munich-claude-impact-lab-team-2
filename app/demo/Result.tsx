@@ -14,7 +14,7 @@ import { Tabs, type Tab } from "../ui/Tabs";
 import ui from "../ui/theme.module.css";
 import css from "./find.module.css";
 import { Message, PartnerWindow } from "./PartnerWindow";
-import { count, day, deadlineOf, fromOf, isTender, langOf, LEVEL, MARK, pointsOf, reminderFor, saveFile, shortName, titleOf, urlOf, valueOf, type Extra, type Match } from "./shared";
+import { count, day, deadlineOf, fromOf, isTender, kindOf, langOf, LEVEL, MARK, pointsOf, reminderFor, saveFile, shortName, titleOf, urlOf, valueOf, type Extra, type Match } from "./shared";
 
 interface Props {
   tab: string; setTab: (tab: string) => void;
@@ -51,6 +51,7 @@ export function Result({ tab, setTab, callId, match, profile, extra, mine, worki
       <header className={css.head}>
         <h2 title={titleOf(match)}>{titleOf(match)}</h2>
         <p>
+          {kindOf(match) && <b>{kindOf(match)}</b>}
           <span title={fromOf(match)}>{fromOf(match)}</span>
           {deadline && <b><Icon of={CalendarClock} size={16} />{day(deadline)}</b>}
           <a href={urlOf(match)} target="_blank" rel="noreferrer"><Icon of={ExternalLink} size={16} />Notice</a>

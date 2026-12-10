@@ -245,7 +245,7 @@
       "deMinimis": null,
       "deMinimisQuote": "",
       "fundingType": "Tax credit (refundable)",
-      "fundingRate": "25% of eligible R&D costs; 35% for SMEs on application (rate per secondary sources)",
+      "fundingRate": "25% of eligible R&D costs; 35% for SMEs on application (rate per secondary sources). Plus a 20% overhead flat rate on the eligible costs for projects started after 31 Dec 2025. Paid out even without profit",
       "maxAmount": "Assessment base up to EUR 12M/year for expenses from 1 Jan 2026 (max credit EUR 3M, SMEs EUR 4.2M)",
       "deadline": null,
       "deadlineNote": "Rolling (any time)",

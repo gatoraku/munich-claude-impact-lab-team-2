@@ -203,6 +203,8 @@ function researchAllowance(f: Facts): StandardCheck {
     right: "legal entitlement",
     terms: [
       "Law: 25% of the eligible costs; small and medium-sized companies can ask for 10 points more.",
+      "For projects started after 31 Dec 2025, a 20% overhead flat rate is added to the eligible costs.",
+      "A tax credit: anything above the tax due is paid out, so it works even without profit.",
       "Two steps: a certificate from the BSFZ, then the claim at the tax office after the financial year ends.",
       "A project that has already started can still count.",
     ],
