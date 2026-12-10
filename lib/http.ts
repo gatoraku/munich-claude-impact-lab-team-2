@@ -5,12 +5,15 @@ const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60_000;
 const MAX_HITS = 120; // everyone at the venue may share one address, and one demo run takes about ten; lib/claude.ts limits the cost
 
+/** The two steps that cost the most per request. Enough for a whole room on one address. */
+const MAX_FOR: Record<string, number> = { "/api/matrix": 40, "/api/profile": 40 };
+
 const MAX_BYTES = 400_000; // 100,000 characters with room for umlauts
 
-/** The host sets the first two headers itself. The last one can be made up by the caller, so it comes last. */
+/** Vercel sets the first header itself. The second one can be made up by the caller, so it comes last. */
 function visitor(req: Request): string {
   const from = (name: string) => req.headers.get(name)?.split(",")[0]?.trim();
-  return from("cf-connecting-ip") || from("x-vercel-forwarded-for") || from("x-forwarded-for") || "local";
+  return from("x-vercel-forwarded-for") || from("x-forwarded-for") || "local";
 }
 
 export function limited(req: Request, max: number): boolean {
@@ -59,7 +62,7 @@ export function once(key: string, run: () => Promise<unknown>): Promise<unknown>
 }
 
 /** Runs a handler and turns every failure into {error}, without leaking internals. `fresh` skips the saved answers, for requests that change something or depend on who has joined. `max` is the number of requests per visitor in ten minutes. */
-export async function respond(req: Request, handler: (body: unknown) => Promise<unknown>, { fresh = false, max = MAX_HITS } = {}): Promise<Response> {
+export async function respond(req: Request, handler: (body: unknown) => Promise<unknown>, { fresh = false, max = MAX_FOR[new URL(req.url).pathname] ?? MAX_HITS } = {}): Promise<Response> {
   if (limited(req, max)) return Response.json({ error: "Too many requests. Please wait a few minutes." }, { status: 429 });
   const raw = await readBody(req);
   if (raw === null || raw.length > 100_000) return Response.json({ error: "That is too much text." }, { status: 413 });
