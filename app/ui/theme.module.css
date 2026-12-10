@@ -1,6 +1,6 @@
 /* The look of every page. `Page.tsx` puts .theme around it.
    Like an app: the window never scrolls, only .content or a panel inside it. */
-.theme { --field: #8C93A3; --deep: #18306B; --deep-2: var(--ink-2);
+.theme { --field: #8C93A3; --deep: #213F53; --deep-2: var(--ink-2);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px; --s7: 48px; /* the only distances: s1 and s2 beside icons, s3 and s4 in and between boxes, s5 between groups, s6 around the page */
   --sans: var(--font-sans); --serif: var(--font-serif); /* colours and fonts come from app/globals.css, the same as on the start page */
   position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }

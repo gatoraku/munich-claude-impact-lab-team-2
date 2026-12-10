@@ -5,7 +5,7 @@
 .count { font-size: var(--text-meta); color: var(--muted); font-variant-numeric: tabular-nums; }
 .zoomBtns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .zoomBtns button { min-height: 44px; min-width: 44px; padding: 0.4rem 0.7rem; font: inherit; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-md); cursor: pointer; color: var(--ink); }
-.stage { position: relative; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden; background-image: linear-gradient(rgba(20, 33, 61, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(20, 33, 61, 0.035) 1px, transparent 1px); background-size: 44px 44px; }
+.stage { position: relative; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden; background-image: linear-gradient(rgba(31, 43, 56, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(31, 43, 56, 0.035) 1px, transparent 1px); background-size: 44px 44px; }
 .stage:fullscreen { min-height: 100%; border-radius: 0; }
 .svg { position: relative; width: 100%; height: auto; aspect-ratio: 1000 / 700; display: block; }
 .stage:fullscreen .svg { height: 100vh; }

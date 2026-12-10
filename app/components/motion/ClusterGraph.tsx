@@ -146,7 +146,7 @@ export function ClusterGraph({ nodes, ghosts = [], backbone = [], hubs, companyN
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, stageW, h);
     const sx = stageW / W, sy = h / H;
-    ctx.fillStyle = "#14213D"; ctx.globalAlpha = 0.1;
+    ctx.fillStyle = "#1F2B38"; ctx.globalAlpha = 0.1;
     for (const p of ghostPos) {
       const x = (p.x * view.k + view.x) * sx, y = (p.y * view.k + view.y) * sy;
       ctx.beginPath(); ctx.arc(x, y, 0.9, 0, Math.PI * 2); ctx.fill();
