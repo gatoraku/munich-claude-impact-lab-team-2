@@ -24,6 +24,7 @@ export interface Call {
   deadline: string | null; // YYYY-MM-DD
   noticeUrl: string | null; // where to bid; we take no bids
   official: boolean; // title, office, deadline and link come from an official notice in our data. Who published it here is still not checked
+  tenderId: string | null; // the notice in our data, so a tender card can link to its call
   example: boolean; // invented by us, to show how it works
   messages: CallMessage[]; // oldest first
   createdAt: string;
@@ -36,7 +37,7 @@ export interface InterestedCompany extends Pick<Company, "id" | "name" | "city" 
 }
 
 interface Interest { companyId: string; question: string; at: string }
-type Stored = Omit<Call, "excerpt"> & { text: string; tenderId: string | null; key: string; interested: Interest[] };
+type Stored = Omit<Call, "excerpt"> & { text: string; key: string; interested: Interest[] };
 
 
 /** Read when it is needed, so that a test can choose its own file. */
@@ -70,7 +71,7 @@ function change<T>(edit: (all: Stored[]) => { next: Stored[]; result: T }): Prom
   return run;
 }
 
-const show = ({ key: _, interested: __, tenderId: ___, text, ...call }: Stored): Call => ({ ...call, excerpt: text.slice(0, 400) });
+const show = ({ key: _, interested: __, text, ...call }: Stored): Call => ({ ...call, excerpt: text.slice(0, 400) });
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 
 /** Newest first, our invented examples last. */

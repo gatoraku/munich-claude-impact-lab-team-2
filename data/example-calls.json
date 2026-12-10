@@ -8,6 +8,7 @@
   "deadline": "2027-01-29",
   "noticeUrl": null,
   "official": false,
+  "tenderId": null,
   "example": true,
   "messages": [
    { "text": "Referenzen aus der Privatwirtschaft zählen gleich wie Referenzen öffentlicher Auftraggeber.", "at": "2026-12-10T09:30:00.000Z" }
@@ -23,6 +24,7 @@
   "deadline": "2027-02-15",
   "noticeUrl": null,
   "official": false,
+  "tenderId": null,
   "example": true,
   "messages": [],
   "createdAt": "2026-12-10T09:00:00.000Z"
@@ -36,6 +38,7 @@
   "deadline": "2027-01-20",
   "noticeUrl": null,
   "official": false,
+  "tenderId": null,
   "example": true,
   "messages": [],
   "createdAt": "2026-12-10T09:00:00.000Z"
