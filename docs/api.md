@@ -14,11 +14,17 @@ The user gets a quick first look from public data, then a proper check once they
 
 Call `/api/match` and `/api/grants` at the same time, so each list appears as soon as it is ready.
 
-**Ask the user for:**
+**Ask the user five things on the start screen:**
 
-1. **Company name** and website, or a short description if there is no website
-2. **Purpose:** what they are looking for, in their own words
-3. **For how long:** how many months the contract or project should run. Send `null` for no preference.
+| # | Question | Field | Required |
+|---|---|---|---|
+| 1 | Company name | `companyName` | Yes |
+| 2 | What are you looking for? | `purpose` | Yes |
+| 3 | Company website | `website` | No, but it gives much better results |
+| 4 | City | `city` | No, but many grants depend on the state |
+| 5 | For how long, in months? | `durationMonths` | No, send `null` |
+
+`/api/profile` takes the website as `url`, and `/api/match` and `/api/grants` take 2 and 5 as `goal`. Everything else is asked after the first look.
 
 `goal` is optional. Without it, we match on the company profile alone.
 
@@ -27,7 +33,7 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 ## What to show in the first look
 
 - **Call it a first look,** and show `note`. It is not a judgement on whether the company qualifies.
-- **Company facts:** `company.facts` with their source, and `company.manualChecks` as links. "unknown" is neutral, so don't colour it red.
+- **Company facts:** `company.facts` with their source and `examples` when there are any, and `company.manualChecks` as links. "unknown" is neutral, so don't colour it red.
 - **Tenders:** `view` is `strong` when the company has won similar contracts, otherwise `possible`. Show `reasons`.
 - **Grants:** `grants[].grant`, with `warning` at the top when there is one.
 - **Next step:** turn `detailsNeeded` into a short form. Each question has an `input` type, `options` or a `unit`, and a `why` line. Let the user skip any of them. `askedBy` says how many of the shown tenders ask for it.

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { checkCompany, type CompanyCheck } from "./credibility";
+import { checkCompany, type CheckCache, type CompanyCheck } from "./credibility";
 import type { Award } from "./types";
 
 function record(name: string, city: string, entity: object = {}, status = "ISSUED") {
@@ -15,11 +15,14 @@ function record(name: string, city: string, entity: object = {}, status = "ISSUE
   };
 }
 
-function fakeFetch(records: object[], total = records.length) {
+/** Answers like GLEIF, TED and CORDIS. Without TED notices TED is down, so the saved sample is used. */
+function fakeFetch(records: object[], total = records.length, ted?: object[], projects: object[] = []) {
   const calls: string[] = [];
   const impl = (async (url: string) => {
     calls.push(url);
-    return Response.json({ data: records, meta: { pagination: { total } } });
+    if (url.includes("gleif")) return Response.json({ data: records, meta: { pagination: { total } } });
+    if (url.includes("cordis")) return Response.json({ results: { bindings: projects } });
+    return ted ? Response.json({ notices: ted, totalNoticeCount: ted.length }) : new Response("", { status: 503 });
   }) as unknown as typeof fetch;
   return { impl, calls };
 }
@@ -30,7 +33,7 @@ const award = (id: string, name: string, city: string | null): Award => ({
 });
 
 const check = (name: string, city: string | null, records: object[], awards: Award[] = []) =>
-  checkCompany({ name, city }, { fetchImpl: fakeFetch(records).impl, awards });
+  checkCompany({ name, city }, { fetchImpl: fakeFetch(records).impl, awards, timeoutMs: 100 });
 const get = (c: CompanyCheck, label: string) => c.facts.find((f) => f.label === label);
 
 test("a clear match gives sourced facts, without street lines that may name a person", async () => {
@@ -76,8 +79,8 @@ test("wins count only for the right name and city, and name no other winner", as
   const awards = [award("1", "Muster GmbH", "Bonn"), award("2", "Muster GmbH", "Bonn"), award("3", "Muster GmbH", null), award("4", "Muster AG", "Bonn")];
   const c = await check("Muster GmbH", "Bonn", [], awards);
   expect(get(c, "Public contracts won")).toMatchObject({ status: "ok", sourceUrl: "https://ted.example/2" });
-  expect(get(c, "Public contracts won")?.value).toContain("in 2 notices");
-  expect(get(c, "Public contracts won")?.value).toContain("Another 1 notice");
+  expect(get(c, "Public contracts won")?.value).toContain("in 2 award procedures in our saved sample");
+  expect(get(c, "Public contracts won")?.value).toContain("1 more");
   expect(JSON.stringify(c)).not.toContain("Petra");
   expect(get(await check("Muster GmbH", "Kiel", [], awards), "Public contracts won")?.status).toBe("unknown");
   expect(get(await check("Muster", "Bonn", [], awards), "Public contracts won")?.value).toContain("Ambiguous");
@@ -105,7 +108,8 @@ test.each<[string, () => Promise<Response>]>([
   ["hangs and ignores the abort", () => new Promise(() => {})],
 ])("a register that %s becomes unknown", async (_, answer) => {
   const c = await checkCompany({ name: "Muster GmbH" }, { fetchImpl: answer as unknown as typeof fetch, awards: [award("1", "Muster GmbH", null)], timeoutMs: 30 });
-  expect(get(c, "Register entry")).toMatchObject({ status: "unknown", value: expect.stringContaining("could not be reached") });
+  expect(get(c, "Register entry")).toMatchObject({ status: "unknown", value: expect.stringMatching(/could not be reached|did not answer in time/) });
+  expect(get(c, "EU research projects")?.status).toBe("unknown");
   expect(get(c, "Public contracts won")?.status).toBe("ok");
 });
 
@@ -114,7 +118,127 @@ test("accounts and VAT number are links only, and no request carries the VAT num
   const c = await checkCompany({ name: "Muster GmbH", vatId: "DE123456789" }, { fetchImpl: impl, awards: [] });
   expect(get(c, "VAT number")?.status).toBe("unknown");
   expect(get(c, "Annual accounts")?.status).toBe("unknown");
-  expect(calls).toHaveLength(1);
-  expect(calls[0]).toStartWith("https://api.gleif.org/");
-  expect(calls[0]).not.toContain("DE123456789");
+  expect(new Set(calls.map((u) => new URL(u).host))).toEqual(new Set(["api.gleif.org", "api.ted.europa.eu", "cordis.europa.eu"]));
+  expect(calls.join()).not.toContain("DE123456789");
+});
+
+// ---------- Live contracts ----------
+
+const notice = (id: string, winners: string[], cities: string[], procedure = id) => ({
+  "publication-number": id, "publication-date": `2026-02-0${id}+01:00`, "title-proc": { deu: `Vertrag ${procedure}` }, "buyer-name": { deu: ["Stadt Muster"] },
+  "winner-name": { deu: winners }, "winner-city": cities, "procedure-identifier": procedure,
+});
+
+test("live wins replace the saved sample, count each procedure once and skip similar names", async () => {
+  const ted = [
+    notice("5", ["Muster GmbH", "Muster GmbH", "Petra Beispiel"], ["Bonn", "Kiel"]), notice("4", ["Muster GmbH"], ["Bonn"], "p"), notice("3", ["Muster GmbH"], ["Bonn"], "p"),
+    notice("2", ["Muster GmbH & Co. KG"], ["Bonn"]), notice("1", ["Hans Muster GmbH"], ["Bonn"]),
+  ];
+  const c = await checkCompany({ name: "Muster GmbH", city: "Bonn" }, { fetchImpl: fakeFetch([], 0, ted).impl, awards: [award("1", "Muster GmbH", "Bonn")] });
+  expect(c.facts.filter((f) => f.label === "Public contracts won")).toHaveLength(1);
+  const won = get(c, "Public contracts won");
+  expect(won?.value).toContain("in 2 award procedures published in the EU");
+  expect(won?.examples).toEqual([{ title: "Vertrag 5", url: "https://ted.europa.eu/en/notice/-/detail/5" }, { title: "Vertrag p", url: "https://ted.europa.eu/en/notice/-/detail/4" }]);
+  expect(JSON.stringify(c)).not.toContain("Petra");
+});
+
+test("a name cannot break out of the TED or CORDIS query", async () => {
+  const bodies: string[] = [];
+  const impl = (async (url: string, init?: RequestInit) => {
+    bodies.push(url.includes("ted.") ? JSON.parse(String(init?.body)).query : new URLSearchParams(String(init?.body ?? "")).get("query") ?? "");
+    return new Response("", { status: 503 });
+  }) as unknown as typeof fetch;
+  await checkCompany({ name: `Muster" OR winner-name="'x'" } GmbH` }, { fetchImpl: impl, awards: [], timeoutMs: 100 });
+  expect(bodies.find((b) => b.startsWith("winner-name"))?.split('"')).toHaveLength(3);
+  expect(bodies.find((b) => b.includes("eurio"))).toContain(`bif:contains "'Muster' AND 'OR' AND 'winner' AND 'name' AND 'GmbH'"`);
+});
+
+// ---------- EU projects ----------
+
+test("only projects of the exactly matching participant count", async () => {
+  const row = (name: string, city: string, id: string) => Object.fromEntries(Object.entries({ name, city, id, title: `Project ${id}`, start: "2025-01-01" }).map(([k, value]) => [k, { value }]));
+  const projects = [row("MUSTER GMBH", "Bonn", "11"), row("MUSTER GMBH", "Bonn", "11"), row("MUSTER GMBH", "Kiel", "12"), row("MUSTER GMBH OESTERREICH", "Wien", "13")];
+  const c = await checkCompany({ name: "Muster GmbH", city: "Bonn" }, { fetchImpl: fakeFetch([], 0, [], projects).impl, awards: [] });
+  expect(get(c, "EU research projects")).toMatchObject({ status: "ok", value: expect.stringContaining("in 1 project,"), examples: [{ title: "Project 11", url: "https://cordis.europa.eu/project/id/11" }] });
+});
+
+// ---------- Impressum ----------
+
+const IMPRINT = `Impressum
+Angaben gemäß § 5 DDG
+Muster GmbH
+Musterweg 1
+53111 Bonn
+Geschäftsführer: Erika Beispiel
+Telefon: 0228 123456
+E-Mail: erika@muster.example
+Registergericht: Amtsgericht Bonn
+Registernummer: HRB 12 345
+USt-IdNr.: DE 123 456 789
+Berufshaftpflichtversicherung
+Andere Versicherung AG
+80335 München`;
+const site = (imprint: string, home = "Willkommen") => async () => `[home page: https://muster.example/]\n${home}\n\n[imprint page: https://muster.example/impressum]\n${imprint}`;
+const own = (name: string, imprint: string, city: string | null = null, records: object[] = [], home?: string) =>
+  checkCompany({ name, city, website: "muster.example" }, { fetchImpl: fakeFetch(records, records.length, []).impl, readSite: site(imprint, home), awards: [] });
+
+test("the Impressum gives company data and no people", async () => {
+  const c = await own("Muster GmbH", IMPRINT, "Bonn", [record("Muster GmbH", "Bonn", { registeredAs: "HRB12345" })]);
+  expect(get(c, "Name in the Impressum")).toMatchObject({ value: "Muster GmbH, Bonn", source: expect.stringContaining("Stated by the company itself"), sourceUrl: "https://muster.example/impressum" });
+  expect(get(c, "Register number in the Impressum")).toMatchObject({ status: "ok", value: expect.stringMatching(/^HRB 12345, Amtsgericht Bonn\..*same number/) });
+  expect(get(c, "VAT number in the Impressum")?.value).toContain("DE123456789");
+  expect(JSON.stringify(c)).not.toMatch(/Erika|Beispiel|123456"|erika@|0228/);
+  const other = await own("Muster GmbH", IMPRINT, "Bonn", [record("Muster GmbH", "Bonn", { registeredAs: "HRB 999" })]);
+  expect(get(other, "Register number in the Impressum")).toMatchObject({ status: "unknown", value: expect.stringContaining("another number") });
+});
+
+test("the Impressum completes a short name, also when the name is only in the footer", async () => {
+  const c = await own("Muster", IMPRINT.replace("Muster GmbH\n", ""), null, [record("Muster GmbH", "Bonn"), record("Muster AG", "Kiel")], "© 2026 Muster GmbH");
+  expect(get(c, "Name in the Impressum")?.value).toBe("Muster GmbH, Bonn");
+  expect(get(c, "Register entry")?.value).toContain("Muster GmbH, Bonn is listed as active");
+});
+
+test.each([
+  ["another company", "Anders GmbH", IMPRINT, null, "does not clearly name"],
+  ["a longer name", "Muster GmbH", IMPRINT.replace("Muster GmbH", "Hans Muster GmbH"), null, "does not clearly name"],
+  ["a limited partnership", "Muster GmbH", IMPRINT.replace("Muster GmbH", "Muster GmbH & Co. KG"), null, "does not clearly name"],
+  ["only the web agency", "Muster GmbH", IMPRINT.replace("Muster GmbH", "Kunde AG") + "\nUmsetzung: Muster GmbH", null, "does not clearly name"],
+  ["another city", "Muster GmbH", IMPRINT, "Kiel", "another city"],
+])("an Impressum with %s is not used", async (_, name, imprint, city, text) => {
+  const c = await own(name, imprint, city);
+  expect(get(c, "Impressum")).toMatchObject({ status: "unknown", value: expect.stringContaining(text) });
+  expect(JSON.stringify(c)).not.toContain("12345,");
+});
+
+test("two register numbers are too many to choose from", async () => {
+  const c = await own("Muster GmbH", `${IMPRINT}\nHRB 777`);
+  expect(get(c, "Name in the Impressum")).toBeDefined();
+  expect(get(c, "Register number in the Impressum")).toBeUndefined();
+});
+
+// ---------- Speed ----------
+
+test("a slow source does not hold up the others and the result is not cached", async () => {
+  const cache: CheckCache = new Map();
+  const { impl } = fakeFetch([record("Muster GmbH", "Bonn")], 1, []);
+  const started = Date.now();
+  const c = await checkCompany({ name: "Muster GmbH", website: "muster.example" }, { fetchImpl: impl, readSite: () => new Promise(() => {}), awards: [], timeoutMs: 80, cache });
+  expect(Date.now() - started).toBeLessThan(400);
+  expect(get(c, "Impressum")?.value).toContain("did not answer in time");
+  expect(get(c, "Register entry")?.status).toBe("ok");
+  expect(cache.size).toBe(0);
+});
+
+test("a finished check is served from memory, unchanged by its readers, until it expires", async () => {
+  const cache: CheckCache = new Map();
+  const { impl, calls } = fakeFetch([record("Muster GmbH", "Bonn")], 1, []);
+  const run = () => checkCompany({ name: "Muster GmbH" }, { fetchImpl: impl, awards: [], cache });
+  const first = await run();
+  const asked = calls.length;
+  first.facts.length = 0;
+  expect((await run()).facts.length).toBeGreaterThan(0);
+  expect(calls).toHaveLength(asked);
+  for (const entry of cache.values()) entry.until = 0;
+  await run();
+  expect(calls.length).toBeGreaterThan(asked);
 });

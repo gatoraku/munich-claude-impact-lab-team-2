@@ -1,6 +1,7 @@
 import awardData from "../data/awards.json";
 import { companyKey } from "./competition";
 import type { Award } from "./types";
+import { fetchSite } from "./website";
 
 // Public facts about one company, each with its source. Not a credit rating.
 // A wrong match could harm a real company, so every doubt ends in "unknown".
@@ -12,6 +13,8 @@ export interface CompanyFact {
   status: "ok" | "attention" | "unknown";
   source: string;
   sourceUrl: string | null; // null when nothing was looked up
+  /** Up to three examples, such as contracts won. */
+  examples?: { title: string; url: string }[];
 }
 
 /** An official page the user can open and search. We do not query these ourselves. */
@@ -31,13 +34,24 @@ export interface CompanyCheckInput {
   name: string;
   city?: string | null;
   vatId?: string | null;
+  website?: string | null;
 }
 
 export interface CompanyCheckDeps {
   fetchImpl?: typeof fetch;
+  /** Reads the company's website into text, see lib/website.ts. */
+  readSite?: typeof fetchSite;
   awards?: Award[];
-  timeoutMs?: number;
+  timeoutMs?: number; // for everything together
+  /** Finished checks. Calls with their own fetch or site reader are only cached when they bring a cache. */
+  cache?: CheckCache;
 }
+
+export type CheckCache = Map<string, { until: number; check: CompanyCheck }>;
+
+const BUDGET_MS = 3_000;
+const CACHE_MS = 10 * 60_000;
+const CACHE_ENTRIES = 200;
 
 const NOTE =
   "These are single facts from public sources, not a credit rating: missing data says nothing bad about a company, and tax returns are confidential in Germany, so they are never part of this check.";
@@ -47,6 +61,11 @@ const GLEIF_API = "https://api.gleif.org/api/v1/lei-records";
 const GLEIF_SEARCH = "https://search.gleif.org/";
 const PAGE_SIZE = 100;
 const REGISTER_URL = "https://www.unternehmensregister.de/en";
+const SELF = "Stated by the company itself, on its website";
+const TED_API = "https://api.ted.europa.eu/v3/notices/search";
+const TED_PAGE = 250; // the most TED sends at once
+const CORDIS_API = "https://cordis.europa.eu/datalab/sparql-api"; // documented at cordis.europa.eu/about/sparql
+const CORDIS_ROWS = 500;
 const VIES_URL = "https://ec.europa.eu/taxation_customs/vies/";
 
 const MANUAL_CHECKS: ManualCheck[] = [
@@ -79,6 +98,11 @@ const MANUAL_CHECKS: ManualCheck[] = [
     label: "EU state aid register",
     why: "Larger amounts of state aid granted to companies.",
     url: "https://webgate.ec.europa.eu/competition/transparency/public/search",
+  },
+  {
+    label: "Lobbyregister",
+    why: "Who represents interests towards the German parliament and government. Being listed is neutral.",
+    url: "https://www.lobbyregister.bundestag.de/suche",
   },
   {
     label: "EU sanctions map",
@@ -135,6 +159,35 @@ function nameFits(candidate: string, asked: string): boolean {
   return core !== "" && hasLegalForm(candidate) && coreName(candidate) === core;
 }
 
+type Place = string | null | undefined;
+
+/**
+ * Picks the entries that are about this company, or says why we cannot tell.
+ * `places` are the towns an entry names; with none, only the name can be compared.
+ */
+function pick<T>(items: T[], name: string, city: string | null, read: (item: T) => { name: string; places: Place[] }):
+  { kind: "found"; sure: T[]; others: T[]; byName: boolean } | { kind: "none" } | { kind: "unclear"; why: string } {
+  const same = items.map((item) => ({ item, ...read(item) })).filter((x) => nameFits(x.name, name));
+  if (same.length === 0) return { kind: "none" };
+  if (new Set(same.map((x) => companyKey(x.name))).size > 1)
+    return { kind: "unclear", why: "Ambiguous: several companies with different legal forms fit this name." };
+  const here = city ? same.filter((x) => x.places.some((p) => p && cityFits(p, city))) : [];
+  const placed = same.filter((x) => x.places.some(Boolean));
+  if (city && here.length === 0 && placed.length > 0)
+    return { kind: "unclear", why: "Not matched: this name is listed in another city only, which may be a different company." };
+  // An entry with several towns also names other companies, so only single towns show a conflict.
+  const towns = new Set(placed.filter((x) => x.places.length === 1).map((x) => cityKey(x.places[0]!)));
+  if (!city && towns.size > 1)
+    return { kind: "unclear", why: "Ambiguous: this name is listed in different cities. Add the city to narrow it down." };
+  if (here.length === 0 && !hasLegalForm(name))
+    return { kind: "unclear", why: "Not matched: add the legal form or the city so that we can be sure which company is meant." };
+  const sure = here.length > 0 ? here : same;
+  return { kind: "found", sure: sure.map((x) => x.item), others: same.filter((x) => !sure.includes(x)).map((x) => x.item), byName: here.length === 0 };
+}
+
+const day = (date: string) => date.slice(0, 10);
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
 // ---------- GLEIF ----------
 
 interface LeiRecord {
@@ -163,40 +216,39 @@ const LEGAL_FORMS: Record<string, string> = {
 const SOLE_TRADER_FORM = "OL20";
 const TROUBLE: Record<string, string> = { INSOLVENCY: "an insolvency", BANKRUPTCY: "a bankruptcy", LIQUIDATION: "a liquidation", DISSOLUTION: "a dissolution" };
 
-async function leiFacts(name: string, city: string | null, fetchImpl: typeof fetch, signal: AbortSignal): Promise<CompanyFact[]> {
-  const unknown = (value: string): CompanyFact[] => [
-    { label: "Register entry", value, status: "unknown", source: GLEIF, sourceUrl: GLEIF_SEARCH },
-  ];
+interface LeiAnswer { records: LeiRecord[]; more: boolean }
+
+async function loadLei(name: string, fetchImpl: typeof fetch, signal: AbortSignal): Promise<LeiAnswer> {
   const query = new URLSearchParams({ "filter[entity.legalName]": name, "page[size]": String(PAGE_SIZE) });
   const res = await fetchImpl(`${GLEIF_API}?${query}`, { signal, headers: { accept: "application/vnd.api+json" } });
   if (!res.ok) throw new Error(`GLEIF answered ${res.status}`);
   const body = (await res.json()) as { data: LeiRecord[]; meta?: { pagination?: { total?: number } } };
-
-  // The search is loose ("adesso" finds 16 companies), so every record is compared again here.
-  const sameName = body.data.filter(({ attributes: { entity, registration } }) =>
-    nameFits(entity.legalName.name, name) &&
+  // The search is loose ("adesso" finds 16 companies), so `findLei` compares every record again.
+  const records = body.data.filter(({ attributes: { entity, registration } }) =>
     entity.category !== "SOLE_PROPRIETOR" &&
     entity.legalForm?.id !== SOLE_TRADER_FORM &&
     /^(ISSUED|LAPSED|RETIRED|MERGED)$/.test(registration.status));
+  return { records, more: (body.meta?.pagination?.total ?? 0) > body.data.length };
+}
+
+/** The one matching record, or a sentence on why there is none. */
+function findLei({ records, more }: LeiAnswer, name: string, city: string | null): LeiRecord | string {
+  const sameName = records.filter((r) => nameFits(r.attributes.entity.legalName.name, name));
   const found = sameName.filter(({ attributes: { entity } }) =>
     !city || [entity.legalAddress?.city, entity.headquartersAddress?.city].some((c) => c && cityFits(c, city)));
-
-  if (found.length > 1 || (body.meta?.pagination?.total ?? 0) > body.data.length)
-    return unknown("Ambiguous: several register entries could fit this name, so we show none of them.");
+  if (found.length > 1 || more) return "Ambiguous: several register entries could fit this name, so we show none of them.";
   if (found.length === 0)
-    return unknown(
-      sameName.length > 0
-        ? "Not matched: the register lists this name in another city only, which may be a different company."
-        : "No entry found. Many small companies have none, so this says nothing about the company.",
-    );
-  if (!city && !hasLegalForm(name))
-    return unknown("Not matched: add the legal form or the city so that we can be sure which company is meant.");
+    return sameName.length > 0
+      ? "Not matched: the register lists this name in another city only, which may be a different company."
+      : "No entry found. Many small companies have none, so this says nothing about the company.";
+  if (!city && !hasLegalForm(name)) return "Not matched: add the legal form or the city so that we can be sure which company is meant.";
+  return found[0];
+}
 
-  const { id, attributes: { entity, registration } } = found[0];
+function leiFacts({ id, attributes: { entity, registration } }: LeiRecord, city: string | null): CompanyFact[] {
   const fact = (label: string, value: string, status: CompanyFact["status"] = "ok"): CompanyFact => ({
     label, value, status, source: GLEIF, sourceUrl: `${GLEIF_SEARCH}#/record/${encodeURIComponent(id)}`,
   });
-  const day = (date: string) => date.slice(0, 10);
   const place = entity.legalAddress?.city;
   const who = `${entity.legalName.name}${place ? `, ${place}` : ""}`;
   const facts: CompanyFact[] = [];
@@ -227,49 +279,248 @@ async function leiFacts(name: string, city: string | null, fetchImpl: typeof fet
   return facts;
 }
 
-// ---------- Our own award data ----------
+// ---------- The company's own Impressum ----------
 
-function awardFact(name: string, city: string | null, awards: Award[]): CompanyFact {
-  const fact = (value: string, status: CompanyFact["status"], sourceUrl = "https://ted.europa.eu/en/"): CompanyFact => ({
-    label: "Public contracts won", value, status, source: `TED, the EU tender journal (our sample of ${awards.length} German IT award notices)`, sourceUrl,
+interface Imprint {
+  url: string;
+  name: string;
+  city: string | null;
+  register: string | null; // "HRB 12345"
+  court: string | null;
+  vatId: string | null;
+}
+
+const LEGAL_FORM_WORD = "(?:gGmbH|GmbH|AG|SE|KGaA|KG|OHG|UG|eG|e\\.\\s?V\\.|Aktiengesellschaft)(?:\\s*&\\s*Co\\.?\\s*(?:KGaA|KG|OHG))?";
+/** From here on an Impressum names insurers, agencies and the like, with towns of their own. */
+const OTHER_PARTIES = /haftpflicht|versicherer|streitbeilegung|streitschlichtung|umsetzung|konzeption|webdesign|webagentur|realisierung|hosting|aufsichtsbehörde|datenschutzbeauftragt/i;
+const segmentsOf = (line: string) => line.split(/[|·•,;:–—]|\s-\s/).map((s) => s.replace(/^\s*(?:©|\(c\)|copyright|\d{4}|die|der)\s+/gi, "").trim()).filter(Boolean);
+/** The value when a page states exactly one, so that we never pick between two. */
+const only = (values: string[]) => (new Set(values).size === 1 ? values[0] : null);
+
+/**
+ * The company's full name if this line states it, else null. In running text, "Hans Muster GmbH" is not
+ * "Muster GmbH", so the name must start the text or follow a small word such as "der".
+ */
+function statedName(line: string, asked: string): string | null {
+  const whole = segmentsOf(line).find((s) => hasLegalForm(s) && s.length <= 120 && nameFits(s, asked));
+  if (whole) return whole;
+  const words = asked.split(" ").map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+");
+  const form = hasLegalForm(asked) ? "" : `\\s+${LEGAL_FORM_WORD}`;
+  // "Muster GmbH in Bonn" is fine, "Muster GmbH Holding" may be another company.
+  const start = new RegExp(`^(${words}${form})(?=\\s(.))`, "iu").exec(line);
+  if (start && /\p{Ll}/u.test(start[2]) && nameFits(start[1], asked)) return start[1];
+  const m = new RegExp(`(?:^|[\\s(])(?:der|die|das|den|the|of|by|von|ist|für|©|\\d{4})\\s+(${words}${form})(?![\\p{L}\\p{N}-]|\\s*(?:&|und)\\s*Co)`, "iu").exec(line);
+  return m && nameFits(m[1], asked) ? m[1] : null;
+}
+
+/** Reads the Impressum with fixed patterns only. People, emails and phone numbers are never picked up. */
+function readImprint(site: string, asked: string, city: string | null): Imprint | string {
+  const pages = site.split(/\n\n(?=\[)/);
+  const page = pages.find((p) => p.startsWith("[imprint page: "));
+  if (!page) return "We found no Impressum on the website.";
+  const [head, ...lines] = page.split("\n");
+
+  const registers = lines.flatMap((l) => [...l.matchAll(/\bHR\s?([AB])\b[^\d\n]{0,20}(\d(?:[ .]?\d){1,7})(\s?[A-Z]{1,2}(?![\p{L}\p{N}]))?/gu)]
+    .map((m) => `HR${m[1]} ${m[2].replace(/\D/g, "")}${m[3] ? ` ${m[3].trim()}` : ""}`));
+  const vatIds = lines.flatMap((l) => (l.match(/\bDE\s?\d{3}\s?\d{3}\s?\d{3}\b/g) ?? []).map((v) => v.replace(/\s/g, "")));
+
+  // The first company named must be the one asked for. Otherwise the numbers below may be someone else's.
+  const end = lines.findIndex((l) => /\bHR\s?[AB]\b|\bDE\s?\d{3}\s?\d{3}/.test(l) || OTHER_PARTIES.test(l));
+  const top = end < 0 ? lines : lines.slice(0, end + 1);
+  const named = top.map((l) => statedName(l, asked)).filter((n) => n !== null);
+  const stranger = top.some((l) => segmentsOf(l).some((s) => s.length <= 80 && hasLegalForm(s)) && !statedName(l, asked));
+  // lib/website.ts drops lines that another page has already shown, often the name in the footer.
+  const elsewhere = () => site.split("\n").map((l) => statedName(l, asked)).filter((n) => n !== null);
+  const names = named.length > 0 ? named : elsewhere();
+  if (stranger || names.length === 0 || new Set(names.map(companyKey)).size > 1)
+    return "Not matched: the website's Impressum does not clearly name this company.";
+
+  const others = lines.findIndex((l) => OTHER_PARTIES.test(l));
+  const towns = (others < 0 ? lines : lines.slice(0, others)).flatMap(segmentsOf).flatMap((s) => {
+    const m = /(?:^|\s)(?:D-|DE-)?\d{5}\s+(\p{Lu}[\p{L} .()/-]{1,40})$/u.exec(s.replace(/\s+(?:Tel|Telefon|Fax|E-Mail|Deutschland|Germany)\b.*$/i, ""));
+    return m ? [m[1].trim()] : [];
   });
+  const town = city ? towns.find((t) => cityFits(t, city)) : towns[0];
+  if (city && towns.length > 0 && !town) return "Not matched: the website's Impressum states another city, so it may be a different company.";
 
-  const wins = awards.flatMap((award) => award.winners.filter((w) => nameFits(w.name, name)).map((winner) => ({ award, winner })));
-  if (wins.length === 0) return fact("No win found in our sample. It covers only larger German IT contracts, so this says nothing about the company.", "unknown");
+  const courts = lines.flatMap((l) => [...l.matchAll(/(?:Amtsgericht(?:e?s)?|Registergericht)[\s:]+(?!Amtsgericht|Register|Handels|Nummer|HR[AB]|Gesch|Umsatz)((?:Bad\s)?\p{Lu}[\p{L}-]+(?:\sam\sMain|\s\([\p{L} ]+\))?)/gu)].map((m) => m[1]));
+  return {
+    url: head.slice("[imprint page: ".length, -1),
+    name: names[0],
+    city: town ?? null,
+    register: only(registers),
+    court: only(courts),
+    vatId: only(vatIds),
+  };
+}
 
-  const count = (list: typeof wins) => new Set(list.map((w) => w.award.id)).size;
-  const notices = (n: number) => `${n} ${n === 1 ? "notice" : "notices"}`;
-  if (new Set(wins.map((w) => companyKey(w.winner.name))).size > 1)
-    return fact("Ambiguous: several companies with different legal forms fit this name.", "unknown");
+const registerKey = (s: string) => /HR\s?([AB])\D{0,10}(\d(?:[ .]?\d)*)/i.exec(s)?.slice(1).join("").replace(/[ .]/g, "").toUpperCase();
 
-  const here = city ? wins.filter((w) => w.winner.city && cityFits(w.winner.city, city)) : [];
-  const elsewhere = wins.filter((w) => w.winner.city && !here.includes(w));
-  if (city && here.length === 0 && elsewhere.length > 0)
-    return fact("Not matched: the notices list this name in another city only, which may be a different company.", "unknown");
-  if (!city && new Set(elsewhere.map((w) => cityKey(w.winner.city!))).size > 1)
-    return fact(`Ambiguous: ${notices(count(wins))} name this company in different cities. Add the city to narrow it down.`, "unknown");
-  if (here.length === 0 && !hasLegalForm(name))
-    return fact("Not matched: add the legal form so that we can be sure which company is meant.", "unknown");
+function imprintFacts(imprint: Imprint, lei: LeiRecord | null): CompanyFact[] {
+  const fact = (label: string, value: string, status: CompanyFact["status"] = "ok"): CompanyFact => ({ label, value, status, source: SELF, sourceUrl: imprint.url });
+  const facts = [fact("Name in the Impressum", `${imprint.name}${imprint.city ? `, ${imprint.city}` : ""}`)];
+  if (imprint.register) {
+    const ours = registerKey(imprint.register);
+    const theirs = registerKey(lei?.attributes.entity.registeredAs ?? "");
+    const compared = !theirs ? "" : ours === theirs ? " This is the same number as in the LEI register." : " The LEI register shows another number. Numbers change when a company moves, so please check the Handelsregister.";
+    facts.push(fact("Register number in the Impressum", `${imprint.register}${imprint.court ? `, Amtsgericht ${imprint.court}` : ""}.${compared}`, theirs && ours !== theirs ? "unknown" : "ok"));
+  }
+  if (imprint.vatId) facts.push(fact("VAT number in the Impressum", `${imprint.vatId}. We have not checked whether it is valid.`));
+  return facts;
+}
 
-  const sure = here.length > 0 ? here : wins;
-  const latest = sure.reduce((a, b) => (b.award.publishedAt > a.award.publishedAt ? b : a)).award;
-  const others = count(wins) - count(sure);
+// ---------- Contracts won ----------
+
+interface Win { id: string; procedure: string; title: string; buyer: string; date: string; names: string[]; places: Place[]; url: string }
+interface TedAnswer { wins: Win[]; more: boolean }
+
+/** TED texts are {language: string or list}. Prefer German, then English, then anything. */
+function texts(v: unknown): string[] {
+  const one = v && typeof v === "object" && !Array.isArray(v) ? ((v as Record<string, unknown>).deu ?? (v as Record<string, unknown>).eng ?? Object.values(v)[0]) : v;
+  return one == null ? [] : (Array.isArray(one) ? one : [one]).map(String);
+}
+
+async function loadTed(name: string, fetchImpl: typeof fetch, signal: AbortSignal): Promise<TedAnswer> {
+  const safe = name.replace(/["\\*?~=<>()[\]{}]/g, " ").trim(); // nothing may end the quoted text
+  const body = JSON.stringify({
+    query: `winner-name="${safe}" AND notice-type IN (can-standard can-social can-desg can-tran) SORT BY publication-date DESC`,
+    fields: ["publication-number", "publication-date", "title-proc", "buyer-name", "winner-name", "winner-city", "procedure-identifier"],
+    limit: TED_PAGE, page: 1, scope: "ALL",
+  });
+  // TED sometimes sends an empty page or asks us to slow down, so there is one second try.
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetchImpl(TED_API, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal });
+      const data = JSON.parse(await res.text()) as { notices?: Record<string, unknown>[]; totalNoticeCount?: number };
+      if (!res.ok || !Array.isArray(data.notices)) throw new Error(`TED answered ${res.status}`);
+      const wins = data.notices.map((n): Win => {
+        const id = texts(n["publication-number"])[0] ?? "";
+        return {
+          id,
+          procedure: texts(n["procedure-identifier"])[0] ?? id,
+          title: texts(n["title-proc"])[0] ?? "Untitled contract",
+          buyer: texts(n["buyer-name"])[0] ?? "unknown buyer",
+          date: day(texts(n["publication-date"])[0] ?? ""),
+          names: [...new Set(texts(n["winner-name"]))],
+          places: texts(n["winner-city"]),
+          url: `https://ted.europa.eu/en/notice/-/detail/${encodeURIComponent(id)}`,
+        };
+      });
+      return { wins, more: (data.totalNoticeCount ?? 0) > wins.length };
+    } catch (error) {
+      if (attempt === 2 || signal.aborted) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 800));
+    }
+  }
+}
+
+const sampleWins = (awards: Award[]): Win[] =>
+  awards.flatMap((a) => a.winners.map((w) => ({
+    id: a.id, procedure: a.id, title: a.title, buyer: a.buyer, date: a.publishedAt, names: [w.name], places: w.city ? [w.city] : [], url: a.url,
+  })));
+
+/** One number only: the live search covers every sector, our saved sample steps in when it fails. */
+function contractsFact(name: string, city: string | null, live: Loaded<TedAnswer>, awards: Award[]): CompanyFact {
+  const judge = (wins: Win[], more: boolean, source: string, scope: string): { kind: string; fact: CompanyFact } => {
+    const fact = (value: string, status: CompanyFact["status"], rest: Partial<CompanyFact> = {}): CompanyFact => ({
+      label: "Public contracts won", value, status, source, sourceUrl: "https://ted.europa.eu/en/", ...rest,
+    });
+    // A notice can have many winners. Each becomes its own entry, and those with another name drop out.
+    const result = pick(wins.flatMap((win) => win.names.map((n) => ({ win, n }))), name, city, ({ win, n }) => ({ name: n, places: win.places }));
+    if (result.kind === "unclear") return { kind: result.kind, fact: fact(result.why, "unknown") };
+    if (result.kind === "none")
+      return { kind: result.kind, fact: fact(`No contract found ${scope.startsWith("in") ? "" : "among those "}${scope}. Smaller contracts are not published there, so this says nothing about the company.`, "unknown") };
+    const contracts = [...new Map(result.sure.map(({ win }) => [win.procedure, win] as const).reverse()).values()].sort((a, b) => b.date.localeCompare(a.date));
+    const counted = new Set(contracts.map((c) => c.procedure));
+    const others = new Set(result.others.map(({ win }) => win.procedure).filter((p) => !counted.has(p))).size;
+    const value =
+      `Named as a winner in ${more ? "at least " : ""}${plural(contracts.length, "award procedure", "award procedures")} ${scope}, most recently on ${contracts[0].date} (${contracts[0].buyer}).` +
+      (others > 0 ? ` ${others} more with the same name but no city or another city ${others === 1 ? "is" : "are"} not counted.` : "") +
+      (result.byName ? " Matched by name only." : "");
+    const titles = new Set<string>();
+    const examples = contracts.filter((c) => !titles.has(c.title) && titles.add(c.title)).slice(0, 3).map(({ title, url }) => ({ title, url }));
+    return { kind: result.kind, fact: fact(value, "ok", { sourceUrl: contracts[0].url, examples }) };
+  };
+
+  const now = live.value && judge(live.value.wins, live.value.more, "TED, the EU tender journal", "published in the EU since late 2023, across all sectors");
+  if (now && now.kind !== "none") return now.fact;
+  const saved = judge(sampleWins(awards), false, "TED, the EU tender journal (our saved sample of German IT awards)", "in our saved sample of German IT awards");
+  if (saved.kind === "found" || (!now && saved.kind === "unclear")) return saved.fact;
+  return now ? now.fact : { ...saved.fact, value: failed(live), source: "TED, the EU tender journal" };
+}
+
+// ---------- EU research projects ----------
+
+interface Project { name: string; city: string | null; id: string; title: string; start: string }
+
+async function loadProjects(name: string, fetchImpl: typeof fetch, signal: AbortSignal): Promise<Project[]> {
+  // Only letters and digits reach the query. The search is loose again, `pick` compares the full names.
+  const words = (name.match(/[\p{L}\p{N}]{2,}/gu) ?? []).slice(0, 10).map((w) => `'${w}'`).join(" AND ");
+  if (!words) return [];
+  // "hasInvolvedParty" lists the participants of a project, so mentions in a text do not count.
+  const query = `PREFIX eurio: <http://data.europa.eu/s66#>
+SELECT DISTINCT ?name ?city ?id ?title ?start WHERE {
+  ?org eurio:legalName ?name . ?name bif:contains "${words}" .
+  ?role eurio:isRoleOf ?org . ?project eurio:hasInvolvedParty ?role ; a eurio:Project ; eurio:title ?title ; eurio:identifier ?id .
+  OPTIONAL { ?project eurio:startDate ?start } OPTIONAL { ?org eurio:hasSite/eurio:hasAddress/eurio:addressLocality ?city }
+} ORDER BY DESC(?start) LIMIT ${CORDIS_ROWS}`;
+  const res = await fetchImpl(CORDIS_API, { method: "POST", headers: { accept: "application/sparql-results+json" }, body: new URLSearchParams({ query }), signal });
+  if (!res.ok) throw new Error(`CORDIS answered ${res.status}`);
+  const data = (await res.json()) as { results: { bindings: Record<string, { value: string } | undefined>[] } };
+  return data.results.bindings.map((b) => ({ name: b.name?.value ?? "", city: b.city?.value ?? null, id: b.id?.value ?? "", title: b.title?.value ?? "", start: b.start?.value ?? "" }));
+}
+
+function projectsFact(name: string, city: string | null, live: Loaded<Project[]>): CompanyFact {
+  const fact = (value: string, status: CompanyFact["status"], rest: Partial<CompanyFact> = {}): CompanyFact => ({
+    label: "EU research projects", value, status, source: "CORDIS, the EU research project database", sourceUrl: "https://cordis.europa.eu/", ...rest,
+  });
+  if (!live.value) return fact(failed(live), "unknown");
+  const result = pick(live.value, name, city, (p) => ({ name: p.name, places: p.city ? [p.city] : [] }));
+  if (result.kind === "unclear") return fact(result.why, "unknown");
+  if (result.kind === "none") return fact("No project found with this company as a participant. Most companies have none, and the newest projects may be missing.", "unknown");
+  const projects = [...new Map(result.sure.map((p) => [p.id, p])).values()];
+  const examples = projects.slice(0, 3).map((p) => ({ title: p.title, url: `https://cordis.europa.eu/project/id/${encodeURIComponent(p.id)}` }));
+  const latest = projects[0].start ? `, the latest starting on ${day(projects[0].start)}` : "";
   return fact(
-    `Named as a winner in ${notices(count(sure))}, most recently on ${latest.publishedAt} (${latest.buyer}).` +
-      (others > 0 ? ` Another ${notices(others)} with the same name but no city or another city ${others === 1 ? "is" : "are"} not counted.` : "") +
-      (here.length === 0 ? " Matched by name only." : ""),
-    "ok",
-    latest.url,
+    `Listed as a participant in ${live.value.length >= CORDIS_ROWS ? "at least " : ""}${plural(projects.length, "project", "projects")}${latest}.${result.byName ? " Matched by name only." : ""}`,
+    "ok", { sourceUrl: examples[0].url, examples },
   );
 }
 
 // ---------- All together ----------
 
-/** Never throws: a source that fails or is too slow becomes "unknown". */
+interface Loaded<T> { value: T | null; late: boolean }
+
+const failed = (source: Loaded<unknown>) => (source.late ? "This source did not answer in time." : "This source could not be reached right now.");
+
+/** Never rejects, and gives up on time even when the request ignores the abort signal. */
+async function load<T>(run: (signal: AbortSignal) => Promise<T>, ms: number): Promise<Loaded<T>> {
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<Loaded<T>>((resolve) => {
+    timer = setTimeout(() => {
+      resolve({ value: null, late: true });
+      controller.abort();
+    }, ms);
+  });
+  const work = Promise.resolve().then(() => run(controller.signal)).then((value) => ({ value, late: false }), () => ({ value: null, late: false }));
+  try {
+    return await Promise.race([work, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const sharedCache: CheckCache = new Map();
+
+/** Never throws: a source that fails or is too slow becomes "unknown" and does not hold up the others. */
 export async function checkCompany(input: CompanyCheckInput, deps: CompanyCheckDeps = {}): Promise<CompanyCheck> {
-  const { fetchImpl = fetch, awards = awardData as Award[], timeoutMs = 6000 } = deps;
+  const { fetchImpl = fetch, readSite = fetchSite, awards = awardData as Award[], timeoutMs = BUDGET_MS } = deps;
+  const cache = deps.cache ?? (deps.fetchImpl || deps.readSite || deps.awards ? undefined : sharedCache);
   const name = (input.name ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
   const city = input.city?.trim() || null;
+  const website = input.website?.trim() || null;
+  const vatId = input.vatId?.trim() || null;
 
   if (!name || maybePerson(name)) {
     const value = name
@@ -278,40 +529,49 @@ export async function checkCompany(input: CompanyCheckInput, deps: CompanyCheckD
     return { facts: [{ label: "Company check", value, status: "unknown", source: "None", sourceUrl: null }], manualChecks: [], note: NOTE };
   }
 
-  const [lei, won] = await Promise.all([
-    withTimeout((signal) => leiFacts(name, city, fetchImpl, signal), timeoutMs).catch((): CompanyFact[] => [
-      { label: "Register entry", value: "The register could not be reached right now.", status: "unknown", source: GLEIF, sourceUrl: GLEIF_SEARCH },
-    ]),
-    awardFact(name, city, awards),
+  const key = JSON.stringify([name.toLowerCase(), city?.toLowerCase(), website, Boolean(vatId)]);
+  const cached = cache?.get(key);
+  if (cached && cached.until > Date.now()) return structuredClone(cached.check);
+
+  const siteBudget = timeoutMs * 0.93; // a little less, so that the pages read so far still count
+  const started = Date.now();
+  const [lei, ted, projects, site] = await Promise.all([
+    load((signal) => loadLei(name, fetchImpl, signal), timeoutMs),
+    load((signal) => loadTed(name, fetchImpl, signal), timeoutMs),
+    load((signal) => loadProjects(name, fetchImpl, signal), timeoutMs),
+    website ? load(async () => {
+      const outOfTime = () => Date.now() - started >= siteBudget - 20;
+      const text = await readSite(website, undefined, siteBudget).catch((error) => { if (outOfTime()) return ""; throw error; });
+      return { text, cutShort: outOfTime() && !text.includes("[imprint page: ") };
+    }, timeoutMs) : null,
   ]);
 
-  const facts = [...lei, won, {
-    label: "Annual accounts",
-    value: "Not checked automatically, because the register's site asks automated tools to stay out of its search. You can look them up yourself.",
-    status: "unknown", source: "Unternehmensregister", sourceUrl: REGISTER_URL,
-  } satisfies CompanyFact];
-  if (input.vatId?.trim())
-    facts.push({
-      label: "VAT number",
-      value: "Not checked automatically, because the EU allows this service only for confirming a trading partner's number.",
-      status: "unknown", source: "VIES", sourceUrl: VIES_URL,
-    });
-  return { facts, manualChecks: MANUAL_CHECKS, note: NOTE };
-}
+  // The Impressum comes first: it can supply the full name and the city that the other matches need.
+  const imprint = site?.value && !site.value.cutShort ? readImprint(site.value.text, name, city) : null;
+  const self = imprint && typeof imprint !== "string" ? imprint : null;
+  const fullName = self && !hasLegalForm(name) ? self.name : name;
+  const entry = lei.value ? findLei(lei.value, fullName, city ?? self?.city ?? null) : failed(lei);
+  const record = typeof entry === "string" ? null : entry;
+  const town = city ?? self?.city ?? record?.attributes.entity.legalAddress?.city ?? null;
 
-/** Gives up on time even when the request ignores the abort signal. */
-async function withTimeout<T>(run: (signal: AbortSignal) => Promise<T>, ms: number): Promise<T> {
-  const controller = new AbortController();
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const late = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => {
-      reject(new Error("Timed out"));
-      controller.abort();
-    }, ms);
-  });
-  try {
-    return await Promise.race([run(controller.signal), late]);
-  } finally {
-    clearTimeout(timer);
+  const unknown = (label: string, value: string, source: string, sourceUrl: string): CompanyFact => ({ label, value, status: "unknown", source, sourceUrl });
+  const facts = [
+    ...(typeof entry === "string" ? [unknown("Register entry", entry, GLEIF, GLEIF_SEARCH)] : leiFacts(entry, city ?? self?.city ?? null)),
+    ...(self ? imprintFacts(self, record) : []),
+    ...(site && !self ? [{ ...unknown("Impressum", typeof imprint === "string" ? imprint : failed({ value: null, late: site.late || Boolean(site.value) }), SELF, ""), sourceUrl: null }] : []),
+    contractsFact(fullName, town, ted, awards),
+    projectsFact(fullName, town, projects),
+    unknown("Annual accounts", "Not checked automatically, because the register's site asks automated tools to stay out of its search. You can look them up yourself.", "Unternehmensregister", REGISTER_URL),
+  ];
+  if (vatId)
+    facts.push(unknown("VAT number", "Not checked automatically, because the EU allows this service only for confirming a trading partner's number.", "VIES", VIES_URL));
+
+  const check: CompanyCheck = { facts, manualChecks: MANUAL_CHECKS, note: NOTE };
+  const complete = [lei, ted, projects, ...(site ? [site] : [])].every((s) => s.value) && !site?.value?.cutShort;
+  if (cache && complete) {
+    cache.delete(key);
+    if (cache.size >= CACHE_ENTRIES) cache.delete(cache.keys().next().value!);
+    cache.set(key, { until: Date.now() + CACHE_MS, check: structuredClone(check) });
   }
+  return check;
 }

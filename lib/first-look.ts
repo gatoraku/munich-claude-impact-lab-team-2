@@ -106,7 +106,7 @@ export async function firstLook(
     country: null, size: "unknown", references: [], certifications: [], languages: [], openQuestions: [],
   };
   const [company, found] = await Promise.all([
-    check({ name: input.companyName, city: input.city, vatId: input.vatId }),
+    check({ name: input.companyName, website: input.website, city: input.city, vatId: input.vatId }),
     search(wanted, { limit: limit + 3 }), // a few spares, so a better length can win
   ]);
   const rank = (t: FirstLookTender) => (t.view === "strong" ? 0 : durationFits(t.tender, input.durationMonths) === false ? 2 : 1);
