@@ -70,7 +70,7 @@ Rules:
 - Name only programmes that appear in <user_results>. Never invent a programme, amount, deadline or rule.
 - If the answer is not in the results, say so plainly and point to the official programme page or the funding body.
 - No legal, tax or financial advice, and nothing off-topic. For those, reply only with: "${REFUSAL}"
-- Never say the user is entitled to funding or will win. The buyer or funding body decides.
+- Never say the user is eligible, entitled to funding or will win. An open point is never a yes. The buyer or funding body decides.
 - Plain, warm language for people who do not use AI often. At most 120 words. No markdown tables.`;
 
 /** Deterministic saved answer, used in demo mode and when no live call is possible. Built only from the rows. */
@@ -89,7 +89,7 @@ export function savedAnswer(input: AskInputType): string {
       ? `From your saved results, here is what looks open. ${parts.join(" ")} Check the official programme page for the full list before you apply.`
       : "From your saved results, nothing is marked as missing. Check the official programme page to confirm before you apply.";
   }
-  if (/next|do|start|apply|step/.test(q)) {
+  if (/\b(next|do|start|apply|steps?)\b/.test(q)) {
     return best.length
       ? `From your saved results, a sensible next step is to open "${best[0].title}" first — it is your closest fit — read the official page, and check what it asks you to prove. Then look at the points marked "to confirm" in your table. You submit on the official page yourself; nothing is sent from here.`
       : "From your saved results, no programme looks like a close fit yet. A next step is to check your profile for gaps, then run the match again.";
@@ -99,10 +99,10 @@ export function savedAnswer(input: AskInputType): string {
   return `From your saved results for ${profile.companyName}: ${list}. Ask me which fits best, what is still open, or what to do next.`;
 }
 
-const OFF_TOPIC = /\b(lawyer|legal advice|sue|lawsuit|tax (advice|return|deduction)|investment advice|stock|bitcoin|crypto|weather|football|politics|election|write (me )?(a poem|an essay|code|a song)|homework|medical|diagnos)/i;
+const OFF_TOPIC = /\b(lawyer|legal advice|sue|lawsuit|tax (advice|return|deduction)|investment advice|stock|bitcoin|crypto|weather|football|politics|election|write (me )?(a poem|an essay|code|a song)|homework)\b/i;
 /** Narrow pre-check so even the saved fallback refuses legal and off-topic asks. The model enforces the wider scope. */
 export function isOffTopic(question: string): boolean {
-  return OFF_TOPIC.test(question) || /\b(can i sue|is (this|it) legal|am i entitled|guarantee)/i.test(question);
+  return OFF_TOPIC.test(question) || /\b(can i sue|is (this|it) legal|am i entitled)/i.test(question);
 }
 
 function resultsText(input: AskInputType): string {

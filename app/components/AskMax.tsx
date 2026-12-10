@@ -8,6 +8,8 @@ import { Icon } from "../ui/Icon";
 // Mirrors lib/ask.ts (kept local so the server model code never ships to the browser).
 const MAX_QUESTION_CHARS = 600;
 const SESSION_CAP = 12;
+/** The server refuses longer texts, so a long profile must not block every question. */
+const clip = (all: string[], items: number, chars: number) => all.slice(0, items).map((x) => x.slice(0, chars));
 import Max from "./max/Max";
 import css from "./AskMax.module.css";
 
@@ -31,7 +33,7 @@ export function AskMax({ profile, rows, demo = false }: { profile: Profile; rows
   const asked = msgs.filter((m) => m.role === "user").length;
   const capped = asked >= SESSION_CAP;
 
-  useEffect(() => { if (open) inputRef.current?.focus(); }, [open ]);
+  useEffect(() => { if (open) inputRef.current?.focus(); }, [open]);
   useEffect(() => { listRef.current?.scrollTo({ top: listRef.current.scrollHeight }); }, [msgs, busy, open]);
 
   function close() { setOpen(false); requestAnimationFrame(() => bubbleRef.current?.focus()); }
@@ -60,8 +62,8 @@ export function AskMax({ profile, rows, demo = false }: { profile: Profile; rows
         method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({
           question, demo: demo || undefined, history,
-          profile: { companyName: profile.companyName, summary: profile.summary, services: profile.services, city: profile.city, country: profile.country, size: profile.size, certifications: profile.certifications, openQuestions: profile.openQuestions },
-          rows: rows.slice(0, 30).map((r) => ({ kind: r.kind, title: r.title, org: r.org, fit: r.fit, headline: r.headline, summary: r.summary, deadline: r.deadline })),
+          profile: { companyName: profile.companyName.slice(0, 300), summary: profile.summary.slice(0, 2_000), services: clip(profile.services, 30, 300), city: profile.city?.slice(0, 300) ?? null, country: profile.country?.slice(0, 300) ?? null, size: profile.size, certifications: clip(profile.certifications, 30, 300), openQuestions: clip(profile.openQuestions, 10, 500) },
+          rows: rows.slice(0, 30).map((r) => ({ kind: r.kind, title: r.title.slice(0, 300), org: r.org.slice(0, 300), fit: r.fit, headline: r.headline.slice(0, 300), summary: r.summary.slice(0, 1_000), deadline: r.deadline?.slice(0, 40) ?? null })),
         }),
       });
       const data = await res.json().catch(() => null);
@@ -128,7 +130,7 @@ export function AskMax({ profile, rows, demo = false }: { profile: Profile; rows
       <div className={css.foot}>
         <p className={css.note}><Icon of={ShieldCheck} size={16} /> {ASK_FOOTER}</p>
         <p className={css.source} role="status">
-          {source === "saved" ? "Saved answer from your results on this page. Live check is off." : source === "live" ? "Live answer from your results on this page." : <><Icon of={MessageCircleQuestion} size={14} /> Answers use only your results above.</>}
+          {source === "saved" ? "Saved answer from your results on this page. Live check is off." : source === "live" ? "Live answer from your results on this page." : <><Icon of={MessageCircleQuestion} size={14} /> Answers use only your results. Your question goes to Claude.</>}
         </p>
       </div>
     </div>

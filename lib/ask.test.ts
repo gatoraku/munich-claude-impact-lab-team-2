@@ -52,6 +52,10 @@ describe("scope and fallback", () => {
     expect(savedAnswer({ ...base, question: "Give me legal advice on my tax return" })).toBe(REFUSAL);
     expect((await answerAsk({ ...base, question: "What is the weather today?" })).answer).toBe(REFUSAL);
   });
+  test("a question about the medical field is not off-topic", () => {
+    expect(isOffTopic("Which grant is for medical devices?")).toBe(false);
+    expect(isOffTopic("Do we need a bank guarantee?")).toBe(false);
+  });
   test("missing or what-next questions answer from profile gaps", () => {
     expect(savedAnswer({ ...base, question: "What is still missing?" })).toContain("Good possible fit");
     expect(savedAnswer({ ...base, question: "What should I do next?" })).toContain("Digitalbonus Bayern");
