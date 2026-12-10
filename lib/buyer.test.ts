@@ -12,7 +12,7 @@ const tender: Tender = {
 };
 const hurdle = (over: object) => ({ requirement: "r", quote: turnoverQuote, kind: "turnover", effect: "low", why: "w", suggestion: "s", wordingDe: "d", minimumTurnoverEur: null, lawTopic: "none", ...over });
 const run = (hurdles: object[], { awards = [], good = [], of = tender }: { awards?: Award[]; good?: object[]; of?: Tender } = {}) =>
-  checkTenderForBuyer(of, { ask: (async () => ({ summary: "An eligible firm.", hurdles, alreadyGood: good })) as never, awards });
+  checkTenderForBuyer(of, { ask: (async () => ({ isIt: false, summary: "An eligible firm.", hurdles, alreadyGood: good })) as never, awards });
 
 describe("checkTenderForBuyer", () => {
   test("drops rules and good points that are not in the tender, and puts the biggest effect first", async () => {
@@ -25,6 +25,24 @@ describe("checkTenderForBuyer", () => {
     expect((await run([hurdle({ minimumTurnoverEur: 1_500_000 })])).hurdles[0]!.turnoverTimesValue).toBe(3);
     expect((await run([hurdle({ minimumTurnoverEur: 9_000_000 })])).hurdles[0]!.turnoverTimesValue).toBeNull();
     expect((await run([hurdle({ minimumTurnoverEur: 1_500_000 })], { of: { ...tender, estimatedValueEur: null } })).hurdles[0]!.turnoverTimesValue).toBeNull();
+  });
+
+  test("ignores filler contract values, rates ranking lower, and needs a stated period for a deadline", async () => {
+    const turnover = hurdle({ minimumTurnoverEur: 1_500_000, effect: "high" });
+    const filler = await run([turnover], { of: { ...tender, estimatedValueEur: 1000 } });
+    expect([filler.hurdles[0]!.turnoverTimesValue, filler.tender.estimatedValueEur]).toEqual([null, null]);
+    expect((await run([turnover], { of: { ...tender, estimatedValueEur: 1_000_000 } })).hurdles[0]).toMatchObject({ turnoverTimesValue: 1.5, effect: "medium" });
+    const ranking = "Abschichtungskriterium ist die Anzahl der Referenzen", period = "Angebote sind binnen 10 Kalendertagen einzureichen";
+    const of = { ...tender, selectionCriteria: [ranking, period, staffQuote] };
+    const r = await run([hurdle({ kind: "references", quote: ranking, effect: "high" }), hurdle({ kind: "time", quote: period }), hurdle({ kind: "time", quote: staffQuote })], { of });
+    expect(r.hurdles.map((h) => [h.quote, h.effect])).toEqual([[ranking, "low"], [period, "low"]]);
+  });
+
+  test("compares a draft with past IT contracts only if it is about IT", async () => {
+    const draft = { ...tender, cpv: [], title: "Pflege der Grünanlagen und Webseite" };
+    const awards: Award[] = [{ id: "a", title: "Pflege der Webseite", buyer: "Stadt", publishedAt: "2026-01-01", cpv: [], bidCounts: [2], url: "", winners: [{ name: "Klein GmbH", size: "small", city: null }] }];
+    const small = async (isIt: boolean) => (await checkTenderForBuyer(draft, { awards, ask: (async () => ({ isIt, summary: "", hurdles: [], alreadyGood: [] })) as never })).market.winners.small;
+    expect([await small(true), await small(false)]).toEqual([1, 0]);
   });
 
   test("adds a law only when the rule is about that law's own topic", async () => {
