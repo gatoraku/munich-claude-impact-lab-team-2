@@ -6,6 +6,7 @@ import type { BuyerCheck, findOpenTenders } from "@/lib/buyer";
 import type { BestFits } from "@/lib/buyer-fits";
 import { parseEuros } from "@/lib/buyer-value";
 import type { Company } from "@/lib/registry";
+import { Band } from "../ui/Band";
 import { Dialog } from "../ui/Dialog";
 import { Icon } from "../ui/Icon";
 import { Page } from "../ui/Page";
@@ -13,7 +14,9 @@ import { Split } from "../ui/Split";
 import { Tabs } from "../ui/Tabs";
 import ui from "../ui/theme.module.css";
 import css from "./buyer.module.css";
+import { CallBar, Interested, useInterested, useMyCalls } from "./Calls";
 import { Fits } from "./Fits";
+import { load } from "./load";
 import { Paper, Report } from "./Report";
 import { Rules } from "./Rules";
 
@@ -24,16 +27,9 @@ const JUST_NOW_MS = 5 * 60_000;
 const tabInAddress = () => TABS.find((t) => location.hash === `#${t}`);
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-async function load<T>(url: string, signal: AbortSignal, body?: unknown): Promise<T> {
-  const res = await fetch(url, { signal, ...(body !== undefined && { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }) })
-    .catch(() => { throw new Error("No connection. Please try again."); });
-  const data = await res.json().catch(() => null);
-  if (!res.ok || !data) throw new Error(data?.error ?? "Something went wrong. Please try again.");
-  return data;
-}
 interface Listed { id: string; title: string; buyer: string }
 const choice = (t: Listed, saved: boolean) => ({ body: { tenderId: t.id }, id: t.id, title: t.title, buyer: t.buyer, saved });
-const loadCompanies = (signal: AbortSignal) => load<{ companies: Company[] }>("/api/companies", signal).then((d) => d.companies);
+const loadCompanies = (signal: AbortSignal) => load<{ companies: Company[] }>("/api/companies", { signal }).then((d) => d.companies);
 
 export default function Buyer() {
   const [words, setWords] = useState("");
@@ -55,6 +51,7 @@ export default function Buyer() {
   const [companies, setCompanies] = useState<Company[]>([]); // who had joined when the best fits were made
   const [news, setNews] = useState<string | null>(null);
   const [leftOut, setLeftOut] = useState<string[]>([]); // quotes of the rules the office does not want in its report
+  const my = useMyCalls();
   const current = useRef<AbortController | null>(null);
 
   /** The address keeps the tab, so "back" works and a link can open a tab. */
@@ -72,7 +69,7 @@ export default function Buyer() {
   useEffect(() => {
     const stop = new AbortController();
     const id = setTimeout(() => {
-      load<{ tenders: Found; examples: NonNullable<typeof saved> }>(`/api/buyer-check${words.trim() ? `?q=${encodeURIComponent(words)}` : ""}`, stop.signal)
+      load<{ tenders: Found; examples: NonNullable<typeof saved> }>(`/api/buyer-check${words.trim() ? `?q=${encodeURIComponent(words)}` : ""}`, { signal: stop.signal })
         .then((d) => { if (stop.signal.aborted) return; setFound(d.tenders); setSaved(d.examples); setSearchError(null); }, (e) => { if (!stop.signal.aborted) setSearchError(e.message); });
     }, words ? 250 : 0);
     return () => { clearTimeout(id); stop.abort(); };
@@ -86,7 +83,7 @@ export default function Buyer() {
       const all = await loadCompanies(signal);
       if (signal.aborted) return;
       setCompanies(all);
-      const next = await load<BestFits>("/api/buyer-fits", signal, body);
+      const next = await load<BestFits>("/api/buyer-fits", { body, signal });
       if (signal.aborted) return;
       setFits(next);
       const added = before ? all.filter((c) => !before.some((b) => b.id === c.id)) : [];
@@ -104,7 +101,7 @@ export default function Buyer() {
     current.current?.abort();
     const { signal } = (current.current = new AbortController());
     setChosen(next); show(first); setRules(ready); setRulesError(null); setFits(null); setNews(null); setLeftOut([]);
-    if (!ready) load<BuyerCheck>("/api/buyer-check", signal, next.body).then((d) => { if (!signal.aborted) setRules(d); }, (e) => { if (!signal.aborted) setRulesError(e.message); });
+    if (!ready) load<BuyerCheck>("/api/buyer-check", { body: next.body, signal }).then((d) => { if (!signal.aborted) setRules(d); }, (e) => { if (!signal.aborted) setRulesError(e.message); });
     findFits(next.body, signal);
   }
 
@@ -141,6 +138,8 @@ export default function Buyer() {
     check({ body: { title: draft.title, text: draft.text, estimatedValueEur }, id: "draft", title: draft.title, buyer: "Your draft", saved: false });
   }
 
+  const mine = chosen ? my.calls.find((c) => JSON.stringify(c.body) === JSON.stringify(chosen.body)) : undefined;
+  const interested = useInterested(mine, open && tab === "fits");
   const toggle = (quote: string) => setLeftOut((all) => (all.includes(quote) ? all.filter((q) => q !== quote) : [...all, quote]));
   const inReport = rules?.hurdles.filter((h) => !leftOut.includes(h.quote)) ?? [];
   const fresh = new Set(companies.filter((c) => !c.example && Date.now() - Date.parse(c.createdAt) < JUST_NOW_MS).map((c) => c.id));
@@ -159,6 +158,17 @@ export default function Buyer() {
         <button type="button" className={ui.second} onClick={() => setPasting(true)}><Icon of={ClipboardPaste} />Paste your draft</button>
       </div>
       {searchError && <p role="alert" className={ui.error}><Icon of={TriangleAlert} />{searchError}</p>}
+      {my.calls.length > 0 && !words.trim() && (
+        <section>
+          <h2>On the platform</h2>
+          <ul className={css.rows}>
+            {my.calls.map((c) => {
+              const ready = saved?.checks.find((s) => s.tender.id === c.tenderId) ?? null;
+              return <li key={c.callId}><button type="button" aria-pressed={open && mine?.callId === c.callId} onClick={() => check({ body: c.body, id: c.callId, title: c.title, buyer: c.office, saved: !!ready }, ready, "fits")}><span className={css.text}><b lang="de">{c.title}</b><span>{c.office}</span></span><Icon of={ChevronRight} /></button></li>;
+            })}
+          </ul>
+        </section>
+      )}
       {saved && !words.trim() && <section><h2>Try an example</h2><ul className={css.rows}>{saved.checks.map((c) => row(c.tender, c))}</ul></section>}
       {found && <section><h2>Open tenders</h2>{found.length ? <ul className={css.rows}>{found.map((t) => row(t, null))}</ul> : <p className={ui.note}>We found no open tender.</p>}</section>}
     </div>
@@ -169,31 +179,31 @@ export default function Buyer() {
       <div className={css.screen}>
         {!open || !chosen ? (
           <div className={css.start}>
-            <header className={css.hero}>
-              <h1>Find companies that fit.</h1>
-              <p>Check your tender first.</p>
-              <div aria-hidden="true"><i data-on="met" /><i data-on="met" /><i data-on="met" /><i data-on="partner" /><i /></div>
-            </header>
+            <Band title="Find companies that fit." text="Check your tender first." bar />
             {list}
           </div>
         ) : (
           <Split label="Result" list={list} open onBack={() => show(null)} back="All tenders">
               <header className={css.head}>
-                <p>{chosen.buyer}</p>
+                <p>{mine?.office ?? chosen.buyer}</p>
                 <h1 lang="de">{chosen.title}</h1>
-                <div>
+                {"tenderId" in chosen.body && <div>
                   {rules?.tender.deadline && <span><Icon of={CalendarClock} />Until {day(rules.tender.deadline)}</span>}
                   {rules?.tender.url && <a href={rules.tender.url} target="_blank" rel="noreferrer"><Icon of={ExternalLink} />Official page</a>}
-                </div>
+                </div>}
+                <CallBar key={chosen.id} chosen={chosen} mine={mine} add={my.add} forget={my.forget} />
               </header>
               <Tabs key={JSON.stringify(chosen.body)} label="Result" value={tab} onChange={show} tabs={[
                 { id: "rules", word: "Rules", icon: Scale, count: rules?.hurdles.length, panel: rulesError ? <Failed text={rulesError} again={() => check(chosen)} /> : rules ? <Rules check={rules} leftOut={leftOut} onToggle={toggle} /> : <Waiting steps={["Read the tender", "Check every quote", "Add the law"]} /> },
                 { id: "fits", word: "Best fits", icon: Users, count: fits ? fits.joined.length + fits.notAsked.length : undefined, panel: (
-                  <div aria-live="polite">
+                  <div aria-live="polite" className={css.groups}>
+                    {mine && <Interested key={mine.callId} mine={mine} companies={interested?.companies ?? null} error={interested?.error ?? null} />}
+                    <div>
                     {news && <p className={ui.done}><Icon of={UserPlus} />{news}</p>}
                     {(fitsError ?? fits?.problem) && <Failed text={(fitsError ?? fits?.problem)!} again={() => findFits(chosen.body, current.current!.signal)} />}
                     {looking && (fits ? <p className={ui.busy}><Icon of={LoaderCircle} />Someone joined. We look again. <Clock /></p> : <Waiting steps={["Read the profiles", "Compare with your tender", "Check past contracts"]} />)}
-                    {fits && <Fits fits={fits} fresh={fresh} />}
+                    {fits && <Fits fits={fits} fresh={fresh} interested={new Set(interested?.companies?.map((c) => c.id))} quiet={!!mine} />}
+                    </div>
                   </div>
                 ) },
                 { id: "report", word: "Report", icon: FileDown, count: rules ? inReport.length : undefined, panel: rules ? <Report check={rules} chosen={inReport} fits={fits} waiting={looking} onToggle={toggle} /> : <p className={ui.note}>The rules come first.</p> },

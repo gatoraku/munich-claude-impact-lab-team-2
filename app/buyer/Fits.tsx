@@ -2,7 +2,7 @@
 import { BadgeCheck, Building2, ChevronRight, CircleCheck, CircleHelp, ExternalLink, Globe, Handshake, Info, MapPin, Search, UserPlus, Users } from "lucide-react";
 import { useState } from "react";
 import type { BestFits, Bidder, JoinedFit } from "@/lib/buyer-fits";
-import { EQUAL_NOTE, LEVEL, LIST_NOTES, SIZE } from "@/lib/buyer-report";
+import { counts, EQUAL_NOTE, LIST_NOTES, SIZE } from "@/lib/buyer-report";
 import { Dialog } from "../ui/Dialog";
 import { FitBar, type FitPoint } from "../ui/FitBar";
 import { Icon } from "../ui/Icon";
@@ -14,15 +14,15 @@ const checked = (c: JoinedFit) => (c.example ? "Invented example" : "Not checked
 const points = (c: JoinedFit): FitPoint[] => [...c.fits.map((p) => ({ status: "met" as const, label: p.requirement })), ...c.open.map((p) => ({ status: "ask" as const, label: p.requirement }))];
 const Place = ({ city, size }: { city: string | null; size: JoinedFit["size"] }) => <>{city && <span><Icon of={MapPin} />{city}</span>}<span><Icon of={Users} />{SIZE[size]}</span></>;
 
-/** `fresh` are the ids of companies that joined in the last few minutes. */
-export function Fits({ fits, fresh }: { fits: BestFits; fresh: Set<string> }) {
+/** `fresh`: ids of companies that joined in the last few minutes. `interested`: ids of those interested in this call. `quiet`: something above is the big thing. */
+export function Fits({ fits, fresh, interested, quiet }: { fits: BestFits; fresh: Set<string>; interested: Set<string>; quiet: boolean }) {
   const [joined, setJoined] = useState<JoinedFit | null>(null);
   const [record, setRecord] = useState<Bidder | null>(null);
   const [about, setAbout] = useState(false);
   const total = fits.joined.length + fits.notAsked.length;
   return (
     <div className={css.groups}>
-      <h2 className={css.big}>{total} {total === 1 ? "company" : "companies"} may fit</h2>
+      <h2 className={quiet ? undefined : css.big}>{total} {total === 1 ? "company" : "companies"} may fit</h2>
       <section>
         <h3 className={css.icons}><Icon of={UserPlus} />Joined</h3>
         {fits.joined.length === 0 ? <p className={ui.note}>No joined company fits yet.</p> : (
@@ -33,7 +33,8 @@ export function Fits({ fits, fresh }: { fits: BestFits; fresh: Set<string> }) {
                   <span className={css.text}>
                     <b className={css.name}>{c.name}</b>
                     {fresh.has(c.id) && <strong><Icon of={UserPlus} />Joined just now</strong>}
-                    <span>{LEVEL[c.level]}</span>
+                    {interested.has(c.id) && <strong><Icon of={Handshake} />Interested in this tender</strong>}
+                    <span>{counts(c)}</span>
                     <span>{checked(c)}</span>
                   </span>
                   <FitBar size="sm" points={points(c)} />
