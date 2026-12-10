@@ -118,6 +118,12 @@ describe("recommendations", () => {
     expect(cards(company())).toEqual(expect.arrayContaining(["think-european", "research-partner", "protect-inventions"]));
   });
 
+  test("the Cyberagentur card only for research in cyber security", () => {
+    expect(cards(company())).not.toContain("cyber-research");
+    expect(cards(company({}, { summary: "We develop intrusion detection software for industrial networks." }))).toContain("cyber-research");
+    expect(cards(company({ "Research and development": "" }, { summary: "We sell firewalls and IT security services." }))).not.toContain("cyber-research");
+  });
+
   test("a university as a client is not a research partner", () =>
     expect(cards(company({}, { references: [{ client: "University of Munich", description: "Built a booking portal.", publicSector: true }] }))).toContain("research-partner"));
 
