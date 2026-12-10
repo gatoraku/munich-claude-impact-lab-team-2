@@ -2,7 +2,7 @@
 import { FileDown, Printer } from "lucide-react";
 import type { BuyerCheck, Hurdle } from "@/lib/buyer";
 import type { BestFits } from "@/lib/buyer-fits";
-import { buyerReport, EFFECT, EQUAL_NOTE, LEVEL, LIST_NOTES, SIZE } from "@/lib/buyer-report";
+import { buyerReport, counts, EFFECT, EQUAL_NOTE, LIST_NOTES, SIZE } from "@/lib/buyer-report";
 import { Icon } from "../ui/Icon";
 import ui from "../ui/theme.module.css";
 import css from "./buyer.module.css";
@@ -68,7 +68,7 @@ export function Paper({ check, chosen, fits }: { check: BuyerCheck; chosen: Hurd
         {fits.joined.map((c) => (
           <section key={c.id}>
             <h3>{c.name} ({c.example ? "invented example" : "not checked by us"})</h3>
-            <p>{[LEVEL[c.level], SIZE[c.size], c.city].filter(Boolean).join(" · ")}. {c.why}</p>
+            <p>{[counts(c), SIZE[c.size], c.city].filter(Boolean).join(" · ")}. {c.why}</p>
             <ul>{c.fits.map((p) => <li key={p.quote + p.wrote}>Fits: {p.requirement}. <q>{p.wrote}</q></li>)}{c.open.map((p) => <li key={p.quote + p.requirement}>Please ask: {p.requirement}</li>)}</ul>
           </section>
         ))}

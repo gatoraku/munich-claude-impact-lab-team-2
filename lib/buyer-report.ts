@@ -5,7 +5,8 @@ import type { BestFits, JoinedFit } from "./buyer-fits";
 
 export const EFFECT = { high: "Strong effect", medium: "Medium effect", low: "Small effect" } as const;
 export const SIZE = { micro: "Very small", small: "Small", medium: "Medium", large: "Large", unknown: "Size not stated" } as const;
-export const LEVEL = { "good possible fit": "Good possible fit", "some points open": "Some points open" } as const;
+/** Counts instead of a verdict: the word for the same company can change from one run to the next. */
+export const counts = (c: { fits: unknown[]; open: unknown[] }) => `${c.fits.length} shown, ${c.open.length} open`;
 
 /** Always show this with the companies. */
 export const EQUAL_NOTE = "This only helps to make the tender known. Treat all companies equally.";
@@ -40,7 +41,7 @@ function hurdle(h: Hurdle, i: number): string {
 function joinedCompany(c: JoinedFit): string {
   return [
     `### ${c.website ? link(text(c.name), c.website) : text(c.name)}${c.example ? " (example, not a real company)" : ""}`,
-    [LEVEL[c.level], SIZE[c.size], text(c.city), c.openToPartners && "Open to partners"].filter(Boolean).join(" · "),
+    [counts(c), SIZE[c.size], text(c.city), c.openToPartners && "Open to partners"].filter(Boolean).join(" · "),
     text(c.why),
     [...c.fits.map((p) => `- Fits: ${text(p.requirement)}. Tender: "${text(p.quote)}". Company: "${text(p.wrote)}"`), ...c.open.map((p) => `- Please ask: ${text(p.requirement)}. Tender: "${text(p.quote)}"`)].join("\n"),
   ].join("\n\n");
