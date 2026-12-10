@@ -674,3 +674,182 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 .analysis-textalt { margin-top: 1rem; }
 .analysis-textalt summary { cursor: pointer; font-weight: 600; min-height: 44px; }
 .analysis-textalt .analysis-rows { max-height: 18rem; overflow-y: auto; }
+
+/* ===== Landing story: the 7-act scroll (app/components/StoryLanding.tsx, DataSources.tsx) ===== */
+/* Navy+gold register, modelled on Flocta (scanner-bracket hero, terminal cards) and Funnel
+   (connected timeline, source constellation) — NAVY, never green/pink. All motion is transform
+   + opacity, revealed on scroll by the useInView `in-view` class, with a still end-state under
+   prefers-reduced-motion. */
+:root {
+  --story-navy: #0E1A33;
+  --story-navy-2: #14213D;
+  --story-panel: #1B2947;
+  --story-line: #2C3C63;
+  --story-ink: #EAF0FB;
+  --story-ink-2: #A8B6D4;
+  --story-gold: #F2C94C;
+  --story-gold-soft: rgba(242, 201, 76, 0.16);
+  --story-blue: #5B8FD6;
+}
+
+.story { margin: 0 -1.5rem; }
+@media (max-width: 760px) { .story { margin: 0 -1rem; } }
+
+/* Each act is a full-width navy band with a centred column. */
+.act, .ds, .story-close {
+  background: var(--story-navy);
+  color: var(--story-ink);
+  padding: 4.5rem 1.5rem;
+  border-top: 1px solid var(--story-line);
+}
+.act > *, .ds > *, .story-close > * { max-width: 72rem; margin-left: auto; margin-right: auto; }
+.act-body { max-width: 72rem; }
+.act-label, .ds-kicker {
+  font: 700 var(--text-meta)/1 var(--font-sans);
+  letter-spacing: 0.16em; color: var(--story-gold); margin: 0 0 0.65rem;
+}
+.act-heading, .ds-head {
+  font: 700 clamp(1.6rem, 3.2vw, 2.5rem)/1.12 var(--font-serif);
+  color: var(--story-ink); margin: 0 0 0.75rem; max-width: 24ch;
+}
+.act-lede, .ds-sub { color: var(--story-ink-2); font-size: var(--text-body); max-width: 60ch; margin: 0 0 1.5rem; }
+.act-honesty { color: var(--story-ink-2); font-size: var(--text-meta); margin: 1rem 0 0; max-width: 70ch; }
+.act-partner { color: var(--story-gold); font-weight: 600; margin: 1.25rem 0 0; }
+
+/* Scroll reveal: start lifted + faded, settle on in-view. */
+.act .act-label, .act .act-heading, .act .act-body,
+.ds-kicker, .ds-head, .ds-sub, .ds-stats, .ds-grid, .ds-note {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 620ms ease-out, transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.act.in-view .act-label { transition-delay: 0ms; }
+.act.in-view .act-heading { transition-delay: 70ms; }
+.act.in-view .act-body { transition-delay: 150ms; }
+.act.in-view .act-label, .act.in-view .act-heading, .act.in-view .act-body,
+.ds.in-view .ds-kicker, .ds.in-view .ds-head, .ds.in-view .ds-sub,
+.ds.in-view .ds-stats, .ds.in-view .ds-grid, .ds.in-view .ds-note {
+  opacity: 1; transform: none;
+}
+.ds.in-view .ds-head { transition-delay: 70ms; }
+.ds.in-view .ds-sub { transition-delay: 140ms; }
+.ds.in-view .ds-stats { transition-delay: 200ms; }
+.ds.in-view .ds-grid { transition-delay: 260ms; }
+
+/* The graph/scanner visuals sit on a light card so the existing components keep their palette. */
+.act-2 .analysis-looking, .act-6 .analysis,
+.act-4 .hero-sample, .act-5 .act5-grid {
+  background: var(--paper); color: var(--ink); border-radius: var(--r-lg);
+  padding: 1.25rem; border: 1px solid var(--story-line);
+}
+.act-6 .analysis { padding: 1.25rem 1.5rem; }
+.act-6 .analysis h2, .act-6 .analysis-companyline strong { color: var(--ink); }
+
+/* ACT 1 — the paper pile (scanner-bracket hero). */
+.hero-pile { position: relative; padding-top: 5.5rem; padding-bottom: 5rem; overflow: hidden; }
+.hero-pile .hero-inner { position: relative; z-index: 2; }
+.pile { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.pile-sheet {
+  position: absolute; width: clamp(140px, 17vw, 220px); aspect-ratio: 3 / 4;
+  background: var(--story-panel); border: 1px solid var(--story-line); border-radius: var(--r-md);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); padding: 0.7rem; display: grid; align-content: start; gap: 0.4rem;
+  transform: rotate(var(--r));
+  opacity: 0.85; transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 900ms ease-out;
+  transition-delay: calc(var(--i) * 60ms);
+}
+/* Stacked and faded at rest (each sheet pulled toward the middle index); fans out once in view. */
+.hero-pile:not(.in-view) .pile-sheet {
+  transform: translateX(calc((2 - var(--i)) * 22%)) scale(0.92) rotate(calc(var(--r) * 0.4));
+  opacity: 0.45;
+}
+.hero-pile.in-view .pile-sheet { transform: rotate(var(--r)); opacity: 0.85; }
+.pile-sheet b { font: 650 0.78rem/1.2 var(--font-serif); color: var(--story-ink); }
+.pile-sheet i { display: block; height: 0.38rem; border-radius: 2px; background: var(--story-line); }
+.pile-sheet i:nth-child(odd) { width: 84%; }
+.pile-pdf::before { content: "PDF"; justify-self: start; font: 700 0.6rem var(--font-sans); background: var(--story-gold-soft); color: var(--story-gold); padding: 0.1rem 0.4rem; border-radius: 2px; }
+.pile-clip i:first-of-type { height: 0.8rem; background: var(--story-blue); opacity: 0.8; }
+/* The scanner bracket framing the headline (Flocta cue), in gold. */
+.pile-bracket {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(42rem, 86vw); height: 15rem; border: 2px solid var(--story-gold); border-radius: 10px;
+  opacity: 0; transition: opacity 700ms ease-out 400ms; pointer-events: none;
+}
+.pile-bracket::before, .pile-bracket::after {
+  content: ""; position: absolute; width: 1.4rem; height: 1.4rem; border: 3px solid var(--story-gold);
+}
+.pile-bracket::before { left: -3px; top: -3px; border-right: 0; border-bottom: 0; }
+.pile-bracket::after { right: -3px; bottom: -3px; border-left: 0; border-top: 0; }
+.hero-pile.in-view .pile-bracket { opacity: 0.55; }
+/* The hero form on the dark band: make the fields legible, keep gold accents. */
+.hero-pile .lp-title { color: var(--story-ink); }
+.hero-pile .lp-sentence { color: var(--story-ink-2); }
+.hero-pile .examples-label, .hero-pile .fineprint, .hero-pile .hint, .hero-pile small { color: var(--story-ink-2); }
+.hero-pile .field > span { color: var(--story-ink); }
+.hero-pile .chip { background: var(--story-panel); color: var(--story-ink); border-color: var(--story-line); }
+.hero-pile .link-btn, .hero-pile .disclosure-btn { color: var(--story-gold); }
+.hero-pile .fineprint { background: var(--story-panel); }
+.hero-pile .fineprint strong { color: var(--story-ink); }
+.hero-pile .hero-sample-label { color: var(--story-ink-2); }
+
+/* ACT 3 — the try-it call to action. */
+.act-tryit { margin: 0; }
+.act-cta { background: var(--story-gold); color: var(--story-navy-2); border-color: var(--story-gold); font-weight: 700; }
+.act-cta:hover { background: #ffd964; }
+
+/* ACT 5 — four questions + matrix preview. */
+.act5-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 1.5rem; align-items: start; }
+.act5-questions { display: grid; gap: 0.5rem; margin: 0; }
+.act5-questions div { display: flex; gap: 0.7rem; align-items: baseline; }
+.act5-questions dt { flex: none; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 700 var(--text-sm) var(--font-sans); }
+.act5-questions dd { margin: 0; color: var(--ink); font-size: var(--text-sm); }
+.act5-matrix { display: grid; gap: 0.5rem; }
+.act5-mrow { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 0.45rem 0.7rem; opacity: 0; transform: translateX(12px); transition: opacity 500ms ease-out, transform 500ms ease-out; transition-delay: calc(var(--i) * 90ms); }
+.act-5.in-view .act5-mrow { opacity: 1; transform: none; }
+.act5-mtitle { font-size: var(--text-meta); line-height: 1.3; min-width: 0; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.act5-marks { display: flex; gap: 0.35rem; flex: none; }
+@media (max-width: 760px) { .act5-grid { grid-template-columns: 1fr; } }
+
+/* ===== Data sources & countries showcase (Funnel constellation, navy+gold) ===== */
+.ds-stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0 0 2.25rem; padding: 0; }
+.ds-stats li { background: var(--story-panel); border: 1px solid var(--story-line); border-radius: var(--r-lg); padding: 1rem 1.1rem; text-align: center; }
+.ds-stat-value { display: block; font: 800 clamp(1.6rem, 3.5vw, 2.4rem)/1 var(--font-sans); color: var(--story-gold); }
+.ds-stat-label { display: block; margin-top: 0.3rem; font-size: var(--text-meta); color: var(--story-ink-2); letter-spacing: 0.02em; }
+.ds-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 0 0 1.5rem; padding: 0; }
+.ds-country { background: var(--story-panel); border: 1px solid var(--story-line); border-radius: var(--r-lg); padding: 1.1rem 1.2rem; border-top: 3px solid var(--story-gold); }
+.ds-eu { border-top-color: var(--story-blue); }
+.ds-uk, .ds-us, .ds-ca { border-top-color: var(--story-ink-2); }
+.ds-country-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem; }
+.ds-flag { font-size: 1.7rem; line-height: 1; }
+.ds-country-name { font: 700 var(--text-h3) var(--font-serif); color: var(--story-ink); }
+.ds-beta { margin-left: auto; font: 700 0.65rem/1 var(--font-sans); letter-spacing: 0.1em; color: var(--story-navy-2); background: var(--story-gold); padding: 0.22rem 0.45rem; border-radius: 999px; }
+.ds-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.ds-source { display: grid; gap: 0.1rem; }
+.ds-source-name { font-weight: 600; color: var(--story-ink); font-size: var(--text-sm); }
+.ds-source-note { color: var(--story-ink-2); font-size: var(--text-meta); }
+.ds-note { color: var(--story-ink-2); font-size: var(--text-meta); max-width: 78ch; }
+@media (max-width: 680px) { .ds-stats { grid-template-columns: repeat(2, 1fr); } }
+
+/* ===== Closing line of the story ===== */
+.story-close { text-align: center; }
+.story-close-max { display: inline-flex; }
+.story-close-line { color: var(--story-ink); font-size: var(--text-h3); max-width: 44ch; margin: 0.5rem auto; }
+.story-close-indep { color: var(--story-ink-2); font-size: var(--text-meta); max-width: 60ch; }
+
+/* ===== Act 7: pinned top bar — take Max to Claude (app/components/ClaudeHandoff.tsx) ===== */
+.handoff-bar { position: sticky; top: 0; z-index: 40; margin: 0 0 1rem; background: var(--story-navy); color: var(--story-ink); border: 1px solid var(--story-line); border-radius: var(--r-lg); box-shadow: 0 6px 20px rgb(14 26 51 / 0.25); }
+.handoff-bar-row { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1.1rem; }
+.handoff-bar-line { margin: 0; font-weight: 600; color: var(--story-ink); }
+.handoff-bar-toggle { margin-left: auto; color: var(--story-gold); border-color: var(--story-gold); background: transparent; }
+.handoff-bar-panel { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 220ms ease-out, opacity 220ms ease-out; }
+.handoff-bar-panel.open { max-height: 40rem; opacity: 1; }
+.handoff-bar-panel .handoff { margin: 0 1.1rem 1.1rem; }
+
+/* ===== Reduced motion: static stacked final state for the whole story ===== */
+@media (prefers-reduced-motion: reduce) {
+  .act .act-label, .act .act-heading, .act .act-body,
+  .ds-kicker, .ds-head, .ds-sub, .ds-stats, .ds-grid, .ds-note,
+  .act5-mrow { opacity: 1; transform: none; transition: none; }
+  .pile-sheet { transition: none; opacity: 0.85; }
+  .pile-bracket { opacity: 0.55; transition: none; }
+  .handoff-bar-panel { transition: none; }
+}
+/* ===== end landing story ===== */
