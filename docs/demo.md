@@ -9,7 +9,7 @@ _For issue #89, 10 Dec 2026. Based on Christoph's draft. Live site: https://gran
 - [ ] Tab 1: https://grantmax.vercel.app, start page (load it once, so the intro has already played)
 - [ ] Tab 2: **Saved result** for aware7.de, with the Bundesbank row already open
 - [ ] Tab 3: https://grantmax.vercel.app/buyer?tender=826634-2026#rules
-- [ ] Tab 4: Claude, with the answer to "Help me apply for tender 826634-2026" already on screen
+- [ ] Tab 4: Claude with GrantMax, with the answer to this already on screen: "For tender 826634-2026 we have no project in English. Can we ask the office if there is another way? Show me the question in German."
 - [ ] The same pages on localhost and a recording, in case the wifi fails
 - [ ] Browser zoom at 125 %, laptop on power, notifications off
 
@@ -23,7 +23,7 @@ _For issue #89, 10 Dec 2026. Based on Christoph's draft. Live site: https://gran
 | **0:45** | The open Bundesbank row, the tick | "And here: the Bundesbank needs penetration tests. One point is proven, because AWARE7 has won such contracts before. The rest is still to confirm. Behind every point is the official sentence, and our code drops any quote that isn't really there." |
 | **1:05** | **Ask the office**, click **One reference in English** | "One rule asks for a project done in English. Most small companies give up here. But bidders may ask the office. One click, and GrantMax writes the question in German, with a fairer rule." |
 | **1:25** | **See the office's side** (or tab 3) | "And this is the same tender from the Bundesbank's side. Before an office publishes, it sees which rules keep small companies away. Fairer rules can mean more bids." |
-| **1:40** | Tab 4 | "It also works inside Claude. Claude helps with the application, never invents a fact and never sends anything." |
+| **1:40** | Tab 4 | "It also works inside Claude: the same tender, the same question, in one sentence. Two commands install it from our open repository. It never sends anything." |
 | **1:50** | Tab 1 or the poster | "Built today with Claude Code. Free, public and open source. Scan the code and try your own company. Thank you." |
 
 **Too long?** Leave out the sentence about the tax credit first, then tab 4.
