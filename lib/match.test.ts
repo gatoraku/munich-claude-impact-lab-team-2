@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import type { AskJson } from "./claude";
 import { eligibilityFor } from "./eligibility";
-import { goalBlock, checkTender, shortlist, verifyQuotes } from "./match";
+import { goalBlock, checkTender, shortlist, verifyQuotes, againstSize } from "./match";
 import { scoreMatch } from "./score";
 import type { Profile, RequirementMark, Tender } from "./types";
 
@@ -193,4 +193,31 @@ test("a missing must-have whose quote can't be proven never ends as a good fit",
   expect(marks.map((m) => m.requirement)).toEqual(["A"]);
   expect(unproven.map((m) => [m.requirement, m.status])).toEqual([["B", "ask"]]);
   expect(eligibilityFor([...marks, ...unproven]).level).toBe("possible");
+});
+
+describe("againstSize", () => {
+  const limit = (quote: string, more: Partial<RequirementMark> = {}) => mark(quote, { status: "ask", ...more });
+  test("a large company clearly breaks a limit of 250 or fewer", () => {
+    expect(againstSize(limit("Unternehmen mit weniger als 250 Beschäftigten"), "large")).toMatchObject({ status: "missing", evidence: "Your profile says 250 people or more." });
+    expect(againstSize(limit("höchstens 100 Mitarbeiter"), "large").status).toBe("missing");
+  });
+  test("large does not prove 400 or more, and exactly 250 may still be allowed", () => {
+    expect(againstSize(limit("weniger als 400 Beschäftigte"), "large").status).toBe("ask");
+    expect(againstSize(limit("unter 500 Mitarbeiter"), "large").status).toBe("ask");
+    expect(againstSize(limit("bis zu 250 Beschäftigte"), "large").status).toBe("ask");
+    expect(againstSize(limit("weniger als 1.000 Beschäftigte"), "large").status).toBe("ask");
+  });
+  test("other sizes, other statuses and texts without a staff limit stay as they are", () => {
+    expect(againstSize(limit("weniger als 250 Beschäftigten"), "medium").status).toBe("ask");
+    expect(againstSize(limit("weniger als 250 Beschäftigten"), "unknown").status).toBe("ask");
+    expect(againstSize(limit("weniger als 250 Beschäftigten", { status: "met" }), "large").status).toBe("met");
+    expect(againstSize(limit("Umsatz unter 50 Millionen Euro"), "large").status).toBe("ask");
+  });
+  test("the prompt explains what each size proves and what a weak fit is", async () => {
+    const { ask, calls } = fake({ fit: "weak", summary: "s", marks: [], tips: [] });
+    await checkTender({ ...profile, size: "large" }, move, { ask });
+    expect(calls[0].system).toContain("It does not prove 400 or 500 people");
+    expect(calls[0].system).toContain("Regular deliveries or on-site work in another region");
+    expect(calls[0].system).toContain("writing studies or guidelines about a technology");
+  });
 });
