@@ -4,7 +4,7 @@
 
 Team 2 at the Claude Impact Lab Munich, 10 December 2026.
 
-![Earlier winners of a tender, and companies that won similar contracts](docs/images/partners.png)
+![Grants and tenders that may fit a company, with every point we checked](docs/images/matrix.png)
 
 ## Problem
 
@@ -18,13 +18,14 @@ Public tenders are open to every company. In practice, many small ones never tak
 
 ### For companies
 
-1. **Enter your company** and what you are looking for.
-2. **See what may fit:** open tenders and grants, usually in less than a minute. For the programmes we researched, also how much a grant pays.
-3. **See what is missing:** each requirement with the official sentence behind it. Answer yes or no, and the result changes.
-4. **See who won before,** and how many bids there were.
-5. **Find possible partners:** companies that won similar public contracts, with links to the official notices. Draft a first message to them in German.
-6. **Improve and apply:** a coach suggests what to do first. Save the deadline in your calendar and download an application pack.
-7. **Publish your profile** at `/join` and say what interests you, so that public offices can find you.
+1. **Enter your website.** Claude reads it and drafts a company profile, and you correct it.
+2. **See what may fit:** grants and tenders in one table, usually in 10 to 20 seconds. Filter it by type, level and fit.
+3. **See why:** who may apply, purpose, size, region and timing for each result. "To confirm" and "Not checked yet" never count as a pass. The official sentence behind a point opens with one click, in the original language.
+4. **Know what is certain:** the research tax credit (Forschungszulage) is a legal entitlement, so it comes first when it fits.
+5. **Take it with you:** copy or download the whole result, with the next steps.
+6. **Publish your profile** at `/join` and answer open calls at `/calls`, so that public offices can find you.
+
+The **database map** at `/map` shows the programmes and tenders by theme and place.
 
 ### For public offices
 
@@ -51,27 +52,25 @@ It can find and read tenders, grants, past winners and companies on the platform
 - We haven't asked the companies we show from public records. They may bid themselves.
 - Profiles are written by the companies. We don't check them. There is no login or database yet: profiles are kept in a file on the machine that runs the app.
 - We save German tenders and past winners of all fields, but outside IT only a sample: up to about 200 open tenders and 1,700 past awards per field. The live search finds more open tenders, but only those on TED.
-- For rare kinds of work we have too few past contracts. Then the app shows no usual number of bids.
-- The UK, the USA and Canada are a beta with saved notices, not a live search. US and Canadian tenders show a warning when only certain companies may bid. For Canada we have no grants.
+- The UK, the USA and Canada are a beta with saved notices, in the AI connector and the API only. US and Canadian tenders show a warning when only certain companies may bid. For Canada we have no grants.
 - Tenders and grants of other EU countries are not covered yet.
 
 ## Demo
 
-Everything is live, without slides. Start the app as described in [Run it](#run-it), then open <http://localhost:3000/demo>. The saved examples also work on <https://grantmax.vercel.app>.
+Open <https://grantmax.vercel.app>, or start the app as described in [Run it](#run-it) and open <http://localhost:3000>.
 
-1. Click **AWARE7 GmbH**, a security company looking for penetration-testing contracts.
-2. Open the Bundesbank tender at the top. See what it asks for and who won before.
-3. Answer **No** to the English-language reference. Companies with a public record of similar work appear.
-4. Switch to **For public offices** and open the same tender from the other side.
+1. Click **Saved result** under kiutra.com, a company in Munich that builds cooling systems for quantum technology.
+2. Open the first row, the research tax credit. See each point we checked, then **Show the German original**.
+3. Enter your own website for a live check.
+4. Open **For public offices**, and check a tender from the other side.
 
-**On a phone:** open <http://localhost:3000/phone> to use the app inside a phone. On <https://grantmax.vercel.app>, Safari's **Add to Home Screen** puts it on an iPhone with its own icon.
-
-Saved results work without wifi and without an API key. For partners and the coach, use the Bundesbank tender. "Check live" runs the real check.
+Saved results work without an API key. A live check needs one. The full script is in [`docs/demo.md`](docs/demo.md).
 
 ## How we built it with Claude
 
 - **Claude Code** wrote the code, with several agents building separate parts at the same time and others reviewing them.
-- **Claude Opus 5.5** reads the company's website, picks fitting tenders and grants, and compares the requirements.
+- **Claude Sonnet 5.5** reads the company's website, picks fitting tenders and grants, and compares the requirements. `CLAUDE_MODEL` changes the model.
+- **Claude Haiku 5.5** gave the German tenders and grants their short English names.
 - **Plain code does what must be exact.** It drops every quote that isn't in the official text, works out the result, and adds company names and links from official notices.
 
 ## Data
@@ -112,6 +111,7 @@ bun run dev
 | `bun run typecheck` | Checks the types |
 | `bun run data` | Refreshes tenders and past winners of all fields. Takes about ten minutes, because TED limits how fast we may ask |
 | `bun run data:grants` | Refreshes grants and the EU sources |
+| `CLAUDE_MODEL=claude-haiku-5-5 bun scripts/english-names.ts` | Gives new German tenders and grants a short English name. Needs the API key |
 | `bun run test:company` | Follows one company through the whole app, live: search, partners, coach, joining, and being found by an office. Start the app first. Costs about 1 dollar |
 | `bun run data:examples` | Saves all demo results again. Needs the API key. For one company: `bun scripts/save-examples.ts <website>` |
 
@@ -119,7 +119,7 @@ bun run dev
 
 | Folder | What is in it |
 |---|---|
-| [`app/`](app) | The pages (`/demo`, `/calls`, `/join`, `/buyer`, `/phone`) and the API |
+| [`app/`](app) | The pages (`/`, `/map`, `/calls`, `/join`, `/buyer`) and the API |
 | [`lib/`](lib/README.md) | The logic, one file per job, with tests next to it |
 | [`data/`](data/README.md) | All data as JSON, with sources and terms |
 | [`docs/`](docs/README.md) | API guide, funding logic and our research |

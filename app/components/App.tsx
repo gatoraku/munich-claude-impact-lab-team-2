@@ -247,7 +247,7 @@ export function App() {
         <form className="start-form" onSubmit={readSite}>
           <div className="start-arc-mobile"><Stars size={160} /></div>
           <h1 className="page-title" ref={headingRef} tabIndex={-1}>Which grants and tenders could fit your company?</h1>
-          <p className="lede">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 351 tenders.</p>
+          <p className="lede">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 1,786 tenders.</p>
           {!askText ? (
             <div className="hero-field">
               <label className="field hero-label">
@@ -348,7 +348,7 @@ export function App() {
         <section className="sources" aria-label="Sources we read">
           <h2 className="rule-title"><span>Sources we read</span></h2>
           <p className="sources-line">TED · Förderdatenbank of the federal government · EU Funding &amp; Tenders Portal · State development banks</p>
-          <p className="sources-line num">Data as of 10 Dec 2026 · 1,531 grants · 351 tenders</p>
+          <p className="sources-line num">Data as of 10 Dec 2026 · 1,531 grants · 1,786 tenders</p>
           <p className="sources-line">Independent service. Sources are not partners or endorsers.</p>
         </section>
         </div>
