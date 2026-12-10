@@ -148,6 +148,7 @@ marks: the requirements that decide whether this company can bid, most decisive 
 - Use the selection criteria. Only if there are none, use requirements for the bidder stated in the descriptions. If there are none either, return empty marks and tips. Never invent requirements.
 - requirement: under 15 words, with the numbers from the notice.
 - quote: copied word for word from one place in the notice, about 6 to 15 words, just enough to prove this requirement. No "...", no joining of separate passages, no translation, no corrections, even of typos. Code rejects any quote that is not found.
+- When one criterion joins several conditions and the profile proves only some, split it into two marks, each with its own quote: the proven part as "met" (such as the kind of work and the kind of client), the rest (number, size, dates, language, completion) as "ask". Never write an unproven condition into a "met" mark.
 - mandatory: true if a bidder without it is excluded (minimum requirement, "Mindestanforderung", "muss", "mindestens", "zwingend" or a required proof); false if it is optional or only earns points.
 - evidence: one sentence under 10 words naming the fact in the profile behind the status; if the profile is silent, say what is not stated.
 - status:
