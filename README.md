@@ -14,6 +14,13 @@ Public tenders are open to every company. In practice, many small ones never tak
 - **One missing reference is enough to drop out,** and nobody tells you who could fill the gap.
 - **Public offices lose too.** In our sample of German contracts, 35% of IT lots with a known number of bids got only one. In the other fields it is 23%.
 
+Grants have the same problem, and it costs companies money they are entitled to:
+
+- **Thousands of programmes, no overview.** The Förderdatenbank alone lists about 2,500 federal, state and EU programmes. Existing finders only work if you already know what to search for. Most companies don't.
+- **A grant is a legal question.** It is not enough to be the right kind of company. What you want funded has to fall under the programme's rule, and the project usually must not have started before you apply.
+- **The safest money is the least known.** The Forschungszulage (R&D tax credit) is a legal entitlement for every company taxed in Germany that does R&D, paid out even without profit. Many never claim it. Claims for the 2022 financial year must reach the tax office by 31 December 2026.
+- **Programmes change and stop.** ZIM, the largest R&D programme for small firms, has taken no new applications since July 2026. A list without status and dates sends people to closed doors.
+
 ## What we built
 
 ### For companies
