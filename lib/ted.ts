@@ -260,18 +260,27 @@ function titleOrCategory(words: string[], cpv: string[], exclude: string): strin
 }
 
 /** The TED queries for a profile, the most important one first. Every profile term passes `safeTerm`, and each OR group is bracketed so the filters always apply. */
-function buildQueries(plan: Plan, today: string): string[] {
+function buildQueries(plan: Plan, today: string, countries: string[]): string[] {
   return withFilters([
     titleOrCategory(plan.title, plan.cpv, NO_BUILDING),
     plan.body.length && `${anyOf(plan.body.map((t) => clause("FT", t, true)))}${NO_BUILDING}`,
     plan.names.length && `${anyOf(plan.names.map((t) => clause("FT", t, false)))}${NO_BUILDING}`,
-  ], today);
+  ], today, countries);
 }
 
-function withFilters(parts: (string | 0)[], today: string): string[] {
+/** Two-letter to three-letter codes, as TED uses them: the EU, Norway, Iceland, Liechtenstein and Switzerland. UK notices are no longer on TED. */
+const COUNTRIES: Record<string, string> = {
+  AT: "AUT", BE: "BEL", BG: "BGR", HR: "HRV", CY: "CYP", CZ: "CZE", DK: "DNK", EE: "EST", FI: "FIN", FR: "FRA", DE: "DEU", GR: "GRC", HU: "HUN", IE: "IRL", IT: "ITA",
+  LV: "LVA", LT: "LTU", LU: "LUX", MT: "MLT", NL: "NLD", PL: "POL", PT: "PRT", RO: "ROU", SK: "SVK", SI: "SVN", ES: "ESP", SE: "SWE", NO: "NOR", IS: "ISL", LI: "LIE", CH: "CHE",
+};
+const KNOWN_COUNTRIES = new Set(Object.values(COUNTRIES));
+/** Accepts "FR", "fr" or "FRA". Anything unknown is dropped, so nothing else can reach the query. */
+const countryCodes = (codes: string[]) => [...new Set(codes.map((c) => c.trim().toUpperCase()).map((c) => COUNTRIES[c] ?? c).filter((c) => KNOWN_COUNTRIES.has(c)))];
+
+function withFilters(parts: (string | 0)[], today: string, countries: string[]): string[] {
   const num = (date: string) => date.replaceAll("-", "");
   const since = num(new Date(Date.parse(today) - 365 * DAY).toISOString().slice(0, 10));
-  const filters = `buyer-country=DEU AND notice-type=cn-standard AND publication-date>=${since} AND ${openOn(num(today))}`;
+  const filters = `${countries.length === 1 ? `buyer-country=${countries[0]}` : `buyer-country IN (${countries.join(" ")})`} AND notice-type=cn-standard AND publication-date>=${since} AND ${openOn(num(today))}`;
   return parts.filter((p) => !!p).map((p) => `${filters} AND ${p} SORT BY publication-date DESC`);
 }
 
@@ -347,7 +356,7 @@ const SUBJECTS: Subject[] = [
   [/\bgis\b|geo-?(data|daten|informat|spatial)|noise map|lärmkart/i, ["Geoinformationssystem", "Geodaten", "GIS", "Geoportal"], ["38221000", "48326000"]],
   // Security
   [/pen(etration)?s?[ -]?test|ethical hack|red team|sicherheitsuntersuchung/i, ["Penetrationstest", "Pentest", "IT-Sicherheitsuntersuchungen", "Schwachstellenanalyse", "Red Teaming"], []],
-  [/\bsiem\b|\bsoc\b|security operations|incident response|angriffserkennung|threat detection/i, ["SIEM", "Security Operations Center", "SOC", "Angriffserkennung", "Incident Response", "Detection"], []],
+  [/\bsiem\b|\bsoc\b|security operations|incident response|angriffserkennung|threat detection/i, ["SIEM", "Security Operations Center", "SOC", "Angriffserkennung", "Incident Response", "Network Detection"], []],
   [/cyber|\bit[ -]?security|information security|it-?sicherheit|informationssicherheit|\bisms\b|grundschutz|\bnis-?2\b|27001/i, ["Informationssicherheit", "IT-Sicherheit", "IT-Security", "Cybersicherheit", "Cybersecurity", "ISMS", "IT-Grundschutz", "Cyber"], ["72212730"]],
   [/firewall|\bvpn\b|anti-?virus|virenschutz|endpoint (security|protection)/i, ["Firewall", "VPN", "Virenschutz", "Endpoint"], ["48730000", "48760000"]],
   [/identity|access management|\biam\b|single sign|berechtigungsmanagement|identitätsmanagement/i, ["Identity", "Identitätsmanagement", "IAM", "Access Management", "Berechtigungsmanagement"], []],
@@ -410,6 +419,76 @@ const SUBJECTS: Subject[] = [
   [/architect(s|ure|ural)? (service|plan|for|firm|office)|architekt(en|ur)|objektplanung|building design|gebäudeplanung/i, ["Objektplanung", "Architektenleistungen", "Objektplanung Gebäude", "Generalplanung"], ["71200000"]],
 ];
 
+/**
+ * The same subjects in other languages, keyed by the first German word above: English (also for UK notices), French, Dutch,
+ * Polish, Italian and Spanish. `cpv` are wider categories that stand in where the words of a language are missing.
+ * Not used for German notices, so their results stay as they are.
+ */
+const ABROAD: Record<string, { words: string[]; cpv?: string[] }> = {
+  Chatbot: { words: ["chatbots", "virtual assistant", "voice bot", "agent conversationnel", "assistant virtuel", "virtuele assistent", "wirtualny asystent", "asistente virtual", "assistente virtuale"] },
+  KI: { words: ["AI", "artificial intelligence", "machine learning", "intelligence artificielle", "kunstmatige intelligentie", "sztucznej inteligencji", "sztuczna inteligencja", "intelligenza artificiale", "inteligencia artificial"] },
+  Dashboard: { words: ["data analytics", "data platform", "business intelligence", "data warehouse", "tableau de bord", "entrepôt de données", "datawarehouse", "hurtownia danych", "analyse de données"] },
+  Lärmkartierung: { words: ["noise mapping", "environmental data", "air quality", "environmental monitoring", "cartographie du bruit", "qualité de l air", "geluidskaart", "luchtkwaliteit", "mapa akustyczna", "jakości powietrza"] },
+  Geoinformationssystem: { words: ["geographic information", "geospatial", "mapping data", "SIG", "information géographique", "geo-informatie", "systemu informacji przestrzennej"] },
+  Penetrationstest: { words: ["penetration testing", "penetration test", "pen testing", "tests d intrusion", "test d intrusion", "pentests", "penetratietest", "testy penetracyjne", "testów penetracyjnych"] },
+  SIEM: { words: ["security operations centre", "managed detection", "incident response", "threat detection"] },
+  Informationssicherheit: { words: ["cyber security", "cybersecurity", "information security", "IT security", "cybersécurité", "sécurité informatique", "sécurité des systèmes d information", "informatiebeveiliging", "cyberbeveiliging", "cyberbezpieczeństwa", "cyberbezpieczeństwo", "bezpieczeństwa informacji", "ciberseguridad", "cybersicurezza"], cpv: ["48730000"] },
+  Firewall: { words: ["firewalls", "antivirus", "anti-virus", "endpoint protection", "pare-feu", "pare-feux"] },
+  Identity: { words: ["identity and access", "gestion des identités", "identiteitsbeheer", "zarządzania tożsamością"] },
+  Website: { words: ["websites", "web design", "web development", "website development", "site internet", "sites internet", "site web", "sites web", "webdevelopment", "strony internetowej", "stron internetowych", "portalu internetowego", "sitio web", "sito web"] },
+  UX: { words: ["user research", "service design", "user centred design", "expérience utilisateur"] },
+  App: { words: ["mobile app", "mobile application", "application mobile", "applications mobiles", "mobiele app", "aplikacji mobilnej", "aplikacja mobilna"], cpv: ["48219100"] },
+  Serviceportal: { words: ["citizen portal", "online services", "digital services", "digital platform", "portail citoyen", "téléservices", "démarches en ligne", "digitale dienstverlening", "e-usług", "e-usługi"] },
+  "Digitalisierung von": { words: ["scanning services", "document scanning", "digitisation of", "records digitisation", "numérisation", "digitalisering van", "digitalizacja", "digitalizacji"] },
+  Dokumentenmanagement: { words: ["document management", "records management", "case management", "electronic records", "gestion électronique", "archivage électronique", "gestion documentaire", "zaaksysteem", "documentbeheer", "elektronicznego zarządzania dokumentacją", "obiegu dokumentów"] },
+  SAP: { words: [] },
+  ERP: { words: ["finance system", "financial management system", "enterprise resource planning", "logiciel de gestion financière", "gestion financière", "financieel systeem", "zintegrowanego systemu"] },
+  CRM: { words: ["customer relationship management", "relation usagers"] },
+  Zeiterfassung: { words: ["time recording", "workforce management", "HR system", "payroll system", "gestion des temps"] },
+  "Contact Center": { words: ["contact centre", "call centre", "telephony", "centre d appels", "centre de contact", "klantcontactcentrum"] },
+  Leittechnik: { words: ["building management system", "telemetry", "SCADA system", "supervision technique", "gestion technique"] },
+  Testautomatisierung: { words: ["software testing", "test automation", "quality assurance testing", "recette applicative", "softwaretesten"] },
+  Softwareentwicklung: { words: ["software development", "application development", "bespoke software", "developer services", "développement logiciel", "développement d applications", "développement applicatif", "tierce maintenance applicative", "softwareontwikkeling", "maatwerksoftware", "rozwój oprogramowania", "wytworzenie oprogramowania"], cpv: ["72210000"] },
+  Cloud: { words: ["cloud hosting", "cloud services", "cloud platform", "informatique en nuage", "cloudplatform", "chmury", "chmurze", "chmurowych"] },
+  Hosting: { words: ["data centre", "datacenter", "hébergement", "centre de données", "hostingu", "usługi hostingowe"] },
+  Backup: { words: ["data backup", "sauvegarde", "kopii zapasowych"] },
+  "Service Desk": { words: ["IT support", "IT helpdesk", "managed IT", "ICT support", "support utilisateurs", "assistance utilisateurs", "centre de services", "ICT-beheer", "werkplekbeheer", "wsparcia użytkowników"] },
+  Netzwerk: { words: ["network infrastructure", "network services", "wi-fi", "wifi", "réseau informatique", "infrastructure réseau", "netwerkinfrastructuur", "sieci komputerowej"] },
+  Glasfaser: { words: ["broadband", "full fibre", "fibre optique", "très haut débit", "glasvezel", "światłowodowej", "światłowodu"] },
+  Notebooks: { words: ["laptops", "end user devices", "IT hardware", "computer equipment", "ordinateurs", "postes de travail", "matériel informatique", "werkplekhardware", "komputerów", "sprzętu komputerowego", "laptopów"] },
+  Server: { words: ["servers", "serveurs", "serwerów", "macierzy"] },
+  Lizenzen: { words: ["licences", "licenses", "software licences", "licence", "licenties", "licencji"], cpv: ["48000000"] },
+  "IT-Beratung": { words: ["IT consultancy", "digital transformation", "project management", "programme management", "digital strategy", "assistance à maîtrise d ouvrage", "conseil informatique", "ICT-advies", "doradztwa informatycznego"] },
+  "E-Learning": { words: ["learning management system", "learning platform", "online learning", "plateforme d apprentissage", "leerplatform", "formation en ligne"] },
+  Sprachkurse: { words: ["language courses", "ESOL", "English for speakers", "cours de langue", "taalonderwijs", "kursy językowe"] },
+  "IT-Schulung": { words: ["IT training", "digital skills", "digital inclusion", "formation bureautique", "formations informatiques"] },
+  Schulung: { words: ["training", "courses", "coaching", "formation", "opleiding", "szkolenia", "szkoleń"] },
+  Übersetzung: { words: ["translation", "translations", "traduction", "vertaaldiensten", "vertalingen", "tłumaczeń", "tłumaczenia"] },
+  Dolmetscher: { words: ["interpreting", "interpretation services", "interpreters", "interprétariat", "tolkdiensten"] },
+  "Social Media": { words: ["réseaux sociaux", "sociale media"] },
+  Grafikdesign: { words: ["graphic design", "creative services", "branding", "design graphique", "conception graphique", "grafisch ontwerp"] },
+  Kampagne: { words: ["campaign", "marketing", "public relations", "communications services", "advertising", "campagne", "kampanii", "promocji"] },
+  Filmproduktion: { words: ["video production", "film production", "photography", "production audiovisuelle", "videoproductie", "filmów"] },
+  Veranstaltungsmanagement: { words: ["event management", "events services", "conference", "événementiel", "evenementen", "konferencji"] },
+  Befragung: { words: ["customer survey", "staff survey", "survey research", "market research", "enquête", "sondage", "marktonderzoek"] },
+  Evaluation: { words: ["evaluation of", "independent evaluation", "évaluation", "evaluatie", "ewaluacja"] },
+  Druckleistungen: { words: ["printing", "print services", "impression", "drukwerk", "druku"] },
+  Reinigung: { words: ["cleaning", "cleaning services", "nettoyage", "propreté", "schoonmaak", "schoonmaakdiensten", "sprzątanie", "sprzątania"] },
+  Verpflegung: { words: ["catering", "school meals", "school food", "meals", "restauration scolaire", "restauration collective", "repas", "maaltijden", "posiłków", "żywienia"] },
+  Sicherheitsdienstleistungen: { words: ["security guarding", "manned guarding", "security services", "gardiennage", "surveillance humaine", "beveiligingsdiensten", "ochrona osób", "ochrony"] },
+  Abfall: { words: ["waste", "recycling", "refuse", "déchets", "afval", "odpadów"] },
+  Grünpflege: { words: ["grounds maintenance", "landscaping", "arboricultural", "tree surgery", "espaces verts", "groenonderhoud", "zieleni"] },
+  Winterdienst: { words: ["winter maintenance", "gritting", "snow clearance", "déneigement", "viabilité hivernale", "gladheidsbestrijding", "zimowe utrzymanie"] },
+  Schülerbeförderung: { words: ["school transport", "home to school", "transport scolaire", "transports scolaires", "leerlingenvervoer", "przewozy szkolne", "dowóz uczniów"] },
+  Personenbeförderung: { words: ["bus services", "passenger transport", "transport de voyageurs", "personenvervoer"] },
+  Photovoltaik: { words: ["solar PV", "solar panels", "photovoltaïque", "photovoltaïques", "zonnepanelen", "fotowoltaicznej", "fotowoltaiczna"] },
+  Ladeinfrastruktur: { words: ["EV charging", "electric vehicle charging", "charge points", "bornes de recharge", "laadpalen", "laadinfrastructuur", "stacji ładowania"] },
+  Möbel: { words: ["furniture", "mobilier", "meubilair", "mebli"] },
+  Personalgewinnung: { words: ["recruitment", "temporary staff", "agency workers", "recrutement", "travail temporaire", "uitzendkrachten", "inhuur"] },
+  Rechtsberatung: { words: ["legal services", "legal advice", "services juridiques", "juridische diensten", "obsługa prawna"] },
+  Objektplanung: { words: ["architectural services", "architect", "architects", "maîtrise d oeuvre", "architectendiensten", "dokumentacji projektowej"] },
+};
+
 /** Words around the subject in a purpose: what the company wants to do, for whom, and filler. */
 const FILLER = new Set(
   ("about above also among want wants wanted would like look looking find finding offer offering provide provides providing deliver delivery build building create creating develop developing run running operate " +
@@ -444,13 +523,13 @@ const INTENTS: [RegExp, RegExp][] = [
 ];
 
 /** Goods, licences and courses on the right subject are still something else, unless the purpose asks for them. */
-const GOODS = /lizenz|licen[cs]e|renewal|subscription|subskription|\bliefer|lieferung|\bbezug\b|\bprodukten?\b|wartungsverlängerung|hardware|\btools?\b|\bsuite\b/i;
+const GOODS = /lizenz|licen[cs]e|renewal|subscription|subskription|\bliefer|lieferung|\bbezug\b|\bprodukten?\b|wartungsverlängerung|hardware|\btools?\b|\bsuite\b|\bsupply (of|and)\b|\bpurchase of\b/i;
 const OTHER_KINDS: [RegExp, RegExp][] = [
   [/licen[cs]|lizenz|hardware|reseller|\bsell|verkauf|liefer|suppl|laptop|notebook|tablet|server|möbel|furniture|software|\btools?\b|einführ|implement|introduc/i, GOODS],
-  [/train|schul|teach|coach|course|kurs|fortbildung|weiterbildung|learning platform|lern/i, /schulung|training|kompetenz|qualifizierung|fortbildung/i],
+  [/train|schul|teach|coach|course|kurs|fortbildung|weiterbildung|learning platform|lern/i, /schulung|training|kompetenz|qualifizierung|fortbildung|\bformations?\b|opleiding|szkole/i],
 ];
 
-interface PurposePlan { subjects: { words: string[]; cpv: string[] }[]; own: string[]; context: string[]; intents: RegExp[]; notWanted: RegExp[]; purpose: string; building: boolean }
+interface PurposePlan { subjects: { words: string[]; cpv: string[]; abroad: { words: string[]; cpv: string[] } }[]; own: string[]; context: string[]; intents: RegExp[]; notWanted: RegExp[]; purpose: string; building: boolean }
 
 function planPurpose(purpose: string): PurposePlan {
   let matched = SUBJECTS.map((s) => ({ s, at: purpose.search(s[0]) })).filter((m) => m.at >= 0);
@@ -461,7 +540,10 @@ function planPurpose(purpose: string): PurposePlan {
   dropIf("Sprachkurse", "Schulung");
   dropIf("EDV-Schulung", "Schulung");
   matched = matched.sort((a, b) => a.at - b.at).slice(0, 3);
-  const subjects = matched.map(({ s }) => ({ words: s[1], cpv: s[2] }));
+  const subjects = matched.map(({ s }) => {
+    const other = ABROAD[s[1][0]!];
+    return { words: s[1], cpv: s[2], abroad: { words: [...s[1], ...(other?.words ?? [])], cpv: [...s[2], ...(other?.cpv ?? [])] } };
+  });
   // Without a known subject, the words before "for ..." say what is offered and the rest for whom.
   const sentence = purpose.split(/\s(?:for|für|in|at|to help|um)\s/i);
   const head = contentWords(sentence.find((part) => contentWords(part).length) ?? "").slice(0, 4);
@@ -477,27 +559,35 @@ function planPurpose(purpose: string): PurposePlan {
   };
 }
 
-function purposeQueries(plan: PurposePlan, today: string): string[] {
-  const words = distinct([...interleave(plan.subjects.map((s) => s.words)), ...plan.own.map(stem)], 20);
-  const cpv = [...new Set(plan.subjects.flatMap((s) => s.cpv))];
+function purposeQueries(plan: PurposePlan, today: string, countries: string[]): string[] {
+  const abroad = countries.some((c) => !GERMAN_SPEAKING.test(c));
+  const subjects = plan.subjects.map((s) => (abroad ? s.abroad : s));
+  const words = distinct([...interleave(subjects.map((s) => s.words)), ...plan.own.map(stem)], abroad ? 40 : 20);
+  const cpv = [...new Set(subjects.flatMap((s) => s.cpv))];
   const exclude = plan.building ? "" : NO_BUILDING;
   return withFilters([
     titleOrCategory(words, cpv, exclude),
     words.length && `${anyOf(words.map((t) => clause("FT", t, true)))}${exclude}`,
-  ], today);
+  ], today, countries);
 }
 
 const INTRO_CHARS = 400; // what is being bought is said at the start of a description
 const MIN_PURPOSE_SCORE = 6;
 
+/** As a TED code or at the start of an English title. */
+const GERMAN_SPEAKING = /^(DEU|AUT|Germany|Austria)\b/;
+
 /** The parts of a notice that are compared with the purpose. */
-interface NoticeText { main: string; title: string; intro: string; body: string; original: string[] }
+interface NoticeText { abroad: boolean; own: string; main: string; title: string; intro: string; body: string; original: string[] }
 
 function noticeText(tender: Tender, lotTitles: string[] = [], categories: string[] = [tender.titleEn?.split(" – ")[1] ?? ""]): NoticeText {
   // "IT services: consulting, software development ..." is the name of a whole group, not of this contract.
   const named = tender.cpv[0]?.endsWith("000000") ? [] : categories;
   const pad = (parts: string[]) => ` ${normalise(parts.join(" | "))} `;
   return {
+    // National German notices have no English title; TED and UK titles start with the country.
+    abroad: !!tender.titleEn && !GERMAN_SPEAKING.test(tender.titleEn),
+    own: pad([tender.title, ...lotTitles]),
     main: pad([tender.title, ...named]),
     title: pad([tender.title, ...named, ...lotTitles]),
     intro: pad(tender.descriptions.map((d) => d.slice(0, INTRO_CHARS))),
@@ -506,17 +596,17 @@ function noticeText(tender: Tender, lotTitles: string[] = [], categories: string
   };
 }
 
-/** Long words also count inside German compounds: "Chatbot" in "Bürgerchatbots". */
-function times(term: string, hay: string): number {
+/** With `compounds`, long words also count inside others: "Chatbot" in "Bürgerchatbots". Only for German: French "formation" is not in "information". */
+function times(term: string, hay: string, compounds: boolean): number {
   const t = normalise(term);
-  return hay.split(matchesLonger(term) ? (t.length >= 6 ? t : ` ${t}`) : ` ${t} `).length - 1;
+  return hay.split(matchesLonger(term) ? (compounds && t.length >= 6 ? t : ` ${t}`) : ` ${t} `).length - 1;
 }
 
 /** The notice's own spelling of the matched terms: "Chatbot" becomes "Bürgerchatbots". */
 function asWritten(terms: string[], text: NoticeText): string[] {
   const found = terms.flatMap((term) => {
     const words = normalise(term).split(" ").join("[^\\p{L}\\p{N}]+");
-    const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${matchesLonger(term) && term.length >= 6 ? "\\p{L}*" : ""}${words}${matchesLonger(term) ? "\\p{L}*" : ""}(?![\\p{L}\\p{N}])`, "iu");
+    const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${!text.abroad && matchesLonger(term) && term.length >= 6 ? "\\p{L}*" : ""}${words}${matchesLonger(term) ? "\\p{L}*" : ""}(?![\\p{L}\\p{N}])`, "iu");
     for (const part of text.original) {
       const hit = part.match(pattern);
       if (hit) return [hit[0].replace(/\s+/g, " ")];
@@ -528,17 +618,18 @@ function asWritten(terms: string[], text: NoticeText): string[] {
 
 /** Scores how far the purpose's subject is what the notice buys. 0 means it is only mentioned, or not at all. */
 function purposeRelevance(tender: Tender, text: NoticeText, plan: PurposePlan): { score: number; terms: string[]; category: string | null } {
-  const hitsIn = (words: string[], hay: string, as = (w: string) => w) => words.filter((w) => times(as(w), hay) > 0);
+  const hitsIn = (words: string[], hay: string, as = (w: string) => w) => words.filter((w) => times(as(w), hay, !text.abroad) > 0);
   const terms = new Set<string>();
   let category: string | null = null;
 
-  const scores = plan.subjects.map(({ words, cpv }, i) => {
+  const scores = plan.subjects.map((subject, i) => {
+    const { words, cpv } = text.abroad ? subject.abroad : subject;
     const code = cpv.find((c) => tender.cpv.some((x) => x.startsWith(cpvStem(c))));
     const mainCode = cpv.some((c) => tender.cpv[0]?.startsWith(cpvStem(c)));
     const inTitle = hitsIn(words, text.title), inIntro = hitsIn(words, text.intro);
     if (!inTitle.length && !mainCode && !inIntro.length) return 0;
     const inMain = hitsIn(words, text.main).length;
-    const mentions = words.reduce((n, w) => n + times(w, text.body), 0);
+    const mentions = words.reduce((n, w) => n + times(w, text.body, !text.abroad), 0);
     if (!inTitle.length && !mainCode && !(mentions >= 3 && hitsIn(words, text.body).length >= 2)) return 0;
     for (const w of [...inTitle, ...inIntro]) terms.add(w);
     if (code) category ??= (mainCode && tender.titleEn?.split(" – ")[1]) || `CPV ${code}`;
@@ -554,8 +645,10 @@ function purposeRelevance(tender: Tender, text: NoticeText, plan: PurposePlan): 
     }
   }
   let score = (scores[0] ?? 0) + 0.3 * scores.slice(1).reduce((a, b) => a + b, 0);
-  const isGoods = plan.notWanted.includes(GOODS) && /^(30|32|48)/.test(tender.cpv[0] ?? "") && !/dienst|service|betrieb|beratung|support|entwicklung/i.test(tender.title);
+  const isGoods = plan.notWanted.includes(GOODS) && /^(3[0-79]|38[^2]|48)/.test(tender.cpv[0] ?? "") && !/dienst|service|betrieb|beratung|support|entwicklung|develop|managed|consult/i.test(tender.title);
   if (isGoods || plan.notWanted.some((kind) => kind.test(tender.title))) score *= 0.5;
+  // Insurance against cyber attacks is not IT security.
+  if (/^66/.test(tender.cpv[0] ?? "") && !/insur|versicher|financ|finanz|bank|payment|zahlung/i.test(plan.purpose)) score *= 0.3;
   if (score < MIN_PURPOSE_SCORE) return { score: 0, terms: [], category: null };
   const context = hitsIn(plan.context, text.title, stem);
   for (const w of context) terms.add(stem(w));
@@ -568,6 +661,11 @@ const reasons = (hit: { terms: string[]; category: string | null }, text: Notice
   return words.length ? words : hit.category ? [hit.category] : [];
 };
 
+/** What made a tender fit: its own title, its description, or only its official category (which works in every language). */
+export type FoundBy = "title" | "text" | "category";
+const foundBy = (terms: string[], text: NoticeText): FoundBy =>
+  terms.some((t) => times(t, text.own, !text.abroad)) ? "title" : terms.some((t) => times(t, text.body, !text.abroad)) ? "text" : "category";
+
 const savedTexts = new WeakMap<Tender, NoticeText>();
 const savedText = (t: Tender) => savedTexts.get(t) ?? (savedTexts.set(t, noticeText(t)), savedTexts.get(t)!);
 
@@ -579,7 +677,7 @@ export function searchSaved(
   purpose: string,
   tenders: Tender[],
   { limit = 60, today = todayInBerlin() }: { limit?: number; today?: string } = {},
-): { tender: Tender; matched: string[]; score: number }[] {
+): { tender: Tender; matched: string[]; score: number; foundBy: FoundBy }[] {
   const plan = planPurpose(purpose.slice(0, 600));
   const hits = tenders
     .filter((t) => t.deadline >= today)
@@ -594,7 +692,7 @@ export function searchSaved(
       return !seen.has(key) && !!seen.add(key);
     })
     .slice(0, Math.max(0, limit))
-    .map((h) => ({ tender: h.tender, matched: reasons(h, savedText(h.tender)), score: Math.round(h.score * 10) / 10 }));
+    .map((h) => ({ tender: h.tender, matched: reasons(h, savedText(h.tender)), score: Math.round(h.score * 10) / 10, foundBy: foundBy(h.terms, savedText(h.tender)) }));
 }
 
 // ---------- Public functions ----------
@@ -602,6 +700,8 @@ export function searchSaved(
 export interface FoundTender extends Tender {
   /** Only with `byRelevance`: the words of the notice, or its category, that fit the purpose. */
   matchedTerms?: string[];
+  /** Only with `byRelevance`. */
+  foundBy?: FoundBy;
 }
 
 const cache = new Map<string, { until: number; tenders: FoundTender[] }>();
@@ -617,23 +717,26 @@ const PATIENCE_MS = 3800;
  * Searches TED for open German tenders. By default newest first, for a later step to choose from.
  * With `byRelevance` the services are read as the user's own description of what they want: best fit first,
  * with `matchedTerms`, and nothing at all rather than unrelated tenders.
+ * `countries` takes ISO codes such as "FR" or "AUT"; without it only German buyers are searched. TED has no new UK notices, see lib/uk.ts.
  */
 export async function searchTenders(
   profile: Profile,
-  opts: { limit?: number; timeoutMs?: number; fetchImpl?: typeof fetch; today?: string; byRelevance?: boolean } = {},
+  opts: { limit?: number; timeoutMs?: number; fetchImpl?: typeof fetch; today?: string; byRelevance?: boolean; countries?: string[] } = {},
 ): Promise<FoundTender[]> {
   const { limit = 60, timeoutMs = 8000, fetchImpl = fetch, today = todayInBerlin(), byRelevance = false } = opts;
+  const countries = opts.countries?.length ? countryCodes(opts.countries) : ["DEU"];
+  if (!countries.length) return []; // better nothing than tenders from a country nobody asked for
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     let queries: string[], pick: (found: Raw[]) => FoundTender[];
     if (byRelevance) {
       const plan = planPurpose(profile.services.join(". ").slice(0, 600));
-      queries = purposeQueries(plan, today);
+      queries = purposeQueries(plan, today, countries);
       pick = (found) => selectRelevant(found, plan, today, limit);
     } else {
       const plan = planSearch(profile);
-      queries = buildQueries(plan, today);
+      queries = buildQueries(plan, today, countries);
       pick = (found) => select(found, plan, today, limit);
     }
     if (!queries.length) return [];
@@ -718,7 +821,7 @@ function selectRelevant(found: Raw[], plan: PurposePlan, today: string, limit: n
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score || newestFirst(a.tender, b.tender))
     .slice(0, Math.max(0, limit))
-    .map((h) => ({ ...h.tender, matchedTerms: reasons(h, h.text) }));
+    .map((h) => ({ ...h.tender, matchedTerms: reasons(h, h.text), foundBy: foundBy(h.terms, h.text) }));
 }
 
 const newestFirst = (a: Tender, b: Tender) => b.publishedAt.localeCompare(a.publishedAt) || b.id.localeCompare(a.id);

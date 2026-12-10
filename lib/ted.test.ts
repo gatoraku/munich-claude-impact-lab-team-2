@@ -172,6 +172,46 @@ test("searchSaved leaves out unrelated tenders, and shows a twice saved one once
   expect(searchSaved("", all, { today })).toEqual([]);
 });
 
+test("countries: Germany by default, known ISO codes only, and nothing else reaches the query", async () => {
+  const { fetchImpl, queries } = fakeTed(() => found());
+  const run = async (countries?: string[]) => {
+    queries.length = 0;
+    await searchTenders(profile(["Website"]), { fetchImpl, today, byRelevance: true, countries });
+    return queries[0]?.split(" AND ")[0];
+  };
+  expect(await run()).toBe("buyer-country=DEU");
+  expect(queries.join()).not.toContain("site internet");
+  expect(await run(["fr", "AUT", "NL) OR (FT~x", "GB"])).toBe("buyer-country IN (FRA AUT)");
+  expect(queries.join()).toContain("site internet");
+  expect(await run(["GB"])).toBeUndefined();
+});
+
+test("a foreign notice is found by its own language or by its category, and says which", async () => {
+  const foreign = (id: string, lang: string, title: string, category: string, cpv: string) =>
+    notice(id, { "title-proc": { [lang]: title }, "notice-title": { eng: `France – ${category} – ${title}` }, "classification-cpv": [cpv] });
+  const { fetchImpl } = fakeTed(() => found(
+    foreign("1-2026", "fra", "Refonte du site internet de la ville", "IT services", "72000000"),
+    foreign("2-2026", "fra", "Marché 2026-17", "World wide web (www) site design services", "72413000"),
+    foreign("3-2026", "fra", "Systèmes d'information des voyageurs", "Telecommunications", "32000000"),
+  ));
+  const hits = await searchTenders(profile(["Website"]), { fetchImpl, today, byRelevance: true, countries: ["FR"] });
+  expect(hits.map((t) => [t.id, t.foundBy])).toEqual([["1-2026", "title"], ["2-2026", "category"]]);
+  expect(hits[0]!.matchedTerms).toEqual(["site internet"]);
+  // French "formation" (training) is not part of "information".
+  expect(await searchTenders(profile(["training"]), { fetchImpl, today, byRelevance: true, countries: ["FR"] })).toEqual([]);
+});
+
+test("searchSaved works on UK notices with English purposes", () => {
+  const uk = (id: string, title: string, category: string, cpv: string) => saved(id, title, cpv, "", { titleEn: `United Kingdom – ${category} – ${title}` });
+  const hits = searchSaved("penetration testing and IT security", [
+    uk("1", "Purchase of firewalls", "Security software package", "48730000"),
+    uk("2", "Cyber Security Assessment Services", "IT services", "72000000"),
+    uk("3", "Manned Guarding", "Guard services", "79713000"),
+  ], { today });
+  expect(hits[0]!.tender.id).toBe("2");
+  expect(hits.some((h) => h.tender.id === "3")).toBe(false);
+});
+
 test("one hanging query does not use up the whole time", async () => {
   const { fetchImpl } = fakeTed((_q, call) => (call === 2 ? new Promise<Response>(() => {}) : found(notice("1-2026"))));
   const start = Date.now();
