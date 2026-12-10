@@ -169,7 +169,7 @@ export default function Join() {
       </div>
       {error && <p role="alert" className={ui.error}><Icon of={TriangleAlert} />{error}</p>}
       {busy && <p role="status" className={ui.busy}><Icon of={LoaderCircle} />{busy}</p>}
-      {joined && tab === "all" && <p role="status" className={ui.done}><Icon of={CircleCheck} />Your profile is public.<Link href="/calls" className={css.next}><Icon of={Megaphone} />See open calls</Link></p>}
+      {joined && tab === "all" && <p role="status" className={ui.done}><Icon of={CircleCheck} />Your profile is public.<Link href="/" className={css.next}><Icon of={Search} />Find funding</Link></p>}
       <Tabs label="Join" value={tab} onChange={setTab} tabs={[{ id: "add", word: "Create profile", icon: UserPlus, panel: add }, { id: "all", word: "Companies", icon: Users, count: all.length, panel: companies }]} />
       {shown && (
         <Dialog title={shown.name} icon={Building2} onClose={() => setShown(null)}>

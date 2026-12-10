@@ -17,8 +17,8 @@ const GitHubMark = () => (
 export function SiteFoot({ slim = false }: { slim?: boolean }) {
   if (slim) return (
     <footer className={css.slim}>
-      <span>{DISCLAIMER}</span>
-      <nav aria-label="Legal"><a href="/imprint">Imprint</a><a href="/imprint#privacy">Privacy</a><a href={REPO} className={css.git}><GitHubMark />Source code on GitHub</a></nav>
+      <p><b><Stars size={24} />GrantMax</b><span>Independent service, not linked to any public body. A first reading, not advice.</span></p>
+      <nav aria-label="Legal"><a href="/imprint"><Scale size={16} aria-hidden="true" />Imprint</a><a href="/imprint#privacy"><Lock size={16} aria-hidden="true" />Privacy</a><a href={REPO}><GitHubMark />Source code</a></nav>
     </footer>
   );
   return (
