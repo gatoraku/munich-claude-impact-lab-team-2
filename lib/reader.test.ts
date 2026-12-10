@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { pickPages, readSite } from "./reader";
+import { fetchSiteBest, pickPages, readSite } from "./reader";
 
 const home = new URL("https://example.de/");
 
@@ -16,4 +16,13 @@ test("IP literals and private hosts are refused before any request", async () =>
   await expect(readSite("http://127.0.0.1")).rejects.toThrow();
   await expect(readSite("https://[::1]/")).rejects.toThrow();
   await expect(readSite("http://10.0.0.5")).rejects.toThrow();
+});
+
+test("two requests at the same moment read a site once, and a failed read may be tried again", async () => {
+  let reads = 0;
+  const read = async () => { reads++; return "text"; };
+  expect(await Promise.all([fetchSiteBest("once.example", read), fetchSiteBest("https://once.example/", read)])).toEqual(["text", "text"]);
+  expect(reads).toBe(1);
+  await fetchSiteBest("fails.example", async () => { throw new Error("down"); }).catch(() => {});
+  expect(await fetchSiteBest("fails.example", read)).toBe("text");
 });

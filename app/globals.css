@@ -520,9 +520,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .three-step p span { color: var(--muted); font-size: var(--text-sm); }
 h1[tabindex="-1"]:focus-visible { box-shadow: none; outline: none; }
 .head-links a[aria-current] { color: var(--ink); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-/* The whole table, deadline included, fits a laptop screen without scrolling sideways. */
-@media (min-width: 821px) and (max-width: 1440px) {
+/* The whole table, deadline included, fits laptops and projectors without scrolling sideways. */
+@media (min-width: 821px) {
   .c-prog { min-width: 14rem; } .c-fit { min-width: 8.5rem; }
   .matrix .c-cell { width: 6.25rem; min-width: 5.75rem; } .matrix .c-cell * { white-space: normal; }
-  .detail { max-width: calc(100vw - 5rem - 2px); }
+  .detail { max-width: min(calc(100vw - 5rem - 2px), 1238px); }
 }

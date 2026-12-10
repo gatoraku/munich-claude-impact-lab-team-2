@@ -53,6 +53,16 @@ Connect Claude, ChatGPT or another AI app to our data, then ask in your own word
 
 It can find and read tenders, grants, past winners and companies on the platform. It only reads, so it can't publish or send anything. The code is in `lib/mcp.ts`.
 
+### Help with the application form
+
+With the connector and our skill, Claude helps to fill in the form: it suggests texts, checks them, edits them or enters them. With Claude in Chrome it reads the form in the open tab.
+
+- **Proof first:** Claude reads the official requirements, asks for missing facts and drafts one field at a time.
+- **Checked by code:** `check_application` finds numbers and certificates the company never confirmed, open gaps and texts that are too long (`lib/application.ts`).
+- **The person decides:** Claude never sends, signs or ticks a legal declaration.
+
+**Set up:** add the connector, then the skill. In Claude, upload [grantmax-application.zip](https://grantmax.vercel.app/grantmax-application.zip) under Settings, Capabilities, Skills. In Claude Code, copy `skills/grantmax-application` to `~/.claude/skills/`. Try it on our [practice form](https://grantmax.vercel.app/practice-form.html), which sends nothing.
+
 ### What it can't do
 
 - It gives an estimate, not legal advice. Only the buyer or funding body decides.
