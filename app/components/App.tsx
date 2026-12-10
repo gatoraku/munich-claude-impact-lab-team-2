@@ -276,7 +276,7 @@ export function App() {
                 {SAVED_EXAMPLES.map((ex) => (
                   <li key={ex.id} className="example">
                     <button type="button" className="chip" onClick={() => fillExample(ex)} aria-label={"Fill in " + ex.address.replace("https://", "")}>{ex.address.replace("https://", "")}</button>
-                    <button type="button" className="link-btn example-saved" onClick={() => showSaved(ex)}>Saved result</button>
+                    <button type="button" className="link-btn example-saved" onClick={() => showSaved(ex)} aria-label={"Saved result for " + ex.address.replace("https://", "")}>Saved result</button>
                   </li>
                 ))}
               </ul>
