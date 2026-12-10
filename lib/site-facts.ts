@@ -17,6 +17,8 @@ export interface SiteFacts {
   certifications: { name: string; context: string }[];
   /** Sentences that mention public funding, e.g. "Gefördert durch das BMBF". */
   funding: string[];
+  /** The words about the company's own liability insurance in its Impressum. Never an amount we worked out. */
+  insurance: string | null;
 }
 
 /** Christoph's fixed list (#23), most specific first, so "GmbH & Co. KG" is not read as "GmbH". */
@@ -97,6 +99,10 @@ export function siteFacts(text: string, today = new Date()): SiteFacts {
   const certifications = CERTS.flatMap(([name, re]) => { const hits = all.filter((x) => re.test(x)); const s = hits.find((x) => holds.test(x)) ?? hits[0]; return s ? [{ name, context: s.slice(0, 220) }] : []; });
   const funding = [...new Set(all.filter((s) => FUNDING.test(s)).map((s) => s.slice(0, 220)))].slice(0, 5);
 
+  // "Angaben zur Berufshaftpflichtversicherung" is a heading, so the lines after it say with whom and where. Only the Impressum counts: elsewhere it may be a product.
+  const insurance = imprint.match(/(?:Berufs|Betriebs|Vermögensschaden)-?\s?haftpflicht[\s\S]{0,260}/i)?.[0].split(/\n(?=#|(?:Streit|EU-Streit|Haftung|Verantwortlich|Datenschutz|Copyright|Urheber|Stand))/)[0]!
+    .replace(/[#*_]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 220) ?? null;
+
   return {
     postcode: place?.postcode ?? null,
     town: place?.town ?? null,
@@ -108,6 +114,7 @@ export function siteFacts(text: string, today = new Date()): SiteFacts {
     employees: new Set(staff).size === 1 ? staff[0]! : null, // two different numbers may mean clients or a group, so the user is asked
     certifications,
     funding,
+    insurance,
   };
 }
 
@@ -120,6 +127,7 @@ export function factLines(f: SiteFacts): string[] {
     f.foundedYear && `Founded: ${f.foundedYear}`,
     f.employees && `Headcount stated on the site: ${f.employees}`,
     ...f.certifications.map((c) => `Certificate named: ${c.name}. Context: "${c.context}"`),
+    f.insurance && `Liability insurance in the Impressum: "${f.insurance}"`,
     ...f.funding.map((s) => `Public funding mentioned: "${s}"`),
   ].filter((x): x is string => !!x);
 }

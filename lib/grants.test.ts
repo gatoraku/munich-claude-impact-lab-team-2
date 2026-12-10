@@ -2,7 +2,8 @@
 import { describe, expect, test } from "bun:test";
 import type { AskJson } from "./claude";
 import grantData from "../data/grants.json";
-import { grantAsTender, grantWarning, homeState, isFramework, matchGrants, rankGrants, shortlistGrants } from "./grants";
+import { factsFor } from "./facts";
+import { accessOf, noDirectWay, grantAsTender, grantWarning, homeState, isFramework, matchGrants, rankGrants, shortlistGrants } from "./grants";
 import type { Grant, Profile } from "./types";
 
 const today = "2026-12-10";
@@ -170,4 +171,28 @@ describe("what must not show as a programme", () => {
     expect(zim.length).toBeGreaterThan(0);
     expect(zim.every((g) => grantWarning(g)?.includes("ZIM has not accepted applications"))).toBe(true);
   });
+});
+
+describe("accessOf", () => {
+  const all = grantData as Grant[];
+  const of = (id: string) => accessOf(all.find((g) => g.id === id)!);
+  test("only a legal entitlement is plannable", () => {
+    expect(of("fdb-bund-bmbf-zulage-forschung-entwicklung")).toBe("plannable");
+    expect(all.filter((g) => accessOf(g) === "plannable").map((g) => g.id)).toEqual(all.filter((g) => factsFor(g.id)?.rights === "entitlement").map((g) => g.id));
+  });
+  test("frames need a call, IPCEI is for partners only, the rest is a chance", () => {
+    expect(of("fdb-land-nrw-fei-richtlinie")).toBe("needs a call");
+    expect(of("fdb-eu-digitales-europa")).toBe("needs a call");
+    expect(of("fdb-bund-bmwi-ipcei-ki-867319")).toBe("partner only");
+    expect(of("fdb-land-bayern-digitalbonus")).toBe("chance");
+    expect(noDirectWay("needs a call") && noDirectWay("partner only") && !noDirectWay("chance") && !noDirectWay("plannable")).toBe(true);
+  });
+});
+
+test("a metalworker who wants a machine gets the general investment programmes to choose from", async () => {
+  let user = "";
+  const ask: AskJson = async (args) => { user = args.user; return args.schema.parse({ ids: [] }) as never; };
+  const metal = { companyName: "Muster Metallbau", website: null, summary: "", services: ["Railings", "Steel stairs"], technologies: [], city: "Feldkirchen bei München", country: "Germany", size: "unknown", references: [], certifications: [], languages: [], openQuestions: [] } as Profile;
+  await shortlistGrants(metal, grantData as Grant[], { ask, today, goal: { purpose: "Investment/equipment: a new CNC laser cutting machine", durationMonths: null } });
+  expect(user).toContain("fdb-bund-kfw-erp-foerderkredit-kmu |");
 });

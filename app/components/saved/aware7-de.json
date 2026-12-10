@@ -1,1 +1,1166 @@
-{"profile": {"companyName": "AWARE7 GmbH", "summary": "AWARE7 is a German cybersecurity company offering penetration testing, security consulting, security awareness training and further education. It serves regulated industries such as critical infrastructure, healthcare, finance and energy, as well as the public sector and mid-sized companies.", "services": ["Penetration testing", "Red teaming", "Vulnerability scanning", "AI penetration testing (LLMs, RAG systems, AI agents)", "ISMS / ISO 27001 consulting", "BSI IT-Grundschutz consulting", "Internal security audits", "External information security officer (ISB)", "External data protection officer (DSB)", "Security awareness training and phishing simulation", "Live hacking shows", "Training and certificate courses (T.I.S.P., IT-Grundschutz-Praktiker, BCM-Praktiker, NIS-2 training)"], "technologies": ["ISO 27001", "BSI IT-Grundschutz (BSI-Standard 200-2)", "BSI-Standard 200-4", "NIS-2", "KRITIS", "DORA", "B3S", "GDPR"], "city": "Gelsenkirchen", "country": "Germany", "size": "unknown", "references": [{"client": "Ministerium für Land- und Ernährungswirtschaft, Umwelt und Verbraucherschutz des Landes Brandenburg", "description": "Interne Audits und Sicherheitsrevisionen zur Aufrechterhaltung der Informationssicherheit der EU-Zahlstelle im MLEUV", "publicSector": true}, {"client": "Berliner Wasserbetriebe", "description": "Jährlicher Penetrationstest", "publicSector": true}, {"client": "Landkreis Harz - Fachdienst zentrale Vergabestelle", "description": "Durchführung eines IT- Sicherheits- und Penetrationstests", "publicSector": true}, {"client": "European Union (research funding)", "description": "Engaging entrepreneurial ecosystems for the youth", "publicSector": true}], "certifications": [], "languages": [], "openQuestions": ["Do you hold ISO 27001 or other certificates yourself, such as BSI IT-Grundschutz?", "Which public-sector clients have you served in the last three years, and how large were the contracts?", "How many people do you employ, and what is your yearly turnover?", "Are you approved by the BSI as a service provider, for example for IT-Grundschutz or penetration tests?", "Do you have professional liability insurance, and for what amount?", "Where is your registered office?"], "website": "https://aware7.de/", "details": [{"topic": "Project already started", "detail": "No"}, {"topic": "Group and partner companies", "detail": "No"}, {"topic": "De-minimis aid in the last three years", "detail": "No"}]}, "goal": {"purpose": "Digitalisation: expand our penetration testing and IT security services", "durationMonths": 24}, "rows": [{"kind": "tender", "id": "809141-2026", "title": "Training courses on IT baseline protection practitioner", "org": "Ministerium für Heimat, Kommunales, Bau und Digitalisierung des Landes Nordrhein-Westfalen", "level": null, "fundingTypes": [], "deadline": "2026-12-21", "url": "https://ted.europa.eu/en/notice/-/detail/809141-2026", "source": "TED, Tenders Electronic Daily", "original": "Das Land Nordrhein-Westfalen, vertreten durch das Ministerium für Heimat, Kommunales, Bau und Digitalisierung des Landes Nordrhein-Westfalen (MHKBD), beabsichtigt, die Informationssicherheit auf Landesebene sowie auf kommunaler Ebene zu stärken. Um dieses Ziel zu erreichen, möchte das MHKBD im Rahmen des Projekts \"Durchführung von IT-Grundschutz-Praktiker Schulungen NRW\" den Landesbehörden sowie allen nordrhein-westfälischen Kommunen und von diesen beherrschten IT-Dienstleistern eine Möglichkeit anbieten, wirtschaftlich, einfach und effizient ihre Informationssicherheitskenntnisse durch gezielte Schulungen der Informationssicherheitsbeauftragten/-verantwortlichen und gegebenenfalls zusätzlich des IT-Betriebspersonals zum IT-Grundschutz-Praktiker auszubauen. Der Auftragnehmer muss die IT-Grundschutz-Praktiker Schulungen nach den Vorgaben des BSI durchführen. Darüber hinaus sollen die Teilnehmer der Schulungen untereinander vernetzt werden, um so den fachlichen (Erfahrungs-)Austausch im Bereich Informationssicherheit zu stärken.\n\nDas MHKBD schreibt (voraussichtlich) fünf Rahmenverträge aus, auf deren Grundlage die abrufberechtigten Parteien die Auftragnehmer nach Bedarf mit der Durchführung von IT-Grundschutz-Praktiker Schulungen mit anschließender IT-Grundschutz-Praktiker-Prüfung beauftragen dürfen. Für bestandene Prüfungen stellt der Auftragnehmer ein entsprechendes Zertifikat aus. Hierdurch dürfen die Abrufberechtigten die Schulungsleistungen ohne zusätzliches förmliches Vergabeverfahren abrufen. Zeitgleich entfallen für die Dienstleister zeitaufwändige Verfahren. Abrufberechtigte Auftraggeber (Abrufberechtigte) sind in Nordrhein-Westfalen: - die Behörden, Betriebe und Einrichtungen des Landes und der Kommunen, - die IT-Dienstleister, die vom Land NRW und/oder den nordrhein-westfälischen Kommunen unmittelbar oder mittelbar beherrscht werden. Hierzu schreibt das MHKBD die Schulungen in fünf Losen für fünf Schulungsstandorte aus. Die Lose sind wie folgt aufgeteilt: - Los 1: Schulungsstandort Düsseldorf - Los 2: Schulungsstandort Köln - Los 3: Schulungsstandort Münster - Los 4: Schulungsstandort Dortmund - Los 5: Schulungsstandort Bielefeld - Höchstwert des Rahmenvertrages für das Los 1: 1.000.000 EUR - Höchstwert des Rahmenvertrages für das Los 2: 1.000.000 EUR - Höchstwert des Rahmenvertrages für das Los 3: 1.000.000 EUR - Höchstwert des Rahmenvertrages für das Los 4: 1.000.000 EUR - Höchstwert des Rahmenvertrages für das Los 5: 1.000.000 EUR Der Auftragnehmer stellt sämtliche für die ordnungsgemäße Durchführung der Schulung erforderliche Infrastruktur bereit. Dies umfasst insbesondere geeignete Schulungsräumlichkeiten sowie bei Remote- oder Hybrid-Formaten eine funktionsfähige Videokonferenzplattform. Einzelheiten ergeben sich aus den jeweiligen Rahmenverträgen mitsamt Anlagen (Anlage 2.1-2.5 zur AzA) und der jeweiligen Leistungsbeschreibung (jeweils Anlage 1 zum Rahmenvertrag, Anlage 2.1-2.5 zur AzA). Dem Auftraggeber steht für die Durchführung der IT-Grundschutz-Praktiker Schulung pro Schulungsteilnehmer insgesamt ein Budget in Höhe von maximal EUR 3.000 (brutto) zur Verfügung. Der Auftraggeber behält sich vor, Angebote, die diesen Kostenrahmen überschreiten, vom Vergabeverfahren auszuschließen sowie das Verfahren aufzuheben, sollten ausschließlich Angebote oberhalb des Kostenrahmens eingehen. Der Zuschlag auf ein Angebot vermittelt keinen Anspruch auf einen bestimmten Abruf von Einzelaufträgen, sondern der Abruf erfolgt je nach Bedarf.\n\nSelection criteria:\n\nBei allen Losen: Mit dem Angebot sollen die Bieter möglichst folgende Unterlagen vorlegen (im Fall einer Bietergemeinschaft von jedem Mitglied der Bietergemeinschaft): a) Formlose Unternehmensdarstellung mit Angabe des Namens, des Sitzes, der Kontaktdaten, der Umsatzsteuer-Identifikations-Nr., des Namens, des Geburtsdatums und der Staatsangehörigkeit des wirtschaftlich Berechtigten im Sinne von § 3 GwG sowie zur Eintragung ins Handelsregister / Berufsregister; b) Formlose Eigenerklärung, aus der hervorgeht, dass keine Ausschlussgründe im Sinne der §§ 123, 124 GWB vorliegen bzw. erfolgreiche Selbstreinigungsmaßnahmen nach § 125 GWB durchgeführt worden sind; der Bieter in das einschlägige Berufsregister oder ein vergleichbares Register (Standeskammern etc.) des Herkunftslandes eingetragen ist; sowie nicht zu den in Artikel 5 k) Absatz 1 der Verordnung (EU) Nr. 833/2014 in der Fassung des Art. 1 Ziff. 16 der Verordnung (EU) 2025/2033 des Rates vom 23. Oktober 2025 über restriktive Maßnahmen angesichts der Handlungen Russlands, die die Lage in der Ukraine destabilisieren, genannten Personen oder Unternehmen zählt. c) Bietergemeinschaften sollen zusätzlich eine Erklärung abgeben, aus der hervorgeht, dass kein Verstoß gegen Kartellrecht vorliegt, und dass keine unzulässigen wettbewerbsbeschränkenden Absprachen getroffen wurden. Bieter werden gebeten, in der Angebotserklärung einen Ansprechpartner mit Namen, Adresse, E-Mail, Telefon- und Faxnummer zu benennen.\n\nBei allen Losen: Mit dem Angebot sollen die Bieter möglichst folgende Unterlagen vorlegen (bei Bietergemeinschaften von mindestens einem Mitglied): Angabe der Gesamtumsätze der letzten bis zu drei abgeschlossenen Geschäftsjahre, möglichst durch Jahresabschlüsse und Prüfberichte belegt, sowie die Angabe der Umsätze der letzten drei abgeschlossenen Geschäftsjahre mit Leistungen, die mit dem vorliegenden Auftragsgegenstand (Schulungen zum IT-Grundschutz-Praktiker) vergleichbar sind.\n\nBei allen Losen: Mit dem Angebot sollen die Bieter möglichst folgende Unterlagen vorlegen (bei Bietergemeinschaften von mindestens einem Mitglied): Bestätigung, dass der Bieter eine Berufs- /Betriebshaftpflichtversicherung mit einer Deckungssumme von mindestens Euro 1,5 Millionen pro Schadensfall, 2-fach maximiert, unterhält oder im Falle der Auftragserteilung abschließen wird.\n\nBei allen Losen: Mit dem Angebot sollen die Bieter möglichst folgende Unterlagen vorlegen (bei Bietergemeinschaften von mindestens einem Mitglied): Angabe, welche Teile des Auftrags das Unternehmen unter Umständen als Unteraufträge zu vergeben beabsichtigt. Der Auftraggeber behält sich vor, im Laufe des Verfahrens eine Verpflichtungserklärung des vorgesehenen Nachunternehmers zu verlangen, dass dieser im Auftragsfall tatsächlich zur Verfügung steht.\n\nBei allen Losen: Mit dem Angebot sollen die Bieter möglichst folgende Unterlagen vorlegen (bei Bietergemeinschaften von mindestens einem Mitglied): Angabe der Anzahl der in den letzten bis zu drei abgeschlossenen Geschäftsjahren durchschnittlich jährlich beschäftigten Arbeitskräfte insgesamt und gesondert ausgewiesen Beschäftigte für Schulungs-, Lehr- oder Prüfungsleistungen im Bereich Informationssicherheit - jeweils Vollzeit-Äquivalente. Der Bieter/die Bietergemeinschaft muss im Kalenderjahr 2025 mindestens drei Vollzeit-Äquivalente für Schulungs-, Lehr- oder Prüfungsleistungen im Bereich Informationssicherheit beschäftigt haben.\n\nBei allen Losen: Mit dem Angebot müssen die Bieter folgende Unterlagen vorlegen: Eigenerklärung, dass er einer der auf der Liste des Bundesamtes für Sicherheit in der Informationstechnik (BSI) genannten Anbieter für die Basis- und Aufbauschulung sind (BSI - Schulungen zum IT-Grundschutz-Praktiker und IT-Grundschutz-Berater) genannten Anbieter ist (bei Bietergemeinschaften von mindestens einem Mitglied): https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/IT-Grundschutz/Zertifizierte-Informationssicherheit/Personenzertifizierung-IT-Grundschutzberater/Schulungen-zum-IT-Grundschutz-Praktiker-und-IT-Grundschutzberater/schulungen-zum-it-grundschutz-praktiker-und-it-grundschutzberater_node.html\n\nBei allen Losen: Mit dem Angebot müssen die Bieter folgende Angaben machen (bei Bietergemeinschaften von mindestens einem Mitglied): Anzahl der durchgeführten IT-Grundschutz-Praktiker Schulungen jeweils in den letzten 3 abgeschlossenen Geschäftsjahren (2023, 2024, 2025). Daraus muss sich ergeben, dass der Bieter in den letzten drei abgeschlossenen Geschäftsjahren insgesamt mindestens 5 IT-Grundschutz-Praktiker Schulungen durchgeführt hat. Bei allen Losen: Mit dem Angebot sollen die Bieter möglichst folgende Unterlagen vorlegen (bei Bietergemeinschaften von mindestens einem Mitglied): geeignete Referenzen über früher ausgeführte Aufträge, die mit der zu vergebenden Leistung (Schulungen zum IT-Grundschutz-Praktiker) und den abrufberechtigten Auftraggebern vergleichbar sind, in Form einer Liste der in den letzten bis zu drei abgeschlossenen Geschäftsjahren erbrachten Aufträge, mit Angabe des genauen Auftrags, der Auftragssumme, des Auftraggebers, des Erbringungszeitraums, sowie möglichst eines Ansprechpartners beim Auftraggeber inkl. Kontaktdaten. Eine mehrfache Verwendung der Referenzen für verschiedene Lose ist zulässig.\n\nAward criteria:\n\nPauschalfestpreis pro Schulungsteilnehmer. Einzelheiten ergeben sich aus den Vergabeunterlagen.\n\nErfahrung und Qualifikation der einzusetzenden Schulungsleiter. Einzelheiten ergeben sich aus den Vergabeunterlagen.", "score": 45, "fit": "possible", "headline": "Possible fit, some points open", "summary": "AWARE7 offers IT-Grundschutz-Praktiker courses, so the work fits, but BSI listing and course history are unconfirmed. It is training, not penetration testing, and 48 months exceeds the 24 preferred; deadline is 11 days away.", "warning": null, "marks": [{"requirement": "Self-declaration of being on the BSI list of IT-Grundschutz-Praktiker training providers", "quote": "Eigenerklärung, dass er einer der auf der Liste des Bundesamtes für Sicherheit in der Informationstechnik (BSI)", "mandatory": true, "evidence": "Profile lists IT-Grundschutz-Praktiker courses but not BSI listing.", "status": "ask"}, {"requirement": "At least 5 IT-Grundschutz-Praktiker courses held in 2023, 2024 and 2025 in total", "quote": "insgesamt mindestens 5 IT-Grundschutz-Praktiker Schulungen durchgeführt hat", "mandatory": true, "evidence": "Number of courses held is not stated.", "status": "ask"}, {"requirement": "At least 3 full-time equivalents for information security training or examination in 2025", "quote": "muss im Kalenderjahr 2025 mindestens drei Vollzeit-Äquivalente für Schulungs-, Lehr- oder Prüfungsleistungen", "mandatory": true, "evidence": "Headcount and trainer staff not stated; size unknown.", "status": "ask"}, {"requirement": "Liability insurance of at least 1.5 million EUR per claim, 2-fold", "quote": "Deckungssumme von mindestens Euro 1,5 Millionen pro Schadensfall, 2-fach maximiert", "mandatory": false, "evidence": "Insurance is not mentioned in the profile.", "status": "ask"}, {"requirement": "Reference list of comparable training contracts from the last three years", "quote": "geeignete Referenzen über früher ausgeführte Aufträge, die mit der zu vergebenden Leistung", "mandatory": false, "evidence": "References are audits and pen tests, no training.", "status": "missing"}], "expert": {"applicant": {"status": "ask", "note": "At least 5 IT-Grundschutz-Praktiker courses held in 2023, 2024 and 2025 in total — to confirm"}, "purpose": {"status": "missing", "note": "Reference list of comparable training contracts from the last three years — References are audits and pen tests, no training."}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2026-12-21"}}, "keyword": {"topic": {"status": "ask", "note": "Match score 45"}, "region": {"status": "info", "note": "Buyer in Düsseldorf"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2026-12-21"}, "type": {"status": "info", "note": "tender"}}}, {"kind": "grant", "id": "fdb-land-nrw-mid-digitalisierung-nrw", "title": "MID digitalisation grants for small and medium firms", "org": "Land Nordrhein-Westfalen, NRW.BANK", "level": "state", "fundingTypes": ["grant"], "deadline": null, "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-digitalisierung-nrw.html", "source": "Förderdatenbank des Bundes, BMWE", "original": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitalisierung vom: 10.12.2025 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Weblink zur Richtlinie\n\nRichtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitalisierung vom: 10.12.2025 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Weblink zur Richtlinie", "score": null, "fit": "possible", "headline": "Possible fit, some points open", "summary": "A general NRW digitalisation grant for SMEs; a project to expand IT security services could plausibly fit, but the notice gives no fit details. No deadline or project length is stated, so 24 months is unchecked.", "warning": null, "marks": [{"requirement": "Applicant must be a small or mid-sized company (KMU) in NRW", "quote": "Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitalisierung", "mandatory": true, "evidence": "Headcount and turnover not stated; Gelsenkirchen suggests an NRW location.", "status": "ask"}, {"requirement": "Project must not have started before applying", "quote": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“", "mandatory": true, "evidence": "Profile says the project has not started.", "status": "met"}], "expert": {"applicant": {"status": "ask", "note": "Applicant must be a small or mid-sized company (KMU) in NRW — to confirm"}, "purpose": {"status": "ask", "note": "Not checked yet"}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "met", "note": "Project must not have started before applying"}, "status": {"status": "met", "note": "Open, no fixed date"}}, "keyword": {"topic": {"status": "ask", "note": "Too many points are still open"}, "region": {"status": "met", "note": "Nordrhein-Westfalen"}, "size": {"status": "ask", "note": "Company size unknown"}, "timing": {"status": "ask", "note": "No fixed date, check the source"}, "type": {"status": "info", "note": "grant"}}}, {"kind": "grant", "id": "fdb-land-nrw-fei-richtlinie", "title": "Research, development and innovation grants for companies and institutions", "org": "Land Nordrhein-Westfalen, Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhhein-Westfalen", "level": "state", "fundingTypes": ["grant"], "deadline": null, "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/fei-richtlinie.html", "source": "Förderdatenbank des Bundes, BMWE", "original": "Wenn Ihr Unternehmen oder Ihre Institution im Bereich Forschung, Entwicklung und Innovation tätig ist, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.\n\nDas Land Nordrhein-Westfalen fördert Einzel- und Gemeinschaftsvorhaben von Unternehmen, Forschungseinrichtungen und Hochschulen im Bereich einer wirtschaftlichen Tätigkeit und auch Kooperationen von Unternehmen mit Forschungseinrichtungen und Hochschulen. Sie bekommen die Förderung für Vorhaben in folgenden Bereichen: Forschung und Entwicklung in der Grundlagenforschung, industriellen Forschung und experimentellen Entwicklung sowie Durchführbarkeitsstudien, Unternehmensgründungen von kleinen, nicht börsennotierten Unternehmen, Forschungsinfrastrukturen, Erprobungs- und Versuchsinfrastrukturen, Innovationscluster, Innovationen von kleinen und mittleren Unternehmen ( KMU ), Prozess- und Organisationsinnovationen sowie De-minimis-Vorhaben zur Stärkung von Forschung, Innovation und Technologie. Sie erhalten die Förderung als Zuschuss. Die Höhe des Zuschusses ist abhängig von der Art des Vorhabens und von Ihnen als Antragstellerin oder Antragsteller. Sie beträgt für Grundlagenforschung bis zu 100 Prozent, maximal EUR 55 Millionen pro Unternehmen und Vorhaben, industrielle Forschung bis zu 80 Prozent, maximal EUR 35 Millionen pro Unternehmen und Vorhaben, experimentelle Entwicklung bis zu 70 Prozent, maximal EUR 25 Millionen pro Unternehmen und Vorhaben, Durchführbarkeitsstudien bis zu 70 Prozent, maximal EUR 8,25 Millionen pro Studie, Forschungsinfrastrukturen bis zu 60 Prozent, maximal EUR 35 Millionen pro Infrastruktur, Erprobungs- und Versuchsinfrastrukturen bis zu 60 Prozent, maximal EUR 25 Millionen pro Infrastruktur, Innovationscluster bis zu 55 Prozent, maximal EUR 10 Millionen pro Innovationscluster, Innovationsmaßnahmen von KMU bis zu 50 Prozent, maximal EUR 10 Millionen pro Unternehmen und Vorhaben, Prozess- und Organisationsinnovationen bis zu 50 Prozent, maximal EUR 12,5 Millionen pro Unternehmen und Vorhaben der zuwendungsfähigen Ausgaben beziehungsweise Kosten. Die Bagatellgrenze liegt bei EUR 25.000. Die Förderung erfolgt im Rahmen von Wettbewerben und themenorientierten Aufrufen. Im Einzelfall und im Rahmen verfügbarer Haushaltsmittel können Vorhaben unabhängig von Aufrufen gefördert werden. Ihren Antrag stellen Sie normalerweise vor Beginn der Maßnahme. Ansprechpartner sowie Anschriften von Antrags- und Bewilligungsstellen finden Sie in den jeweiligen Wettbewerbsaufrufen und themenorientierten Aufrufen.\n\nAntragsberechtigt sind Unternehmen, Vereine, Stiftungen, Körperschaften und Anstalten des öffentlichen Rechts sowie Einrichtungen für Forschung und für Wissensverbreitung wie Hochschulen, Forschungsinstitute, Technologietransfer-Einrichtungen, Innovationsmittler sowie forschungsorientierte physische oder virtuelle Kooperationseinrichtungen. Die Förderung ist an folgende Bedingungen geknüpft: Ihr Vorhaben wird in Nordrhein-Westfalen durchgeführt. Die Laufzeit Ihres Vorhabens beträgt normalerweise bis zu 3 Jahre. Planen Sie ein Projekt im Verbund mit anderen, so müssen Sie Ihre Zusammenarbeit gemeinsam in einer schriftlichen Vereinbarung festlegen. Wenn Sie als nicht gewinnorientierter Zuwendungsempfänger wirtschaftliche Tätigkeiten im Wege der Auftragsforschung erbringen, muss dies unter marktüblichen Bedingungen geschehen. Nicht gefördert werden Unternehmen in Schwierigkeiten sowie Unternehmen, die einer Beihilfe-Rückforderung der EU nicht nachgekommen sind.", "score": null, "fit": "possible", "headline": "Possible fit, some points open", "summary": "AWARE7 is a company in NRW and could apply for an R&D project, such as AI security testing. The programme allows up to 3 years, so 24 months fits; the project itself must be described.", "warning": null, "marks": [{"requirement": "Applicant is a company, association or research body", "quote": "Antragsberechtigt sind Unternehmen, Vereine, Stiftungen, Körperschaften und Anstalten des öffentlichen Rechts", "mandatory": true, "evidence": "AWARE7 GmbH is a company.", "status": "met"}, {"requirement": "Project is carried out in North Rhine-Westphalia", "quote": "Ihr Vorhaben wird in Nordrhein-Westfalen durchgeführt.", "mandatory": true, "evidence": "Based in Gelsenkirchen; project location not yet defined.", "status": "ask"}, {"requirement": "Application is made before the project starts", "quote": "Ihren Antrag stellen Sie normalerweise vor Beginn der Maßnahme.", "mandatory": true, "evidence": "Profile says the project has not started.", "status": "met"}, {"requirement": "Not a company in difficulty and no unpaid EU aid recovery", "quote": "Nicht gefördert werden Unternehmen in Schwierigkeiten sowie Unternehmen, die einer Beihilfe-Rückforderung der EU nicht nachgekommen sind.", "mandatory": true, "evidence": "Financial health and aid recovery not stated.", "status": "ask"}, {"requirement": "Project runs normally up to 3 years", "quote": "Die Laufzeit Ihres Vorhabens beträgt normalerweise bis zu 3 Jahre.", "mandatory": false, "evidence": "Preferred 24 months fits; no project defined yet.", "status": "ask"}], "expert": {"applicant": {"status": "ask", "note": "Not a company in difficulty and no unpaid EU aid recovery — to confirm"}, "purpose": {"status": "ask", "note": "Project is carried out in North Rhine-Westphalia — to confirm"}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "met", "note": "Application is made before the project starts"}, "status": {"status": "met", "note": "Open, no fixed date"}}, "keyword": {"topic": {"status": "ask", "note": "Too many points are still open"}, "region": {"status": "met", "note": "Nordrhein-Westfalen"}, "size": {"status": "ask", "note": "Company size unknown"}, "timing": {"status": "ask", "note": "No fixed date, check the source"}, "type": {"status": "info", "note": "grant"}}}, {"kind": "grant", "id": "eu-digital-eccc-2027-deploy-cyber-11-ai4sme", "title": "Strengthening SME cybersecurity with AI-powered solutions", "org": "European Union, Digital Europe Programme", "level": "eu", "fundingTypes": ["grant"], "deadline": "2027-01-14", "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME", "source": "EU Funding & Tenders Portal, European Commission", "original": "- Support the adoption of market-ready innovative AI-powered cybersecurity solutions, including solutions developed in the framework of EU-supported research and innovation projects. - Provide and deploy up to date AI-powered tools and services to organisations (in particular SMEs) to prepare, protect and respond to cybersecurity threats.\n\nExpected Outcome:\n- Support the adoption of market-ready innovative AI-powered cybersecurity solutions, including solutions developed in the framework of EU-supported research and innovation projects.\n- Provide and deploy up to date AI-powered tools and services to organisations (in particular SMEs) to prepare, protect and respond to cybersecurity threats.\n- Integrate AI technologies into cybersecurity processes to improve the security of ICT solutions, including providing innovative approaches to training employees to use AI solutions for cybersecurity.\n- Deployment of cybersecure tools and technologies relying on trustworthy AI; AI driven cybersecurity tools; Integration of tools to protect and secure AI solutions.\nObjective:\nTo support the market uptake and dissemination of innovative AI-powered cybersecurity solutions (notably in SMEs, possibly using results stemming from Horizon Europe projects or similar) and improve knowledge and auditing of cybersecurity preparedness.\nSMEs often lack the resources to assess cyber risks, develop cybersecurity strategies and implement solutions, leaving them vulnerable to cyberattacks. The resilience of organisations that fall into this category is key to the prosperity of the EU single market.\nCyber risk assessment and management can be significantly enhanced and simplified with the application of AI-based tools and solutions. However, this requires an understanding of the evolving technology landscape, of the benefits of technology integration and of deployment prioritisation. Faced with organisational and financial constraints, the SMEs may be missing the opportunity to fully harness AI-powered solutions to advance their cybersecurity and resilience.\nCybersecurity is the precondition for reliable, secure and resilient AI models and algorithms. Cybersecurity of AI is not just about protecting AI systems against threats such as poisoning and evasion attacks, as it also involves ensuring they have trustworthiness features such as human oversight and robustness – the ability to resist cyberattacks, as required by the EU’s AI Act for high-risk AI systems. The need for human oversight of AI has also been emphasised by experts. Also, the use of AI at the SME level supporting the integration of predictive algorithms can greatly support to a bottom-up approach when dealing with vulnerability detections, threat mitigation and more efficient coordinated incident response.\nScope:\nThis action aims to increase the maturity of cyber risk management and improve the cyber resilience and ultimately foster a technologically advanced culture of cybersecurity for SMEs in the EU. Actions in this topic should develop and deploy AI-powered products, tools and services for European SMEs, also enabling the detection/discovery of attack patterns.\nProposals should cover the development or adaptation of the software/hardware and the validation of the solutions.\nIt foresees the automation of fundamental cybersecurity processes, in particular in small market organisations, through a SaaS toolkit tailored to the needs of SMEs. This toolkit should allow SMEs to improve the key aspects of their cybersecurity by providing user-friendly tools for risk management [1], threat detection, incident response and notification, to improve their cyber hygiene and mitigate potential threats while protecting personal data. The cyber toolkit should also provide cyber-incident prediction and response functions to improve SMEs’ resilience.\nActivities should include at least one of the following:\n- Uptake/adoption of AI-powered cybersecurity tools in organisations where this has not yet taken place.\n- Development of user-friendly sets of tools (e.g. toolkit) based on AI to automate main cybersecurity processes in SMEs. Such a toolkit could provide automated functions such as:\n- A function that supports the assessment and management of an SME’s cybersecurity risks. This function should perform a risk assessment, provide recommendations for risk mitigation, and identify options.\n- An interface to existing tools that support the analysis and assessment of the extent of an SME’s cyber risk based on information gathered from digital infrastructure scanning and data provided by authorised users.\n- A function that issues alerts on relevant vulnerabilities and threats based on the information collected by the risk management function.\n- A function that connects SMEs to a Cyber Hub to report an incident and assist with recovery if possible.\n- SME user interface for incident reporting associated with the cyber toolkit. Users can report an incident, get instructions on how to react and obtain information on how to obtain support for the response, with the use of AI assistants.\n[1] Interoperable EU Risk Management Framework, ENISA, 2023, available at: https://www.enisa.europa.eu/publications/interoperable-eu-risk-management-framework\n\n2. Eligible countries\ndescribed in section 6 of the call document.\n3. Other eligibility conditions\ndescribed in section 6 of the call document.\n4. Financial and operational capacity and exclusion\ndescribed in section 7 of the call document.", "score": null, "fit": "unknown", "headline": "Not checked yet", "summary": "AWARE7 knows cybersecurity and SMEs, but this call funds developing and deploying AI-powered SaaS tools, not consulting or pen testing. Duration is not stated, so fit with 24 months is unclear.", "warning": null, "marks": [{"requirement": "accepted country as set out in section 6 of the call", "quote": "2. Eligible countries\ndescribed in section 6 of the call document.", "mandatory": true, "evidence": "Based in Germany, an EU country; section 6 not shown.", "status": "ask"}, {"requirement": "Other conditions from section 6 of the call document", "quote": "3. Other eligibility conditions\ndescribed in section 6 of the call document.", "mandatory": true, "evidence": "Consortium, legal form and project rules not stated in profile.", "status": "ask"}, {"requirement": "Financial and operational capacity per section 7", "quote": "4. Financial and operational capacity and exclusion\ndescribed in section 7 of the call document.", "mandatory": true, "evidence": "Turnover, staff size and financial data not stated.", "status": "ask"}, {"requirement": "Develop and validate AI-powered SaaS toolkit software for SMEs", "quote": "Proposals should cover the development or adaptation of the software/hardware and the validation of the solutions.", "mandatory": true, "evidence": "Profile shows services and AI pen testing, no software product development.", "status": "ask"}], "expert": {"applicant": {"status": "ask", "note": "Other conditions from section 6 of the call document — to confirm"}, "purpose": {"status": "ask", "note": "Not checked yet"}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "accepted country as set out in section 6 of the call — to confirm"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2027-01-14"}}, "keyword": {"topic": {"status": "ask", "note": "Too many points are still open"}, "region": {"status": "met", "note": "Applies in all of eu"}, "size": {"status": "ask", "note": "No size stated"}, "timing": {"status": "met", "note": "Until 2027-01-14"}, "type": {"status": "info", "note": "grant"}}}, {"kind": "tender", "id": "826634-2026", "title": "Framework Contract for IT Security Penetration Testing", "org": "Deutsche Bundesbank, Zentralbereich Beschaffungen", "level": null, "fundingTypes": [], "deadline": "2026-12-29", "url": "https://ted.europa.eu/en/notice/-/detail/826634-2026", "source": "TED, Tenders Electronic Daily", "original": "max. 4 Jahre Rahmenvertrag IT-Sicherheitsuntersuchungen\n\nSelection criteria:\n\nEigenerklärung gemäß Nummer 1 Vordruck 11078 II (s. C2) zum Umsatz des Unternehmens in den letzten drei abgeschlossenen Geschäftsjahren, soweit er Leistungen betrifft, die mit der zu vergebenden Leistung vergleichbar sind. Mindestanforderung: Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen. Nachweis über Nr. 1 des Vordruckes 11078 II\n\nReferenzprojekt 1 (als Stichtag gilt der Veröffentlichungstermin dieses Vergabeverfahrens) Mindestanforderungen Vertragsverhältnis: Mindestanforderungen Vertragsverhältnis: Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, (ii) für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde und (iii) bei dem die Leistung sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde. Alle genannten Voraussetzungen müssen kumulativ erfüllt sein. Die Vergleichbarkeit ist gegeben, wenn aus der Darstellung ersichtlich ist, dass im Projekt eine technische IT-Sicherheitsuntersuchung erfolgt ist, welche eine oder mehrere der in der Leistungsbeschreibung aufgeführten Technologien oder Verfahren untersucht und bewertet hat. Die Begriffe „öffentlicher Sektor“ und \"Finanzumfeld\" sind in Zeile 23 der Eignungsmatrix definiert. Zeitliche Mindestanforderungen: Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht. Die Dauer des Referenzprojektes muss wenigstens eine Durchführungsphase (ohne Vor-/Nachbereitungsphase) mit einem Aufwand von 5 Personentagen betragen haben. Es können nur Zeiträume herangezogen werden, in denen tatsächlich eine Leistungserbringung erfolgte. Mindestanforderungen Vergleichbarkeit des Projektvolumens: Die Vergleichbarkeit des Volumens ist bei 10 Personentagen gegeben. Bitte die Angaben in \"C2.1_Referenzangaben zur Eigenerklärung\" eintragen.\n\nReferenzprojekt 2 (als Stichtag gilt der Veröffentlichungstermin dieses Vergabeverfahrens) Mindestanforderungen Vertragsverhältnis: Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, (ii) für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde und (iii) bei dem die Leistung sowohl innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde. Alle genannten Voraussetzungen müssen kumulativ erfüllt sein. Die Vergleichbarkeit ist gegeben, wenn aus der Darstellung ersichtlich ist, dass im Projekt eine technische IT-Sicherheitsuntersuchung erfolgt ist, welche eine oder mehrere der in der Leistungsbeschreibung aufgeführten Technologien oder Verfahren untersucht und bewertet hat. Die Begriffe „öffentlicher Sektor“ und \"Finanzumfeld\" sind in Zeile 23 der Eignungsmatrix definiert. Zeitliche Mindestanforderungen: Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht. Die Dauer des Referenzprojektes muss wenigstens eine Durchführungsphase (ohne Vor-/Nachbereitungsphase) mit einem Aufwand von 5 Personentagen betragen haben. Es können nur Zeiträume herangezogen werden, in denen tatsächlich eine Leistungserbringung erfolgte. Mindestanforderungen Vergleichbarkeit des Projektvolumens: Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben. Bitte die Angaben in \"C2.1_Referenzangaben zur Eigenerklärung\" eintragen.\n\nReferenzprojekt 3 (als Stichtag gilt der Veröffentlichungstermin dieses Vergabeverfahrens) Mindestanforderungen Vertragsverhältnis: Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, (ii) für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde und (iii) bei dem die Leistung innerhalb der Europäischen Union in deutscher oder englischer Sprache erbracht wurde. Alle genannten Voraussetzungen müssen kumulativ erfüllt sein. Die Vergleichbarkeit ist gegeben, wenn aus der Darstellung ersichtlich ist, dass im Projekt eine technische IT-Sicherheitsuntersuchung erfolgt ist, welche eine oder mehrere der in der Leistungsbeschreibung aufgeführten Technologien oder Verfahren untersucht und bewertet hat. Die Begriffe „öffentlicher Sektor“ und \"Finanzumfeld\" sind in Zeile 23 der Eignungsmatrix definiert. Zeitliche Mindestanforderungen: Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht. Die Dauer des Referenzprojektes muss wenigstens eine Durchführungsphase (ohne Vor-/Nachbereitungsphase) mit einem Aufwand von 5 Personentagen betragen haben. Es können nur Zeiträume herangezogen werden, in denen tatsächlich eine Leistungserbringung erfolgte. Mindestanforderungen Vergleichbarkeit des Projektvolumens: Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben. Bitte die Angaben in \"C2.1_Referenzangaben zur Eigenerklärung\" eintragen.\n\nEigenerklärung gemäß Nummer 4 Vordruck 11078 II (s. C2) über die Eintragung im Berufsregister mit Angabe der Registernummer und des zuständigen Amtsgerichtes\n\nAngaben gemäß Nummer 5 Vordruck 11078 II (s. C2) zu Insolvenzverfahren und Liquidation\n\nEigenerklärung gem. Nummer 6 Vordruck 11078 II (s. C2) über eine ausreichende Berufshaftpflichtversicherung oder Betriebshaftpflichtversicherung i.H.v. mind. 500.000,00 Euro für Personenschäden, 500.000,00 Euro für Sachschäden, mind. 500.000,00 Euro für Vermögensschäden (inkl. Vermögensschadenhaftpflicht IT-Risiken) Die Gesamtleistung für alle Versicherungsfälle eines Jahres beträgt das Zweifache dieser Deckungssummen.\n\nAngaben gemäß Nummer 7 Vordruck 11078 II (s. C2), dass nachweislich keine schwere Verfehlung begangen wurde, die die Zuverlässigkeit als Bewerber/Bieter in Frage stellt\n\nAngaben gemäß Nummer 8 Vordruck 11078 II (s. C2) zur Zahlung von Steuern, Abgaben und Beiträgen zur gesetzlichen Sozialversicherung\n\nAngaben gemäß Nummer 9 Vordruck 11078 II (s. C2) zur Mitgliedschaft bei der Berufsgenossenschaft", "score": null, "fit": "unknown", "headline": "Not checked yet", "summary": "Penetration testing for a public buyer is core work for AWARE7 and serves the goal. The 48-month term is longer than the preferred 24 months. Time is short: deadline in 19 days is fine, but references need checking.", "warning": null, "marks": [{"requirement": "Annual turnover of at least 250,000 EUR net for comparable services, last three years", "quote": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen.", "mandatory": true, "evidence": "Turnover is not stated in the profile.", "status": "ask"}, {"requirement": "Reference 1: German public or finance client, in Germany and German, 10 person-days, last 3 years", "quote": "bei dem die Leistung sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde", "mandatory": true, "evidence": "Pen test references exist, but dates, days and language are not stated.", "status": "ask"}, {"requirement": "Reference 2: public or finance client, EU, in English, 7 person-days, last 3 years", "quote": "bei dem die Leistung sowohl innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde", "mandatory": true, "evidence": "No English-language pen test reference is shown; languages not stated.", "status": "ask"}, {"requirement": "Liability insurance of at least 500,000 EUR each for personal, property and financial damage", "quote": "mind. 500.000,00 Euro für Personenschäden, 500.000,00 Euro für Sachschäden", "mandatory": true, "evidence": "Insurance is not mentioned in the profile.", "status": "ask"}, {"requirement": "Reference 3: public or finance client, EU, German or English, 7 person-days, last 3 years", "quote": "innerhalb der Europäischen Union in deutscher oder englischer Sprache erbracht wurde", "mandatory": true, "evidence": "Landkreis Harz and Berliner Wasserbetriebe tests may fit; dates and effort unknown.", "status": "ask"}], "expert": {"applicant": {"status": "ask", "note": "Reference 2: public or finance client, EU, in English, 7 person-days, last 3 years — to confirm"}, "purpose": {"status": "ask", "note": "Not checked yet"}, "size": {"status": "ask", "note": "Annual turnover of at least 250,000 EUR net for comparable services, last three years — to confirm"}, "region": {"status": "ask", "note": "Reference 1: German public or finance client, in Germany and German, 10 person-days, last 3 years — to confirm"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2026-12-29"}}, "keyword": {"topic": {"status": "ask", "note": "Too many points are still open"}, "region": {"status": "info", "note": "Buyer in Frankfurt am Main"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2026-12-29"}, "type": {"status": "info", "note": "tender"}}}, {"kind": "tender", "id": "799995-2026", "title": "Advisory support for University of Cologne IT baseline certification", "org": "Universität zu Köln, Abteilung 64 - Einkauf", "level": null, "fundingTypes": [], "deadline": "2026-12-17", "url": "https://ted.europa.eu/en/notice/-/detail/799995-2026", "source": "TED, Tenders Electronic Daily", "original": "Fachliche und methodische Begleitung der Universität zu Köln bei der Herstellung der Testatreife für einen festzulegenden Informationsverbund. Angestrebt wird ein Testat nach der Basis-Absicherung gemäß IT-Grundschutz. Das IT-Grundschutz-Profil für Hochschulen wird als hochschulspezifische Orientierung genutzt; maßgeblich für die Testierung sind die jeweils einschlägigen aktuellen BSI-Vorgaben.\n\nDer Umfang beträgt ca. 200 Personentage +-15%. Die Leistungserbringung erfolgt ca. zu 80% Remote und zu 20% vor Ort an der Universität zu Köln. Der Leistungsbeginn erfolgt in Absprache mit der Fachabteilung zum nächstmöglichen Zeitpunkt. Ziel der Leistungserbringung ist die Lieferung folgender Dokumente: - Abgestimmter Projekt-, Scoping- und Vorgehensplan. - Gap-Analyse einschließlich priorisierter Handlungsbedarfe. - Qualitätsgesicherte Strukturanalyse. - Qualitätsgesicherte Schutzbedarfsfeststellung - Qualitätsgesicherte IT-Grundschutz-Modellierung einschließlich Zuordnungsliste. - Dokumentierter und qualitätsgesicherter IT-Grundschutz-Check einschließlich Nachweisstatus. - Priorisierter Maßnahmen- und Realisierungsplan . - Im Abruf erstellte bzw. überarbeitete Dokumentations- und Nachweisvorlagen. - Regelmäßige Statusberichte. - Readiness-Bericht mit Management Summary und Einschätzung der Testatreife. Sämtliche Liefergegenstände sind in editierbaren, herstellerunabhängigen Formaten zu übergeben. Die Informationssicherheitsleitlinie ist kein neu zu erstellender Liefergegenstand.\n\nSelection criteria:\n\nReferenzliste (Mit dem Angebot; Mittels Eigenerklärung): Der Bieter hat mit seinem Angebot zwei Referenzaufträge (erfolgreich durchgeführte vergleichbare IT-Grundschutz-/ISMS-Projekte) nachzuweisen. Es bestehen an jeden einzelnen Referenzauftrag die folgenden Mindestanforderungen: - Vergleichbarer Umfang, Leistungsinhalt und Komplexität zur ausgeschriebenen Leistung - Mindestens eine Referenz aus Hochschule/Forschung oder vergleichbarer größerer öffentlicher Einrichtung - Das Ende der Leistungserbringung darf zum Zeitpunkt des Ablaufs der Angebotsfrist nicht länger als 4 Jahre zurückliegen Für den Nachweis ist die in den Vergabeunterlagen beigefügte Referenzliste zu verwenden und mit dem Angebot zu übermitteln.\n\nMindestanforderungen_Personal (Mit dem Angebot; Mittels Eigenerklärung): IT-Grundschutz-Qualifikation: Alle eingesetzten Mitarbeiter des Kernteams müssen eine IT-Grundschutz-Qualifikation z.B. als Praktiker, Berater, Auditor oder vergleichbares nachweisen. Der Nachweis ist mit der Angebotsabgabe zu übermitteln Projektleiter: Der eingesetzte Projektleiter muss mindestens fünf Jahre Erfahrung im Bereich Informationssicherheit/IT-Grundschutz besitzen", "score": null, "fit": "unknown", "headline": "Not checked yet", "summary": "AWARE7 offers IT-Grundschutz consulting, so the work fits well. It is consulting rather than penetration testing, so it only partly serves the search goal, and the contract length is not stated. Deadline is 7 days away, so time is short.", "warning": null, "marks": [{"requirement": "Two comparable IT-Grundschutz/ISMS reference projects, ended within last 4 years", "quote": "zwei Referenzaufträge (erfolgreich durchgeführte vergleichbare IT-Grundschutz-/ISMS-Projekte) nachzuweisen", "mandatory": true, "evidence": "Listed references are audits and pen tests, not clear Grundschutz projects.", "status": "ask"}, {"requirement": "At least one reference from university, research or large public institution", "quote": "Mindestens eine Referenz aus Hochschule/Forschung oder vergleichbarer größerer öffentlicher Einrichtung", "mandatory": true, "evidence": "Public-sector references exist, but no university; ministry audit may qualify.", "status": "ask"}, {"requirement": "All core team members hold an IT-Grundschutz qualification, e.g. Praktiker or Berater", "quote": "Alle eingesetzten Mitarbeiter des Kernteams müssen eine IT-Grundschutz-Qualifikation", "mandatory": true, "evidence": "Offers Grundschutz-Praktiker courses, but staff qualifications are not stated.", "status": "ask"}, {"requirement": "Project lead with at least five years in information security/IT-Grundschutz", "quote": "Projektleiter muss mindestens fünf Jahre Erfahrung im Bereich Informationssicherheit/IT-Grundschutz besitzen", "mandatory": true, "evidence": "No staff experience details in profile.", "status": "ask"}], "expert": {"applicant": {"status": "ask", "note": "At least one reference from university, research or large public institution — to confirm"}, "purpose": {"status": "ask", "note": "Two comparable IT-Grundschutz/ISMS reference projects, ended within last 4 years — to confirm"}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2026-12-17"}}, "keyword": {"topic": {"status": "ask", "note": "Too many points are still open"}, "region": {"status": "info", "note": "Buyer in Köln"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2026-12-17"}, "type": {"status": "info", "note": "tender"}}}, {"kind": "tender", "id": "859427-2026", "title": "Detection, logging and penetration testing of MSSC", "org": "Bundesrepublik Deutschland, vertreten durch das Bundesministerium des Innern, vertreten durch das Beschaffungsamt des BMI", "level": null, "fundingTypes": [], "deadline": "2027-01-19", "url": "https://ted.europa.eu/en/notice/-/detail/859427-2026", "source": "TED, Tenders Electronic Daily", "original": "Detektion, Protokollierung und Pentest der MSSC\n\nEs werden Unterstützungsleistungen für Detektion, Protokollierung und Pentest der Microsoft Sovereign Cloud (MSSC) ausgeschrieben.\n\nSelection criteria:\n\nMindestens zwei Referenzen mit vergleichbarem Umfang und Leistungsinhalt sind vollständig beschrieben. Die Referenzen haben jeweils einen vergleichbaren Umfang, wenn mindestens 12 Projektmonate Leistungen im Bereich Prüfung von Cloud-Systemen erbracht wurden. Die Referenzen haben einen vergleichbaren Inhalt, wenn alle nachfolgenden Leistungsbestandteile nachgewiesen wurden: # Penetration Tests von Cloud Architekturen # Testkonzeption und Erstellung von Testfällen bei Penetration Test von Cloud Architekturen # Theoretische und praktische Kenntnisse von den folgenden Microsoft Produkten (oder jeweils vergleichbare): Azure Sentinel, Microsoft Defender, Security Center, MS Application Gateway, Azure Active Directory, Azure Firewall, Geneva, Azure Information Protection und Microsoft Cloud App Security Umsetzung/Realisierung eines innovativen Test- oder Pilotbetriebs Bei allen Referenzen ist ein Ansprechpartner beim Referenzkunden benannt.\n\nZum Nachweis der personellen Leistungsfähigkeit geben Sie bitte die durchschnittliche Anzahl an Beschäftigten pro Jahr in den letzten drei Geschäftsjahren im Tätigkeitsbereich des Auftrags an. Im Tätigkeitsbereich des Auftrags wird folgende Mindestanzahl pro Jahr im Jahresdurchschnitt gefordert: 5 Beschäftigte in Vollzeitäquivalenten. Reichen Sie dazu bitte einen Nachweis durch Eigenerklärung in Form einer selbsterstellten Liste ein. Im Falle von Bietergemeinschaften und Bietern, die andere Unternehmen im Rahmen der Eignungsleihe einbinden, werden die Zahlen der Mitarbeitenden der jeweiligen Bieterkonstellation addiert.\n\nZum Nachweis der wirtschaftlichen und finanziellen Leistungsfähigkeit ist der der Umsatz im Tätigkeitsbereich des Auftrags für die letzten drei Geschäftsjahre (ein Jahresabschluss muss noch nicht erfolgt sein) anzugeben. Der Umsatz muss mindestens 300.000 EUR pro Jahr betragen. Übersenden Sie hierzu bitte eine Eigenerklärung in Form einer selbsterstellten Liste.\n\nAward criteria:\n\nsiehe Vergabeunterlagen", "score": null, "fit": "unknown", "headline": "Not checked yet", "summary": "AWARE7 does penetration testing, but the notice needs cloud pentests on Microsoft Sovereign Cloud and Azure products, which the profile does not show. It serves the goal, but 48 months is far above the preferred 24.", "warning": null, "marks": [{"requirement": "Two references, 12+ months each, cloud pentests, test concepts, Azure products, innovative pilot", "quote": "Mindestens zwei Referenzen mit vergleichbarem Umfang und Leistungsinhalt sind vollständig beschrieben.", "mandatory": true, "evidence": "Pentest references exist, but none is shown as cloud or Azure.", "status": "ask"}, {"requirement": "Average of 5 full-time staff per year in the field, last three years", "quote": "5 Beschäftigte in Vollzeitäquivalenten", "mandatory": true, "evidence": "Headcount is unknown and not stated in the profile.", "status": "ask"}, {"requirement": "Turnover in the field of at least 300,000 EUR per year, last three years", "quote": "Der Umsatz muss mindestens 300.000 EUR pro Jahr betragen.", "mandatory": true, "evidence": "Turnover is not stated in the profile.", "status": "ask"}], "expert": {"applicant": {"status": "ask", "note": "Two references, 12+ months each, cloud pentests, test concepts, Azure products, innovative pilot — to confirm"}, "purpose": {"status": "ask", "note": "Average of 5 full-time staff per year in the field, last three years — to confirm"}, "size": {"status": "ask", "note": "Turnover in the field of at least 300,000 EUR per year, last three years — to confirm"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2027-01-19"}}, "keyword": {"topic": {"status": "ask", "note": "Too many points are still open"}, "region": {"status": "info", "note": "Buyer in Bonn"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2027-01-19"}, "type": {"status": "info", "note": "tender"}}}, {"kind": "tender", "id": "837719-2026", "title": "Information security consulting framework agreements, lot 1", "org": "Sächsische Staatskanzlei", "level": null, "fundingTypes": [], "deadline": "2026-12-29", "url": "https://ted.europa.eu/en/notice/-/detail/837719-2026", "source": "TED, Tenders Electronic Daily", "original": "Los 1: Beratungsleistungen zu Informationssicherheitsthemen, insbesondere zu Informationssicherheitskonzepten, zur Implementierung von Informationssicherheitsmanagementsystemen, zu Audits und Revisionen\n\nBeratungsleistungen zu Informationssicherheitsthemen, insbesondere zu Informationssicherheitskonzepten, zur Implementierung von Informationssicherheitsmanagementsystemen, zu Audits und Revisionen\n\nSelection criteria:\n\nEigenerklärung über die Gesamtanzahl der mit dem Vergabegegenstand vergleichbaren und bereits vom Bewerber durchgeführten Projekte innerhalb der letzten drei Geschäftsjahre (2023, 2024 und 2025) an. Führen Sie für drei dieser Projekte jeweils auf: - Bezeichnung des Referenzprojektes - Kurzbeschreibung mit Zuordnung aller mit dem Auftragsgegenstand vergleichbaren Beratungsgegenstände dieses Loses, insbesondere Erfahrungen in der Erstellung und Fortschreibung von Konzepten im Bereich Informationssicherheitsmanagement unter Anwendung der zentralen Vorgaben der BSI-Standards 200-1 bis 200-3 bzw. deren Weiterentwicklung - Umfang (Projekttage) - Auftraggeber - Erbringungszeitpunkt (Beginn und Ende) Bei Bewerbergemeinschaften werden die Angaben von jedem Mitglied der Bewerbergemeinschaft für die Wertung summarisch berücksichtigt. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft.\n\nVorlage eines gültigen Nachweises über eine der folgenden Zertifizierungen: - ISO 27001 - ISO 27001 auf Basis IT-Grundschutz\n\nEigenerklärung über das Vorliegen einer Betriebshaftpflichtversicherung mit den nachfolgend genannten Mindestdeckungssummen oder Erklärung, dass im Auftragsfall eine entsprechende Betriebshaftpflichtversicherung in Höhe der genannten Mindestdeckungssummen abgeschlossen wird. Mindestdeckungssummen: Personen-, Sach- und Vermögensschäden: jeweils mind. 2.000.000 EUR Im Falle einer Bewerbergemeinschaft ist diese Eigenerklärung von jedem Mitglied der Bewerbergemeinschaft vorzulegen. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft.\n\nBitte stellen Sie Ihr Unternehmen/Ihre Bewerbergemeinschaft und ihr Leistungsportfolio kurz dar (max. fünf Seiten). Gehen Sie dabei insbesondere auf Ihr Leistungsportfolio bezogen auf den Ausschreibungsgegenstand ein. Es sind auch Angaben dazu zu machen, ob und auf welche Weise der Bewerber wirtschaftlich mit anderen Unternehmen verknüpft ist. Darzustellen sind auch die Beteiligungsverhältnisse und Verbindungen bei Bewerbergemeinschaften.\n\nEigenerklärung über den Jahresumsatz (netto) Ihres Unternehmens jeweils getrennt für die Jahre 2023, 2024 und 2025. Bei Bewerbergemeinschaften werden die Zahlen von jedem Mitglied der Bewerbergemeinschaft für die Wertung addiert. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft. Gewertet wird der durchschnittliche Jahresumsatz der Jahre 2023, 2024 und 2025.\n\nEigenerklärung über den Jahresumsatz (netto) im Geschäftsbereich der anzubietenden Leistungen für die Jahre 2023, 2024 und 2025 in Euro. Bei Bewerbergemeinschaften werden die Zahlen von jedem Mitglied der Bewerbergemeinschaft addiert. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft. Gewertet wird der durchschnittliche Jahresumsatz der Jahre 2023, 2024 und 2025.\n\nEigenerklärung über die Eintragung in einem Berufs- oder Handelsregister nach Maßgabe der Rechtsvorschriften des Landes, in dem das Unternehmen niedergelassen ist", "score": null, "fit": "unknown", "headline": "Not checked yet", "summary": "AWARE7 offers ISMS and IT-Grundschutz consulting, which fits the work, but the tender is consulting, not penetration testing. The 36-month term is longer than the preferred 24 months; deadline is 19 days away.", "warning": null, "marks": [{"requirement": "Valid ISO 27001 or ISO 27001 on IT-Grundschutz basis certificate", "quote": "Vorlage eines gültigen Nachweises über eine der folgenden Zertifizierungen: - ISO 27001 - ISO 27001 auf Basis IT-Grundschutz", "mandatory": true, "evidence": "Profile lists no certifications held by the company.", "status": "ask"}, {"requirement": "Comparable ISMS projects 2023-2025, three described, using BSI-Standards 200-1 to 200-3", "quote": "insbesondere Erfahrungen in der Erstellung und Fortschreibung von Konzepten im Bereich Informationssicherheitsmanagement", "mandatory": true, "evidence": "Only one audit reference fits; no concept projects or dates stated.", "status": "ask"}, {"requirement": "Liability insurance with at least 2,000,000 EUR for persons, property, financial loss", "quote": "Personen-, Sach- und Vermögensschäden: jeweils mind. 2.000.000 EUR", "mandatory": true, "evidence": "Insurance and cover amount are not stated in profile.", "status": "ask"}, {"requirement": "Average net annual turnover 2023-2025, overall and in the service field", "quote": "Gewertet wird der durchschnittliche Jahresumsatz der Jahre 2023, 2024 und 2025.", "mandatory": true, "evidence": "Turnover is not stated in profile.", "status": "ask"}], "expert": {"applicant": {"status": "ask", "note": "Valid ISO 27001 or ISO 27001 on IT-Grundschutz basis certificate — to confirm"}, "purpose": {"status": "ask", "note": "Comparable ISMS projects 2023-2025, three described, using BSI-Standards 200-1 to 200-3 — to confirm"}, "size": {"status": "ask", "note": "Average net annual turnover 2023-2025, overall and in the service field — to confirm"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2026-12-29"}}, "keyword": {"topic": {"status": "ask", "note": "Too many points are still open"}, "region": {"status": "info", "note": "Buyer in Dresden"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2026-12-29"}, "type": {"status": "info", "note": "tender"}}}, {"kind": "grant", "id": "fdb-land-nrw-mid-digitale-sicherheit", "title": "MID digital security grants for small and medium firms", "org": "Land Nordrhein-Westfalen, NRW.BANK", "level": "state", "fundingTypes": ["grant"], "deadline": null, "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-digitale-sicherheit.html", "source": "Förderdatenbank des Bundes, BMWE", "original": "Wenn Sie als Kleinstunternehmen, kleines oder mittleres Unternehmen die Sicherheit Ihrer digitalen Anwendungen verbessern wollen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.\n\nIm Programm MID-Digitale Sicherheit erhalten Sie die Förderung für die Umsetzung von spezifischen Maßnahmen zur Steigerung der digitalen Sicherheit. Die Förderung erfolgt in 3 sich ergänzenden Schwerpunkten: Schwerpunkt A: Analyse des IST-Zustandes in der Organisation ( IT -Dienstleistungen durch ein externes auftragnehmendes Unternehmen), Schwerpunkt B: Faktor Mensch – nutzerorientierte Maßnahmen (Schulungen und Fortbildungen für Mitarbeitende im Bereich digitale Sicherheit), Schwerpunkt C: Software und Hardware für den IT -Basisschutz (Erwerb von Antiviren-, Anti- Ransom - sowie Patch-Management - Software lösungen und dem Erwerb von Firewall -Lösungen beziehungsweise entsprechender Lizenzen, deren Wartung/ Updates sowie deren Einbindung). Sie erhalten die Förderung als Zuschuss. Die Höhe des Zuschusses beträgt einheitlich 50 % der zuwendungsfähigen Ausgaben, maximal aber 15.000 EUR . Der Zuschuss muss mindestens 4.000 EUR betragen (Bagatellgrenze).\n\nDas Verfahren ist zweistufig ausgelegt und gliedert sich in ein Losverfahren und einen daran anschließenden Antrag auf Förderung nach erfolgreichem Durchlaufen des Losverfahrens. Folglich kann jedes antragsberechtigte Unternehmen sich nur einmal für das Losverfahren registrieren. Dies schließt verbundene Unternehmen beziehungsweise Partnerunternehmen mit ein. Im Losverfahrenwerden werden die im Monat verfügbaren Förderkontingente unter allen registrierten Teilnehmenden vergeben, sofern die Zahl der Teilnehmenden die Höhe der verfügbaren Förderungen pro Monat übersteigt. Die Ziehung erfolgt monatlich. Nicht ausgewählte Unternehmen können im Folgemonat erneut am Losverfahren teilnehmen.\n\nAntragsberechtigt sind Kleinstunternehmen, kleine und mittlere Unternehmen gemäß KMU -Definition der EU mit Sitz in Nordrhein-Westfalen. Die Förderung ist an bestimmte Bedingungen geknüpft: Sie müssen in der Lage sein, den für die Durchführung der Maßnahme notwendigen Eigenanteil aufzubringen. Die Laufzeit Ihres Projekts kann 3, 6, 9 oder 12 Monate betragen. Sie müssen für das zu fördernde Vorhaben ein Unternehmen auswählen, das einschlägige Referenzen beziehungsweise Kompetenzen aufweisen kann. Ihre Auswahl muss nach wettbewerblichen Gesichtspunkten zu wirtschaftlichen Bedingungen erfolgen. Es dürfen keine Unteraufträge im Zusammenhang mit der Leistungserbringung vergeben werden. Auftragnehmende und auftraggebende Unternehmen dürfen innerhalb einer Fördermaßnahme nicht identisch sein. Von der Förderung ausgeschlossen ist Software , für die das Bundesamt für Sicherheit in der Informationstechnik eine Warnung ausgesprochen hat.", "score": 30, "fit": "unlikely", "headline": "Probably not a fit yet", "summary": "This grant pays SMEs in NRW for security services, so AWARE7 would be the provider, not the applicant. It does not fund expanding AWARE7's own services, and projects last at most 12 months, not 24.", "warning": null, "marks": [{"requirement": "Applicant is a micro, small or medium company (EU SME definition)", "quote": "Antragsberechtigt sind Kleinstunternehmen, kleine und mittlere Unternehmen gemäß KMU -Definition der EU", "mandatory": true, "evidence": "Headcount band is unknown; turnover not stated.", "status": "ask"}, {"requirement": "Registered office in North Rhine-Westphalia", "quote": "mit Sitz in Nordrhein-Westfalen", "mandatory": true, "evidence": "Profile city is Gelsenkirchen, which lies in NRW.", "status": "met"}, {"requirement": "Project runs 3, 6, 9 or 12 months", "quote": "Die Laufzeit Ihres Projekts kann 3, 6, 9 oder 12 Monate betragen.", "mandatory": true, "evidence": "Preferred 24 months exceeds the 12-month maximum.", "status": "missing"}, {"requirement": "Applicant can pay the required own contribution (50% of costs)", "quote": "Sie müssen in der Lage sein, den für die Durchführung der Maßnahme notwendigen Eigenanteil aufzubringen.", "mandatory": true, "evidence": "Financial capacity is not stated in the profile.", "status": "ask"}, {"requirement": "Contractor for the funded work has relevant references or skills", "quote": "einschlägige Referenzen beziehungsweise Kompetenzen aufweisen kann", "mandatory": true, "evidence": "Penetration test and audit references fit as a provider.", "status": "met"}], "expert": {"applicant": {"status": "ask", "note": "Applicant is a micro, small or medium company (EU SME definition) — to confirm"}, "purpose": {"status": "missing", "note": "Project runs 3, 6, 9 or 12 months — Preferred 24 months exceeds the 12-month maximum."}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "met", "note": "Registered office in North Rhine-Westphalia"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open, no fixed date"}}, "keyword": {"topic": {"status": "ask", "note": "Match score 30"}, "region": {"status": "met", "note": "Nordrhein-Westfalen"}, "size": {"status": "ask", "note": "Company size unknown"}, "timing": {"status": "ask", "note": "No fixed date, check the source"}, "type": {"status": "info", "note": "grant"}}}, {"kind": "grant", "id": "fdb-land-nrw-mid-digitale-prozesse", "title": "MID digital processes grants under Mittelstand Innovativ and Digital", "org": "Land Nordrhein-Westfalen, NRW.BANK", "level": "state", "fundingTypes": ["grant"], "deadline": null, "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-digitale-prozesse.html", "source": "Förderdatenbank des Bundes, BMWE", "original": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitale Prozesse vom: 29.07.2026 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Eine Antragstellung zum Förderaufruf für 2026 ist nicht mehr möglich. Weblink zur Richtlinie\n\nRichtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitale Prozesse vom: 29.07.2026 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Eine Antragstellung zum Förderaufruf für 2026 ist nicht mehr möglich. Weblink zur Richtlinie", "score": 25, "fit": "unlikely", "headline": "Probably not a fit yet", "summary": "A digital-process funding programme could cover a security services project, but the notice says applications for the 2026 call are no longer possible. Duration is not stated, so fit to 24 months is unknown.", "warning": null, "marks": [{"requirement": "Applications for the 2026 funding call are still open", "quote": "Eine Antragstellung zum Förderaufruf für 2026 ist nicht mehr möglich.", "mandatory": true, "evidence": "Today is 2026-12-10; the notice says the call is closed.", "status": "missing"}], "expert": {"applicant": {"status": "missing", "note": "Applications for the 2026 funding call are still open — Today is 2026-12-10; the notice says the call is closed."}, "purpose": {"status": "ask", "note": "Not checked yet"}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open, no fixed date"}}, "keyword": {"topic": {"status": "missing", "note": "Match score 25"}, "region": {"status": "met", "note": "Nordrhein-Westfalen"}, "size": {"status": "ask", "note": "Company size unknown"}, "timing": {"status": "ask", "note": "No fixed date, check the source"}, "type": {"status": "info", "note": "grant"}}}], "notes": [], "secs": 12, "savedAt": "2026-12-10T12:27:24.986799+00:00"}
+{
+ "profile": {
+  "companyName": "AWARE7 GmbH",
+  "summary": "AWARE7 is a German cybersecurity firm offering penetration testing, red teaming, security consulting and awareness training. It serves mid-sized companies, regulated sectors such as critical infrastructure, healthcare and finance, and public bodies.",
+  "services": [
+   "Penetration testing",
+   "Red teaming",
+   "Security awareness training and phishing simulations",
+   "Live hacking",
+   "ISMS setup and ISO 27001 consulting",
+   "NIS-2 compliance consulting",
+   "Security research projects",
+   "Re-tests of fixed findings"
+  ],
+  "technologies": [
+   "OWASP Testing Guidelines",
+   "BSI testing guidelines",
+   "ISO 27001",
+   "NIS-2",
+   "KRITIS",
+   "DORA",
+   "B3S",
+   "Open-source AI models (self-hosted)"
+  ],
+  "city": "45886 Gelsenkirchen",
+  "country": "Germany",
+  "size": "unknown",
+  "references": [
+   {
+    "client": "Ministerium für Land- und Ernährungswirtschaft, Umwelt und Verbraucherschutz des Landes Brandenburg",
+    "description": "Won the public contract \"Interne Audits und Sicherheitsrevisionen zur Aufrechterhaltung der Informationssicherheit der EU-Zahlstelle im MLEUV\" (award notice 2026, https://ted.europa.eu/en/notice/-/detail/799037-2026)",
+    "publicSector": true
+   },
+   {
+    "client": "ZRE Zentrum für Ressourcen und Energie GmbH",
+    "description": "Won the public contract \"Einführung eines ISMS\" (award notice 2026, https://ted.europa.eu/en/notice/-/detail/639155-2026)",
+    "publicSector": true
+   },
+   {
+    "client": "Berliner Wasserbetriebe",
+    "description": "Won the public contract \"Jährlicher Penetrationstest\" (award notice 2026, https://ted.europa.eu/en/notice/-/detail/409998-2026)",
+    "publicSector": true
+   },
+   {
+    "client": "Landkreis Harz - Fachdienst zentrale Vergabestelle",
+    "description": "Won the public contract \"Durchführung eines IT- Sicherheits- und Penetrationstests\" (award notice 2026, https://ted.europa.eu/en/notice/-/detail/299760-2026)",
+    "publicSector": true
+   },
+   {
+    "client": "Land NRW",
+    "description": "",
+    "publicSector": true
+   },
+   {
+    "client": "Landkreis Dachau",
+    "description": "",
+    "publicSector": true
+   },
+   {
+    "client": "Klinikum Tuttlingen",
+    "description": "",
+    "publicSector": true
+   },
+   {
+    "client": "Stadtwerke Bochum",
+    "description": "",
+    "publicSector": true
+   },
+   {
+    "client": "Gelsenwasser AG",
+    "description": "",
+    "publicSector": true
+   },
+   {
+    "client": "Verbraucherzentrale",
+    "description": "",
+    "publicSector": false
+   },
+   {
+    "client": "BSI and BMBF",
+    "description": "Research projects, about 20% of revenue",
+    "publicSector": true
+   },
+   {
+    "client": "Munich Re",
+    "description": "",
+    "publicSector": false
+   },
+   {
+    "client": "European Union (research funding)",
+    "description": "Engaging entrepreneurial ecosystems for the youth",
+    "publicSector": true
+   }
+  ],
+  "certifications": [
+   "ISO 27001",
+   "ISO 9001",
+   "AZAV approved",
+   "BSI-qualified"
+  ],
+  "languages": [],
+  "openQuestions": [
+   "How many people do you employ, and what was your yearly turnover in the last three years?",
+   "Which public-sector projects from the last three years can you cite, with contract size and contact?",
+   "Do you have staff with security clearance, and which BSI qualification (e.g. APT response, IS-Revision) do you hold?",
+   "What are the coverage amounts of your liability insurance?"
+  ],
+  "details": [
+   {
+    "topic": "Legal form",
+    "detail": "GmbH (from the Impressum)"
+   },
+   {
+    "topic": "Register entry",
+    "detail": "HRB 14935, Amtsgericht Gelsenkirchen"
+   },
+   {
+    "topic": "Liability insurance",
+    "detail": "Stated in the Impressum: \"Berufshaftpflichtversicherung Hiscox SA, Niederlassung für Deutschland Arnulfstraße 19, 80335 München Vermögensschaden-Haftpflicht und Betriebs-Haftpflichtversicherung. Geltungsbereich: weltweit.\""
+   },
+   {
+    "topic": "Public funding mentioned on the website",
+    "detail": "Rund 20% unseres Umsatzes stammen aus Forschungsprojekten für BSI und BMBF."
+   },
+   {
+    "topic": "Purpose",
+    "detail": "Digitalisation: expand our penetration testing and IT security services"
+   },
+   {
+    "topic": "Project start",
+    "detail": "No, not started yet"
+   },
+   {
+    "topic": "Linked companies",
+    "detail": "No"
+   },
+   {
+    "topic": "Earlier public funding",
+    "detail": "No"
+   }
+  ],
+  "website": "https://aware7.de/"
+ },
+ "goal": {
+  "purpose": "Digitalisation: expand our penetration testing and IT security services",
+  "durationMonths": 24
+ },
+ "rows": [
+  {
+   "kind": "grant",
+   "id": "fdb-bund-bmbf-zulage-forschung-entwicklung",
+   "title": "Research and development tax incentive (FZulG)",
+   "org": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+   "level": "federal",
+   "fundingTypes": [
+    "grant"
+   ],
+   "deadline": null,
+   "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/zulage-forschung-entwicklung.html",
+   "source": "Förderdatenbank des Bundes, BMWE",
+   "original": "Beantragen Sie bei der Bescheinigungsstelle Forschungszulage (BSFZ) für Ihr Unternehmen eine steuerliche Forschungsförderung für Grundlagen-, industrielle Forschung oder experimentelle Entwicklung.\n\nOb Start-Up, kleines, mittelständisches oder Großunternehmen: Alle in Deutschland steuerpflichtigen Unternehmen, die Forschung und Entwicklung betreiben, können von der Forschungszulage profitieren. Stellen Sie dafür einen \"Antrag auf Bescheinigung eines FuE -Vorhabens\" bei der Bescheinigungsstelle Forschungszulage (BSFZ). Diese prüft, ob es sich bei Ihrem Vorhaben um ein förderfähiges Forschungsprojekt handelt. Die BSFZ--Bescheinigungsstelle Forschungszulage untersucht dazu Ihre Eingaben auf Neuartigkeit, Risiko oder Unwägbarkeit und auf Planmäßigkeit. Eine Bescheinigung für eine Forschungszulage können Sie vor, während oder nach Abschluss Ihres Vorhabens beantragen. Beachten Sie dabei, dass Sie immer zuerst die Bescheinigung beantragen. Sie ist Voraussetzung dafür, dass Sie anschließend bei Ihrem zuständigen Finanzamt den \"Antrag auf Forschungszulage\" stellen können.\n\nUm die Bescheinigung für die Forschungszulage zu beantragen, folgen Sie diesen Schritten: Registrierung und Anmeldung: Besuchen Sie das Web-Portal der Bescheinigungsstelle Forschungszulage (BSFZ) (siehe weiterführende Links) und registrieren Sie sich dort. Nach der Registrierung können Sie sich mit Ihren Zugangsdaten anmelden. Antragsformular ausfüllen: Füllen Sie das Online-Antragsformular aus. Hier müssen Sie detaillierte Informationen zu Ihrem Forschungs- und Entwicklungsvorhaben (FuE-Vorhaben) angeben. Dazu gehören: Beschreibung des Projekts Zielsetzung und erwartete Ergebnisse Zeitplan und Meilensteine Budget und geplante Ausgaben Einreichung des Antrags: Reichen Sie den ausgefüllten Antrag online ein. Prüfung durch die BSFZ--Bescheinigungsstelle Forschungszulage : Die BSFZ--Bescheinigungsstelle Forschungszulage prüft Ihren Antrag auf Begünstigungsfähigkeit. Bescheinigung erhalten: Nach erfolgreicher Prüfung erhalten Sie eine Bescheinigung über die Begünstigungsfähigkeit Ihres FuE -Vorhabens. Diese Bescheinigung wird auch direkt an das zuständige Finanzamt übermittelt. Forschungszulage beim Finanzamt beantragen: Mit der Bescheinigung können Sie nun die Forschungszulage beim zuständigen Finanzamt über das ELSTER--Elektron ische Steuererklärung -Portal (siehe weiterführende Links) beantragen. Das Finanzamt prüft Ihren Antrag und setzt die Forschungszulage fest.\n\nIhr Unternehmen unterliegt der Steuerpflicht in Deutschland. Ihr Unternehmen erzielt Einkünfte. Sie haben sich auf dem Webportal der Bescheinigungsstelle Forschungszulage (BSFZ) registriert und einen Antrag gestellt. Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung. Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "The Forschungszulage is a general tax incentive for R&D, so a project to expand pentest services could qualify only if it is real research or development. Whether it serves the goal depends on the project.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Company is subject to tax in Germany",
+     "quote": "Ihr Unternehmen unterliegt der Steuerpflicht in Deutschland.",
+     "mandatory": true,
+     "evidence": "German GmbH in Gelsenkirchen, so tax liability in Germany is likely but not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Project falls into basic research, industrial research or experimental development",
+     "quote": "Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung.",
+     "mandatory": true,
+     "evidence": "Goal is expanding services; no research content described. Does have research projects.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Fundable expenses incurred, such as employee wages",
+     "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+     "mandatory": true,
+     "evidence": "Project not started yet, so no expenses stated yet.",
+     "status": "ask"
+    }
+   ],
+   "work": "partial",
+   "money": {
+    "rate": "25% of fundable R&D costs; 35% for SMEs on application (rate per secondary sources). Plus a 20% overhead flat rate on the fundable costs for projects started after 31 Dec 2025. Paid out even without profit",
+    "max": "Assessment base up to EUR 12M/year for expenses from 1 Jan 2026 (max credit EUR 3M, SMEs EUR 4.2M)",
+    "confirmed": false,
+    "checkedOn": "2026-12-10",
+    "sourceUrl": "https://www.bescheinigung-forschungszulage.de/steuerliches-investitionssofortprogramm"
+   },
+   "right": "Tax credit · legal entitlement",
+   "access": "plannable",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Project falls into basic research, industrial research or experimental development — to confirm"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Fundable expenses incurred, such as employee wages — to confirm"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Company is subject to tax in Germany — to confirm"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open, no fixed date"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "met",
+     "note": "Applies in all of federal"
+    },
+    "size": {
+     "status": "ask",
+     "note": "No size stated"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "No fixed date, check the source"
+    },
+    "type": {
+     "status": "info",
+     "note": "grant"
+    }
+   }
+  },
+  {
+   "kind": "grant",
+   "id": "fdb-bund-kfw-erp-foerderkredit-kmu",
+   "title": "ERP SME loans up to 25 million euros without liability release",
+   "org": "Bundesministerium für Wirtschaft und Energie (BMWE)",
+   "level": "federal",
+   "fundingTypes": [
+    "loan"
+   ],
+   "deadline": null,
+   "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/KfW/erp-foerderkredit-kmu.html",
+   "source": "Förderdatenbank des Bundes, BMWE",
+   "original": "Wenn Sie in Ihrem Unternehmen Investitionen planen, können Sie unter bestimmten Voraussetzungen ein Darlehen von bis zu 25 Millionen EUR erhalten.\n\nDie KfW -Bankengruppe unterstützt gewerbliche Unternehmen, Einzelunternehmerinnen und Einzelunternehmer sowie Freiberuflerinnen und Freiberufler bei der Finanzierung von Gründungen, Nachfolge und Vorhaben im In- und Ausland. Sie erhalten die Förderung als kleines oder mittleres Unternehmen ( KMU ) zum Beispiel zur Finanzierung in den folgenden Bereichen: Anschaffungen (Investitionen) Anlagen und Maschinen Grundstücke und Gebäude Baukosten Einrichtungsgegenstände Firmenfahrzeuge Betriebs- und Geschäftsausstattung immaterielle Investitionen (Lizenzen und Patente) Software Laufende Kosten (Betriebsmittel) liquide Mittel Personalkosten Mieten Marketingkosten Beratungskosten Material- und Warenlager Unternehmensnachfolge und -beteiligung Sie erhalten die Förderung als Darlehen. Die Höhe des Darlehens beträgt bis zu 25 Millionen EUR pro Vorhaben. Sie können damit 100 Prozent Ihrer förderfähigen Kosten finanzieren. Sie stellen Ihren Antrag auf Förderung vor Beginn Ihres Vorhabens bei Ihrer Hausbank. Diese leitet Ihren Antrag an die KfW Bankengruppe weiter.\n\nBei Vorhaben im Inland sind antragsberechtigt: in- und ausländische Unternehmen der gewerblichen Wirtschaft, die sich mehrheitlich in Privatbesitz befinden, in- und ausländische Einzelunternehmerinnen und Einzelunternehmer sowie Freiberuflerinnen und Freiberufler. Bei Vorhaben im Ausland sind antragsberechtigt: deutsche Unternehmen der gewerblichen Wirtschaft, Einzelunternehmerinnen und -unternehmer sowie Freiberuflerinnen und Freiberufler mit Sitz in Deutschland, Tochtergesellschaften oben genannter deutscher Unternehmen mit Sitz im Ausland sowie Joint Ventures mit maßgeblicher deutscher Beteiligung. Sie gelten als kleines oder mittleres Unternehmen ( KMU ) gemäß KMU -Definition der EU mit weniger als 250 Mitarbeitenden, einem Jahresumsatz von höchstens 50 Millionen EUR oder einer Jahresbilanzsumme von höchstens 43 Millionen EUR . Die Förderung ist an folgende Bedingungen geknüpft: Ihr Vorhaben muss mit der Ausschlussliste der KfW Bankengruppe vereinbar sein und die im Investitionsland geltenden umwelt- und sozialrechtlichen Anforderungen und Standards erfüllen. Von der Förderung ausgeschlossen sind Umschuldungen beziehungsweise Nachfinanzierungen bereits abgeschlossener Vorhaben, Treuhandkonstruktionen, stille Beteiligungen, Vermögensübertragungen, Finanzierungen von Wohngebäuden sowie Finanzinvestitionen.",
+   "score": null,
+   "fit": "possible",
+   "headline": "Possible fit, some points open",
+   "summary": "A KfW loan for SME investments could finance expanding the company's penetration testing and IT security services, and the project has not started yet. Whether AWARE7 counts as an SME is not yet confirmed. No loan term is stated, so we cannot say if 24 months fits.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Company must be an SME: under 250 staff, turnover up to 50 million EUR or balance sheet up to 43 million EUR",
+     "quote": "mit weniger als 250 Mitarbeitenden, einem Jahresumsatz von höchstens 50 Millionen EUR",
+     "mandatory": true,
+     "evidence": "Headcount band is unknown; turnover and staff not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Applicant is a majority privately owned commercial company in Germany",
+     "quote": "die sich mehrheitlich in Privatbesitz befinden",
+     "mandatory": true,
+     "evidence": "GmbH in Gelsenkirchen; ownership structure not stated, no linked companies.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Application must be made before the project starts",
+     "quote": "Sie stellen Ihren Antrag auf Förderung vor Beginn Ihres Vorhabens bei Ihrer Hausbank.",
+     "mandatory": true,
+     "evidence": "Profile says the project has not started yet.",
+     "status": "met"
+    },
+    {
+     "requirement": "Project must not be refinancing of finished projects or a financial investment",
+     "quote": "Von der Förderung ausgeschlossen sind Umschuldungen beziehungsweise Nachfinanzierungen bereits abgeschlossener Vorhaben",
+     "mandatory": true,
+     "evidence": "Planned expansion of services is a new investment, but costs are not detailed.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "money": null,
+   "access": "chance",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Applicant is a majority privately owned commercial company in Germany — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Project must not be refinancing of finished projects or a financial investment — to confirm"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Company must be an SME: under 250 staff, turnover up to 50 million EUR or balance sheet up to 43 million EUR — to confirm"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Application must be made before the project starts"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open, no fixed date"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "met",
+     "note": "Applies in all of federal"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Company size unknown"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "No fixed date, check the source"
+    },
+    "type": {
+     "status": "info",
+     "note": "loan"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "826634-2026",
+   "title": "Framework Contract for IT Security Penetration Testing",
+   "org": "Deutsche Bundesbank, Zentralbereich Beschaffungen",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2026-12-29",
+   "url": "https://ted.europa.eu/en/notice/-/detail/826634-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "max. 4 Jahre Rahmenvertrag IT-Sicherheitsuntersuchungen\n\nSelection criteria:\n\nEigenerklärung gemäß Nummer 1 Vordruck 11078 II (s. C2) zum Umsatz des Unternehmens in den letzten drei abgeschlossenen Geschäftsjahren, soweit er Leistungen betrifft, die mit der zu vergebenden Leistung vergleichbar sind. Mindestanforderung: Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen. Nachweis über Nr. 1 des Vordruckes 11078 II\n\nReferenzprojekt 1 (als Stichtag gilt der Veröffentlichungstermin dieses Vergabeverfahrens) Mindestanforderungen Vertragsverhältnis: Mindestanforderungen Vertragsverhältnis: Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, (ii) für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde und (iii) bei dem die Leistung sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde. Alle genannten Voraussetzungen müssen kumulativ erfüllt sein. Die Vergleichbarkeit ist gegeben, wenn aus der Darstellung ersichtlich ist, dass im Projekt eine technische IT-Sicherheitsuntersuchung erfolgt ist, welche eine oder mehrere der in der Leistungsbeschreibung aufgeführten Technologien oder Verfahren untersucht und bewertet hat. Die Begriffe „öffentlicher Sektor“ und \"Finanzumfeld\" sind in Zeile 23 der Eignungsmatrix definiert. Zeitliche Mindestanforderungen: Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht. Die Dauer des Referenzprojektes muss wenigstens eine Durchführungsphase (ohne Vor-/Nachbereitungsphase) mit einem Aufwand von 5 Personentagen betragen haben. Es können nur Zeiträume herangezogen werden, in denen tatsächlich eine Leistungserbringung erfolgte. Mindestanforderungen Vergleichbarkeit des Projektvolumens: Die Vergleichbarkeit des Volumens ist bei 10 Personentagen gegeben. Bitte die Angaben in \"C2.1_Referenzangaben zur Eigenerklärung\" eintragen.\n\nReferenzprojekt 2 (als Stichtag gilt der Veröffentlichungstermin dieses Vergabeverfahrens) Mindestanforderungen Vertragsverhältnis: Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, (ii) für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde und (iii) bei dem die Leistung sowohl innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde. Alle genannten Voraussetzungen müssen kumulativ erfüllt sein. Die Vergleichbarkeit ist gegeben, wenn aus der Darstellung ersichtlich ist, dass im Projekt eine technische IT-Sicherheitsuntersuchung erfolgt ist, welche eine oder mehrere der in der Leistungsbeschreibung aufgeführten Technologien oder Verfahren untersucht und bewertet hat. Die Begriffe „öffentlicher Sektor“ und \"Finanzumfeld\" sind in Zeile 23 der Eignungsmatrix definiert. Zeitliche Mindestanforderungen: Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht. Die Dauer des Referenzprojektes muss wenigstens eine Durchführungsphase (ohne Vor-/Nachbereitungsphase) mit einem Aufwand von 5 Personentagen betragen haben. Es können nur Zeiträume herangezogen werden, in denen tatsächlich eine Leistungserbringung erfolgte. Mindestanforderungen Vergleichbarkeit des Projektvolumens: Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben. Bitte die Angaben in \"C2.1_Referenzangaben zur Eigenerklärung\" eintragen.\n\nReferenzprojekt 3 (als Stichtag gilt der Veröffentlichungstermin dieses Vergabeverfahrens) Mindestanforderungen Vertragsverhältnis: Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, (ii) für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde und (iii) bei dem die Leistung innerhalb der Europäischen Union in deutscher oder englischer Sprache erbracht wurde. Alle genannten Voraussetzungen müssen kumulativ erfüllt sein. Die Vergleichbarkeit ist gegeben, wenn aus der Darstellung ersichtlich ist, dass im Projekt eine technische IT-Sicherheitsuntersuchung erfolgt ist, welche eine oder mehrere der in der Leistungsbeschreibung aufgeführten Technologien oder Verfahren untersucht und bewertet hat. Die Begriffe „öffentlicher Sektor“ und \"Finanzumfeld\" sind in Zeile 23 der Eignungsmatrix definiert. Zeitliche Mindestanforderungen: Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht. Die Dauer des Referenzprojektes muss wenigstens eine Durchführungsphase (ohne Vor-/Nachbereitungsphase) mit einem Aufwand von 5 Personentagen betragen haben. Es können nur Zeiträume herangezogen werden, in denen tatsächlich eine Leistungserbringung erfolgte. Mindestanforderungen Vergleichbarkeit des Projektvolumens: Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben. Bitte die Angaben in \"C2.1_Referenzangaben zur Eigenerklärung\" eintragen.\n\nEigenerklärung gemäß Nummer 4 Vordruck 11078 II (s. C2) über die Eintragung im Berufsregister mit Angabe der Registernummer und des zuständigen Amtsgerichtes\n\nAngaben gemäß Nummer 5 Vordruck 11078 II (s. C2) zu Insolvenzverfahren und Liquidation\n\nEigenerklärung gem. Nummer 6 Vordruck 11078 II (s. C2) über eine ausreichende Berufshaftpflichtversicherung oder Betriebshaftpflichtversicherung i.H.v. mind. 500.000,00 Euro für Personenschäden, 500.000,00 Euro für Sachschäden, mind. 500.000,00 Euro für Vermögensschäden (inkl. Vermögensschadenhaftpflicht IT-Risiken) Die Gesamtleistung für alle Versicherungsfälle eines Jahres beträgt das Zweifache dieser Deckungssummen.\n\nAngaben gemäß Nummer 7 Vordruck 11078 II (s. C2), dass nachweislich keine schwere Verfehlung begangen wurde, die die Zuverlässigkeit als Bewerber/Bieter in Frage stellt\n\nAngaben gemäß Nummer 8 Vordruck 11078 II (s. C2) zur Zahlung von Steuern, Abgaben und Beiträgen zur gesetzlichen Sozialversicherung\n\nAngaben gemäß Nummer 9 Vordruck 11078 II (s. C2) zur Mitgliedschaft bei der Berufsgenossenschaft",
+   "score": 63,
+   "fit": "possible",
+   "headline": "Possible fit, some points open",
+   "summary": "AWARE7 does penetration testing for public and regulated clients, which is the core of this framework contract. Deadline is 19 days away; turnover, reference details and insurance amounts decide it.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Has won penetration testing for a public client",
+     "quote": "Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist",
+     "mandatory": true,
+     "evidence": "Won pen test contracts for Berliner Wasserbetriebe and Landkreis Harz.",
+     "status": "met"
+    },
+    {
+     "requirement": "Three completed references from last 3 years: 10/7/7 person-days, DE/EN language, EU, public or finance",
+     "quote": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht.",
+     "mandatory": true,
+     "evidence": "Contracts won, completion, effort, language and dates not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Annual turnover of at least 250,000 EUR net for comparable services",
+     "quote": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen.",
+     "mandatory": true,
+     "evidence": "Turnover not stated in profile.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Liability insurance of at least 500,000 EUR each for personal, property and financial loss, doubled annually",
+     "quote": "Betriebshaftpflichtversicherung i.H.v. mind. 500.000,00 Euro für Personenschäden",
+     "mandatory": true,
+     "evidence": "Hiscox liability insurance exists; coverage amounts not stated.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Three completed references from last 3 years: 10/7/7 person-days, DE/EN language, EU, public or finance — to confirm"
+    },
+    "purpose": {
+     "status": "met",
+     "note": "Has won penetration testing for a public client"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Annual turnover of at least 250,000 EUR net for comparable services — to confirm"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2026-12-29"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "met",
+     "note": "Match score 63"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in Frankfurt am Main"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2026-12-29"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "837719-2026",
+   "title": "Information security consulting framework agreements, lot 1",
+   "org": "Sächsische Staatskanzlei",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2026-12-29",
+   "url": "https://ted.europa.eu/en/notice/-/detail/837719-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "Los 1: Beratungsleistungen zu Informationssicherheitsthemen, insbesondere zu Informationssicherheitskonzepten, zur Implementierung von Informationssicherheitsmanagementsystemen, zu Audits und Revisionen\n\nBeratungsleistungen zu Informationssicherheitsthemen, insbesondere zu Informationssicherheitskonzepten, zur Implementierung von Informationssicherheitsmanagementsystemen, zu Audits und Revisionen\n\nSelection criteria:\n\nEigenerklärung über die Gesamtanzahl der mit dem Vergabegegenstand vergleichbaren und bereits vom Bewerber durchgeführten Projekte innerhalb der letzten drei Geschäftsjahre (2023, 2024 und 2025) an. Führen Sie für drei dieser Projekte jeweils auf: - Bezeichnung des Referenzprojektes - Kurzbeschreibung mit Zuordnung aller mit dem Auftragsgegenstand vergleichbaren Beratungsgegenstände dieses Loses, insbesondere Erfahrungen in der Erstellung und Fortschreibung von Konzepten im Bereich Informationssicherheitsmanagement unter Anwendung der zentralen Vorgaben der BSI-Standards 200-1 bis 200-3 bzw. deren Weiterentwicklung - Umfang (Projekttage) - Auftraggeber - Erbringungszeitpunkt (Beginn und Ende) Bei Bewerbergemeinschaften werden die Angaben von jedem Mitglied der Bewerbergemeinschaft für die Wertung summarisch berücksichtigt. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft.\n\nVorlage eines gültigen Nachweises über eine der folgenden Zertifizierungen: - ISO 27001 - ISO 27001 auf Basis IT-Grundschutz\n\nEigenerklärung über das Vorliegen einer Betriebshaftpflichtversicherung mit den nachfolgend genannten Mindestdeckungssummen oder Erklärung, dass im Auftragsfall eine entsprechende Betriebshaftpflichtversicherung in Höhe der genannten Mindestdeckungssummen abgeschlossen wird. Mindestdeckungssummen: Personen-, Sach- und Vermögensschäden: jeweils mind. 2.000.000 EUR Im Falle einer Bewerbergemeinschaft ist diese Eigenerklärung von jedem Mitglied der Bewerbergemeinschaft vorzulegen. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft.\n\nBitte stellen Sie Ihr Unternehmen/Ihre Bewerbergemeinschaft und ihr Leistungsportfolio kurz dar (max. fünf Seiten). Gehen Sie dabei insbesondere auf Ihr Leistungsportfolio bezogen auf den Ausschreibungsgegenstand ein. Es sind auch Angaben dazu zu machen, ob und auf welche Weise der Bewerber wirtschaftlich mit anderen Unternehmen verknüpft ist. Darzustellen sind auch die Beteiligungsverhältnisse und Verbindungen bei Bewerbergemeinschaften.\n\nEigenerklärung über den Jahresumsatz (netto) Ihres Unternehmens jeweils getrennt für die Jahre 2023, 2024 und 2025. Bei Bewerbergemeinschaften werden die Zahlen von jedem Mitglied der Bewerbergemeinschaft für die Wertung addiert. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft. Gewertet wird der durchschnittliche Jahresumsatz der Jahre 2023, 2024 und 2025.\n\nEigenerklärung über den Jahresumsatz (netto) im Geschäftsbereich der anzubietenden Leistungen für die Jahre 2023, 2024 und 2025 in Euro. Bei Bewerbergemeinschaften werden die Zahlen von jedem Mitglied der Bewerbergemeinschaft addiert. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft. Gewertet wird der durchschnittliche Jahresumsatz der Jahre 2023, 2024 und 2025.\n\nEigenerklärung über die Eintragung in einem Berufs- oder Handelsregister nach Maßgabe der Rechtsvorschriften des Landes, in dem das Unternehmen niedergelassen ist",
+   "score": 60,
+   "fit": "possible",
+   "headline": "Possible fit, some points open",
+   "summary": "AWARE7 already does ISMS setup, ISO 27001 consulting and audits for public clients, so the work fits well. Proof of turnover, project days and insurance amounts is still open; deadline is 19 days away.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Valid ISO 27001 or ISO 27001 on IT-Grundschutz certificate",
+     "quote": "Vorlage eines gültigen Nachweises über eine der folgenden Zertifizierungen: - ISO 27001",
+     "mandatory": true,
+     "evidence": "Profile lists ISO 27001 certification; validity not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Has won ISMS and audit consulting for a public client",
+     "quote": "Erstellung und Fortschreibung von Konzepten im Bereich Informationssicherheitsmanagement",
+     "mandatory": true,
+     "evidence": "Won ISMS introduction for ZRE and security audits for Brandenburg ministry.",
+     "status": "met"
+    },
+    {
+     "requirement": "Three comparable projects 2023-2025 with project days, dates, BSI 200-1 to 200-3 use",
+     "quote": "Umfang (Projekttage) - Auftraggeber - Erbringungszeitpunkt (Beginn und Ende)",
+     "mandatory": true,
+     "evidence": "Contracts won; project days, dates, completion and BSI standards use not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Liability insurance with at least 2,000,000 EUR per damage type",
+     "quote": "Personen-, Sach- und Vermögensschäden: jeweils mind. 2.000.000 EUR",
+     "mandatory": true,
+     "evidence": "Hiscox liability insurance exists; coverage amounts not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Average net annual turnover 2023-2025, total and in this business area",
+     "quote": "Eigenerklärung über den Jahresumsatz (netto) Ihres Unternehmens jeweils getrennt für die Jahre 2023, 2024 und 2025.",
+     "mandatory": true,
+     "evidence": "Turnover figures not stated in profile.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Valid ISO 27001 or ISO 27001 on IT-Grundschutz certificate — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Three comparable projects 2023-2025 with project days, dates, BSI 200-1 to 200-3 use — to confirm"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Average net annual turnover 2023-2025, total and in this business area — to confirm"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2026-12-29"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "met",
+     "note": "Match score 60"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in Dresden"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2026-12-29"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "799995-2026",
+   "title": "Advisory support for University of Cologne IT baseline certification",
+   "org": "Universität zu Köln, Abteilung 64 - Einkauf",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2026-12-17",
+   "url": "https://ted.europa.eu/en/notice/-/detail/799995-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "Fachliche und methodische Begleitung der Universität zu Köln bei der Herstellung der Testatreife für einen festzulegenden Informationsverbund. Angestrebt wird ein Testat nach der Basis-Absicherung gemäß IT-Grundschutz. Das IT-Grundschutz-Profil für Hochschulen wird als hochschulspezifische Orientierung genutzt; maßgeblich für die Testierung sind die jeweils einschlägigen aktuellen BSI-Vorgaben.\n\nDer Umfang beträgt ca. 200 Personentage +-15%. Die Leistungserbringung erfolgt ca. zu 80% Remote und zu 20% vor Ort an der Universität zu Köln. Der Leistungsbeginn erfolgt in Absprache mit der Fachabteilung zum nächstmöglichen Zeitpunkt. Ziel der Leistungserbringung ist die Lieferung folgender Dokumente: - Abgestimmter Projekt-, Scoping- und Vorgehensplan. - Gap-Analyse einschließlich priorisierter Handlungsbedarfe. - Qualitätsgesicherte Strukturanalyse. - Qualitätsgesicherte Schutzbedarfsfeststellung - Qualitätsgesicherte IT-Grundschutz-Modellierung einschließlich Zuordnungsliste. - Dokumentierter und qualitätsgesicherter IT-Grundschutz-Check einschließlich Nachweisstatus. - Priorisierter Maßnahmen- und Realisierungsplan . - Im Abruf erstellte bzw. überarbeitete Dokumentations- und Nachweisvorlagen. - Regelmäßige Statusberichte. - Readiness-Bericht mit Management Summary und Einschätzung der Testatreife. Sämtliche Liefergegenstände sind in editierbaren, herstellerunabhängigen Formaten zu übergeben. Die Informationssicherheitsleitlinie ist kein neu zu erstellender Liefergegenstand.\n\nSelection criteria:\n\nReferenzliste (Mit dem Angebot; Mittels Eigenerklärung): Der Bieter hat mit seinem Angebot zwei Referenzaufträge (erfolgreich durchgeführte vergleichbare IT-Grundschutz-/ISMS-Projekte) nachzuweisen. Es bestehen an jeden einzelnen Referenzauftrag die folgenden Mindestanforderungen: - Vergleichbarer Umfang, Leistungsinhalt und Komplexität zur ausgeschriebenen Leistung - Mindestens eine Referenz aus Hochschule/Forschung oder vergleichbarer größerer öffentlicher Einrichtung - Das Ende der Leistungserbringung darf zum Zeitpunkt des Ablaufs der Angebotsfrist nicht länger als 4 Jahre zurückliegen Für den Nachweis ist die in den Vergabeunterlagen beigefügte Referenzliste zu verwenden und mit dem Angebot zu übermitteln.\n\nMindestanforderungen_Personal (Mit dem Angebot; Mittels Eigenerklärung): IT-Grundschutz-Qualifikation: Alle eingesetzten Mitarbeiter des Kernteams müssen eine IT-Grundschutz-Qualifikation z.B. als Praktiker, Berater, Auditor oder vergleichbares nachweisen. Der Nachweis ist mit der Angebotsabgabe zu übermitteln Projektleiter: Der eingesetzte Projektleiter muss mindestens fünf Jahre Erfahrung im Bereich Informationssicherheit/IT-Grundschutz besitzen",
+   "score": 63,
+   "fit": "possible",
+   "headline": "Possible fit, some points open",
+   "summary": "AWARE7 does ISMS setup and security consulting for public bodies, which is close to this IT-Grundschutz readiness work. The deadline is 7 days away, so time is short.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Has won ISMS projects for public clients",
+     "quote": "zwei Referenzaufträge (erfolgreich durchgeführte vergleichbare IT-Grundschutz-/ISMS-Projekte)",
+     "mandatory": true,
+     "evidence": "Won public contract \"Einführung eines ISMS\" for ZRE GmbH.",
+     "status": "met"
+    },
+    {
+     "requirement": "Two completed comparable references, one from university or large public body, ended within 4 years",
+     "quote": "Mindestens eine Referenz aus Hochschule/Forschung oder vergleichbarer größerer öffentlicher Einrichtung",
+     "mandatory": true,
+     "evidence": "Contracts won; completion, scope, university reference and end dates not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "All core team members hold IT-Grundschutz qualification, proof with offer",
+     "quote": "Alle eingesetzten Mitarbeiter des Kernteams müssen eine IT-Grundschutz-Qualifikation",
+     "mandatory": true,
+     "evidence": "BSI-qualified listed, but no named IT-Grundschutz staff qualifications.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Project lead with at least 5 years in information security/IT-Grundschutz",
+     "quote": "Der eingesetzte Projektleiter muss mindestens fünf Jahre Erfahrung im Bereich Informationssicherheit/IT-Grundschutz besitzen",
+     "mandatory": true,
+     "evidence": "No project lead or staff experience stated in profile.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Two completed comparable references, one from university or large public body, ended within 4 years — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Project lead with at least 5 years in information security/IT-Grundschutz — to confirm"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2026-12-17"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "met",
+     "note": "Match score 63"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in Köln"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2026-12-17"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "850023-2026",
+   "title": "Technical guideline on cyber security for public charging infrastructure operators",
+   "org": "Bundesamt für Sicherheit in der Informationstechnik",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2027-01-18",
+   "url": "https://ted.europa.eu/en/notice/-/detail/850023-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "Gegenstand dieses Projektes ist die Erstellung einer Technischen Richtlinie zur Verbesserung der Cybersicherheit in der öffentlichen Ladeinfrastruktur, die mit allen relevanten Stakeholdern aus Industrie, Wissenschaft, Behörden und Verbraucherschaft abgestimmt wird. Die Technische Richtlinie soll den im Projekt P 679 (StuBeCiL) identifizierten Schwachstellen in der bisherigen Umsetzung der Cybersicherheit öffentlicher Ladeinfrastruktur begegnen und einheitliche Mindeststandards für deren Entwicklung und Betrieb definieren. Der Fokus liegt dabei auf folgenden technischen und organisatorischen Maßnahmen aus Kapitel 5.2 des im Rahmen des Projekts 679 (StuBeCiL) erstellten Eckpunktepapiers. Verfügbar unter: https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Branchenlagebild/Eckpunktepapier_oeffentl_Ladeinfrastruktur.pdf • Entwicklung einheitlicher technischer Mindeststandards • Leitfaden für die sichere Inbetriebnahme von Systemen der öffentlichen Ladeinfrastruktur • Verwendung sicherer TLS-Versionen • Härtung der Firmware von Ladestationen Optional sollen zudem folgende Maßnahmen berücksichtigt werden: • Entwicklung von Anforderungen für interoperable PKIs innerhalb der öffentlichen Ladeinfrastruktur • Leitfaden für Betreiber von Backendsystemen der öffentlichen Ladeinfrastruktur\n\nSelection criteria:\n\n1. Eigenerklärung zu Artikel 5k der Verordnung (EU) 833/2014 2. Ausschluss eines Interessenskonflikts 3. Referenzen: Richtlinien, Standardisierung und Leitfäden 4. Referenzen: Elektromobilität 5. Qualitätsmanagement Details siehe Kapitel 6.2.1.3 der Leistungsbeschreibung.\n\nAward criteria:\n\nDetails siehe Kapitel 6.2.1.4 der Leistungsbeschreibung",
+   "score": 63,
+   "fit": "possible",
+   "headline": "Possible fit, some points open",
+   "summary": "AWARE7 does security testing, consulting and research for BSI, which overlaps with writing a cybersecurity guideline. No e-mobility or charging infrastructure work is shown, so that decides it.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "References for guidelines, standardisation and handbooks",
+     "quote": "Referenzen: Richtlinien, Standardisierung und Leitfäden",
+     "mandatory": true,
+     "evidence": "BSI research projects named, but no guideline or standard work stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "References in electromobility",
+     "quote": "4. Referenzen: Elektromobilität",
+     "mandatory": true,
+     "evidence": "No electromobility or charging infrastructure project in the profile.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Quality management",
+     "quote": "5. Qualitätsmanagement Details siehe Kapitel 6.2.1.3 der Leistungsbeschreibung.",
+     "mandatory": true,
+     "evidence": "Holds ISO 9001 and ISO 27001 certificates.",
+     "status": "met"
+    },
+    {
+     "requirement": "No conflict of interest",
+     "quote": "2. Ausschluss eines Interessenskonflikts",
+     "mandatory": true,
+     "evidence": "Profile does not mention possible conflicts of interest.",
+     "status": "ask"
+    }
+   ],
+   "work": "partial",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "References for guidelines, standardisation and handbooks — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2027-01-18"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "met",
+     "note": "Match score 63"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in Bonn"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2027-01-18"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  },
+  {
+   "kind": "grant",
+   "id": "fdb-land-nrw-mid-digitalisierung-nrw",
+   "title": "MID digitalisation grants for small and medium firms",
+   "org": "Land Nordrhein-Westfalen, NRW.BANK",
+   "level": "state",
+   "fundingTypes": [
+    "grant"
+   ],
+   "deadline": null,
+   "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-digitalisierung-nrw.html",
+   "source": "Förderdatenbank des Bundes, BMWE",
+   "original": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitalisierung vom: 10.12.2025 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Weblink zur Richtlinie\n\nRichtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitalisierung vom: 10.12.2025 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Weblink zur Richtlinie",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "A digitalisation grant for NRW SMEs could fund the planned expansion of IT security services, but the notice gives no fit details. The programme's length is not stated, so fit with 24 months is unknown.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Applicant must be a small or medium-sized company (SME) in NRW",
+     "quote": "Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitalisierung",
+     "mandatory": true,
+     "evidence": "Based in Gelsenkirchen (NRW); headcount and turnover unknown.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Project must serve digitalisation and not have started yet",
+     "quote": "Teilprogramm MID -Digitalisierung vom: 10.12.2025",
+     "mandatory": true,
+     "evidence": "Purpose is digitalisation; project not started yet.",
+     "status": "ask"
+    }
+   ],
+   "work": "partial",
+   "money": null,
+   "access": "chance",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Applicant must be a small or medium-sized company (SME) in NRW — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Project must serve digitalisation and not have started yet — to confirm"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open, no fixed date"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "met",
+     "note": "Nordrhein-Westfalen"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Company size unknown"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "No fixed date, check the source"
+    },
+    "type": {
+     "status": "info",
+     "note": "grant"
+    }
+   }
+  },
+  {
+   "kind": "grant",
+   "id": "fdb-bund-kfw-kfw-kredit-innovation-digitalisierung",
+   "title": "KfW syndicated loan for innovation and digitalisation",
+   "org": "Kreditanstalt für Wiederaufbau (KfW)",
+   "level": "federal",
+   "fundingTypes": [
+    "loan"
+   ],
+   "deadline": null,
+   "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/KfW/kfw-kredit-innovation-digitalisierung.html",
+   "source": "Förderdatenbank des Bundes, BMWE",
+   "original": "KfW -Merkblatt zum KfW -Konsortialkredit Innovation und Digitalisierung (290) Weblink zum KfW-Merkblatt\n\nKfW -Merkblatt zum KfW -Konsortialkredit Innovation und Digitalisierung (290) Weblink zum KfW-Merkblatt",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "A KfW syndicated loan for innovation and digitalisation could fund expanding the company's pentest and security services, but rules are not in the notice. No deadline is stated, and loan terms are not given.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Company must meet the KfW-Merkblatt rules (size, age, sector)",
+     "quote": "KfW -Merkblatt zum KfW -Konsortialkredit Innovation und Digitalisierung (290)",
+     "mandatory": true,
+     "evidence": "Company size is unknown; the Merkblatt rules are not in the notice.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Project must serve innovation and digitalisation",
+     "quote": "KfW -Konsortialkredit Innovation und Digitalisierung",
+     "mandatory": true,
+     "evidence": "Planned project: expand pentest and IT security services digitally; not yet started.",
+     "status": "ask"
+    }
+   ],
+   "work": "partial",
+   "money": null,
+   "access": "chance",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Company must meet the KfW-Merkblatt rules (size, age, sector) — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Project must serve innovation and digitalisation — to confirm"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open, no fixed date"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "met",
+     "note": "Applies in all of federal"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Company size unknown"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "No fixed date, check the source"
+    },
+    "type": {
+     "status": "info",
+     "note": "loan"
+    }
+   }
+  },
+  {
+   "kind": "grant",
+   "id": "eu-digital-eccc-2027-deploy-cyber-11-ai4sme",
+   "title": "Strengthening SME cybersecurity with AI-powered solutions",
+   "org": "European Union, Digital Europe Programme",
+   "level": "eu",
+   "fundingTypes": [
+    "grant"
+   ],
+   "deadline": "2027-01-14",
+   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/DIGITAL-ECCC-2027-DEPLOY-CYBER-11-AI4SME",
+   "source": "EU Funding & Tenders Portal, European Commission",
+   "original": "- Support the adoption of market-ready innovative AI-powered cybersecurity solutions, including solutions developed in the framework of EU-supported research and innovation projects. - Provide and deploy up to date AI-powered tools and services to organisations (in particular SMEs) to prepare, protect and respond to cybersecurity threats.\n\nExpected Outcome:\n- Support the adoption of market-ready innovative AI-powered cybersecurity solutions, including solutions developed in the framework of EU-supported research and innovation projects.\n- Provide and deploy up to date AI-powered tools and services to organisations (in particular SMEs) to prepare, protect and respond to cybersecurity threats.\n- Integrate AI technologies into cybersecurity processes to improve the security of ICT solutions, including providing innovative approaches to training employees to use AI solutions for cybersecurity.\n- Deployment of cybersecure tools and technologies relying on trustworthy AI; AI driven cybersecurity tools; Integration of tools to protect and secure AI solutions.\nObjective:\nTo support the market uptake and dissemination of innovative AI-powered cybersecurity solutions (notably in SMEs, possibly using results stemming from Horizon Europe projects or similar) and improve knowledge and auditing of cybersecurity preparedness.\nSMEs often lack the resources to assess cyber risks, develop cybersecurity strategies and implement solutions, leaving them vulnerable to cyberattacks. The resilience of organisations that fall into this category is key to the prosperity of the EU single market.\nCyber risk assessment and management can be significantly enhanced and simplified with the application of AI-based tools and solutions. However, this requires an understanding of the evolving technology landscape, of the benefits of technology integration and of deployment prioritisation. Faced with organisational and financial constraints, the SMEs may be missing the opportunity to fully harness AI-powered solutions to advance their cybersecurity and resilience.\nCybersecurity is the precondition for reliable, secure and resilient AI models and algorithms. Cybersecurity of AI is not just about protecting AI systems against threats such as poisoning and evasion attacks, as it also involves ensuring they have trustworthiness features such as human oversight and robustness – the ability to resist cyberattacks, as required by the EU’s AI Act for high-risk AI systems. The need for human oversight of AI has also been emphasised by experts. Also, the use of AI at the SME level supporting the integration of predictive algorithms can greatly support to a bottom-up approach when dealing with vulnerability detections, threat mitigation and more efficient coordinated incident response.\nScope:\nThis action aims to increase the maturity of cyber risk management and improve the cyber resilience and ultimately foster a technologically advanced culture of cybersecurity for SMEs in the EU. Actions in this topic should develop and deploy AI-powered products, tools and services for European SMEs, also enabling the detection/discovery of attack patterns.\nProposals should cover the development or adaptation of the software/hardware and the validation of the solutions.\nIt foresees the automation of fundamental cybersecurity processes, in particular in small market organisations, through a SaaS toolkit tailored to the needs of SMEs. This toolkit should allow SMEs to improve the key aspects of their cybersecurity by providing user-friendly tools for risk management [1], threat detection, incident response and notification, to improve their cyber hygiene and mitigate potential threats while protecting personal data. The cyber toolkit should also provide cyber-incident prediction and response functions to improve SMEs’ resilience.\nActivities should include at least one of the following:\n- Uptake/adoption of AI-powered cybersecurity tools in organisations where this has not yet taken place.\n- Development of user-friendly sets of tools (e.g. toolkit) based on AI to automate main cybersecurity processes in SMEs. Such a toolkit could provide automated functions such as:\n- A function that supports the assessment and management of an SME’s cybersecurity risks. This function should perform a risk assessment, provide recommendations for risk mitigation, and identify options.\n- An interface to existing tools that support the analysis and assessment of the extent of an SME’s cyber risk based on information gathered from digital infrastructure scanning and data provided by authorised users.\n- A function that issues alerts on relevant vulnerabilities and threats based on the information collected by the risk management function.\n- A function that connects SMEs to a Cyber Hub to report an incident and assist with recovery if possible.\n- SME user interface for incident reporting associated with the cyber toolkit. Users can report an incident, get instructions on how to react and obtain information on how to obtain support for the response, with the use of AI assistants.\n[1] Interoperable EU Risk Management Framework, ENISA, 2023, available at: https://www.enisa.europa.eu/publications/interoperable-eu-risk-management-framework\n\n2. Eligible countries\ndescribed in section 6 of the call document.\n3. Other eligibility conditions\ndescribed in section 6 of the call document.\n4. Financial and operational capacity and exclusion\ndescribed in section 7 of the call document.",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "AWARE7 is a cybersecurity firm with research experience and self-hosted AI models, but this call funds building an AI SaaS toolkit for SMEs, not pen-testing. Fit details are in an unseen call document; duration not stated.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "accepted countries as set out in section 6 of the call document",
+     "quote": "described in section 6 of the call document.",
+     "mandatory": true,
+     "evidence": "Company is in Germany, an EU country; section 6 not seen.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Other conditions as set out in section 6 of the call document",
+     "quote": "3. Other eligibility conditions",
+     "mandatory": true,
+     "evidence": "Conditions not in notice; project not started, but partners unknown.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Financial and operational capacity as set out in section 7 of the call document",
+     "quote": "described in section 7 of the call document.",
+     "mandatory": true,
+     "evidence": "Turnover and headcount not stated in the profile.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Develop and deploy AI-powered SaaS toolkit for SME cybersecurity",
+     "quote": "Actions in this topic should develop and deploy AI-powered products, tools and services for European SMEs",
+     "mandatory": true,
+     "evidence": "Uses self-hosted open-source AI; no AI product development stated.",
+     "status": "ask"
+    }
+   ],
+   "work": "partial",
+   "money": null,
+   "access": "chance",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "accepted countries as set out in section 6 of the call document — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Develop and deploy AI-powered SaaS toolkit for SME cybersecurity — to confirm"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2027-01-14"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "met",
+     "note": "Applies in all of eu"
+    },
+    "size": {
+     "status": "ask",
+     "note": "No size stated"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2027-01-14"
+    },
+    "type": {
+     "status": "info",
+     "note": "grant"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "859427-2026",
+   "title": "Detection, logging and penetration testing of MSSC",
+   "org": "Bundesrepublik Deutschland, vertreten durch das Bundesministerium des Innern, vertreten durch das Beschaffungsamt des BMI",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2027-01-19",
+   "url": "https://ted.europa.eu/en/notice/-/detail/859427-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "Detektion, Protokollierung und Pentest der MSSC\n\nEs werden Unterstützungsleistungen für Detektion, Protokollierung und Pentest der Microsoft Sovereign Cloud (MSSC) ausgeschrieben.\n\nSelection criteria:\n\nMindestens zwei Referenzen mit vergleichbarem Umfang und Leistungsinhalt sind vollständig beschrieben. Die Referenzen haben jeweils einen vergleichbaren Umfang, wenn mindestens 12 Projektmonate Leistungen im Bereich Prüfung von Cloud-Systemen erbracht wurden. Die Referenzen haben einen vergleichbaren Inhalt, wenn alle nachfolgenden Leistungsbestandteile nachgewiesen wurden: # Penetration Tests von Cloud Architekturen # Testkonzeption und Erstellung von Testfällen bei Penetration Test von Cloud Architekturen # Theoretische und praktische Kenntnisse von den folgenden Microsoft Produkten (oder jeweils vergleichbare): Azure Sentinel, Microsoft Defender, Security Center, MS Application Gateway, Azure Active Directory, Azure Firewall, Geneva, Azure Information Protection und Microsoft Cloud App Security Umsetzung/Realisierung eines innovativen Test- oder Pilotbetriebs Bei allen Referenzen ist ein Ansprechpartner beim Referenzkunden benannt.\n\nZum Nachweis der personellen Leistungsfähigkeit geben Sie bitte die durchschnittliche Anzahl an Beschäftigten pro Jahr in den letzten drei Geschäftsjahren im Tätigkeitsbereich des Auftrags an. Im Tätigkeitsbereich des Auftrags wird folgende Mindestanzahl pro Jahr im Jahresdurchschnitt gefordert: 5 Beschäftigte in Vollzeitäquivalenten. Reichen Sie dazu bitte einen Nachweis durch Eigenerklärung in Form einer selbsterstellten Liste ein. Im Falle von Bietergemeinschaften und Bietern, die andere Unternehmen im Rahmen der Eignungsleihe einbinden, werden die Zahlen der Mitarbeitenden der jeweiligen Bieterkonstellation addiert.\n\nZum Nachweis der wirtschaftlichen und finanziellen Leistungsfähigkeit ist der der Umsatz im Tätigkeitsbereich des Auftrags für die letzten drei Geschäftsjahre (ein Jahresabschluss muss noch nicht erfolgt sein) anzugeben. Der Umsatz muss mindestens 300.000 EUR pro Jahr betragen. Übersenden Sie hierzu bitte eine Eigenerklärung in Form einer selbsterstellten Liste.\n\nAward criteria:\n\nsiehe Vergabeunterlagen",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "AWARE7 does penetration testing for public clients, which overlaps with the work, but cloud-specific Microsoft Sovereign Cloud experience is not shown. Deadline is 40 days away, so time is fine.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Two references, 12+ months each, cloud penetration tests with Microsoft security products and a pilot",
+     "quote": "Mindestens zwei Referenzen mit vergleichbarem Umfang und Leistungsinhalt sind vollständig beschrieben.",
+     "mandatory": true,
+     "evidence": "Pentest contracts won, but no cloud or Azure work stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Average of at least 5 full-time staff in the field per year",
+     "quote": "5 Beschäftigte in Vollzeitäquivalenten",
+     "mandatory": true,
+     "evidence": "Headcount is not stated; size is unknown.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Turnover in the field of at least 300,000 EUR per year, last three years",
+     "quote": "Der Umsatz muss mindestens 300.000 EUR pro Jahr betragen.",
+     "mandatory": true,
+     "evidence": "Turnover is not stated in the profile.",
+     "status": "ask"
+    }
+   ],
+   "work": "partial",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Two references, 12+ months each, cloud penetration tests with Microsoft security products and a pilot — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Average of at least 5 full-time staff in the field per year — to confirm"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Turnover in the field of at least 300,000 EUR per year, last three years — to confirm"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2027-01-19"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in Bonn"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2027-01-19"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  }
+ ],
+ "notes": [],
+ "overview": {
+  "checked": "Checked 7 grants and 7 tenders. 1 was a weak fit.",
+  "standard": [
+   {
+    "id": "research-allowance",
+    "name": "R&D tax credit",
+    "status": "ask",
+    "word": "To confirm",
+    "reason": "It depends on whether the company does research or development.",
+    "amount": "25% of eligible costs, smaller firms can ask for 10 points more",
+    "link": "https://www.bescheinigung-forschungszulage.de/faq"
+   },
+   {
+    "id": "bafa-consulting",
+    "name": "Consulting grant (BAFA)",
+    "status": "ask",
+    "word": "To confirm",
+    "reason": "Companies that advise or train others on business matters are excluded.",
+    "amount": "Up to €1,750, in some regions €2,800",
+    "link": "https://www.bafa.de/DE/Wirtschaft/Beratung_Finanzierung/Unternehmensberatung/unternehmensberatung_node.html"
+   },
+   {
+    "id": "promotional-loan",
+    "name": "Loan from KfW or NRW.BANK",
+    "status": "ask",
+    "word": "To confirm",
+    "reason": "The company's size is not clear yet.",
+    "amount": "A loan, to be repaid",
+    "link": "https://www.kfw.de/inlandsfoerderung/Unternehmen/Gr%C3%BCndung-und-Nachfolge/F%C3%B6rderprodukte/ERP-F%C3%B6rderkredit-KMU-(365-366)/"
+   },
+   {
+    "id": "state-digital-grant",
+    "name": "Grants for digital products and IT security",
+    "status": "ask",
+    "word": "To confirm",
+    "reason": "Only digital products or services with advanced technology and IT security are funded; the grant for internal processes is closed for 2026.",
+    "amount": "50%, at most €15,000 for each part",
+    "link": "https://www.nrwbank.de/mid-digitalisierung"
+   }
+  ],
+  "watch": [
+   {
+    "id": "zim",
+    "name": "ZIM, R&D grants for smaller firms",
+    "when": "aims for early 2027",
+    "link": "https://www.bundestag.de/presse/hib/kurzmeldungen-1233464"
+   },
+   {
+    "id": "bik",
+    "name": "BIK, climate projects in industry",
+    "when": "no date yet",
+    "link": "https://www.klimaschutz-industrie.de/foerderung/bundesfoerderung-industrie-und-klimaschutz-modul-1/foerderaufruf/"
+   },
+   {
+    "id": "life",
+    "name": "LIFE, EU environment projects",
+    "when": "no date yet",
+    "link": "https://cinea.ec.europa.eu/programmes/life_en"
+   }
+  ]
+ },
+ "secs": 12,
+ "savedAt": "2026-12-10T13:02:56.983Z"
+}

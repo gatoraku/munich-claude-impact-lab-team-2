@@ -3,7 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import type { AskJson } from "./claude";
 import { eligibilityFor } from "./eligibility";
-import { goalBlock, checkTender, shortlist, verifyQuotes, againstSize } from "./match";
+import { goalBlock, checkTender, shortlist, verifyQuotes, againstSize, againstFacts } from "./match";
 import { scoreMatch } from "./score";
 import type { Profile, RequirementMark, Tender } from "./types";
 
@@ -222,4 +222,59 @@ describe("againstSize", () => {
     expect(calls[0].system).toContain("Regular deliveries or on-site work in another region");
     expect(calls[0].system).toContain("writing studies or guidelines about a technology");
   });
+});
+
+describe("againstFacts", () => {
+  const open = (quote: string, more: Partial<RequirementMark> = {}) => mark(quote, { status: "ask", ...more });
+  const young = { ...profile, size: "micro" as const, details: [{ topic: "Year founded", detail: "2026" }] };
+  test("a minimum team that the size band cannot reach is missing, with the reason", () => {
+    expect(againstFacts(open("mindestens 50 Beschäftigte im Jahresdurchschnitt"), young, today)).toMatchObject({ status: "missing", evidence: "The notice asks for 50 people; your profile shows at most 9." });
+    expect(againstFacts(open("at least 12 employees"), { ...profile, details: [{ topic: "Staff", detail: "8 people" }] }, today)).toMatchObject({ status: "missing", evidence: "The notice asks for 12 people; your profile shows 8." });
+  });
+  test("a team the company may have stays open", () => {
+    expect(againstFacts(open("mindestens 5 Mitarbeiter"), young, today).status).toBe("ask");
+    expect(againstFacts(open("mindestens 50 Beschäftigte"), { ...profile, size: "large" }, today).status).toBe("ask");
+    expect(againstFacts(open("mindestens 50 Beschäftigte"), { ...profile, size: "unknown" }, today).status).toBe("ask");
+    expect(againstFacts(open("mindestens 50 Beschäftigte"), { ...profile, size: "medium" }, today).status).toBe("ask");
+  });
+  test("financial years that cannot exist yet are missing, and the tip is to ask the buyer", () => {
+    const result = againstFacts(open("Umsatz der letzten drei abgeschlossenen Geschäftsjahre"), young, today);
+    expect(result.status).toBe("missing");
+    expect(result.evidence).toBe("Founded in 2026, so 3 closed financial years do not exist yet. Ask the buyer which other proof it accepts.");
+    expect(againstFacts(open("turnover of the last 3 financial years"), { ...profile, details: [{ topic: "Year founded", detail: "2019" }] }, today).status).toBe("ask");
+  });
+  test("without a founding year, for references, or once decided, nothing changes", () => {
+    expect(againstFacts(open("Umsatz der letzten drei Geschäftsjahre"), profile, today).status).toBe("ask");
+    expect(againstFacts(open("Referenzen aus den letzten drei Jahren"), young, today).status).toBe("ask");
+    expect(againstFacts(open("mindestens 50 Beschäftigte", { status: "met" }), young, today).status).toBe("met");
+  });
+});
+
+describe("advice and fit rules from the expert review", () => {
+  const isoQuote = "im durchschnitt mindestens 1.100.000 € netto";
+  const tip = (markNumber: number, action: string) => ({ markNumber, action, why: "w", impact: "high" });
+  test("borrowing capacity is never the tip for a certificate, but stays for turnover", async () => {
+    const certificate = fake({ fit: "strong", summary: "s", marks: [mark(isoQuote, { requirement: "Valid ISO 27001 certificate", status: "missing" })], tips: [tip(1, "Rely on a partner's certificate (Eignungsleihe).")] });
+    expect((await checkTender(profile, move, { ask: certificate.ask })).tips).toEqual([]);
+    const turnover = fake({ fit: "strong", summary: "s", marks: [mark(isoQuote, { requirement: "Turnover of 1.1 million", status: "missing" })], tips: [tip(1, "Rely on a partner's turnover (Eignungsleihe).")] });
+    expect((await checkTender(profile, move, { ask: turnover.ask })).tips).toHaveLength(1);
+  });
+  test("the prompts carry the rules on research goals, borrowing and the research allowance", async () => {
+    const { ask, calls } = fake({ fit: "weak", summary: "s", marks: [], tips: [] });
+    await checkTender(profile, move, { ask });
+    await checkTender(profile, move, { ask, kind: "grant" });
+    expect(calls[0].system).toContain("a tender that buys finished services or products is \"weak\"");
+    expect(calls[0].system).toContain("references, staff or turnover are the only gap");
+    expect(calls[0].system).toContain("cannot be borrowed");
+    expect(calls[1].system).toContain("Process steps such as registering or submitting are never requirements");
+    expect(calls[1].system).not.toMatch(/\b(25|35) ?%/); // the rates are not confirmed in data/programme-facts.json
+  });
+});
+
+test("a won contract ticks the kind of work, never a completed project", async () => {
+  const quote = "im Durchschnitt mindestens 1.100.000 € netto entsprechen";
+  const won = (requirement: string) => ({ ...mark(quote), status: "met" as const, requirement, evidence: "Won a contract for a public client." });
+  const marks = [won("Has won this work for a public client"), won("Completed project for a public client"), won("Comparable projects 2023-2025")];
+  const result = await checkTender(profile, move, fake({ fit: "strong", summary: "s", marks, tips: [] }));
+  expect(result.marks.map((m) => m.status)).toEqual(["met", "ask", "ask"]);
 });

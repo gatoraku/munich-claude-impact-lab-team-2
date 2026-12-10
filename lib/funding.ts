@@ -134,8 +134,12 @@ const PURPOSES: [string, RegExp][] = [
   ["training", /training|schulung/i],
 ];
 
+/** The topic names this file reads from profile.details. A screen that asks its own questions must send exactly these. */
+export const FACT_TOPICS = ["Purpose", "Project start", "Staff", "Yearly turnover", "Linked companies", "Earlier public funding", "Research and development", "Year founded"] as const;
+type FactTopic = (typeof FACT_TOPICS)[number];
+
 function factsOf(profile: Profile, goal?: SearchGoal): Facts {
-  const answer = (topic: string) => profile.details?.findLast((d) => d.topic.trim().toLowerCase() === topic.toLowerCase())?.detail.trim() || null;
+  const answer = (topic: FactTopic) => profile.details?.findLast((d) => d.topic.trim().toLowerCase() === topic.toLowerCase())?.detail.trim() || null;
   const start = answer("Project start");
   const links = answer("Linked companies");
   const research = answer("Research and development");
@@ -144,8 +148,10 @@ function factsOf(profile: Profile, goal?: SearchGoal): Facts {
   const written = readNumber(answer("Yearly turnover"));
   const turnover = written !== null && written < 1000 ? null : written; // "4" may mean 4 million
   const linked = !links || /not sure|unsure|don't know/i.test(links) ? null : /^(no|none|nein|keine)\b/i.test(links) ? false : true;
-  const smallAlone = staff !== null && staff >= 50 ? false : staff === null || turnover === null || turnover > 10e6 ? null : true;
-  const smeAlone = staff !== null && staff >= 250 ? false : staff === null || turnover === null || turnover > 50e6 ? null : true;
+  // "Large" was picked or confirmed by the user and means 250 people or more. Smaller bands say nothing about turnover.
+  const large = profile.size === "large" && staff === null;
+  const smallAlone = large ? false : staff !== null && staff >= 50 ? false : staff === null || turnover === null || turnover > 10e6 ? null : true;
+  const smeAlone = large ? false : staff !== null && staff >= 250 ? false : staff === null || turnover === null || turnover > 50e6 ? null : true;
   return {
     state: homeState(profile),
     purposes: new Set(PURPOSES.filter(([, words]) => words.test(purpose)).map(([name]) => name)),

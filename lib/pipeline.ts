@@ -13,7 +13,7 @@ import { inSameFields } from "./fields";
 import { eligibilityFor } from "./eligibility";
 import { entitlementKind, isProcessStep, moneyFor, statusWarning } from "./facts";
 import { recommendations, standardCheck, watchList } from "./funding";
-import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
+import { accessOf, grantAsTender, grantWarning, homeState, noDirectWay, shortlistGrants } from "./grants";
 import { shortlistGrantsAbroad } from "./grants-abroad";
 import { CHECK_MS, NO_REQUIREMENTS, SHORTLIST_MS, checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
@@ -114,11 +114,17 @@ const liveTenders = (profile: Profile) => {
   return Promise.race<Tender[] | null>([searchTenders(profile).catch(() => null), new Promise<null>((done) => setTimeout(done, enough ? TED_WAIT_MS : TED_WAIT_OTHER_MS, null))]);
 };
 
+/** What the company wants money for. It decides about grants, never about which tenders the company can win. */
+const FUNDING_TOPICS = /^(purpose|project start|project already started|earlier public funding|de-minimis aid.*)$/i;
+/** The profile for a tender search by what the company sells, without its answers about the project to be funded. */
+export const asSeller = (profile: Profile): Profile => ({ ...profile, ...(profile.details && { details: profile.details.filter((d) => !FUNDING_TOPICS.test(d.topic.trim())) }) });
+
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
 export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5, deps: MatchDeps = {}): Promise<MatchResponse> {
   const { country = "DE", live = liveTenders, today = todayInBerlin() } = deps;
   if (country !== "DE") return matchAbroad(country, profile, goal, limit, { ...deps, today });
-  // What the user is looking for leads the live search, before the company's general services.
+  // `goal` is the tender the user is looking for. Leave it out to search by what the company sells (see `asSeller`).
+  // With a goal, it leads the live search, before the company's general services.
   const wanted = goal?.purpose.trim() ? { ...profile, services: [goal.purpose, ...profile.services] } : profile;
   // Live results first; the saved copy keeps working when TED is slow or down.
   const found = await live(wanted);
@@ -187,6 +193,15 @@ async function pickAndCheck(
   };
 }
 
+const ALLOWANCE_ID = "fdb-bund-bmbf-zulage-forschung-entwicklung";
+const RESEARCH = /\bR&D\b|\bF&E\b|research|develop|forschung|entwicklung|prototyp/i;
+
+/** Programmes nobody can apply to directly (a frame that needs a call, or partner only) come after all others. */
+export const directFirst = <M extends Pick<GrantMatch, "access">>(list: M[]): M[] => {
+  const indirect = (m: M) => !!m.access && noDirectWay(m.access);
+  return [...list.filter((m) => !indirect(m)), ...list.filter(indirect)];
+};
+
 /** Legal entitlements first, the rest in their order. */
 export const entitlementFirst = <M extends { kind?: string }>(list: M[]): M[] => [...list.filter((m) => m.kind), ...list.filter((m) => !m.kind)];
 
@@ -197,9 +212,12 @@ export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5
     return { grants: [], checked: 0, weak: 0, notChecked: 0, partial: false, standard: [], watchList: [], recommendations: [], country, note: NO_GRANTS(info), credit: info.credit };
   }
   // Paused programmes belong on the watch list, not among the things to apply for now.
-  const picked = country === "DE"
+  const chosen = country === "DE"
     ? await shortlistGrants(profile, openGrants, { limit: limit + SPARE, goal })
     : await shortlistGrantsAbroad(country, infoFor(country).name, profile, (await dataFor(country)).grants, { limit: limit + SPARE, goal });
+  // The research allowance is a legal entitlement, so for a research purpose it is always checked.
+  const allowance = country === "DE" && RESEARCH.test(goal?.purpose ?? "") && !chosen.some((g) => g.id === ALLOWANCE_ID) ? openGrants.find((g) => g.id === ALLOWANCE_ID) : undefined;
+  const picked = allowance ? [allowance, ...chosen.slice(0, limit + SPARE - 1)] : chosen;
   const results = await Promise.allSettled(picked.map((grant) => inTime((async (): Promise<GrantMatch> => {
     const checked = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
     const kind = entitlementKind(grant.id);
@@ -208,14 +226,15 @@ export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5
     const unproven = kind ? checked.unproven.filter((m) => !isProcessStep(m)) : checked.unproven;
     const { fit, summary, tips } = checked;
     const { score, eligibility } = judge(marks, unproven, "grant");
-    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant) ?? statusWarning(grant.id), money: moneyFor(grant.id), ...(kind && { kind }) };
+    const access = country === "DE" ? accessOf(grant) : undefined;
+    return { grant, fit, eligibility, score: access && noDirectWay(access) ? null : score, summary, marks, tips, warning: grantWarning(grant) ?? statusWarning(grant.id), money: moneyFor(grant.id), ...(kind && { kind }), ...(access && { access }) };
   })(), checkMs)));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");
   const fitting = found.filter((g) => g.fit !== "weak");
   const result = {
     // A legal entitlement such as the Forschungszulage is the one plannable income, so it comes first (docs/funding-logic.md, standard check).
-    grants: entitlementFirst(checkableFirst(fitting.sort(bestFirst))).slice(0, limit),
+    grants: directFirst(entitlementFirst(checkableFirst(fitting.sort(bestFirst)))).slice(0, limit),
     checked: picked.length,
     weak: found.length - fitting.length,
     notChecked: picked.length - found.length,

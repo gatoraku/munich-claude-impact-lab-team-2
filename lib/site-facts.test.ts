@@ -65,3 +65,9 @@ test("a headcount counts only when the site names one number of employees", () =
   expect(siteFacts("40 Mitarbeiter in Bonn. Unser Kunde hat 12.000 Mitarbeiter.").employees).toBeNull();
   expect(siteFacts("Wir sind 40 Mitarbeiter.").employees).toBe(40);
 });
+
+test("liability insurance is quoted from the Impressum only, up to the next topic", () => {
+  const f = siteFacts(`${site}\nBerufshaftpflichtversicherung\nMuster Versicherung AG, Köln\nGeltungsbereich: weltweit.\nStreitschlichtung\nWir nehmen nicht teil.`);
+  expect(f.insurance).toBe("Berufshaftpflichtversicherung Muster Versicherung AG, Köln Geltungsbereich: weltweit.");
+  expect(siteFacts("## https://makler.example/\nWir verkaufen Berufshaftpflichtversicherungen an Ärzte.").insurance).toBeNull();
+});

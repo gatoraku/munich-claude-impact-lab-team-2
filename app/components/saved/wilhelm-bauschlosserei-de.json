@@ -1,1 +1,689 @@
-{"profile": {"companyName": "Wilhelm Bauschlosserei", "summary": "Family-run metalworking and steel construction business near Munich, operating since 1946. It advises, plans, fabricates and installs custom metal and steel items such as railings, stairs, canopies and fences for commercial and private customers in Munich and the surrounding area.", "services": ["Railings and fall protection", "Handrails", "Canopies and pergolas", "Grating and covers", "Steel stairs", "Fences", "Bollards", "Bicycle parking systems", "Steel construction", "Stainless steel fabrication", "Repair", "Refurbishment"], "technologies": [], "city": "Feldkirchen bei München", "country": "Germany", "size": "unknown", "references": [], "certifications": [], "languages": [], "openQuestions": ["Do you hold any certificates, for example EN 1090 for steel construction or ISO 9001?", "Can you name public-sector projects from the last three years, with contract size?", "How many people do you employ?", "What was your yearly turnover over the last three years?", "Do you have liability insurance, and what is the cover amount?", "Are you registered in the Handwerksrolle and do you have a prequalification such as PQ-VOB?"], "website": "https://wilhelm-bauschlosserei.de/", "details": [{"topic": "Project already started", "detail": "No"}, {"topic": "Group and partner companies", "detail": "No"}, {"topic": "De-minimis aid in the last three years", "detail": "No"}]}, "goal": {"purpose": "Investment or equipment: a new CNC laser cutting machine", "durationMonths": 24}, "rows": [{"kind": "grant", "id": "fdb-land-bayern-bayerische-regionale-wirtschaftsfoerderung", "title": "Bavarian regional loan for investment in structurally weak areas", "org": "Land Bayern, Zuständige Bezirksregierung Bayern", "level": "state", "fundingTypes": ["grant"], "deadline": null, "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/bayerische-regionale-wirtschaftsfoerderung.html", "source": "Förderdatenbank des Bundes, BMWE", "original": "Wenn Sie als Unternehmen der gewerblichen Wirtschaft ein Investitionsvorhaben in einer strukturschwachen Region in Bayern planen, kann der Freistaat Sie bei der Finanzierung unterstützen.\n\nDer Freistaat Bayern unterstützt Sie als Unternehmen der gewerblichen Wirtschaft bei der Finanzierung von Vorhaben in Räumen mit besonderem Handlungsbedarf, in ländlichen Räumen nach dem Landesentwicklungsprogramm sowie in wirtschaftlich schwachen Regionen und in Gebieten mit Arbeitsmarktproblemen. Sie bekommen die Förderung zur Finanzierung von folgenden Vorhaben: Errichtung einer neuen Betriebsstätte, Erweiterung einer bestehenden Betriebsstätte, Erwerb und Verlagerung einer Betriebsstätte, Diversifizierung der Produktion einer Betriebsstätte in neue, zusätzliche Produkte, grundlegende Rationalisierung/Modernisierung einer Betriebsstätte, Übernahme einer stillgelegten oder von Stilllegung bedrohten Betriebsstätte (unter Marktbedingungen) einschließlich etwaiger zusätzlicher Investitionen. Im Tourismus erhalten Sie die Förderung vor allem für Maßnahmen, die das touristische Angebot verbessern und erweitern. In begründeten Fällen gilt dies auch für die Erhöhung der Beherbergungskapazitäten. Sie bekommen die Förderung als Investitionszuschuss, Lohnkostenzuschuss oder Zinszuschuss zur Verbilligung eines LfA-Regionalkredits. Die Förderung beträgt bis zu 100 Prozent der förderfähigen Kosten. Der Regionalkredit darf EUR 10 Millionen je Vorhaben nicht übersteigen. Sie können die Investitions- und Zinszuschüsse miteinander kombinieren. Richten Sie bitte den Antrag vor Beginn des Vorhabens an die Regierung, in deren Bezirk das Vorhaben durchgeführt werden soll. Dem Antrag fügen Sie die „Finanzierungsbestätigung der Hausbank“ als Anlage bei.\n\nAntragsberechtigt sind kleine und mittlere Unternehmen ( KMU ) der Industrie, des Handwerks, der Tourismuswirtschaft und des sonstigen Dienstleistungsgewerbes gemäß KMU -Definition der EU . Unternehmen der Gebäudereinigung, der Finanzdienstleistungen und der Leiharbeit sind von der Förderung ausgeschlossen. Die Förderung ist an folgende Bedingungen geknüpft: Ihr Vorhaben muss von volks- und regionalwirtschaftlichem sowie struktur- und arbeitsmarktpolitischem, bei touristischen Vorhaben auch von tourismuspolitischem Interesse sein, dazu geeignet sein, das Gesamteinkommen in dem jeweiligen Wirtschaftsraum unmittelbar und auf Dauer wesentlich zu erhöhen, indem es zusätzliche Einkommensquellen erschließt („Primäreffekt“), neue Dauerarbeitsplätze schaffen oder vorhandene sichern, in produktionsnahen Dienstleistungsunternehmen einen wichtigen Beitrag zum Strukturwandel in der Region leisten, innerhalb von 36 Monaten durchgeführt werden, mit den Belangen des Umweltschutzes, der Raumordnung und Landplanung in Einklang stehen. Ihrem Investitionsvorhaben dürfen keine öffentlich-rechtlichen Hindernisse entgegenstehen. Sie müssen eine angemessene Eigenbeteiligung leisten. Nicht gefördert werden Umschuldungen oder Sanierungen, Ersatzinvestitionen, der Erwerb von Grundstücken, die Anschaffung oder Herstellung von Fahrzeugen, die für den öffentlichen Verkehr zugelassen sind und primär dem Transport dienen. Der Regionalkredit schließt Vorhaben aus, die nicht den Nachhaltigkeitsgrundsätzen der LfA Förderbank Bayern entsprechen.", "score": 64, "fit": "possible", "headline": "Possible fit, some points open", "summary": "A metalworking craft business near Munich could fit the SME and craft-sector rules, but the programme only funds sites in structurally weak regions of Bavaria and rules out replacement investments. A new CNC laser cutter may qualify only as a modernisation or expansion of a site, and the 36-month limit fits the 24-month preference.", "warning": null, "marks": [{"requirement": "Project located in a structurally weak region or rural area with special need for action in Bavaria", "quote": "Wenn Sie als Unternehmen der gewerblichen Wirtschaft ein Investitionsvorhaben in einer strukturschwachen Region in Bayern planen", "mandatory": true, "evidence": "Company is in Feldkirchen near Munich; whether that location is eligible is not stated, and the Munich area is usually not structurally weak.", "status": "ask"}, {"requirement": "Applicant is an SME in industry, craft, tourism or services under the EU definition", "quote": "Antragsberechtigt sind kleine und mittlere Unternehmen ( KMU ) der Industrie, des Handwerks, der Tourismuswirtschaft und des sonstigen Dienstleistungsgewerbes gemäß KMU -Definition der EU .", "mandatory": true, "evidence": "It is a family metalworking craft business, but the size is listed as unknown, so staff and turnover are not confirmed.", "status": "ask"}, {"requirement": "Project is a new or extended site, diversification, or fundamental modernisation, not a replacement investment", "quote": "Nicht gefördert werden Umschuldungen oder Sanierungen, Ersatzinvestitionen, der Erwerb von Grundstücken", "mandatory": true, "evidence": "The profile does not say whether the laser cutter replaces an old machine or adds new capacity.", "status": "ask"}, {"requirement": "Application must be filed before the project starts", "quote": "Richten Sie bitte den Antrag vor Beginn des Vorhabens an die Regierung, in deren Bezirk das Vorhaben durchgeführt werden soll.", "mandatory": true, "evidence": "The profile states the project has not started yet.", "status": "met"}, {"requirement": "Project creates or secures permanent jobs and is of regional economic interest", "quote": "neue Dauerarbeitsplätze schaffen oder vorhandene sichern", "mandatory": true, "evidence": "Job effects of the planned investment are not described in the profile.", "status": "ask"}, {"requirement": "Appropriate own contribution and bank financing confirmation (Hausbank)", "quote": "Dem Antrag fügen Sie die „Finanzierungsbestätigung der Hausbank“ als Anlage bei.", "mandatory": true, "evidence": "The profile says nothing about own funds or a house bank confirmation.", "status": "ask"}, {"requirement": "Project completed within 36 months", "quote": "innerhalb von 36 Monaten durchgeführt werden", "mandatory": true, "evidence": "The preferred duration of about 24 months fits within 36 months.", "status": "met"}], "expert": {"applicant": {"status": "ask", "note": "Applicant is an SME in industry, craft, tourism or services under the EU definition — to confirm"}, "purpose": {"status": "ask", "note": "Project is a new or extended site, diversification, or fundamental modernisation, not a replacement investment — to confirm"}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "Project located in a structurally weak region or rural area with special need for action in Bavaria — to confirm"}, "timing": {"status": "met", "note": "Application must be filed before the project starts"}, "status": {"status": "met", "note": "Open, no fixed date"}}, "keyword": {"topic": {"status": "met", "note": "Match score 64"}, "region": {"status": "met", "note": "Bayern"}, "size": {"status": "ask", "note": "Company size unknown"}, "timing": {"status": "ask", "note": "No fixed date, check the source"}, "type": {"status": "info", "note": "grant"}}}, {"kind": "grant", "id": "fdb-bund-vdb-buergschaften-leasingfinanzierungen", "title": "Guarantees for leasing financing for start-ups", "org": "zuständige Bürgschaftsbank", "level": "federal", "fundingTypes": ["guarantee"], "deadline": null, "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/VDB/buergschaften-leasingfinanzierungen.html", "source": "Förderdatenbank des Bundes, BMWE", "original": "Bürgschaften für Leasingfinanzierungen Ziel und Gegenstand Die Bürgschaftsbanken stellen im Rahmen des Programms für Leasingfinanzierungen von Existenzgründern und etablierten kleinen und mittleren Unternehmen zusätzliche Sicherheiten zur Verfügung. Gefördert werden Leasingfinanzierungen für Leasinggüter mit einer Laufzeit zwischen 12 und 120 Monaten.\n\nBürgschaften für Leasingfinanzierungen Ziel und Gegenstand Die Bürgschaftsbanken stellen im Rahmen des Programms für Leasingfinanzierungen von Existenzgründern und etablierten kleinen und mittleren Unternehmen zusätzliche Sicherheiten zur Verfügung. Gefördert werden Leasingfinanzierungen für Leasinggüter mit einer Laufzeit zwischen 12 und 120 Monaten. Das Bürgschaftsangebot vereint die Förderung von EIF COSME und Bund/Land: European Investment Fund ( EIF ) Competitiveness of Enterprises and Small and Medium-sized Enterprises (COSME): Kleinteilige Leasing-Finanzierungen bis EUR 100.000 (70 Prozent) beziehungsweise EUR 140.000 (50 Prozent) werden durch den EIF rückverbürgt. Bund/Land: Bei Beträgen über EUR 140.000 sowie bei Existenzgründungen unterstützen Bund und Land die Bürgschaftsbanken als Rückbürgen. Ziel ist es, den Zugang zu Leasingfinanzierungen zu verbessern. Antragsberechtigte Antragsberechtigt sind Leasinggesellschaften für ihre Leasingkunden. Gefördert werden Unternehmen gemäß KMU -Definition der EU sowie Existenzgründer. Voraussetzungen Die Identifizierungspflichten sind zu erfüllen. Alle zur Erfüllung der sonstigen relevanten Vorschriften nach dem Geldwäschegesetz (GwG) erforderlichen Unterlagen sind einzureichen. Jeweils in Abhängigkeit der Größe und Komplexität des Vorhabens sind wirtschaftliche Unterlagen, Businessplan inklusive Planungsrechnungen sowie die Selbstauskunft der wesentlichen Gesellschafter beziehungsweise Inhaber erforderlich. Art und Höhe der Förderung Die Förderung erfolgt in Form einer Bürgschaft. Die Höhe der Bürgschaft beträgt maximal EUR 2 Millionen und verbürgt eine Leasingfinanzierung mit bis zu 70 Prozent. Die Konditionen sind abhängig von Bonität, Sicherheiten, Verwertungsmöglichkeiten und Laufzeiten. Antragsverfahren Anträge für Bürgschaften werden von der jeweiligen Leasinggesellschaft online über das Antragstool gestellt. Weitere Informationen stehen im Internet unter https://leasing-buergschaft.de oder https://finanzierungsportal.ermoeglicher.de zur Verfügung. Quelle Informationen der VDB Service GmbH , Stand April 2023. Wichtige Hinweise Seit dem 2. Juli 2020 bieten die Bürgschaftsbanken einen digitalen Zugang über das https://finanzierungsportal.ermoeglicher.de oder über https://leasing-buergschaft.de . Unternehmens- und Vorhabendaten können digital per Upload übermittelt werden. Die fallbezogene Kommunikation kann ebenfalls über die Funktionalitäten der Plattform erfolgen und bietet auch die automatisierte Übermittlung von Bearbeitungsständen. Auch die Bürgschaftszusage wird im Portal digital abgelegt. Insbesondere im kleinteiligen Bereich werden künftig Entscheidungeninnerhalb von maximal 48 Stunden getroffen. Über einen integrierten Kostenrechner sind die bundesweit einheitlichen Konditionen für die Leasingbürgschaft von Beginn an bekannt.", "score": 50, "fit": "possible", "headline": "Possible fit, some points open", "summary": "This guarantee programme could help finance a CNC laser cutting machine through leasing, if the company is an SME and a leasing company applies for it. The applicant is the leasing company, and the company's size is unknown, so that decides fit. A lease term of 12 to 120 months can fit the preferred 24 months.", "warning": null, "marks": [{"requirement": "Applicant must be a leasing company applying for its leasing customer", "quote": "Antragsberechtigt sind Leasinggesellschaften für ihre Leasingkunden.", "mandatory": true, "evidence": "The profile does not say whether a leasing company is lined up to apply for the machine lease.", "status": "ask"}, {"requirement": "Company must meet the EU SME definition or be a start-up", "quote": "Gefördert werden Unternehmen gemäß KMU -Definition der EU sowie Existenzgründer.", "mandatory": true, "evidence": "Company size is unknown, though a family-run workshop is likely small; headcount, turnover and group ties are not stated.", "status": "ask"}, {"requirement": "Leased asset must have a lease term between 12 and 120 months", "quote": "Gefördert werden Leasingfinanzierungen für Leasinggüter mit einer Laufzeit zwischen 12 und 120 Monaten.", "mandatory": true, "evidence": "The goal is a CNC laser cutting machine with about 24 months preferred, which fits the range, but no lease offer exists yet.", "status": "ask"}, {"requirement": "Identification duties and money laundering (GwG) documents must be provided", "quote": "Die Identifizierungspflichten sind zu erfüllen. Alle zur Erfüllung der sonstigen relevanten Vorschriften nach dem Geldwäschegesetz (GwG) erforderlichen Unterlagen sind einzureichen.", "mandatory": true, "evidence": "The profile does not state whether these documents are ready.", "status": "ask"}, {"requirement": "Business documents, business plan with projections and owner self-disclosure, depending on project size", "quote": "sind wirtschaftliche Unterlagen, Businessplan inklusive Planungsrechnungen sowie die Selbstauskunft der wesentlichen Gesellschafter beziehungsweise Inhaber erforderlich.", "mandatory": true, "evidence": "The profile does not mention financial statements, a business plan or owner disclosures.", "status": "ask"}], "expert": {"applicant": {"status": "ask", "note": "Applicant must be a leasing company applying for its leasing customer — to confirm"}, "purpose": {"status": "ask", "note": "Business documents, business plan with projections and owner self-disclosure, depending on project size — to confirm"}, "size": {"status": "ask", "note": "Company must meet the EU SME definition or be a start-up — to confirm"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open, no fixed date"}}, "keyword": {"topic": {"status": "ask", "note": "Match score 50"}, "region": {"status": "met", "note": "Applies in all of federal"}, "size": {"status": "ask", "note": "Company size unknown"}, "timing": {"status": "ask", "note": "No fixed date, check the source"}, "type": {"status": "info", "note": "guarantee"}}}, {"kind": "grant", "id": "fdb-eu-efre-kohaesionsfonds", "title": "European Regional Development Fund and Cohesion Fund 2021 to 2027", "org": "Europäische Union", "level": "eu", "fundingTypes": ["grant"], "deadline": null, "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/EU/efre-kohaesionsfonds.html", "source": "Förderdatenbank des Bundes, BMWE", "original": "Die Verordnung über den Europäischen Fonds für regionale Entwicklung und den Kohäsionsfonds bildet den Rahmen zur Stärkung der regionalen Wettbewerbsfähigkeit und zur Bewältigung von strukturpolitischen Herausforderungen in den Regionen. Die Verordnung ist selbst kein Förderprogramm.\n\nDer EFRE soll Ungleichgewichte zwischen den Regionen ausgleichen und auf diese Weise den wirtschaftlichen, territorialen und sozialen Zusammenhalt in der Europäischen Union stärken. In der Verordnung sind die genauen Förderschwerpunkte sowie die Konzentration der Förderung der jeweiligen EFRE -Programme festgelegt: Der Großteil der Förderung fließt in Maßnahmen zur Unterstützung eines innovativen und intelligenten wirtschaftlichen Wandels sowie eines grüneren und CO2 -ärmeren Europas. Auch die nachhaltige Stadtentwicklung ist ein wichtiger Bereich des EFRE . Vor allem folgende Vorhaben werden unterstützt: Investitionen in die Infrastruktur, angewandte Forschung und Innovation, Investitionen in den Zugang zu Dienstleistungen, produktive Investitionen in kleine und mittlere Unternehmen, Investitionen zum Erhalt bestehender Arbeitsplätze und zur Schaffung neuer Arbeitsplätze, Ausrüstung, Software und immaterielle Vermögenswerte, Information, Kommunikation, Studien, Vernetzung, Zusammenarbeit, Erfahrungsaustausch und Cluster-Aktivitäten, technische Hilfe. Aus dem Kohäsionsfonds werden Projekte der Umweltinfrastruktur und andere vorrangige EU -Projekte der transeuropäischen Verkehrsnetze unterstützt. Außerdem werden Projekte mit erheblichem Nutzen für die Umwelt in den Bereichen Energieeffizienz, Nutzung erneuerbarer Energien oder einer nachhaltigen städtischen Mobilität gefördert. In Deutschland werden keine Maßnahmen aus dem Kohäsionsfonds finanziert. Er gilt nur für Mitgliedstaaten, deren Bruttonationaleinkommen je Einwohner im Zeitraum 2015 bis 2017 weniger als 90 Prozent des EU -Durchschnitts betrug.\n\nDie Fonds tragen zur Kofinanzierung nationaler und regionaler Programme bei. Zu diesem Zweck erstellen die Mitgliedsstaaten sogenannte operationelle Programme. In Deutschland hat jedes Bundesland ein eigenes operationelles Programm. Die Umsetzung erfolgt auf der Grundlage von themenspezifischen Förderrichtlinien. Ob und in welchem Umfang Ihr Vorhaben gefördert wird, richtet sich nach den Programmen, auf deren Grundlage die Mittel ausgereicht werden. Darüber hinaus veröffentlicht die Europäische Kommission Ausschreibungen und Aufforderungen zur Einreichung von Vorschlägen zu spezifischen Projekten.", "score": 50, "fit": "possible", "headline": "Possible fit, some points open", "summary": "This is a framework regulation, not a funding programme itself; a metalworking SME near Munich could get funding for a CNC laser cutter only through the Bavarian ERDF programme and its specific guideline, which must be checked. Fit depends on that guideline's rules, and no duration is stated.", "warning": null, "marks": [{"requirement": "Project must fit a programme or guideline under the operational programme of the company's federal state (Bavaria)", "quote": "Ob und in welchem Umfang Ihr Vorhaben gefördert wird, richtet sich nach den Programmen, auf deren Grundlage die Mittel ausgereicht werden.", "mandatory": true, "evidence": "Company is in Bavaria, but no specific Bavarian ERDF guideline covering a laser cutter is identified yet.", "status": "ask"}, {"requirement": "Project type must be supported, such as productive investment in small and medium enterprises or equipment", "quote": "produktive Investitionen in kleine und mittlere Unternehmen", "mandatory": true, "evidence": "A CNC laser machine is a productive equipment investment, but SME status is not confirmed because staff and turnover are unknown.", "status": "ask"}, {"requirement": "Applicant must be a small or medium enterprise", "quote": "produktive Investitionen in kleine und mittlere Unternehmen", "mandatory": false, "evidence": "Company size is listed as unknown; a family workshop is likely an SME but this is not stated.", "status": "ask"}, {"requirement": "Equipment, software and intangible assets can be funded", "quote": "Ausrüstung, Software und immaterielle Vermögenswerte", "mandatory": false, "evidence": "The planned laser machine is equipment, but the guideline may limit eligible costs.", "status": "ask"}, {"requirement": "Investment should preserve or create jobs", "quote": "Investitionen zum Erhalt bestehender Arbeitsplätze und zur Schaffung neuer Arbeitsplätze", "mandatory": false, "evidence": "Profile does not state employee numbers or job effects of the investment.", "status": "ask"}], "expert": {"applicant": {"status": "ask", "note": "Applicant must be a small or medium enterprise — to confirm"}, "purpose": {"status": "ask", "note": "Investment should preserve or create jobs — to confirm"}, "size": {"status": "ask", "note": "Project type must be supported, such as productive investment in small and medium enterprises or equipment — to confirm"}, "region": {"status": "ask", "note": "Project must fit a programme or guideline under the operational programme of the company's federal state (Bavaria) — to confirm"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open, no fixed date"}}, "keyword": {"topic": {"status": "ask", "note": "Match score 50"}, "region": {"status": "met", "note": "Applies in all of eu"}, "size": {"status": "ask", "note": "Company size unknown"}, "timing": {"status": "ask", "note": "No fixed date, check the source"}, "type": {"status": "info", "note": "grant"}}}, {"kind": "tender", "id": "854162-2026", "title": "Framework contract for electrical field service on booking terminals", "org": "GB infraVelo GmbH", "level": null, "fundingTypes": [], "deadline": "2026-12-14", "url": "https://ted.europa.eu/en/notice/-/detail/854162-2026", "source": "TED, Tenders Electronic Daily", "original": "RV Elektrotechnischer Field Service für Buchungsterminals\n\nSelection criteria:\n\nhttps://my.vergabeplattform.berlin.de/eignungskriterien.php?lv_id=211752 Mindestkriterien zur Eignung und Bewertungskriterien zur Eignung\n\nAward criteria:\n\nIn diesem Kriterium wird bewertet, inwieweit sich der Bieter mit der ausgeschriebenen Leistung auseinandergesetzt hat und wie er plant, die Leistung umzusetzen. Hierfür stellt der Bieter in einem Konzept dar, wie er die Leistungserbringung organisiert und kontrolliert, mit wie vielen Mitarbeitenden er die Aufgaben besetzt und welche zeitlichen Abfolgen er für die Leistungserbringung vorsieht. Hierbei ist auch darauf einzugehen, wie der Bieter mit personellen Engpässen (z.B. durch Urlaub, Krankheit oder andere unvorhergesehene Abwesenheiten) im Unternehmen umgeht und wie eine kontinuierliche Leistungsausführung dennoch gewährleistet werden kann. Außerdem hat der Bieter mögliche Hindernisse und Risiken zu identifizieren und zu adressieren, sowie Lösungsansätze hierfür zu skizzieren. Das Konzept ist möglichst spezifisch und selbständig zu formulieren. Die nachfolgen aufgeführten Faktoren sind dabei keine vergaberechtlichen Unterkriterien; sie sollen nur verdeutlichen, worauf die Vergabestelle bei der Auswertung dieses Kriteriums Wert legt. Die Bewertung erfolgt allerdings durch eine Gesamtbetrachtung der hierzu vom Bieter vorgebrachten Informationen. Besonders überzeugend sind ein schlüssiges und praxisorientiertes Umsetzungskonzept, eine nachvollziehbare Darstellung der Sicherstellung der SLA-Reaktionszeiten, eine leistungsfähige Einsatz- und Bereitschaftsorganisation im Berliner Stadtgebiet, eine hohe Verfügbarkeit von Ersatzteilen und Materialien sowie ein belastbares Vertretungs- und Ausfallkonzept zur Gewährleistung einer kontinuierlichen Leistungserbringung. 1. Sicherstellung der SLA-Reaktionszeiten 2. Einsatz- und Bereitschaftsorganisation im Berliner Stadtgebiet 3. Ersatzteillager und Materialverfügbarkeit 4. Vertretungs- und Ausfallkonzept 5. Qualitäts- und Berichtswesen\n\nIn diesem Kriterium wird insbesondere das eingesetzte Personal (Techniker) sowie die Projektleitung und die stellvertretende Projektleitung bewertet. Hierfür stellt der Bieter in seinem Angebot die Mitarbeitenden vor, die für die Besetzung der genannten Rollen von ihm vorgesehen sind, unter Angabe der beruflichen Qualifikation sowie der beruflichen Erfahrung. Die nachfolgen aufgeführten Faktoren sind dabei keine vergaberechtlichen Unterkriterien; sie sollen nur verdeutlichen, worauf die Vergabestelle bei der Auswertung dieses Kriteriums Wert legt. Die Bewertung erfolgt allerdings durch eine Gesamtbetrachtung der hierzu vom Bieter vorgebrachten Informationen. Besonders überzeugend sind eine auftragsbezogene Qualifikation und umfangreiche praktische Erfahrung der vorgesehenen Techniker, der Projektleitung sowie der stellvertretenden Projektleitung. Positiv bewertet werden insbesondere nachweisbare Erfahrungen in vergleichbaren Projekten sowie klar dargestellte fachliche Kompetenzen der eingesetzten Personen. 1. Qualifikation Techniker 2. Qualifikation Projektleitung 3. Qualifikation Stv. Projektleitung\n\nDer Preis wird gemäß der einfachen Richtwertmethode mit 50 % in der Gesamtbewertung berücksichtigt, siehe dazu die Verfahrensbedingungen.", "score": 50, "fit": "possible", "headline": "Possible fit, some points open", "summary": "The notice is for electrotechnical field service on booking terminals, which is far from this metalworking company's steel fabrication work. The selection criteria sit behind a link and are not in the text, so fit cannot be confirmed. It does not serve the goal of buying a CNC laser cutting machine, and the 8-month term is shorter than the preferred 24 months.", "warning": null, "marks": [{"requirement": "Minimum and evaluation criteria for suitability, as set out on the Berlin tender platform", "quote": "Mindestkriterien zur Eignung und Bewertungskriterien zur Eignung", "mandatory": true, "evidence": "The criteria are only linked, not shown; the profile lists no electrical field service, references or certificates.", "status": "ask"}], "expert": {"applicant": {"status": "ask", "note": "Minimum and evaluation criteria for suitability, as set out on the Berlin tender platform — to confirm"}, "purpose": {"status": "ask", "note": "Not checked yet"}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2026-12-14"}}, "keyword": {"topic": {"status": "ask", "note": "Match score 50"}, "region": {"status": "info", "note": "Buyer in Berlin"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2026-12-14"}, "type": {"status": "info", "note": "tender"}}}, {"kind": "tender", "id": "859552-2026", "title": "Supply of ink and toner for Free Hanseatic City of Bremen", "org": "Immobilien Bremen - Eigenbetrieb der Stadtgemeinde Bremen", "level": null, "fundingTypes": [], "deadline": "2026-12-16", "url": "https://ted.europa.eu/en/notice/-/detail/859552-2026", "source": "TED, Tenders Electronic Daily", "original": "Lieferung von Tinte und Toner für die Freie Hansestadt Bremen (Land und Stadtgemeinde) sowie weitere Einrichtungen\n\nImmobilien Bremen - Eigenbetrieb der Stadtgemeinde Bremen schreibt den Rahmenvertrag V0514/2026 Lieferung von Tinte und Toner aus. Lieferung von Tinte und Toner (Original- und Rebuilt-Produkte) für Arbeitsplatzdrucker, Faxgeräte und Plotter. Das Verbrauchsmaterial dieser Ausschreibung betrifft keine Neugeräte. Neugeräte werden über Dataport beschafft. Dataport stellt für die dort aktuell bezogenen Neugeräte auch die Versorgung mit Verbrauchsmaterial sicher. Für alle übrigen Geräte wird die Versorgung mit Tinte und Toner mittels dieser Ausschreibung sichergestellt. Die Rechnungen sind direkt vom Auftragnehmer zu erstellen und an die Bedarfsträger zu senden. Die Rücknahme leerer Kartuschen und deren ökologisch verträgliche Entsorgung sind zu gewährleisten. Mit dem Angebot sind Artikeldatenblätter vorzulegen. Ausgeschrieben werden: - OEM-Ware, d. h. Tonerkartuschen und Tintenpatronen, die original vom Druckerhersteller sind sowie - professionell wiederaufbereitete OEM-Toner und Tinten, d. h. Rebuilt-Produkte, deren Ver-schleißteile ersetzt und die Kartuschen neu aufgebaut wurden, jedoch keine Refill-/Newbuild-Produkte. Die wiederaufbereiteten Tonerprodukte müssen die DE-UZ 177 erfüllen und die RAL-UZ 55 ist nachzuweisen. Der AN liefert auf Basis dieser Rahmenvereinbarung den Bedarfsträgern auf deren Bestellung/Abruf hin die im Leistungsverzeichnis aufgeführten Artikel. Der AN ist verpflichtet, innerhalb der Rahmenvereinbarung die Bedarfsträger bei der Auswahl der Artikel nach deren Bedürfnissen sowie nach wirtschaftlichen Aspekten beratend zu unterstützen.\n\nSelection criteria:\n\nReferenzliste (3 Referenzen) der wesentlichen in den letzten 3 Jahren (2023, 2024 und 2025) erbrachten vergleichbaren Leistungen. Die Refernzen müssen sich auf die zu vergebene Leistung beziehen.\n\nBitte fügen Sie eine Zertifizierung für ein Umweltmanagementsystem, z.B. EN ISO 14001 oder gleichwärtig gesondert bei.\n\nBitte fügen Sie eine Zertifizierung für ein Qualitätsmanagementsystem, z.B. EN ISO 9001 oder gleichwärtig gesondert bei.\n\nEigenerklärung über die Berufshaftpflichtversicherung (§ 45 Abs. 4 Nr. 2 VgV): Mindestabdeckungssumme 5.000.000 € für Personenschäden und 5.000.000 € für sonstige Schäden.\n\n1. Eigenerklärung, dass keine Ausschlussgründe nach §§ 123 und 124 GWB, sowie § 45 VgV vorliegen, die Ihre Zuverlässigkeit als Bewerber in Frage stellen. 2. Für den Fall der Bietergemeinschaft: Von allen Beteiligten unterschriebene Bietergemeinschaftserklärung im Original, deren Inhalt die Benennung des bevollmächtigten Vertreters und eine Bestätigung zur gesamtschuldnerischen Haftung hat, sowie eine Verpflichtungsermächtigung (§ 47 VgV). 3. Eigenerklärung über die Mitgliedschaft in der Berufsgenossenschaft.\n\nEigenerklärung über den Gesamtumsatz für jeweils die Jahre 2023, 2024 und 2025: Mindestumsatz p.a.1.000.000 €.\n\nSpezifischer Jahresumsatz für jeweils die Jahre 2023, 2024 und 2025, welcher mit der ausgeschriebenen Leistung übereinstimmt. Mindestumsatz p.a. 500.000 €\n\nEigenerklärung über Gewerbeanmeldung und / oder Eintragung im Handelsregister, inder Handwerksrolle bzw. in die Industrie- und Handelskammer.\n\nAward criteria:\n\nWertungssumme", "score": 30, "fit": "unlikely", "headline": "Probably not a fit yet", "summary": "A metalworking company with no stated experience in supplying ink and toner is a poor fit; references, ISO certificates, turnover and a take-back system for cartridges are all unproven. The tender also does not serve the goal of buying a CNC laser cutting machine, and its 12-month length does not match the preferred 24 months.", "warning": null, "marks": [{"requirement": "3 references for comparable deliveries (ink and toner) in 2023, 2024 and 2025", "quote": "Referenzliste (3 Referenzen) der wesentlichen in den letzten 3 Jahren (2023, 2024 und 2025) erbrachten vergleichbaren Leistungen.", "mandatory": true, "evidence": "The profile lists no references, and its work is steel fabrication, not office supplies.", "status": "missing"}, {"requirement": "Specific yearly turnover from ink and toner supply of at least 500,000 EUR in each of 2023–2025", "quote": "Spezifischer Jahresumsatz für jeweils die Jahre 2023, 2024 und 2025, welcher mit der ausgeschriebenen Leistung übereinstimmt. Mindestumsatz p.a. 500.000 €", "mandatory": true, "evidence": "Nothing in the profile indicates any turnover from toner or ink supply.", "status": "missing"}, {"requirement": "Total turnover of at least 1,000,000 EUR per year for 2023, 2024 and 2025", "quote": "Eigenerklärung über den Gesamtumsatz für jeweils die Jahre 2023, 2024 und 2025: Mindestumsatz p.a.1.000.000 €.", "mandatory": true, "evidence": "Turnover is not stated in the profile.", "status": "ask"}, {"requirement": "Environmental management certificate such as EN ISO 14001 or equivalent", "quote": "Bitte fügen Sie eine Zertifizierung für ein Umweltmanagementsystem, z.B. EN ISO 14001 oder gleichwärtig gesondert bei.", "mandatory": true, "evidence": "The profile lists no certifications.", "status": "ask"}, {"requirement": "Quality management certificate such as EN ISO 9001 or equivalent", "quote": "Bitte fügen Sie eine Zertifizierung für ein Qualitätsmanagementsystem, z.B. EN ISO 9001 oder gleichwärtig gesondert bei.", "mandatory": true, "evidence": "The profile lists no certifications; ISO 9001 is not confirmed.", "status": "ask"}, {"requirement": "Professional liability insurance with at least 5,000,000 EUR for personal injury and 5,000,000 EUR for other damage", "quote": "Mindestabdeckungssumme 5.000.000 € für Personenschäden und 5.000.000 € für sonstige Schäden.", "mandatory": true, "evidence": "Insurance and cover amount are not stated in the profile.", "status": "ask"}, {"requirement": "Remanufactured toner must meet DE-UZ 177 and RAL-UZ 55 must be proven", "quote": "Die wiederaufbereiteten Tonerprodukte müssen die DE-UZ 177 erfüllen und die RAL-UZ 55 ist nachzuweisen.", "mandatory": true, "evidence": "The company does not supply toner and shows no such product or proof.", "status": "missing"}, {"requirement": "Self-declaration of trade registration or entry in commercial register, Handwerksrolle or chamber", "quote": "Eigenerklärung über Gewerbeanmeldung und / oder Eintragung im Handelsregister, inder Handwerksrolle bzw. in die Industrie- und Handelskammer.", "mandatory": true, "evidence": "As an established business it is probably registered, but the profile does not confirm it.", "status": "ask"}], "expert": {"applicant": {"status": "missing", "note": "3 references for comparable deliveries (ink and toner) in 2023, 2024 and 2025 — The profile lists no references, and its work is steel fabrication, not office supplies."}, "purpose": {"status": "ask", "note": "Not checked yet"}, "size": {"status": "missing", "note": "Specific yearly turnover from ink and toner supply of at least 500,000 EUR in each of 2023–2025 — Nothing in the profile indicates any turnover from toner or ink supply."}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2026-12-16"}}, "keyword": {"topic": {"status": "ask", "note": "Match score 30"}, "region": {"status": "info", "note": "Buyer in Bremen"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2026-12-16"}, "type": {"status": "info", "note": "tender"}}}, {"kind": "tender", "id": "857143-2026", "title": "Process control modernisation at Neuss wastewater treatment plants", "org": "InfraStruktur Neuss AöR", "level": null, "fundingTypes": [], "deadline": "2027-01-11", "url": "https://ted.europa.eu/en/notice/-/detail/857143-2026", "source": "TED, Tenders Electronic Daily", "original": "Die Infrastruktur Neuss (ISN) AöR plant die Modernisierung der Prozessleittechnik an den Kläranlagen Ost und Süd sowie im Bereich der Sonderbauwerke der städtischen Kanalisation. Kernbestandteil ist die Migration des bestehenden Prozessleitsystems SIMATIC PCS 7 von der Version 8.1 und 9.0 einheitlich auf die Version 10.\n\nIm Rahmen des Projekts soll die gesamte Leittechnik virtualisiert und auf den einheitlichen PCS7-Versionsstand 10.0 migriert werden. Dabei sind alle Virtuellen Maschinen (VM) inkl. des Bestands in der neuen Umgebung neu einzurichten. Eine Übernahme bestehender VMs im Wege der Konvertierung ist nicht vorgesehen. Zur Sicherung der VMs und der Daten soll je Kläranlage eine redundante Backup-Lösung geliefert und eingerichtet werden. Die Verwaltung der Rechner, Benutzerrollen und einzelne Benutzer soll über Active-Directory erfolgen. Dazu sind drei neue ActiveDirectory-Server einzurichten.Ergänzend zur PCS7-Migration soll eine DMZ (Demilitarisierte Zone) geliefert und für alle drei Bereiche eingerichtet werden. Diese soll die technische Kommunikation zwischen der Leittechnik und den Sonderbauwerken sowie den externen Dienstleistern (Fernanbindung) und der zentralen Fernalarmierung der Rufbereitschaft sichern und überwachen. Darüber hinaus sind in der DMZ zentrale Dienste für den sicheren Betrieb und die Verwaltung der neuen OT (Operational Technology)-Systemlandschaft einzurichten. Die Modernisierung der Technik soll bei einer Auftragsvergabe im April 2027 bis Ende Mai 2028 abgeschlossen sein. Im Anschluss sind vom Auftragnehmer Wartungs-/Serviceleistungen über einen Zeitraum von 5 Jahren ab Abnahme/ Inbetriebnahme zu erbringen. Die zugesicherte Vor-Ort-Reaktionszeit bei Störung darf maximal 24 Stunden betragen. Die zugesicherte Remote-/Telefon-Reaktionszeit bei Störung darf maximal 6 Stunden betragen. Weitere Angaben enthält eine im elektronischen Projektraum bereitgestellte Projekt- und Verfahrensbeschreibung.\n\nSelection criteria:\n\nDer Bewerber/ jedes Mitglied einer Bewerbergemeinschaft hat mit dem Teilnahmeantrag anhand eines vorgegebenen Bewerbungsbogens seinen in den letzten drei abgeschlossenen Geschäftsjahren erzielten Netto-Gesamtumsatz, getrennt nach Jahren, anzugeben. Mindestanforderung: Gefordert wird ein Netto-Gesamtumsatz in Höhe von mind. 2.500.000 EUR p. a.\n\nDer Bewerber/ jedes Mitglied einer Bewerbergemeinschaft hat mit dem Teilnahmeantrag anhand eines vorgegebenen Bewerbungsbogens eine Eigenerklärung über das Bestehen einer Betriebshaftpflichtversicherung mit einer Deckungssumme für Personen-, Sach- und Vermögensschäden in Höhe von jeweils mind. 3 000 000 EUR je Schadensfall, dreifach maximiert je Versicherungsjahr, oder eine Eigenerklärung, einen entsprechenden Versicherungsschutz im Auftragsfall sicherzustellen, abzugeben.\n\nMit dem Teilnahmeantrag ist anhand eines vorgegebenen Bewerbungsbogens zu bestätigen, dass ein gültiger Status als Siemens Solution Partner (Automation/Process Automation/Industrielle Kommunikation), passend zum Leistungsgegenstand (PCS 7, Netzwerk) besteht (Mindestanforderung).\n\nDer Bewerber/ jedes Mitglied einer Bewerbergemeinschaft hat mit dem Teilnahmeantrag anhand eines vorgegebenen Bewerbungsbogens Angaben zur Anzahl qualifiziert Beschäftigter zu machen. Als \"qualifiziert Beschäftigte\" zählen fest angestellte Mitarbeitende und tätige Inhaber/ Geschäftsführer mit a) Hochschulabschluss (Dipl. Ing./Bachelor/ Master) in Automatisierungstechnik, Elektrotechnik, Mechatronik, Informatik, Verfahrens- oder Prozesstechnik oder gleichwertigem Abschluss (auch EU/EWR) ODER b) Abschluss als staatlich geprüfte/r Techniker/in bzw. Meister/in der Elektro- oder Automatisierungstechnik ODER c) mind. 5 Jahren Berufserfahrung in der Prozess-/Leittechnik (PLS/DCS, SCADA inkl. zugehöriger Netzwerk-/Serverinfrastruktur). Mindestanforderung: Es sind mindestens fünf qualifiziert Beschäftigte (Vollzeitäquivalente, VZÄ) nachzuweisen.\n\nDer Bewerber/ jedes Mitglied einer Bewerbergemeinschaft hat mit dem Teilnahmeantrag anhand eines vorgegebenen Bewerbungsbogens in den letzten fünf Jahren (seit 01/2022) / aktuell ausgeführte Referenzaufträgen (ggfs. in anonymisierter Form) zu benennen, die mit dem gemäß Ziff. 2.1 und 5.1 dieser Bekanntmachung zu vergebenden Auftrag möglichst vergleichbar sind, mit Angaben zum Leistungszeitraum, den konkret ausgeführten Leistungen und dem jeweiligen Auftragswert. Mindestanforderung: Es sind aus dem Zeitraum der letzten fünf Jahre mindestens zwei unterschiedliche Referenzen über Leistungen der Migration PCS 7, Virtualisierung und Netzwerksegmentierung/DMZ mit einem Auftragswert von jeweils mindestens 500.000 EUR netto nachzuweisen.\n\nDer Bewerber/ die Mitglieder einer Bewerbergemeinschaft haben mit dem Teilnahmeantrag anhand eines vorgegebenen Bewerbungsbogens zu bestätigen, dass sie über ein nach DIN EN ISO 9001 oder gleichwertig zertifiziertes Qualitätsmanagementsystem verfügen und die Kopie eines gültigen Zertifikats vorzulegen\n\nDer Bewerber/ die Mitglieder einer Bewerbergemeinschaft haben mit dem Teilnahmeantrag anhand eines vorgegebenen Bewerbungsbogens zu bestätigen, dass sie über ein zertifiziertes Sicherheitsmanagement für Engineering-, Integrations- und Serviceleistungen an Leit- oder Automatisierungssystemen nach IEC 62443-2-4 oder ISO/IEC 27001 oder gleichwertig verfügen und die Kopie eines gültigen Zertifikats vorzulegen.\n\nDer Bewerber/ die Mitglieder einer Bewerbergemeinschaft haben mit dem Teilnahmeantrag anhand eines vorgegebenen Bewerbungsbogens Angabe zur Anzahl der für PCS 7 zertifizierten/geschulte Fachkräfte zu machen. Mindestanforderung: Es müssen mindestens 2 für PCS 7 zertifizierte/geschulte Fachkräfte (SIMATIC PCS7 Engineering, Industrial Control) für das Projekt verfügbar sein.\n\nDer Bewerber/ die Mitglieder einer Bewerbergemeinschaft haben mit dem Teilnahmeantrag anhand eines vorgegebenen Bewerbungsbogens zu bestätigen, dass mind. eine Test- und Migrationsumgebung der wesentlichen Komponenten des Prozessleitsystems innerhalb der EU verfügbar ist.\n\nAward criteria:\n\nBewertet wird der Gesamtpreis für die Modernisierung der Prozessleittechnik (Lieferung und Installation) sowie Wartungs-/Pflegeleistungen über einen Zeitraum von fünf Jahren.\n\nBewertet wird die technische Qualität des Konzepts zur Lösung der Aufgabenstellung.\n\nBewertet wird die Berufserfahrung und auftragsbezogene Kompetenz der vorgesehenen Projektleitung sowie der weiteren vorgesehenen Projektteammitglieder.\n\nBewertet werden die zugesicherte Vor-Ort-Reaktionszeit sowie die zugesicherte Remote-/Telefon-Reaktionszeit bei Störung.", "score": 19, "fit": "unlikely", "headline": "Probably not a fit yet", "summary": "This company is a metalworking and steel construction shop with no process control, PCS 7 or IT/OT experience, so it cannot realistically meet the core requirements of this tender. It also does not serve the search goal (a CNC laser cutting machine), and the 71-month term is far longer than the preferred 24 months.", "warning": null, "marks": [{"requirement": "Valid Siemens Solution Partner status (Automation/Process Automation/Industrial Communication) for PCS 7 and network", "quote": "ein gültiger Status als Siemens Solution Partner (Automation/Process Automation/Industrielle Kommunikation), passend zum Leistungsgegenstand (PCS 7, Netzwerk) besteht", "mandatory": true, "evidence": "The profile lists only metalworking services and no technologies or partner status; it shows no link to Siemens.", "status": "missing"}, {"requirement": "At least two references from the last five years for PCS 7 migration, virtualisation and network segmentation/DMZ, each at least 500,000 EUR net", "quote": "mindestens zwei unterschiedliche Referenzen über Leistungen der Migration PCS 7, Virtualisierung und Netzwerksegmentierung/DMZ mit einem Auftragswert von jeweils mindestens 500.000 EUR netto", "mandatory": true, "evidence": "The profile lists no references, and its services are railings, stairs and steel work, not control technology.", "status": "missing"}, {"requirement": "At least 2 staff certified or trained in PCS 7 (SIMATIC PCS7 Engineering, Industrial Control) available for the project", "quote": "Es müssen mindestens 2 für PCS 7 zertifizierte/geschulte Fachkräfte (SIMATIC PCS7 Engineering, Industrial Control) für das Projekt verfügbar sein.", "mandatory": true, "evidence": "No PCS 7 skills or trained staff are stated; the business is metal fabrication.", "status": "missing"}, {"requirement": "At least five qualified FTE (engineering degree, technician or 5 years in process control)", "quote": "Es sind mindestens fünf qualifiziert Beschäftigte (Vollzeitäquivalente, VZÄ) nachzuweisen.", "mandatory": true, "evidence": "Company size is unknown and no staff qualifications are stated; a metalworking shop likely lacks such staff.", "status": "ask"}, {"requirement": "Certified security management under IEC 62443-2-4 or ISO/IEC 27001, with certificate copy", "quote": "zertifiziertes Sicherheitsmanagement für Engineering-, Integrations- und Serviceleistungen an Leit- oder Automatisierungssystemen nach IEC 62443-2-4 oder ISO/IEC 27001", "mandatory": true, "evidence": "The profile lists no certifications.", "status": "missing"}, {"requirement": "Test and migration environment of main control system components available within the EU", "quote": "mind. eine Test- und Migrationsumgebung der wesentlichen Komponenten des Prozessleitsystems innerhalb der EU verfügbar ist.", "mandatory": true, "evidence": "The profile shows no control system test environment or related technology.", "status": "missing"}, {"requirement": "ISO 9001 or equivalent certified quality management system, with certificate copy", "quote": "über ein nach DIN EN ISO 9001 oder gleichwertig zertifiziertes Qualitätsmanagementsystem verfügen und die Kopie eines gültigen Zertifikats vorzulegen", "mandatory": true, "evidence": "No certifications are listed; the profile only asks whether ISO 9001 is held.", "status": "ask"}, {"requirement": "Net total turnover of at least 2,500,000 EUR per year over the last three years", "quote": "Gefordert wird ein Netto-Gesamtumsatz in Höhe von mind. 2.500.000 EUR p. a.", "mandatory": true, "evidence": "Turnover is not stated in the profile.", "status": "ask"}], "expert": {"applicant": {"status": "missing", "note": "Valid Siemens Solution Partner status (Automation/Process Automation/Industrial Communication) for PCS 7 and network — The profile lists only metalworking services and no technologies or partner status; it shows no link to Siemens."}, "purpose": {"status": "missing", "note": "At least 2 staff certified or trained in PCS 7 (SIMATIC PCS7 Engineering, Industrial Control) available for the project — No PCS 7 skills or trained staff are stated; the business is metal fabrication."}, "size": {"status": "ask", "note": "Net total turnover of at least 2,500,000 EUR per year over the last three years — to confirm"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2027-01-11"}}, "keyword": {"topic": {"status": "missing", "note": "Match score 19"}, "region": {"status": "info", "note": "Buyer in Neuss"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2027-01-11"}, "type": {"status": "info", "note": "tender"}}}, {"kind": "tender", "id": "858143-2026", "title": "High-energy picosecond laser", "org": "Bundesrepublik Deutschland, vertreten durch das Bundesministerium des Innern, vertreten durch das Beschaffungsamt des BMI", "level": null, "fundingTypes": [], "deadline": "2027-01-28", "url": "https://ted.europa.eu/en/notice/-/detail/858143-2026", "source": "TED, Tenders Electronic Daily", "original": "Hochenergie-Picosekundenlaser\n\nHochenergie-Pikosekundenlaser\n\nAward criteria:\n\ngemäß Besondere Bewerbungsbedingungen", "score": null, "fit": "unknown", "headline": "We can't tell yet", "summary": "The company is a metal and steel fabricator and has nothing in its profile that points to supplying scientific high-energy picosecond lasers, so it is a poor fit. The notice also does not serve the search goal (a CNC laser cutting machine to buy), and its 3-month length is far from the preferred 24 months. The notice lists no requirements we can check, so please read the official documents.", "warning": null, "marks": [], "expert": {"applicant": {"status": "ask", "note": "Not checked yet"}, "purpose": {"status": "ask", "note": "Not checked yet"}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2027-01-28"}}, "keyword": {"topic": {"status": "ask", "note": "The text lists no conditions we can check"}, "region": {"status": "info", "note": "Buyer in Bonn"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2027-01-28"}, "type": {"status": "info", "note": "tender"}}}, {"kind": "tender", "id": "oev-26119760", "title": "Digitising building documents and microfilm work", "org": "Senatsverwaltung fuer Mobilitaet, Verkehr, Klimaschutz und Umwelt", "level": null, "fundingTypes": [], "deadline": "2027-01-13", "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=26119760", "source": "TED, Tenders Electronic Daily", "original": "Digitalisierung von Bauwerksunterlagen sowie Mikrofilmarbeiten", "score": null, "fit": "unknown", "headline": "We can't tell yet", "summary": "The company is a metalworking and steel business with no sign of document digitisation or microfilm work, so it is a poor fit for this tender. It also does not serve the search goal of buying a CNC laser cutting machine, and the contract length is not stated. The notice lists no requirements we can check, so please read the official documents.", "warning": null, "marks": [], "expert": {"applicant": {"status": "ask", "note": "Not checked yet"}, "purpose": {"status": "ask", "note": "Not checked yet"}, "size": {"status": "ask", "note": "Not checked yet"}, "region": {"status": "ask", "note": "Not checked yet"}, "timing": {"status": "ask", "note": "Not checked yet"}, "status": {"status": "met", "note": "Open until 2027-01-13"}}, "keyword": {"topic": {"status": "ask", "note": "The text lists no conditions we can check"}, "region": {"status": "info", "note": "Buyer city not stated"}, "size": {"status": "ask", "note": "Check the selection criteria"}, "timing": {"status": "met", "note": "Until 2027-01-13"}, "type": {"status": "info", "note": "tender"}}}], "notes": [], "secs": 15.663, "savedAt": "2026-12-10"}
+{
+ "profile": {
+  "companyName": "R. Wilhelm Bauschlosserei",
+  "summary": "Family-run metal and steel construction business near Munich, founded in 1946. It plans, fabricates and installs railings, stairs, canopies, gates and steel structures for private customers, companies, property managers, architects and public clients.",
+  "services": [
+   "Railings and fall protection",
+   "Handrails, including accessible handrails",
+   "Steel stairs, escape and fire-protection stairs, access crossovers",
+   "Steel construction and steel structures",
+   "Canopies and pergolas",
+   "Fences, gates and metal partitions",
+   "Grating and covers",
+   "Bollards and impact protection",
+   "Bicycle parking systems",
+   "Stainless steel fabrication",
+   "Repair and restoration of metal structures"
+  ],
+  "technologies": [
+   "Steel",
+   "Stainless steel",
+   "Aluminium",
+   "MAG welding",
+   "TIG welding"
+  ],
+  "city": "85622 Feldkirchen bei München",
+  "country": "Germany",
+  "size": "small",
+  "references": [],
+  "certifications": [],
+  "languages": [],
+  "openQuestions": [
+   "Do you hold any certificates, such as welding certification to EN 1090 or ISO 9001?",
+   "Can you name public-sector projects from the last three years, with contract values?",
+   "What is your yearly turnover, and do you have liability insurance and what cover?",
+   "Is your headcount about 6 people, and can you confirm it?"
+  ],
+  "details": [
+   {
+    "topic": "Year founded",
+    "detail": "1946 (from the website)"
+   },
+   {
+    "topic": "Purpose",
+    "detail": "Investment or equipment: a new CNC laser cutting machine"
+   },
+   {
+    "topic": "Project start",
+    "detail": "No, not started yet"
+   },
+   {
+    "topic": "Linked companies",
+    "detail": "No"
+   },
+   {
+    "topic": "Earlier public funding",
+    "detail": "No"
+   }
+  ],
+  "website": "https://wilhelm-bauschlosserei.de/"
+ },
+ "goal": {
+  "purpose": "Investment or equipment: a new CNC laser cutting machine",
+  "durationMonths": 24
+ },
+ "rows": [
+  {
+   "kind": "grant",
+   "id": "fdb-bund-kfw-erp-foerderkredit-kmu",
+   "title": "ERP SME loans up to 25 million euros without liability release",
+   "org": "Bundesministerium für Wirtschaft und Energie (BMWE)",
+   "level": "federal",
+   "fundingTypes": [
+    "loan"
+   ],
+   "deadline": null,
+   "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/KfW/erp-foerderkredit-kmu.html",
+   "source": "Förderdatenbank des Bundes, BMWE",
+   "original": "Wenn Sie in Ihrem Unternehmen Investitionen planen, können Sie unter bestimmten Voraussetzungen ein Darlehen von bis zu 25 Millionen EUR erhalten.\n\nDie KfW -Bankengruppe unterstützt gewerbliche Unternehmen, Einzelunternehmerinnen und Einzelunternehmer sowie Freiberuflerinnen und Freiberufler bei der Finanzierung von Gründungen, Nachfolge und Vorhaben im In- und Ausland. Sie erhalten die Förderung als kleines oder mittleres Unternehmen ( KMU ) zum Beispiel zur Finanzierung in den folgenden Bereichen: Anschaffungen (Investitionen) Anlagen und Maschinen Grundstücke und Gebäude Baukosten Einrichtungsgegenstände Firmenfahrzeuge Betriebs- und Geschäftsausstattung immaterielle Investitionen (Lizenzen und Patente) Software Laufende Kosten (Betriebsmittel) liquide Mittel Personalkosten Mieten Marketingkosten Beratungskosten Material- und Warenlager Unternehmensnachfolge und -beteiligung Sie erhalten die Förderung als Darlehen. Die Höhe des Darlehens beträgt bis zu 25 Millionen EUR pro Vorhaben. Sie können damit 100 Prozent Ihrer förderfähigen Kosten finanzieren. Sie stellen Ihren Antrag auf Förderung vor Beginn Ihres Vorhabens bei Ihrer Hausbank. Diese leitet Ihren Antrag an die KfW Bankengruppe weiter.\n\nBei Vorhaben im Inland sind antragsberechtigt: in- und ausländische Unternehmen der gewerblichen Wirtschaft, die sich mehrheitlich in Privatbesitz befinden, in- und ausländische Einzelunternehmerinnen und Einzelunternehmer sowie Freiberuflerinnen und Freiberufler. Bei Vorhaben im Ausland sind antragsberechtigt: deutsche Unternehmen der gewerblichen Wirtschaft, Einzelunternehmerinnen und -unternehmer sowie Freiberuflerinnen und Freiberufler mit Sitz in Deutschland, Tochtergesellschaften oben genannter deutscher Unternehmen mit Sitz im Ausland sowie Joint Ventures mit maßgeblicher deutscher Beteiligung. Sie gelten als kleines oder mittleres Unternehmen ( KMU ) gemäß KMU -Definition der EU mit weniger als 250 Mitarbeitenden, einem Jahresumsatz von höchstens 50 Millionen EUR oder einer Jahresbilanzsumme von höchstens 43 Millionen EUR . Die Förderung ist an folgende Bedingungen geknüpft: Ihr Vorhaben muss mit der Ausschlussliste der KfW Bankengruppe vereinbar sein und die im Investitionsland geltenden umwelt- und sozialrechtlichen Anforderungen und Standards erfüllen. Von der Förderung ausgeschlossen sind Umschuldungen beziehungsweise Nachfinanzierungen bereits abgeschlossener Vorhaben, Treuhandkonstruktionen, stille Beteiligungen, Vermögensübertragungen, Finanzierungen von Wohngebäuden sowie Finanzinvestitionen.",
+   "score": 80,
+   "fit": "possible",
+   "headline": "Possible fit, some points open",
+   "summary": "A small craft firm buying a CNC laser cutter is a typical investment this ERP loan finances, and the project has not started. Duration is not stated; the loan terms are not given here.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Applicant is a private-owned commercial firm, sole trader or freelancer",
+     "quote": "Unternehmen der gewerblichen Wirtschaft, die sich mehrheitlich in Privatbesitz befinden",
+     "mandatory": true,
+     "evidence": "Family-run metal business; no linked companies. Ownership split not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "SME: under 250 staff, turnover up to 50 million EUR or balance sheet up to 43 million EUR",
+     "quote": "mit weniger als 250 Mitarbeitenden, einem Jahresumsatz von höchstens 50 Millionen EUR",
+     "mandatory": true,
+     "evidence": "Size is small, under 50 people; turnover not stated.",
+     "status": "met"
+    },
+    {
+     "requirement": "Application made before the project starts, via the house bank",
+     "quote": "Sie stellen Ihren Antrag auf Förderung vor Beginn Ihres Vorhabens bei Ihrer Hausbank.",
+     "mandatory": true,
+     "evidence": "Project not started yet; house bank not named.",
+     "status": "met"
+    },
+    {
+     "requirement": "Project must be new, not refinancing of finished projects",
+     "quote": "Von der Förderung ausgeschlossen sind Umschuldungen beziehungsweise Nachfinanzierungen bereits abgeschlossener Vorhaben",
+     "mandatory": true,
+     "evidence": "Purchase of a new CNC laser cutter is planned, not yet bought.",
+     "status": "met"
+    },
+    {
+     "requirement": "Project compatible with KfW exclusion list and legal standards",
+     "quote": "Ihr Vorhaben muss mit der Ausschlussliste der KfW Bankengruppe vereinbar sein",
+     "mandatory": true,
+     "evidence": "Metalworking machine purchase seems unproblematic; not checked against the list.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "money": null,
+   "access": "chance",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Applicant is a private-owned commercial firm, sole trader or freelancer — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Project compatible with KfW exclusion list and legal standards — to confirm"
+    },
+    "size": {
+     "status": "met",
+     "note": "SME: under 250 staff, turnover up to 50 million EUR or balance sheet up to 43 million EUR"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Application made before the project starts, via the house bank"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open, no fixed date"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "met",
+     "note": "Match score 80"
+    },
+    "region": {
+     "status": "met",
+     "note": "Applies in all of federal"
+    },
+    "size": {
+     "status": "met",
+     "note": "Kleines Unternehmen"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "No fixed date, check the source"
+    },
+    "type": {
+     "status": "info",
+     "note": "loan"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "857503-2026",
+   "title": "Metalwork for Adolf-Weber grammar school refurbishment and extension",
+   "org": "Landeshauptstadt München, Baureferat",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2027-01-19",
+   "url": "https://ted.europa.eu/en/notice/-/detail/857503-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "Adolf-Weber-Gymnasium, Kapschstraße 4, Sanierung und Erweiterung\n\nAdolf-Weber-Gymnasium, Kapschstraße 4, Sanierung und Erweiterung Lieferung und Montage eines Garagentors, Windfängen, Türen und Gelände\n\nSelection criteria:\n\nZusätzlich zu den Referenzen sind alle weiteren zu erfüllenden Eignungskriterien (Eignung zur Berufsausübung, wirtschaftliche und finanzielle Leistungsfähigkeit, technische und berufliche Leistungsfähigkeit) sowie die zum Nachweis vorzulegenden Unterlagen in dem Dokument \"Eignung_und_Nichtvorliegen_von_Ausschlussgruenden“ aufgeführt, das unter nachstehendem Link direkt abrufbar ist: https://my.vergabe.bayern.de/eignungskriterien.php?lv_id=306869\n\nAward criteria:\n\nDer Preis ist das einzige Zuschlagskriterium.",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "Company makes gates, railings, doors-type metalwork and installs it near Munich, matching this school metalwork job. Price alone decides; deadline is 40 days away, so time is fine.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Suitability criteria and proofs listed in external document (economic, technical, professional capacity)",
+     "quote": "sowie die zum Nachweis vorzulegenden Unterlagen in dem Dokument \"Eignung_und_Nichtvorliegen_von_Ausschlussgruenden“",
+     "mandatory": true,
+     "evidence": "Profile shows no turnover, insurance, certificates or references.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Suitability criteria and proofs listed in external document (economic, technical, professional capacity) — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2027-01-19"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in München"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2027-01-19"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "858121-2026",
+   "title": "Metalwork for Riebeckstrasse primary school, lot 3190",
+   "org": "Stadt Leipzig",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2027-01-26",
+   "url": "https://ted.europa.eu/en/notice/-/detail/858121-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "Los 3190 Schlosserarbeiten\n\nACHTUNG! DIE ANGEBOTSFRIST ENDET AM 26.01.2027, 13:00 UHR! Titel 00 / Baustelleneinrichtung - Baustelleneinrichtung, Vorhaltung und Beräumung für die Schlosser- und Metallbauarbeiten Titel 01 / Geländer Innen - Demontage und Entsorgung vorhandener Treppenlauf- und Podestgeländer - temporäre Notgeländer / Absturzsicherungen 90 m - Überarbeitung vorhandener Geländerpfosten und Herstellung ergänzender Anschlusskonstruktionen - Stahl-Unterkonstruktion der neuen Treppengeländer 170 m - Sekundärkonstruktion für Geländerverkleidungen 280 m - Aluminium-Blechverkleidung der Treppengeländer 190 m² - Massivholz-Handläufe aus Eiche 230 m einschließlich Halterungen und Formteilen - taktile Handlaufkennzeichnungen 48 Stück Titel 02 / Vordächer - Herstellung und Montage von 3 Vordächern über den Treppenhauseingängen - Herstellung und Montage von 1 Vordach über dem Kücheneingang - Stahltragkonstruktionen und Baukörperanschlüsse - Dachaufbau mit geschweißten Aluminiumwannen einschließlich Entwässerung - Aluminium-Untersichts-, Rand- und Stirnbekleidungen - Ausschnitte für Einbauleuchten 5 Stück Titel 03 / Geländer Dachterrasse und Außentreppe - Geländeranlage Dachterrasse und Podest 24 m - Geländertor Dachterrasse 1 Stück - Treppengeländer Außentreppe 8,5 m - beidseitige Edelstahl-Handläufe Ø 40 mm - Anschluss-, Verankerungs- und Fugenabdichtungsarbeiten - taktile Handlaufkennzeichnungen Titel 04 / Außengeländer Hauseingänge TH1-TH3 - beidseitige Außengeländer an 3 Hauseingängen, insgesamt 15,3 m - Stahlwangen und Verankerungen an den Stahlbetonbauteilen - beidseitige Edelstahl-Handläufe Ø 40 mm, insgesamt 15,3 m - Krümmlinge, Richtungswechsel und Endrückführungen - Duplex-Korrosionsschutz und Farbbeschichtung Titel 05 / Sonstige Schlosserarbeiten - Türstelen einschließlich Türpuffer 6 Stück - Bodenentwässerungsrinnen vor den Hauseingängen TH1-TH3 3 Stück - Rinnenlänge jeweils 1,90-2,10 m, Breite 300 mm - Gitterroste, Bodenabläufe und Anschluss an Grundleitungen DN 70 - Stahl-Tragkonstruktionen und druckfeste Dämmung unterhalb der Rinnen Titel 06 / Rankgerüst - Rankgerüst aus Stahl an der Südfassade - Stahlstützen HEA 140, Höhe 13,00 m, 3 Stück - horizontale Koppelstäbe 8 Stück - Rückverankerungen zum Bestandsgebäude 12 Stück - gekreuztes Edelstahlseilsystem als Rankhilfe, Seillänge 90 m - Feuerverzinkung und Duplex-Beschichtung der Stahlkonstruktion\n\nSelection criteria:\n\nMit Angebotsabgabe müssen im Fragebogen zur Eignungsprüfung oder andere Form der Eigenerklärung Angaben über Ausstattung, Geräte und technische Ausrüstung, welche für die Ausführung des Auftrags zur Verfügung stehen, gemacht werden.\n\nBietergemeinschaft: Mit Angebotsabgabe ist im Fragebogen zur Eignungsprüfung oder andere Form der Eigenerklärung anzugeben, ob beabsichtigt ist, die Leistung durch eine Bietergemeinschaft zu erbringen. Wenn dies so ist, ist die gesonderter Anlage \"VHB 234 Erklärung der Bieter-/Arbeitsgemeinschaft\" mit Angebot abzugeben. Arbeitskräfteanzahl zur Erbringung der Leistung: Mit Angebotsabgabe müssen im Fragebogen zur Eignungsprüfung oder andere Form der Eigenerklärung Angaben über die zur Erfüllung der Leistung geplante Anzahl der Arbeitskräfte gemacht werden. Gesamtstunden: Mit Angebotsabgabe müssen im Fragebogen zur Eignungsprüfung oder andere Form der Eigenerklärung Angaben über die zur Erfüllung der Leistung geplante Gesamtstundenzahl gemacht werden. werkseigenen Produktionskontrolle: Mit Angebotsabgabe ist ein gültiges Zertifikat der werkseigenen Produktionskontrolle (WPK) nach DIN EN 1090-1 in der jeweils maßgebenden gültigen Fassung vorzulegen. Schweißarbeiten: Mit Angebotsabgabe ist der Nachweis des zwingend erforderlichen Zertifikates nach DIN EN 1090-2, Ausführungsklasse EXC2 vorzulegen.\n\nMit Angebotsabgabe sind mindestens 2 Referenzen über die Ausführung von Leistungen in den letzten bis zu fünf abgeschlossenen Kalenderjahren, die mit der zu vergebenden Leistung vergleichbar sind, durch Vorlage von Bescheinigungen über die ordnungsgemäße Ausführung und das Ergebnis der Leistungen nachzuweisen.\n\nMit Angebotsabgabe müssen im Fragebogen zur Eignungsprüfung oder andere Form der Eigenerklärung Angaben über die Zahl der in den letzten drei abgeschlossenen Kalenderjahren jahresdurchschnittlich beschäftigten Arbeitskräfte, gegliedert nach Lohngruppen mit gesondert ausgewiesenem Leitungspersonal gemacht werden.\n\nMit Angebotsabgabe ist im Fragebogen zur Eignungsprüfung oder andere Form der Eigenerklärung anzugeben, ob beabsichtigt ist, Teile der Leistung von anderen Unternehmen ausführen zu lassen. Wenn dies so ist, ist die vorgesehene Teilleistung mittels gesonderter Anlage \"VHB 235 Verzeichnis der Leistungen/Kapazitäten anderer Unternehmen\" mit Angebot anzugeben. Auf gesondertes Verlangen des öffentlichen Auftraggebers müssen die Angaben zur Firma, zur Eignung und zu Ausschlussgründen bzgl. der anderen Unternehmen mittels Eigenerklärung gemacht werden. Der Bieter muss ungeeignete andere Unternehmen und andere Unternehmen bei denen Ausschlussgründe nach § 6e EU Absatz 1-6 VOB/A vorliegen auf Aufforderung des öffentlichen Auftraggebers ersetzen. Eignungsleihe: Mit Angebotsabgabe ist im Fragebogen zur Eignungsprüfung oder andere Form der Eigenerklärung anzugeben, ob Kapazitäten anderer Unternehmen in Form der Eignungsleihe genutzt werden sollen. Wenn dies so ist, ist die vorgesehene Kapazität im Fragebogen zur Eignungsprüfung oder andere Form der Eigenerklärung anzugeben und der konkrete geforderte Eignungsnachweis ist mit Angebotsabgabe vorzulegen. Auf gesondertes Verlangen des öffentlichen Auftraggebers müssen die Angaben zur Firma, zur Eignung und zu Ausschlussgründen bzgl. der anderen Unternehmen mittels Eigenerklärung gemacht werden. Der Bieter muss ungeeignete andere Unternehmen und andere Unternehmen bei denen Ausschlussgründe nach § 6e EU Absatz 1-6 VOB/A vorliegen auf Aufforderung des öffentlichen Auftraggebers ersetzen.\n\nMit Angebotsabgabe müssen im Fragebogen zur Eignungsprüfung oder andere Form der Eigenerklärung Angaben zum Umsatz des Unternehmens, jeweils bezogen auf die letzten drei abgeschlossenen Geschäftsjahre, soweit er Bauleistungen und andere Leistungen betrifft, die mit der zu vergebenden Leistung vergleichbar sind, unter Einschluss des Anteils bei gemeinsam mit anderen Unternehmen ausgeführten Aufträgen gemacht werden.\n\nHandwerksrolle: Mit Angebotsabgabe muss die Eintragung in die Handwerksrolle durch Vorlage entsprechender Bescheinigungen nachgewiesen werden oder rechtlich zulässige Gründe für das Fehlen der Eintragung mittels Eigenerklärung dargelegt werden. Bieter aus anderen EU-Mitgliedsstaaten müssen mit Angebotsabgabe die im Herkunftsland einschlägigen Registereintragungen gemäß RL 2014/24/EU, Anhang XI in deutscher Übersetzung vorlegen oder rechtlich zulässige Gründe für das Fehlen der Bescheinigung mittels Eigenerklärung in deutscher Sprache darlegen.\n\nHandelsregister: Mit Angebotsabgabe muss die Eintragung in das Handelsregister entweder durch Vorlage entsprechender Bescheinigungen oder durch Angabe des Handelsregisters und der Registernummer im Fragebogen zur Eignungsprüfung oder anderer Form der Eigenerklärung nachgewiesen werden oder rechtlich zulässige Gründe für das Fehlen der Handelsregistereintragung mittels Eigenerklärung dargelegt werden. Bieter aus anderen EU-Mitgliedsstaaten müssen mit Angebotsabgabe die im Herkunftsland einschlägigen Registereintragungen gemäß RL 2014/24/EU, Anhang XI durch Vorlage entsprechender Bescheinigungen in deutscher Übersetzung nachweisen oder rechtlich zulässige Gründe für das Fehlen der Bescheinigung mittels Eigenerklärung in deutscher Sprache darlegen.\n\nAward criteria:\n\nPreis",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "Railings, handrails, canopies and steel work match what the company does, but it is near Munich and the job is in Leipzig. Certificates and references are not shown. Price alone decides.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Welding certificate EN 1090-2, execution class EXC2, submitted with the bid",
+     "quote": "Nachweis des zwingend erforderlichen Zertifikates nach DIN EN 1090-2, Ausführungsklasse EXC2 vorzulegen",
+     "mandatory": true,
+     "evidence": "No certificates listed in the profile.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Valid factory production control (WPK) certificate to EN 1090-1",
+     "quote": "ist ein gültiges Zertifikat der werkseigenen Produktionskontrolle (WPK) nach DIN EN 1090-1",
+     "mandatory": true,
+     "evidence": "No certificates listed in the profile.",
+     "status": "ask"
+    },
+    {
+     "requirement": "At least 2 comparable references from the last five completed years, with proof",
+     "quote": "sind mindestens 2 Referenzen über die Ausführung von Leistungen in den letzten bis zu fünf abgeschlossenen Kalenderjahren",
+     "mandatory": true,
+     "evidence": "No references named; only says it serves public clients.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Entry in the Handwerksrolle shown by certificate",
+     "quote": "muss die Eintragung in die Handwerksrolle durch Vorlage entsprechender Bescheinigungen nachgewiesen werden",
+     "mandatory": true,
+     "evidence": "Handwerksrolle entry not stated in profile.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Turnover for the last three years in comparable work",
+     "quote": "Angaben zum Umsatz des Unternehmens, jeweils bezogen auf die letzten drei abgeschlossenen Geschäftsjahre",
+     "mandatory": true,
+     "evidence": "Turnover is not stated in the profile.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Welding certificate EN 1090-2, execution class EXC2, submitted with the bid — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Turnover for the last three years in comparable work — to confirm"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2027-01-26"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in Leipzig"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2027-01-26"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "856569-2026",
+   "title": "Lot 06 Metalwork",
+   "org": "STESAD GmbH",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2027-01-14",
+   "url": "https://ted.europa.eu/en/notice/-/detail/856569-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "Los 06 Schlosserarbeiten\n\nWerkplanung; Treppengeländer und Handläufe aus Edelstahl; Geländer an Dachterrasse ca. 155m; Ganzglasgeländer Zuschauertribüne ca. 60m.\n\nSelection criteria:\n\nDer Bieter hat MIT ANGEBOTSABGABE eine Eigenerklärung zur Eignung mit folgenden Angaben einzureichen: - Angaben über die Ausführung von Leistungen in den letzten bis zu 5 abgeschlossenen Kalenderjahren, die mit der zu vergebenden Leistung vergleichbar sind; -> Kommt das ANGEBOT in die ENGERE WAHL, sind nach Aufforderung durch die Vergabestelle innerhalb von 6 Kalendertagen durch den Bieter folgende Nachweise vorzulegen: Vorlage von Referenzbescheinigungen für 3 Eigenreferenzen der letzten 5 abgeschlossenen Kalenderjahre, die mit der zu vergebenden Leistung vergleichbar sind und die mindestens folgende Angaben enthalten: Angaben zum Ansprechpartner; Art der ausgeführten Leistung; Auftragssumme; Ausführungszeitraum; stichwortartige Benennung des mit eigenem Personal ausgeführten maßgeblichen Leistungsumfanges einschl. Angabe der ausgeführten Mengen; Zahl der hierfür durchschnittlich eingesetzten Arbeitnehmer; stichwortartige Beschreibung der besonderen technischen und gerätespezifischen Anforderungen bzw. (bei Komplettleistung) Kurzbeschreibung der Baumaßnahme einschl. eventueller Besonderheiten der Ausführung; Angabe zur Art der Baumaßnahme (Neubau/Umbau/Denkmal); Angabe zur vertraglichen Bindung (Hauptauftragnehmer/ARGE-Partner/Nachunternehmer); ggf. Angabe der Gewerke, die mit eigenem Leitungspersonal koordiniert wurden; Bestätigung des Auftraggebers über die vertragsgemäße Ausführung der Leistung; -> Der Nachweis der Eignung kann auch durch einen Eintrag in die Liste des Vereins für die Präqualifikation von Bauunternehmen e. V. (Präqualifikationsnachweis VOB mittels PQ-Verein) geführt werden. Sofern aufgeführte Unterlagen nicht Bestandteil der Unterlagen des PQ-Vereins sind, werden diese Nachweise ggf. nachgefordert.\n\nDer Bieter hat MIT ANGEBOTSABGABE eine Eigenerklärung zur Eignung mit folgenden Angaben einzureichen: - Erklärung zur Eintragung bei Handwerkskammer bzw. Industrie- und Handelskammer; - Angaben zur Eintragung in das Berufsregister (Handelsregister); -> Kommt das ANGEBOT in die ENGERE WAHL, sind nach Aufforderung durch die Vergabestelle innerhalb von 6 Kalendertagen durch den Bieter folgende Nachweise vorzulegen: Gewerbeanmeldung einschl. -ummeldung; aktueller Handelsregisterauszug; Eintragung in der Handwerksrolle bzw. bei der Industrie- und Handelskammer; -> Der Nachweis der Eignung kann auch durch einen Eintrag in die Liste des Vereins für die Präqualifikation von Bauunternehmen e. V. (Präqualifikationsnachweis VOB mittels PQ-Verein) geführt werden. Sofern aufgeführte Unterlagen nicht Bestandteil der Unterlagen des PQ-Vereins sind, werden diese Nachweise ggf. nachgefordert.\n\nDer Bieter hat MIT ANGEBOTSABGABE eine Eigenerklärung zur Eignung mit folgenden Angaben einzureichen: - Angaben zur Zahl der in den letzten 3 abgeschlossenen Kalenderjahren jahresdurchschnittlich beschäftigten Arbeitskräfte gegliedert nach Lohn- und Beschäftigungsgruppen mit extra ausgewiesenem Leitungspersonal;\n\nDer Bieter hat MIT ANGEBOTSABGABE eine Eigenerklärung mit folgenden Angaben einzureichen: - Angabe, welche Teile des Auftrags der Unternehmer unter Umständen als Unteraufträge zu vergeben beabsichtigt;\n\nDer Bieter hat MIT ANGEBOTSABGABE eine Eigenerklärung zur Eignung mit folgenden Angaben einzureichen: - Umsätze des Unternehmens in den letzten 3 abgeschlossenen Geschäftsjahren, soweit sie vergleichbare Bauleistungen und andere Leistungen betreffen, die mit der zu vergebenden Leistung vergleichbar sind unter Einschluss des Anteils bei gemeinsam mit anderen Unternehmen ausgeführten Leistungen; - Angaben zur Zahlung von Steuern, Abgaben u. Beiträgen zur Unfallversicherung und tariflichen Sozialkasse; - Erklärung zu Freistellungsbescheinigung nach § 48 EStG; - Angabe, ob ein Insolvenzverfahren oder ein vergleichbares gesetzlich geregeltes Verfahren eröffnet oder die Eröffnung beantragt worden ist oder der Antrag mangels Masse abgelehnt wurde oder ein Insolvenzplan rechtskräftig bestätigt wurde; - Angabe, ob sich das Unternehmen in Liquidation befindet; - Angabe, dass nachweislich keine schwere Verfehlung begangen wurde, die die Zuverlässigkeit als Bewerber in Frage stellt; - Eigenerklärung zum EU-Sanktionspaket im Zusammenhang mit dem Angriffskrieg Russlands auf die Ukraine. Kommt das ANGEBOT in die ENGERE WAHL, sind nach Aufforderung durch die Vergabestelle innerhalb von 6 Kalendertagen durch den Bieter folgende Nachweise vorzulegen: - Unbedenklichkeitsbescheinigung der Berufsgenossenschaft des zuständigen Versicherungsträgers mit Angabe der Lohnsummen; - Unbedenklichkeitsbescheinigung der tariflichen Sozialkasse oder Eigenerklärung, dass das Unternehmen nicht der Beitragspflicht unterliegt; - Insolvenzplan, falls ein solcher rechtskräftig bestätigt wurde -> Der Nachweis der Eignung kann auch durch einen Eintrag in die Liste des Vereins für die Präqualifikation von Bauunternehmen e. V. (Präqualifikationsnachweis VOB mittels PQ-Verein) geführt werden. Sofern aufgeführte Unterlagen nicht Bestandteil der Unterlagen des PQ-Vereins sind, werden diese Nachweise ggf. nachgefordert.\n\nAward criteria:\n\n.",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "Railings and stainless handrails are core work for this company, so the fit is strong. Proof of comparable references, turnover and staff numbers is not yet in the profile and decides the bid.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "3 comparable reference certificates from the last 5 completed calendar years",
+     "quote": "Vorlage von Referenzbescheinigungen für 3 Eigenreferenzen der letzten 5 abgeschlossenen Kalenderjahre",
+     "mandatory": true,
+     "evidence": "No references are listed in the profile.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Turnover for the last 3 business years from comparable construction work",
+     "quote": "Umsätze des Unternehmens in den letzten 3 abgeschlossenen Geschäftsjahren, soweit sie vergleichbare Bauleistungen",
+     "mandatory": true,
+     "evidence": "Turnover is not stated in the profile.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Average staff numbers for the last 3 years, by wage group, with managers shown",
+     "quote": "jahresdurchschnittlich beschäftigten Arbeitskräfte gegliedert nach Lohn- und Beschäftigungsgruppen mit extra ausgewiesenem Leitungspersonal",
+     "mandatory": true,
+     "evidence": "Only a small size band; exact headcount unconfirmed.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Entry in the Handwerkskammer or IHK and the commercial register",
+     "quote": "Erklärung zur Eintragung bei Handwerkskammer bzw. Industrie- und Handelskammer",
+     "mandatory": true,
+     "evidence": "Registration is not stated, though it is a long-standing metalworking firm.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "3 comparable reference certificates from the last 5 completed calendar years — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Turnover for the last 3 business years from comparable construction work — to confirm"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2027-01-14"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in Dresden"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2027-01-14"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "858415-2026",
+   "title": "Metalwork for sports and culture centre renovation",
+   "org": "Gemeinde Sandhausen",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2027-01-22",
+   "url": "https://ted.europa.eu/en/notice/-/detail/858415-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "Metallbauarbeiten Schlosser\n\nZum Leistungsumfang gehören die Lieferung, der Transport, das Abladen, die Montage, das Ausrichten, das Befestigen, das Einregulieren sowie die betriebsfertige Übergabe sämtlicher ausgeschriebener Schlosserarbeiten. Die Leistung umfasst insbesondere: •Treppenanlagen einschließlich aller erforderlichen Befestigungs- und Anschlussarbeiten, •Schachtabdeckungen einschließlich Unterkonstruktionen und Befestigungsmitteln, •Dachgeländer einschließlich aller erforderlichen Halterungen, Anschlüsse und Abdichtungsanschlüsse, •Außentüren aus Metall einschließlich Zargen, Beschlägen und Zubehör. Die Montage hat gemäß den Ausführungsunterlagen, den anerkannten Regeln der Technik, den einschlägigen Normen sowie den Herstellervorgaben zu erfolgen. Einschließlich aller Befestigungs-, Verbindungs- und Kleinmaterialien sowie sämtlicher Nebenleistungen zur vollständigen, funktionsfähigen und betriebsfertigen Herstellung.\n\nSelection criteria:\n\nZum Nachweis der technischen und beruflichen Leistungsfähigkeit werden folgende Erklärungen und Unterlagen verlangt: Referenzen - Angabe von mindestens 3 Referenzen aus den letzten 3 Jahren über erbrachte Bauleistungen und andere Leistungen, die mit der zu vergebenden Leistung vergleichbar sind. (KEV 179) Bietergemeinschaften haben die Nachweise für jedes (!) Mitglied der Bietergemeinschaft zu erbringen. Nicht deutschsprachige Nachweise sind in als amtliche Übersetzungen in deutscher Sprache vorzulegen. Berufliche Risikohaftpflichtversicherung Beschreibung: - Nachweis einer für die Dauer des Vertrages und bis zur vollständigen Erfüllung bestehenden Betriebshaftpflichtversicherung mit einer Deckungssumme - für Sachschäden und Vermögensschäden i.H.v. je 5 Mio. EUR einschließlich Umweltschadenversicherung nach dem Umweltschadensgesetz (USchadG) - für Personenschäden i.H.v. 5 Mio. EUR durch Vorlage einer Kopie der Versicherungspolice oder Vorlage einer Versicherungsbestätigung, dass im Falle der Zuschlagserteilung ein entsprechender Versicherungsschutz gewährt wird. Es wird darauf hingewiesen, dass hier eine Eigenerklärung nicht ausreichend ist. Bei Versicherungsverträgen mit Pauschaldeckungen ist eine Erklärung des Versicherungsunternehmens erforderlich, dass alle Schadenskategorien im Auftragsfall nebeneinander mit den geforderten Deckungssummen abgesichert sind. Der Nachweis kann für die Bietergemeinschaft gesamt erbracht werden (Nachweis der Haftung der Bietergemeinschaft). Andere wirtschaftliche oder finanzielle Anforderungen Beschreibung: Zum Nachweis der wirtschaftlichen und finanziellen Leistungsfähigkeit werden folgende Erklärungen und Unterlagen verlangt: - Jahresabschlüsse der letzten drei Jahre, sofern deren Offenlegung nach dem Recht des Staates, in dem das Unternehmen seinen Sitz hat, vorgeschrieben ist (sofern diese für das letzte abgeschlossene Geschäftsjahr noch nicht endgültig aufgestellt ist, ein vorläufiger Jahresabschlussbericht für das letzte abgeschlossene Geschäftsjahr) beizubringen. (eigenes Dokument) - Eigenerklärung zu Insolvenzverfahren oder Liquidation gem. KEV 179 - Eigenerklärung über das Nichtvorliegen von schweren Verfehlungen gem. KEV 179 - Eigenerklärung zur Zahlung von Steuern, Abgaben und Beiträgen zur Sozialversicherung gem. KEV 179 Bieter, die ihren Sitz nicht innerhalb der Bundesrepublik Deutschland haben, haben vergleichbare Nachweise zu erbringen. Bietergemeinschaften haben die Nachweise für jedes Mitglied der Bietergemeinschaft zu erbringen. Eintragung in ein relevantes Berufsregister Beschreibung: Zum Nachweis der Befähigung und Erlaubnis zur Berufsausübung wird die Vorlage folgender aktueller Unterlagen verlangt: - Erklärung über die Unternehmensstruktur (Name, Firma, Anschrift, Rechtsform, Vertretungsverhältnisse). - Vorlage eines aktuellen Nachweises über die Eintragung in das Berufs- oder Handelsregister oder der Handwerksrolle des Unternehmenssitzes oder des Wohnsitzes. - Eigenerklärung zur Mitgliedschaft in der Berufsgenossenschaft gem. KEV 179 Bieter, die ihren Sitz nicht innerhalb der Bundesrepublik Deutschland haben, haben vergleichbare Nachweise zu erbringen. Die Nachweise sind als amtliche Übersetzungen in deutscher Sprache vorzulegen. Bieter, die aus Rechtsgründen nicht über vorgenannte Unterlagen bzw. Erklärungen verfügen (z.B. mangels Eintragungspflicht), haben vergleichbare Nachweise zur Befähigung und Erlaubnis der Berufsausübung vorzulegen und/ oder durch eine Eigenerklärung zu erklären, dass entsprechende Eintragungspflichten nicht bestehen. Bietergemeinschaften haben die Nachweise für jedes Mitglied der Bietergemeinschaft zu erbringen. Eintragung in das Handelsregister Beschreibung: Zum Nachweis der Befähigung und Erlaubnis zur Berufsausübung wird die Vorlage folgender aktueller Unterlagen verlangt: - Erklärung über die Unternehmensstruktur (Name, Firma, Anschrift, Rechtsform, Vertretungsverhältnisse). - Vorlage eines aktuellen Nachweises über die Eintragung in das Berufs- oder Handelsregister oder der Handwerksrolle des Unternehmenssitzes oder des Wohnsitzes. - Vorlage eines aktuellen Gewerbezentralregisterauszugs. - Eigenerklärung zur Mitgliedschaft in der Berufsgenossenschaft gem. KEV 179 Bieter, die ihren Sitz nicht innerhalb der Bundesrepublik Deutschland haben, haben vergleichbare Nachweise zu erbringen. Die Nachweise sind als amtliche Übersetzungen in deutscher Sprache vorzulegen. Bieter, die aus Rechtsgründen nicht über vorgenannte Unterlagen bzw. Erklärungen verfügen (z.B. mangels Eintragungspflicht), haben vergleichbare Nachweise zur Befähigung und Erlaubnis der Berufsausübung vorzulegen und/ oder durch eine Eigenerklärung zu erklären, dass entsprechende Eintragungspflichten nicht bestehen. Bietergemeinschaften haben die Nachweise für jedes Mitglied der Bietergemeinschaft zu erbringen.\n\nAward criteria:\n\nPreis",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "The company does stairs, railings, covers and metal fabrication, which matches this metalwork lot well. Price alone decides; the deadline is far off, but references and insurance are not shown.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "At least 3 comparable references from the last 3 years",
+     "quote": "Angabe von mindestens 3 Referenzen aus den letzten 3 Jahren",
+     "mandatory": true,
+     "evidence": "No references listed in the profile.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Liability insurance with 5 Mio. EUR cover, proof by policy or confirmation",
+     "quote": "Es wird darauf hingewiesen, dass hier eine Eigenerklärung nicht ausreichend ist.",
+     "mandatory": true,
+     "evidence": "Insurance and cover amount not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Annual accounts of the last three years",
+     "quote": "Jahresabschlüsse der letzten drei Jahre, sofern deren Offenlegung",
+     "mandatory": true,
+     "evidence": "Financial statements and turnover not stated.",
+     "status": "ask"
+    },
+    {
+     "requirement": "Current entry in trade or craft register",
+     "quote": "Vorlage eines aktuellen Nachweises über die Eintragung in das Berufs- oder Handelsregister oder der Handwerksrolle",
+     "mandatory": true,
+     "evidence": "Registration not stated, though a long-established metal firm.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "At least 3 comparable references from the last 3 years — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2027-01-22"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in Sandhausen"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2027-01-22"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  },
+  {
+   "kind": "tender",
+   "id": "860494-2026",
+   "title": "Metalwork and structural steelwork",
+   "org": "Regens-Wagner-Stiftung Michelfeld als Rechtsträger von Regens-Wagner Michelfeldvertreten durch die Direktion der Regens-Wagner-Stiftungen",
+   "level": null,
+   "fundingTypes": [],
+   "deadline": "2027-01-27",
+   "url": "https://ted.europa.eu/en/notice/-/detail/860494-2026",
+   "source": "TED, Tenders Electronic Daily",
+   "original": "Schlosser- und Stahlbauarbeiten\n\nSelection criteria:\n\nDirekter Link zur Eigenerklärung -- siehe Link https://www.staatsanzeiger-eservices.de/aJs/EFormsBekEigenUrl?z_param=332745",
+   "score": null,
+   "fit": "unknown",
+   "headline": "Not checked yet",
+   "summary": "Locksmith and steel work is the company's core trade, so the work fits well. The notice states only a self-declaration; Michelfeld is far from Munich, and the deadline is not short.",
+   "warning": null,
+   "marks": [
+    {
+     "requirement": "Submit the self-declaration (Eigenerklärung) via the linked form",
+     "quote": "Direkter Link zur Eigenerklärung -- siehe Link https://www.staatsanzeiger-eservices.de/aJs/EFormsBekEigenUrl?z_param=332745",
+     "mandatory": true,
+     "evidence": "Profile does not say whether the declaration was completed.",
+     "status": "ask"
+    }
+   ],
+   "work": "strong",
+   "expert": {
+    "applicant": {
+     "status": "ask",
+     "note": "Submit the self-declaration (Eigenerklärung) via the linked form — to confirm"
+    },
+    "purpose": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "region": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "timing": {
+     "status": "ask",
+     "note": "Not checked yet"
+    },
+    "status": {
+     "status": "met",
+     "note": "Open until 2027-01-27"
+    }
+   },
+   "keyword": {
+    "topic": {
+     "status": "ask",
+     "note": "Too many points are still open"
+    },
+    "region": {
+     "status": "info",
+     "note": "Buyer in Dillingen"
+    },
+    "size": {
+     "status": "ask",
+     "note": "Check the selection criteria"
+    },
+    "timing": {
+     "status": "met",
+     "note": "Until 2027-01-27"
+    },
+    "type": {
+     "status": "info",
+     "note": "tender"
+    }
+   }
+  }
+ ],
+ "notes": [],
+ "overview": {
+  "checked": "Checked 1 grant and 7 tenders.",
+  "standard": [
+   {
+    "id": "research-allowance",
+    "name": "R&D tax credit",
+    "status": "ask",
+    "word": "To confirm",
+    "reason": "It depends on whether the company does research or development.",
+    "amount": "25% of eligible costs, smaller firms can ask for 10 points more",
+    "link": "https://www.bescheinigung-forschungszulage.de/faq"
+   },
+   {
+    "id": "bafa-consulting",
+    "name": "Consulting grant (BAFA)",
+    "status": "ask",
+    "word": "To confirm",
+    "reason": "It only fits if the company wants outside business advice.",
+    "amount": "Up to €1,750, in some regions €2,800",
+    "link": "https://www.bafa.de/DE/Wirtschaft/Beratung_Finanzierung/Unternehmensberatung/unternehmensberatung_node.html"
+   },
+   {
+    "id": "promotional-loan",
+    "name": "Loan from KfW or LfA Förderbank Bayern",
+    "status": "ask",
+    "word": "To confirm",
+    "reason": "The company's size is not clear yet.",
+    "amount": "A loan, to be repaid",
+    "link": "https://www.kfw.de/inlandsfoerderung/Unternehmen/Gr%C3%BCndung-und-Nachfolge/F%C3%B6rderprodukte/ERP-F%C3%B6rderkredit-KMU-(365-366)/"
+   },
+   {
+    "id": "state-digital-grant",
+    "name": "Digital bonus Bavaria",
+    "status": "ask",
+    "word": "To confirm",
+    "reason": "It only fits if the project is about digitalisation.",
+    "amount": "Up to 50% of the costs: at most €7,500 (Standard) or €30,000 (Plus)",
+    "link": "https://www.digitalbonus.bayern/foerderprogramm/"
+   }
+  ],
+  "watch": [
+   {
+    "id": "zim",
+    "name": "ZIM, R&D grants for smaller firms",
+    "when": "aims for early 2027",
+    "link": "https://www.bundestag.de/presse/hib/kurzmeldungen-1233464"
+   },
+   {
+    "id": "bik",
+    "name": "BIK, climate projects in industry",
+    "when": "no date yet",
+    "link": "https://www.klimaschutz-industrie.de/foerderung/bundesfoerderung-industrie-und-klimaschutz-modul-1/foerderaufruf/"
+   },
+   {
+    "id": "bayvfp-digital",
+    "name": "BayVFP, joint digital research in Bavaria",
+    "when": "no date yet",
+    "link": "https://www.bayern-innovativ.de/emagazin/detail/bekanntmachungen-der-bayvfp-foerderlinie-digitalisierung"
+   },
+   {
+    "id": "life",
+    "name": "LIFE, EU environment projects",
+    "when": "no date yet",
+    "link": "https://cinea.ec.europa.eu/programmes/life_en"
+   }
+  ]
+ },
+ "secs": 9,
+ "savedAt": "2026-12-10T13:01:38.155Z"
+}

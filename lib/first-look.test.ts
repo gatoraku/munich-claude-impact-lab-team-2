@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
 import { detailsNeeded, durationFits, firstLook } from "./first-look";
+import { FACT_TOPICS } from "./funding";
 import { grantWarning } from "./grants";
 import type { Award, Grant, Tender } from "./types";
 
@@ -50,4 +51,10 @@ test("project facts for grants are asked only when grants are shown", () => {
 test("a paused programme carries a warning", () => {
   expect(grantWarning({ title: "FuE-Einzelprojekte aus dem Zentralen Innovationsprogramm Mittelstand (ZIM)" })).toContain("7 July 2026");
   expect(grantWarning({ title: "Digitalbonus Bayern" })).toBeNull();
+});
+
+test("every fact the funding rules read is asked under exactly that topic name", () => {
+  const programme = { id: "g", title: "Förderung", funder: "", level: "federal", regions: [], fundingTypes: ["grant"], summary: "", description: "", requirements: "", deadline: null, deadlineNote: "", keywords: [], applyBeforeStart: true, url: "", source: "" } as Grant;
+  const asked = detailsNeeded([], [programme]).map((q) => q.topic);
+  for (const topic of FACT_TOPICS) expect(asked).toContain(topic);
 });

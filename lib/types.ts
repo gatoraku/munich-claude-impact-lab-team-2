@@ -175,7 +175,16 @@ export interface GrantMatch {
   money?: GrantMoney | null; // how much it pays, for the programmes our team has researched
   /** Set for a legal entitlement such as the Forschungszulage: "Tax credit · legal entitlement". Missing for discretionary grants. */
   kind?: string;
+  /** How a company gets to this money. Worked out by code. Missing in older saved results. */
+  access?: GrantAccess;
 }
+
+/**
+ * "plannable": a legal entitlement, so it can go into a financial plan. "chance": the funder decides or picks the best.
+ * "needs a call": a frame that only pays through separate calls. "partner only": only as a partner in someone else's consortium.
+ * The last two get no score and come after the others.
+ */
+export type GrantAccess = "plannable" | "chance" | "needs a call" | "partner only";
 
 /** Copied by the team as the source words it. Show "please confirm" when `confirmed` is false. */
 export interface GrantMoney {

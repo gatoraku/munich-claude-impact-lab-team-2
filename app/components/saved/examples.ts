@@ -1,4 +1,5 @@
 import type { MatrixRow } from "@/lib/matrix";
+import type { Overview } from "@/lib/standard-cards";
 import type { Profile, SearchGoal } from "@/lib/types";
 import aware7 from "./aware7-de.json";
 import kiutra from "./kiutra-com.json";
@@ -12,9 +13,10 @@ export interface SavedExample {
   goal: SearchGoal;
   rows: MatrixRow[];
   notes: string[];
+  overview?: Overview | null;
 }
 
-interface SavedFile { profile: Profile; goal: SearchGoal; rows: MatrixRow[]; notes: string[] }
+interface SavedFile { profile: Profile; goal: SearchGoal; rows: MatrixRow[]; notes: string[]; overview?: Overview | null }
 
 const asSaved = (data: unknown): SavedFile => data as SavedFile;
 
