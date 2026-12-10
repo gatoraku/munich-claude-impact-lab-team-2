@@ -1,7 +1,7 @@
 "use client";
 // For companies: enter a name, see fitting tenders and grants, what is missing, and which companies could be partners.
 // Saved results show at once and work without wifi. "Check live" runs the real thing.
-import { ArrowUpDown, Building2, CalendarClock, CircleCheck, CircleHelp, CircleX, Coins, ExternalLink, Gavel, Globe, History, IdCard, LoaderCircle, MapPin, MousePointerClick, RefreshCw, Search, SlidersHorizontal, Timer, TriangleAlert } from "lucide-react";
+import { ChevronRight, ArrowUpDown, Building2, CalendarClock, CircleCheck, CircleHelp, CircleX, Coins, ExternalLink, Gavel, Globe, History, IdCard, LoaderCircle, MapPin, MousePointerClick, RefreshCw, Search, SlidersHorizontal, Timer, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { SavedExample } from "@/lib/examples";
 import type { FirstLook } from "@/lib/first-look";
@@ -156,8 +156,11 @@ export default function Find() {
   if (asking) return (
     <Page>
       <div className={css.start}>
-        <h1>Where companies and public offices meet.</h1>
-        <p className={css.sub}>See open tenders and grants that may fit your company.</p>
+        <header className={css.hero}>
+          <h1>Find public work that fits.</h1>
+          <p>Tenders, grants and partners.</p>
+          <div aria-hidden="true"><i data-on="met" /><i data-on="met" /><i data-on="met" /><i data-on="partner" /><i /></div>
+        </header>
         {alert}
         <form onSubmit={checkLive} className={css.form}>
           {SHOW_UK && (
@@ -183,8 +186,8 @@ export default function Find() {
         </form>
         {examples.length > 0 && (
           <section className={css.examples}>
-            <h2><Icon of={History} />Saved examples</h2>
-            <div>{examples.map((x) => <button key={x.input.companyName} type="button" className={css.example} onClick={() => showSaved(x)}><b>{x.input.companyName}</b><span>{x.input.purpose}</span></button>)}</div>
+            <h2>Try an example</h2>
+            <div>{examples.map((x) => <button key={x.input.companyName} type="button" className={css.example} onClick={() => showSaved(x)}><b>{x.input.companyName}</b><Icon of={ChevronRight} /></button>)}</div>
           </section>
         )}
       </div>
