@@ -48,7 +48,7 @@ export function Rules({ check, leftOut, onToggle }: { check: BuyerCheck; leftOut
       </div>
 
       {shown === "numbers" && (
-        <Dialog title="Past IT contracts" icon={Gavel} onClose={close}>
+        <Dialog title="Past contracts in this field" icon={Gavel} onClose={close}>
           <dl className={css.numbers}>
             {ownHistory && <div><dt>{percent(ownHistory.singleBidShare)}</dt><dd>of this office&rsquo;s {ownHistory.lots} lots got only one bid</dd></div>}
             {singleBidShare !== null && <div><dt>{percent(singleBidShare)}</dt><dd>of similar lots got only one bid</dd></div>}

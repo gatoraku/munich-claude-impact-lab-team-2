@@ -54,14 +54,14 @@ export const savedGrants = [...(grantData as Grant[]), ...(cascadeData as Grant[
 const NOTE =
   "This is a first look from public data only. Whether you meet the requirements is still open. Add the details below for a proper check.";
 
-const CERTIFICATES = ["ISO 27001", "ISO 9001", "BSI IT-Grundschutz", "ISO 20000", "ISO 14001", "None of these"];
+const CERTIFICATES = ["ISO 27001", "ISO 9001", "BSI IT-Grundschutz", "ISO 20000", "ISO 14001", "Prequalification (PQ-VOB or AVPQ)", "None of these"];
 
 /** Asked only when the shown tenders mention it. */
 const TENDER_QUESTIONS: (Omit<DetailRequest, "askedBy"> & { pattern: RegExp })[] = [
   { topic: "References", question: "Which similar projects did you finish in the last three years, for whom, and how large were they?", why: "Buyers often want two or three comparable projects.", input: "text", pattern: /referenz|vergleichbare (?:leistung|projekt|auftr)/i },
-  { topic: "Certificates", question: "Which certificates do you hold?", why: "A required certificate you don't have can rule you out.", input: "multi-choice", options: CERTIFICATES, pattern: /zertifi|\biso(?:\/iec)?[ -]?\d{4}/i },
+  { topic: "Certificates", question: "Which certificates do you hold?", why: "A required certificate you don't have can rule you out.", input: "multi-choice", options: CERTIFICATES, pattern: /zertifi|präqualifi|\biso(?:\/iec)?[ -]?\d{4}/i },
   { topic: "Insurance", question: "What amount does your business liability insurance cover?", why: "Many tenders ask for proof of cover.", input: "number", unit: "EUR", pattern: /haftpflicht/i },
-  { topic: "Security clearance", question: "Do your staff have a German security clearance?", why: "Some public IT work needs it.", input: "choice", options: ["Yes", "No, but we could apply", "No"], pattern: /sicherheitsüberprüfung|\bsüg\b|geheimschutz/i },
+  { topic: "Security clearance", question: "Do your staff have a German security clearance?", why: "Some public work needs it.", input: "choice", options: ["Yes", "No, but we could apply", "No"], pattern: /sicherheitsüberprüfung|\bsüg\b|geheimschutz/i },
 ];
 
 /** Always asked, decided by our funding expert: a website can't answer these reliably. See docs/funding-logic.md. */

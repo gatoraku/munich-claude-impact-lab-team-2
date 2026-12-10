@@ -38,7 +38,22 @@ describe("checkTenderForBuyer", () => {
     expect(r.hurdles.map((h) => [h.quote, h.effect])).toEqual([[ranking, "low"], [period, "low"]]);
   });
 
-  test("compares a draft with past IT contracts only if it is about IT", async () => {
+  test("compares a draft only with past contracts of its own field, and says when there are too few", async () => {
+    const draft = { ...tender, cpv: [], title: "Unterhaltsreinigung und Glasreinigung im Rathaus", descriptions: ["Reinigung"] };
+    const award = (i: number, cpv: string): Award => ({ id: `${cpv}${i}`, title: "Unterhaltsreinigung und Glasreinigung Verwaltungsgebäude", buyer: `Stadt ${i}`, publishedAt: "2026-01-01", cpv: [cpv], bidCounts: [4], url: "", winners: [{ name: `Firma ${cpv} ${i} GmbH`, size: "small", city: null }] });
+    const filler = Array.from({ length: 40 }, (_, i) => ({ ...award(i, "90500000"), id: `f${i}`, title: `Entsorgung Thema${i}` }));
+    const check = async (productCode: string, awards: Award[]) => (await checkTenderForBuyer(draft, { awards, ask: (async () => ({ isIt: false, productCode, headline: "", summary: "", hurdles: [], alreadyGood: [] })) as never }));
+    const cleaning = [...filler, ...Array.from({ length: 10 }, (_, i) => award(i, "90910000"))], it = Array.from({ length: 10 }, (_, i) => award(i, "72000000"));
+    const enough = await check("90911200", [...cleaning, ...it]);
+    expect(enough.market.typicalBids).toBe(4);
+    expect(enough.note).toContain("in the same field");
+    for (const none of [await check("90911200", it), await check("", [...cleaning, ...it])]) {
+      expect(none.market).toMatchObject({ typicalBids: null, winners: { small: 0, medium: 0, large: 0 } });
+      expect(none.note).toContain("too few similar past contracts");
+    }
+  });
+
+  test("compares a draft with past IT contracts if it is about IT", async () => {
     const draft = { ...tender, cpv: [], title: "Pflege der Grünanlagen und Webseite" };
     const awards: Award[] = [{ id: "a", title: "Pflege der Webseite", buyer: "Stadt", publishedAt: "2026-01-01", cpv: [], bidCounts: [2], url: "", winners: [{ name: "Klein GmbH", size: "small", city: null }] }];
     const small = async (isIt: boolean) => (await checkTenderForBuyer(draft, { awards, ask: (async () => ({ isIt, headline: "", summary: "", hurdles: [], alreadyGood: [] })) as never })).market.winners.small;
@@ -71,7 +86,7 @@ describe("checkTenderForBuyer", () => {
   });
 
   test("shows the office's own history only from ten lots on", async () => {
-    const award = (bidCounts: number[]): Award => ({ id: "a", title: "Server", buyer: "STADT BEISPIEL", publishedAt: "2026-01-01", cpv: ["48000000"], bidCounts, url: "", winners: [] });
+    const award = (bidCounts: number[]): Award => ({ id: "a", title: "Server", buyer: "STADT BEISPIEL", publishedAt: "2026-01-01", cpv: ["72000000"], bidCounts, url: "", winners: [] });
     expect((await run([], { awards: [award([1, 1, 1, 2])] })).market.ownHistory).toBeNull();
     expect((await run([], { awards: [award([1, 1, 1, 1, 2, 2, 2, 2, 2, 2])] })).market.ownHistory).toEqual({ lots: 10, singleBidShare: 0.4 });
   });

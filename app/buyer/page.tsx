@@ -154,7 +154,7 @@ export default function Buyer() {
   const list = (
     <div className={css.side}>
       <div className={css.ask}>
-        <label className={ui.field}><span><Icon of={Search} />Search open tenders</span><input type="search" value={words} onChange={(e) => setWords(e.target.value)} placeholder="cloud, website, training" /></label>
+        <label className={ui.field}><span><Icon of={Search} />Search open tenders</span><input type="search" value={words} onChange={(e) => setWords(e.target.value)} placeholder="cleaning, cloud, training" /></label>
         <button type="button" className={ui.second} onClick={() => setPasting(true)}><Icon of={ClipboardPaste} />Paste your draft</button>
       </div>
       {searchError && <p role="alert" className={ui.error}><Icon of={TriangleAlert} />{searchError}</p>}

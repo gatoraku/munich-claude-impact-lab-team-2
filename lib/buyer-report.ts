@@ -52,7 +52,7 @@ export function buyerReport(check: BuyerCheck, chosen: Hurdle[], fits: BestFits 
   const { tender, market } = check;
   const leftOut = check.hurdles.length - chosen.length;
   const numbers = [
-    market.ownHistory && `${percent(market.ownHistory.singleBidShare)} of this office's ${market.ownHistory.lots} past IT contract lots in our data got only one bid.`,
+    market.ownHistory && `${percent(market.ownHistory.singleBidShare)} of this office's ${market.ownHistory.lots} past contract lots in the same field in our data got only one bid.`,
     market.typicalBids !== null && `${market.typicalBids} bids is typical for similar contracts.`,
   ].filter(Boolean);
   const parts = [

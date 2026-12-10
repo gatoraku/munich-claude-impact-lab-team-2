@@ -42,9 +42,9 @@ export function Paper({ check, chosen, fits }: { check: BuyerCheck; chosen: Hurd
       <p><b>{check.headline}.</b> {check.summary}</p>
       {typicalBids !== null && (
         <section>
-          <h2>Past IT contracts</h2>
+          <h2>Past contracts in this field</h2>
           <ul>
-            {ownHistory && <li>{percent(ownHistory.singleBidShare)} of this office&rsquo;s {ownHistory.lots} past IT contract lots got only one bid.</li>}
+            {ownHistory && <li>{percent(ownHistory.singleBidShare)} of this office&rsquo;s {ownHistory.lots} past contract lots in this field got only one bid.</li>}
             {singleBidShare !== null && <li>{percent(singleBidShare)} of the lots in similar contracts got only one bid.</li>}
             <li>{typicalBids} bids is typical for similar contracts.</li>
           </ul>

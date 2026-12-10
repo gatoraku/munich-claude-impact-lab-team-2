@@ -174,9 +174,9 @@ const GENERIC = new Set(
   ("software service services support consulting consultancy consultant development developer solution solutions system systems management managed internet web website cloud digital " +
     "design online network data rest api net core information technology technologies business enterprise public sector company custom project projects product products " +
     "operations operation implementation integration migration maintenance strategy planning quality engineering agile scrum germany german europe european application " +
-    "applications program programme office group client clients customer customers general professional training provision supply based audit audits audited secure security testing test " +
-    "architecture platform platforms infrastructure hosting research technical marketing printing recruitment responsive native mobile assessment assessments review reviews " +
-    "deutschland dienstleistungen dienstleistung beratung entwicklung lösungen leistungen betrieb wartung planung umsetzung").split(" "),
+    "applications program programme office group client clients customer customers general professional provision supply based audit audits audited secure security testing test " +
+    "architecture platform platforms infrastructure hosting technical responsive native mobile assessment assessments review reviews " +
+    "installation deutschland dienstleistungen dienstleistung beratung entwicklung lösungen leistungen betrieb wartung planung umsetzung").split(" "),
 );
 
 /** Lower case words separated by single spaces, so "CI/CD", "ci-cd" and "CI CD" compare as equal. TED does the same. */
@@ -216,7 +216,7 @@ const distinct = (terms: string[], max: number) => [...new Map(terms.map((t) => 
 /** Takes one item from each list in turn, so every topic gets a place before the limit is reached. */
 const interleave = <T>(lists: T[][]): T[] => Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) => lists.flatMap((l) => l.slice(i, i + 1))).flat();
 
-interface Plan { cpv: string[]; title: string[]; body: string[]; names: string[] }
+interface Plan { cpv: string[]; title: string[]; body: string[]; names: string[]; building: boolean; it: boolean }
 
 function planSearch(profile: Profile): Plan {
   const services = (profile.services ?? []).slice(0, 12), technologies = (profile.technologies ?? []).slice(0, 20);
@@ -228,11 +228,16 @@ function planSearch(profile: Profile): Plan {
   // Services we have no translation for: their own words still hit English category names and German profiles.
   const unknown = services.filter((s) => !TOPICS.some((t) => t.when.test(s)));
   const ownWords = splitTerms(unknown).flatMap(mainWord);
+  // Other trades: the German words and codes of the purpose search.
+  const trades = [...new Set(unknown.flatMap((s) => SUBJECTS.filter(([when]) => when.test(s)).slice(0, 2)))].slice(0, 4).map(([, title, cpv]) => ({ cpv, title, body: title.slice(0, 3) }));
+  const fields = [...trades, ...topics];
 
   return {
-    cpv: interleave(topics.map((t) => t.cpv)).filter((c, i, all) => all.indexOf(c) === i).slice(0, MAX_TERMS),
-    title: distinct([...interleave(topics.map((t) => t.title)), ...ownWords.slice(0, 6)], MAX_TERMS + 4),
-    body: distinct([...interleave(topics.map((t) => t.body)), ...splitTerms(services).filter((s) => !STANDARD.test(s))], MAX_TERMS + 4),
+    building: trades.some((t) => t.cpv.some(isBuilding)),
+    it: !trades.length,
+    cpv: interleave(fields.map((t) => t.cpv)).filter((c, i, all) => all.indexOf(c) === i).slice(0, MAX_TERMS),
+    title: distinct([...interleave(fields.map((t) => t.title)), ...ownWords.slice(0, 6)], MAX_TERMS + 4),
+    body: distinct([...interleave(fields.map((t) => t.body)), ...splitTerms(services).filter((s) => !STANDARD.test(s))], MAX_TERMS + 4),
     names: distinct(splitTerms(technologies).filter((s) => !STANDARD.test(s)), MAX_TERMS),
   };
 }
@@ -249,6 +254,7 @@ export const openOn = (date: string) => `(deadline-receipt-tender-date-lot>=${da
 
 // Building works mention almost every term somewhere ("IT-Sicherheit" in a new school), so they are left out of text searches.
 const NO_BUILDING = " AND NOT (classification-cpv IN (45000000 71000000))";
+const isBuilding = (code = "") => /^(45|71)/.test(code);
 
 /** The strongest signs of a fit, in one query because TED limits how often we may ask. */
 function titleOrCategory(words: string[], cpv: string[], exclude: string): string | 0 {
@@ -261,10 +267,11 @@ function titleOrCategory(words: string[], cpv: string[], exclude: string): strin
 
 /** The TED queries for a profile, the most important one first. Every profile term passes `safeTerm`, and each OR group is bracketed so the filters always apply. */
 function buildQueries(plan: Plan, today: string): string[] {
+  const exclude = plan.building ? "" : NO_BUILDING;
   return withFilters([
-    titleOrCategory(plan.title, plan.cpv, NO_BUILDING),
-    plan.body.length && `${anyOf(plan.body.map((t) => clause("FT", t, true)))}${NO_BUILDING}`,
-    plan.names.length && `${anyOf(plan.names.map((t) => clause("FT", t, false)))}${NO_BUILDING}`,
+    titleOrCategory(plan.title, plan.cpv, exclude),
+    plan.body.length && `${anyOf(plan.body.map((t) => clause("FT", t, true)))}${exclude}`,
+    plan.names.length && `${anyOf(plan.names.map((t) => clause("FT", t, false)))}${exclude}`,
   ], today);
 }
 
@@ -330,7 +337,7 @@ function relevance(raw: Raw, tender: Tender, plan: Plan): number {
   const specific = [...plan.body, ...plan.names];
   const titleHits = count([...plan.title, ...specific], title);
   const cpvHits = plan.cpv.filter((c) => tender.cpv.some((x) => x.startsWith(cpvStem(c)))).length;
-  const isIt = tender.cpv.some((c) => /^(72|48)/.test(c)) ? 1 : 0;
+  const isIt = plan.it && tender.cpv.some((c) => /^(72|48)/.test(c)) ? 1 : 0;
   return 4 * Math.min(2, titleHits) + 4 * Math.min(2, cpvHits) + 2 * Math.min(4, count(specific, body)) + isIt;
 }
 const MIN_RELEVANCE = 4; // a category or title hit, or two different mentions in the text
@@ -410,8 +417,46 @@ const SUBJECTS: Subject[] = [
   [/furniture|möbel|mobiliar|möblierung/i, ["Möbel", "Mobiliar", "Schulmöbel", "Büromöbel", "Möblierung"], ["39100000"]],
   [/recruit|personalgewinnung|headhunt|temporary staff|zeitarbeit|arbeitnehmerüberlassung/i, ["Personalgewinnung", "Personalvermittlung", "Arbeitnehmerüberlassung", "Personalberatung", "Recruiting"], ["79600000"]],
   [/legal (advice|service|counsel)|rechtsberatung|law firm|anwalt|juristisch/i, ["Rechtsberatung", "Juristische Dienstleistungen", "anwaltliche", "Rechtsberatungsleistungen"], ["79110000"]],
-  [/architect(s|ure|ural)? (service|plan|for|firm|office)|architekt(en|ur)|objektplanung|building design|gebäudeplanung/i, ["Objektplanung", "Architektenleistungen", "Objektplanung Gebäude", "Generalplanung"], ["71200000"]],
+  [/(?<!(software|systems?|cloud|it|data|enterprise|solutions?|security|network)[ -])\b(architect(s|ure|ural)? (service|plan|firm|office)|architects? for|architectural|architekt(en|ur))|objektplanung|building design|gebäudeplanung/i, ["Objektplanung", "Architektenleistungen", "Objektplanung Gebäude", "Generalplanung"], ["71200000"]],
+  // Building trades and planning
+  [/electri(cian|cal (install|work|contract|engineer|system|service))|elektro(install|technik|arbeit|anlage|handwerk|betrieb)|elektriker/i, ["Elektroinstallation", "Elektroinstallationsarbeiten", "Elektroarbeiten", "Elektrotechnik", "Elektrotechnische Anlagen", "Elektroanlagen", "Starkstromanlagen"], ["45310000"]],
+  [/plumb|heating|\bhvac\b|ventilation|air[ -]?condition|sanitär|heizung|lüftung|klimatechnik|klimaanlage|\bshk\b/i, ["Heizung", "Heizungsanlage", "Sanitär", "Sanitärarbeiten", "Sanitärinstallation", "Lüftung", "Lüftungsanlagen", "Raumlufttechnische Anlagen", "Wärmeversorgungsanlagen", "HLS"], ["45330000"]],
+  [/\broof(ing|er)|dachdeck|dachabdicht|dachsanierung|zimmerer|carpentry/i, ["Dachdeckerarbeiten", "Dachabdichtung", "Dachabdichtungsarbeiten", "Dachsanierung", "Zimmererarbeiten", "Holzbauarbeiten"], ["45261000"]],
+  [/\bpaint(er|ing)\b|maler(arbeit|betrieb|meister|$|\b)|lackierarbeit/i, ["Malerarbeiten", "Maler- und Lackierarbeiten", "Anstricharbeiten"], ["45442000"]],
+  [/flooring|bodenbel|bodenleger|parkett|fliesen|\btil(er|ing)\b|trockenbau|drywall|plasterer|estrich/i, ["Bodenbelagsarbeiten", "Parkettarbeiten", "Fliesenarbeiten", "Trockenbauarbeiten", "Putzarbeiten", "Estricharbeiten"], ["45430000", "45410000"]],
+  [/window (install|construct|mak|build)|fensterbau|\bfenster\b|tischler|schreiner|joiner/i, ["Tischlerarbeiten", "Schreinerarbeiten", "Fensterarbeiten", "Fenster", "Türen"], ["45420000"]],
+  [/scaffold|gerüst/i, ["Gerüstbau", "Gerüstbauarbeiten", "Gerüstarbeiten"], ["45262100"]],
+  [/demolition|abbruch(arbeit|unternehmen)|rückbau|asbest/i, ["Abbrucharbeiten", "Abbruch", "Rückbau", "Schadstoffsanierung"], ["45111000"]],
+  [/(road|bridge) (construct|build|work|maint)|straßen(bau|unterhalt)|asphalt|tiefbau|civil (engineering )?works|earthworks|erdarbeit|\bsewer|kanal(bau|sanier)|paving|pflasterarbeit/i, ["Straßenbau", "Straßenbauarbeiten", "Tiefbau", "Tiefbauarbeiten", "Asphaltarbeiten", "Kanalbau", "Kanalsanierung", "Erdarbeiten"], ["45230000", "45112000"]],
+  [/general contractor|building construction|construction (work|company)|bricklay|masonry|rohbau|hochbau|maurer|betonarbeit|schlüsselfertig/i, ["Rohbau", "Rohbauarbeiten", "Hochbau", "Maurerarbeiten", "Betonarbeiten", "Stahlbetonarbeiten", "schlüsselfertig"], ["45210000", "45223000", "45262000"]],
+  [/structural (engineer|design|analysis)|tragwerksplan|building services (engineer|plan|design)|\btga\b|fachplan|ingenieurbüro|engineering office|bauleitung|site supervision/i, ["Tragwerksplanung", "Fachplanung", "Technische Ausrüstung", "Ingenieurleistungen", "Bauüberwachung", "Objektüberwachung", "TGA"], ["71300000"]],
+  [/land survey|vermessung/i, ["Vermessung", "Vermessungsleistungen", "Vermessungsarbeiten"], ["71355000"]],
+  // Running and equipping buildings
+  [/facility (management|service)|hausmeister|gebäudemanagement|caretaker/i, ["Facility Management", "Gebäudemanagement", "Hausmeisterdienste", "Hausmeister"], ["79993000"]],
+  [/\belevators?\b|\blift (maint|install|construct)|aufzug|aufzüge/i, ["Aufzug", "Aufzüge", "Aufzugsanlagen", "Aufzugswartung"], ["50750000", "42416000", "45313000"]],
+  [/fire (alarm|protection|safety|extinguish)|brandmelde|brandschutz|sprinkler/i, ["Brandmeldeanlage", "Brandschutz", "Sprinkleranlage", "Feuerlöscher"], ["31625000", "44480000", "45312100"]],
+  [/playground|spielplatz|spielplätze|sports? (equipment|facilit|field|ground)|sportplatz|sportgerät/i, ["Spielplatz", "Spielgeräte", "Sportgeräte", "Sportplatz", "Kunstrasen"], ["37400000", "37530000", "45212200"]],
+  // Supplies, health, people and transport
+  [/medical (device|equipment|technology|suppl)|medizintechnik|medizinprodukt|laboratory (equipment|suppl)|laborgerät/i, ["Medizintechnik", "Medizinprodukte", "Medizingeräte", "Medizintechnische Geräte", "Ultraschall", "Laborgeräte"], ["33100000"]],
+  [/pharmaceutic|arzneimittel|\bmedicines?\b/i, ["Arzneimittel", "Impfstoffe", "Medikamente"], ["33600000"]],
+  [/vehicle (suppl|dealer|sale|construct|maint|repair)|fahrzeug(bau|handel|liefer|$|e\b)|\btrucks?\b|nutzfahrzeug|\blkw\b|fire engine|löschfahrzeug/i, ["Fahrzeuge", "Nutzfahrzeuge", "Lkw", "Transporter", "Löschfahrzeug", "Pkw"], ["34100000", "50110000"]],
+  [/food suppl|lebensmittel|groceries|\bbaker(y|ies)\b|bäckerei|backwaren|fleischwaren/i, ["Lebensmittel", "Backwaren", "Fleischwaren", "Tiefkühlkost", "Obst und Gemüse"], ["15000000"]],
+  [/workwear|uniform|dienstkleidung|berufs(be)?kleidung|schutzkleidung|protective clothing/i, ["Dienstkleidung", "Schutzkleidung", "Berufsbekleidung", "Arbeitskleidung", "Einsatzkleidung"], ["18100000"]],
+  [/laundry|wäscherei|textilservice|linen (service|rental)/i, ["Wäscherei", "Wäschereileistungen", "Textilservice", "Wäscheversorgung", "Mietwäsche"], ["98310000"]],
+  [/office supplies|bürobedarf|büromaterial|stationery|kopierpapier|\btoner\b/i, ["Bürobedarf", "Büromaterial", "Kopierpapier", "Toner"], ["30190000"]],
+  [/child ?care|kinderbetreuung|kindertages|ganztag|after-school|youth (welfare|work)|jugendhilfe|social (work|care|service)|sozialarbeit|soziale dienste/i, ["Kinderbetreuung", "Ganztagsbetreuung", "Jugendhilfe", "Schulsozialarbeit", "Sozialarbeit", "Soziale Betreuung"], ["85300000"]],
+  [/ambulance|rettungsdienst|krankentransport|patient transport/i, ["Rettungsdienst", "Krankentransport", "Notfallrettung"], ["85143000"]],
+  [/vocational|berufs(bildung|ausbildung|vorbereit)|job ?seeker|unemployed|arbeitsmarkt|berufliche (eingliederung|integration|bildung)|umschulung|retraining/i, ["Aktivierung", "Eingliederung", "Arbeitsmarktdienstleistung", "SGB II", "SGB III", "Berufsausbildung", "Berufsvorbereitende", "Berufsorientierung", "Umschulung", "Jobcoaching"], ["80530000"]],
+  [/removals? (compan|service)|office moves?|umzug|umzüge|courier|kurierdienst|postal service|briefdienst|parcel|freight|logistics service|spedition/i, ["Umzug", "Umzugsleistungen", "Umzüge", "Kurierdienst", "Postdienstleistungen", "Briefdienstleistungen", "Transportleistungen", "Logistikdienstleistungen"], ["64110000", "64120000", "98392000", "60100000"]],
+  [/insurance (broker|cover)|versicherungs(makler|schutz|leistung)/i, ["Versicherung", "Versicherungsleistungen", "Versicherungsschutz", "Gebäudeversicherung"], ["66500000"]],
+  [/tax advi[sc]|statutory audit|audit of (annual|financial)|wirtschaftsprüf|steuerberat|jahresabschluss/i, ["Wirtschaftsprüfung", "Jahresabschluss", "Jahresabschlussprüfung", "Steuerberatung"], ["79210000", "79220000"]],
+  [/(electricity|natural gas|heating oil) suppl|stromlieferung|gaslieferung|heizöl|holzpellets/i, ["Stromlieferung", "Erdgas", "Erdgaslieferung", "Heizöl", "Holzpellets", "Strom"], ["09100000", "09300000"]],
+  [/waste ?water|abwasser|kläranlage|trinkwasser|water (supply|treatment)/i, ["Abwasser", "Kläranlage", "Klärschlamm", "Trinkwasser"], ["90400000", "65100000"]],
+  [/forestry|forstwirt|forstarbeit|holzernte|timber harvest/i, ["Holzernte", "Forstarbeiten", "Waldpflege", "Aufforstung", "Holzrückung"], ["77200000"]],
 ];
+
+/** The subjects before this one are IT. */
+const FIRST_OTHER = SUBJECTS.findIndex(([, words]) => words.includes("E-Learning"));
 
 /** Words around the subject in a purpose: what the company wants to do, for whom, and filler. */
 const FILLER = new Set(
@@ -456,7 +501,7 @@ const OTHER_KINDS: [RegExp, RegExp][] = [
   [/train|schul|teach|coach|course|kurs|fortbildung|weiterbildung|learning platform|lern/i, /schulung|training|kompetenz|qualifizierung|fortbildung/i],
 ];
 
-interface PurposePlan { subjects: { words: string[]; cpv: string[] }[]; own: string[]; context: string[]; intents: RegExp[]; notWanted: RegExp[]; purpose: string; building: boolean }
+interface PurposePlan { subjects: { words: string[]; cpv: string[] }[]; own: string[]; context: string[]; intents: RegExp[]; notWanted: RegExp[]; purpose: string; building: boolean; planning: boolean; it: boolean }
 
 function planPurpose(purpose: string): PurposePlan {
   let matched = SUBJECTS.map((s) => ({ s, at: purpose.search(s[0]) })).filter((m) => m.at >= 0);
@@ -466,6 +511,7 @@ function planPurpose(purpose: string): PurposePlan {
   dropIf("E-Learning", "Schulung");
   dropIf("Sprachkurse", "Schulung");
   dropIf("EDV-Schulung", "Schulung");
+  dropIf("Umschulung", "Schulung");
   matched = matched.sort((a, b) => a.at - b.at).slice(0, 3);
   const subjects = matched.map(({ s }) => ({ words: s[1], cpv: s[2] }));
   // Without a known subject, the words before "for ..." say what is offered and the rest for whom.
@@ -479,6 +525,8 @@ function planPurpose(purpose: string): PurposePlan {
     intents: INTENTS.filter(([asked]) => asked.test(purpose)).map(([, title]) => title),
     purpose,
     building: subjects.some((s) => s.cpv.some((c) => /^(45|71)/.test(c))) || /\b(bau|construct|renovat|sanierung|brücke|bridge|straße|road)/i.test(purpose),
+    it: matched.length > 0 && matched.every(({ s }) => SUBJECTS.indexOf(s) < FIRST_OTHER),
+    planning: !subjects.length || subjects.some((s) => s.cpv.some((c) => c.startsWith("71"))) || /plan|engineer|ingenieur|architect|architekt|survey|gutachten|laborator|inspect/i.test(purpose),
     notWanted: OTHER_KINDS.filter(([asked]) => !asked.test(purpose)).map(([, title]) => title),
   };
 }
@@ -566,6 +614,8 @@ function purposeRelevance(tender: Tender, text: NoticeText, plan: PurposePlan): 
   let score = (scores[0] ?? 0) + 0.3 * scores.slice(1).reduce((a, b) => a + b, 0);
   const isGoods = plan.notWanted.includes(GOODS) && /^(30|32|48)/.test(tender.cpv[0] ?? "") && !/dienst|service|betrieb|beratung|support|entwicklung/i.test(tender.title);
   if (isGoods || plan.notWanted.some((kind) => kind.test(tender.title))) score *= 0.5;
+  // A research project with AI in it fits an IT company less than an AI service does.
+  if (plan.it && !tender.cpv.some((c) => /^(72|48|3[0-2]|64)/.test(c))) score *= 0.6;
   if (score < MIN_PURPOSE_SCORE) return { score: 0, terms: [], category: null };
   const context = hitsIn(plan.context, text.title, stem);
   for (const w of context) terms.add(stem(w));
@@ -593,6 +643,10 @@ export function searchSaved(
   const plan = planPurpose(purpose.slice(0, 600));
   const hits = tenders
     .filter((t) => t.deadline > today) // a deadline today is often at noon
+    // A new school mentions networks and printing too, so building works only count when they are asked for.
+    .filter((t) => plan.building || !isBuilding(t.cpv[0]) || t.cpv.some((c) => c.startsWith("72")))
+    // An electrician builds, an engineering office plans.
+    .filter((t) => plan.planning || !t.cpv[0]?.startsWith("71") || t.cpv.some((c) => c.startsWith("72")))
     .map((tender) => ({ tender, ...purposeRelevance(tender, savedText(tender), plan) }))
     .filter((h) => h.score > 0)
     .sort((a, b) => b.score - a.score || newestFirst(a.tender, b.tender));
@@ -744,7 +798,9 @@ export function mergeTenders(live: Tender[], saved: Tender[]): Tender[] {
 export function oncePerTitle(list: Tender[]): Tender[] {
   const seen = new Set<string>();
   return list.filter((t) => {
-    const key = `${t.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "")}|${t.deadline}`;
+    const title = t.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    // Many offices publish "Unterhaltsreinigung" with the same deadline. Only long titles name one contract by themselves.
+    const key = `${title}|${t.deadline}|${title.length > 25 ? "" : normalise(t.buyer)}`;
     return !seen.has(key) && seen.add(key);
   });
 }

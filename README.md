@@ -12,7 +12,7 @@ Public tenders are open to every company. In practice, many small ones never tak
 
 - **Finding and checking takes too long.** The rules sit in long German documents.
 - **One missing reference is enough to drop out,** and nobody tells you who could fill the gap.
-- **Public offices lose too.** In our sample of German IT contracts, 35% of lots with a known number of bids got only one.
+- **Public offices lose too.** In our sample of German contracts, 35% of IT lots with a known number of bids got only one. In the other fields it is 23%.
 
 ## What we built
 
@@ -50,7 +50,8 @@ It can find and read tenders, grants, past winners and companies on the platform
 - It gives an estimate, not legal advice. Only the buyer or funding body decides.
 - We haven't asked the companies we show from public records. They may bid themselves.
 - Profiles are written by the companies. We don't check them. There is no login or database yet: profiles are kept in a file on the machine that runs the app.
-- Saved German tenders and past winners are IT only. The live search covers other fields, but only tenders on TED.
+- We save German tenders and past winners of all fields, but outside IT only a sample: up to about 200 open tenders and 1,700 past awards per field. The live search finds more open tenders, but only those on TED.
+- For rare kinds of work we have too few past contracts. Then the app shows no usual number of bids.
 - Tenders and grants of other EU countries are not covered yet.
 
 ## Demo
@@ -77,8 +78,8 @@ Saved results work without wifi and without an API key. For partners and the coa
 | What | How much | Source |
 |---|---|---|
 | Grants and other funding | 1,309 programmes for companies from the German funding database, 222 open EU calls, 54 open or upcoming calls run by EU-funded projects | Förderdatenbank, EU Funding & Tenders Portal |
-| Open tenders | 349 German IT tenders plus live search, and 101 from the EU portal, almost all of EU institutions | TED, oeffentlichevergabe.de, EU Funding & Tenders Portal |
-| Past winners | About 5,000 award notices for German contracts with an IT part. About 4,550 name the winner | TED |
+| Open tenders | 349 German IT tenders, 1,334 from all other fields, such as building, cleaning and health, plus live search. 101 from the EU portal, almost all of EU institutions | TED, oeffentlichevergabe.de, EU Funding & Tenders Portal |
+| Past winners | About 13,900 German award notices since 2025: 5,000 with an IT part and 8,900 from all other fields. About 13,500 name the winner | TED |
 | Grant amounts and status | 38 key programmes | Researched by our team |
 
 Saved on 10 December 2026. Terms and credits are in [`data/README.md`](data/README.md).
@@ -108,7 +109,7 @@ bun run dev
 |---|---|
 | `bun test` | Runs the tests |
 | `bun run typecheck` | Checks the types |
-| `bun run data` | Refreshes tenders and past winners |
+| `bun run data` | Refreshes tenders and past winners of all fields. Takes about ten minutes, because TED limits how fast we may ask |
 | `bun run data:grants` | Refreshes grants and the EU sources |
 | `bun run test:company` | Follows one company through the whole app, live: search, partners, coach, joining, and being found by an office. Start the app first. Costs about 1 dollar |
 | `bun run data:examples` | Saves all demo results again. Needs the API key. For one company: `bun scripts/save-examples.ts <website>` |

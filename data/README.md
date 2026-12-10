@@ -7,7 +7,7 @@ The repo's MIT licence covers our code, **not** the files in this folder. Fetche
 | `grants.json`, German programmes | Förderdatenbank des Bundes, © Bundesministerium für Wirtschaft und Energie (BMWE), through the [CorrelAid copy](https://fdb.cdl.correlaid.org/id/dataset/foerderdatenbank-programme) | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) according to CorrelAid; we have not confirmed this with the ministry |
 | `grants.json`, EU calls | EU Funding & Tenders Portal, © European Union | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by default under the Commission's reuse policy |
 | `grants-cascade.json` (cascade-funding calls run by EU-funded projects) and `tenders-eu.json` (tenders of EU institutions), from `scripts/fetch-eu-portal.ts` | EU Funding & Tenders Portal, © European Union | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by default under the Commission's reuse policy |
-| `tenders.json`, `awards.json` | [TED](https://ted.europa.eu), © European Union | [Reuse allowed with credit](https://ted.europa.eu/en/legal-notice) |
+| `tenders.json`, `awards.json`, from `scripts/fetch-ted.ts` | [TED](https://ted.europa.eu), © European Union | [Reuse allowed with credit](https://ted.europa.eu/en/legal-notice) |
 | `tenders-national.json` | [oeffentlichevergabe.de](https://oeffentlichevergabe.de/ui/de/publicationPolicy) | CC0 |
 | `tenders-uk.json`, `awards-uk.json`, from `scripts/fetch-uk.ts` | [Find a Tender](https://www.find-tender.service.gov.uk) and [Contracts Finder](https://www.contractsfinder.service.gov.uk). Contains public sector information licensed under the Open Government Licence v3.0. | [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
 | `grants-uk.json`, from `scripts/fetch-grants-uk.ts` | [GOV.UK](https://www.gov.uk/business-finance-support), Find a Grant and Innovate UK. Contains public sector information licensed under the Open Government Licence v3.0. | [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
@@ -28,5 +28,22 @@ They fill gaps in `grants.json` and never change it. They are keyed by `Grant.id
 Amounts and rates are copied as the official source words them; many are "not stated", because the research did not fill gaps from memory. `verified: false` means part of the row comes from secondary sources such as IHK pages.
 
 **What we changed:** HTML became plain text, broken characters were repaired, contact details (names, emails, phone numbers) were removed, and some programmes without a summary show an excerpt of their description. Show programme texts word for word, with a link to the source, and keep Claude's explanations visibly separate.
+
+## Which German contracts are in `tenders.json` and `awards.json`
+
+`scripts/fetch-ted.ts` asks TED for every main group of the EU product codes (CPV).
+
+| | Open tenders | Past awards since 2025 |
+|---|---|---|
+| IT (any code 72) | All we found: 304 | The newest 5,000 |
+| All other groups | 1,334 | 8,925, each with a named winner |
+| Largest other groups | Building works (45) 194, planning and engineering (71) 116, vehicles (34) 82, cleaning and waste (90) 79 | Building works 1,732, planning and engineering 1,177, cleaning and waste 377, vehicles 365 |
+
+- Small groups are complete or nearly so. Large groups are a sample. Their awards come from every quarter since January 2025.
+- Water (41) had no open tender on 10 December 2026, only 14 past awards. Fewer than five open tenders: leather, textiles and plastics (19), mining products and metals (14), oil and gas services (76), and instruments, sports goods and toys (37).
+- A contract with an IT code counts as IT, also when it is mainly something else.
+- Left out: notices that stay open for more than 400 days, very long notices, and notices that name a contact person. The live search can still find them.
+- For contracts with many lots we save the first descriptions in full, and no further ones. Requirements are always complete.
+- Winners who are private persons are left out, as far as we can tell from the name.
 
 Always check the linked official page before applying. Programmes can be paused or changed at any time.
