@@ -131,6 +131,7 @@ export default function Buyer() {
               </li>
             ))}
           </ol>
+          {leftOut.length > 0 && <p className={base.note}>The office left {leftOut.length} of {result.hurdles.length} points out of this report.</p>}
 
           {result.alreadyGood.length > 0 && <><h3>Already good for small companies</h3><ul className={css.good}>{result.alreadyGood.map((g) => <li key={g.quote}><b>{g.point}</b><q lang="de">{g.quote}</q></li>)}</ul></>}
           {result.companies.length > 0 && (
