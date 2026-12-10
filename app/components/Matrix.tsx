@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, useCallback, useMemo, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Cell, MatrixRow } from "@/lib/matrix";
 import { KEYWORD_HIT, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
@@ -50,7 +50,7 @@ function ExpertCellView({ row, colKey, cell }: { row: MatrixRow; colKey: keyof M
   );
 }
 
-export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: { rows: MatrixRow[]; notes: string[]; company: string; purpose?: string; profileLines?: string[]; onEdit: () => void }) {
+export function Matrix({ rows, notes, company, purpose, profileLines, onEdit, source }: { source?: string; rows: MatrixRow[]; notes: string[]; company: string; purpose?: string; profileLines?: string[]; onEdit: () => void }) {
   const q = useSearchParams();
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { headingRef.current?.focus(); }, []);
@@ -62,7 +62,8 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
   const type = pick("type"), level = pick("level"), fit = pick("fit");
   const fundingTypes = [...new Set(rows.flatMap((r) => r.fundingTypes))].sort();
   const funding = fundingTypes.includes(q.get("funding") ?? "") ? q.get("funding")! : "all";
-  const set = (k: string, v: string, dflt: string) => setQuery({ [k]: v === dflt ? null : v });
+  const manual = useRef(false);
+  const set = (k: string, v: string, dflt: string) => { manual.current = true; setQuery({ [k]: v === dflt ? null : v }); };
   const [open, setOpen] = useState<string | null>(null);
   const [litId, setLitId] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -100,8 +101,26 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
   }
 
   const cols = view === "keyword" ? KEYWORD : EXPERT;
-  const shown = rows.filter((r) =>
-    (type === "all" || r.kind === type) && (level === "all" || r.level === level) && (fit === "all" || r.fit === fit || (fit === "fits" && (r.fit === "likely" || r.fit === "possible"))) && (funding === "all" || r.fundingTypes.includes(funding)));
+  const shown = useMemo(() => rows.filter((r) =>
+    (type === "all" || r.kind === type) && (level === "all" || r.level === level) && (fit === "all" || r.fit === fit || (fit === "fits" && (r.fit === "likely" || r.fit === "possible"))) && (funding === "all" || r.fundingTypes.includes(funding))), [rows, type, level, fit, funding]);
+  const land = useCallback(() => {
+    const params = new URLSearchParams(location.search);
+    if (manual.current || ["type", "level", "fit", "funding"].some(k => params.has(k))) return;
+    const shortlist = rows.filter(r => r.fit === "likely" || r.fit === "possible");
+    const focus = shortlist.length ? shortlist : rows;
+    const first = focus[0];
+    if (!first) return;
+    setQuery({
+      fit: shortlist.length ? "fits" : null,
+      type: focus.every(r => r.kind === first.kind) ? first.kind : null,
+      level: focus.every(r => r.level === first.level) ? first.level : null,
+    });
+  }, [rows]);
+  const graphFilters = <>
+    <Select label="Type" value={type} options={FILTERS.type} onChange={v => set("type", v, "all")} />
+    <Select label="Level" value={level} options={FILTERS.level} onChange={v => set("level", v, "all")} />
+    <Select label="Fit" value={fit} options={FILTERS.fit} onChange={v => set("fit", v, "all")} />
+  </>;
   const watch = rows.filter((r) => r.warning);
   const daysLeft = Math.ceil((Date.parse(DUE) - Date.parse(new Date().toISOString().slice(0, 10))) / 86_400_000);
   const kw = view === "keyword";
@@ -116,7 +135,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
     set("view", view === "expert" ? "keyword" : "expert", "expert");
     setTimeout(() => document.getElementById(view === "expert" ? "tab-keyword" : "tab-expert")?.focus(), 0);
   };
-  const reset = () => { setQuery({ view: null, type: null, level: null, fit: null, funding: null }); };
+  const reset = () => { manual.current = true; setQuery({ view: null, type: null, level: null, fit: null, funding: null }); };
 
   const renderDetail = (r: MatrixRow, detailId: string) => <Detail r={r} cells={cellsOf(r)} keyword={kw} detailId={detailId} />;
 
@@ -148,7 +167,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
         <span><strong className="num">{notChecked}</strong> not checked</span>
       </div>
 
-      {rows.length > 0 && <Analysis company={company} profileLines={profileLines} rows={rows} litId={litId} onLit={setLitId} />}
+      {rows.length > 0 && <Analysis source={source} filteredRows={shown} filters={graphFilters} onLand={land} company={company} profileLines={profileLines} rows={rows} litId={litId} onLit={setLitId} />}
 
       {notes.length > 0 && (
         <div className="notes" role="status">
@@ -371,7 +390,7 @@ function Select({ label, value, options, onChange }: { label: string; value: str
   return (
     <label className="field field-inline">
       <span>{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
+      <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
         {options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
       </select>
     </label>

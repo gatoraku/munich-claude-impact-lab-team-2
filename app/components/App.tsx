@@ -423,7 +423,7 @@ export function App() {
         <>
           <ClaudeHandoffBar profile={s.profile} rows={s.rows} />
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
-          <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
+          <Matrix source={s.notes.some(n => n.startsWith("Demo data:")) ? "Demo result" : savedLabel || demo ? "Saved result" : "Check result"} rows={s.rows} notes={s.notes} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
             profileLines={[
               s.profile.city ? "City: " + s.profile.city + (s.profile.country ? ", " + s.profile.country : "") : "",
               "Size: " + (SIZES.find(([v]) => v === s.profile!.size)?.[1] ?? "Not sure yet"),
