@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-10T11:06:11.341Z",
+ "savedAt": "2026-12-10T11:24:30.602Z",
  "checks": [
   {
    "tender": {
@@ -10,37 +10,38 @@
     "estimatedValueEur": null,
     "url": "https://ted.europa.eu/en/notice/-/detail/826634-2026"
    },
-   "summary": "Moderately open; references need public or finance clients and specific language and place combinations.",
+   "headline": "Rather narrow",
+   "summary": "The reference rules on clients and language are narrow.",
    "hurdles": [
     {
-     "requirement": "References only from public sector or finance clients",
+     "requirement": "References only from public or financial clients",
      "quote": "für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde",
      "kind": "references",
-     "effect": "medium",
-     "why": "Keeps out testers with only private industry clients.",
+     "effect": "high",
+     "why": "Firms with only private industry clients cannot bid.",
      "suggestion": "Accept comparable penetration tests for any client with similar security needs.",
-     "wordingDe": "Als Referenz gilt ein abgeschlossenes Vertragsverhältnis, das fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, unabhängig vom Sektor des Auftraggebers.",
+     "wordingDe": "Als Referenz gilt ein abgeschlossenes Vertragsverhältnis über eine vergleichbare IT-Sicherheitsuntersuchung für einen öffentlichen oder privaten Auftraggeber.",
      "law": null,
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Reference 2 must be done in the EU in English",
-     "quote": "als auch in englischer Sprache erbracht wurde",
+     "requirement": "Reference 2 in English within the EU",
+     "quote": "innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde",
      "kind": "references",
      "effect": "medium",
-     "why": "Keeps out firms working only for German-speaking clients.",
-     "suggestion": "Accept proof of English skills of the staff instead of an English-language project.",
-     "wordingDe": "Der Bieter weist nach, dass das eingesetzte Personal die Leistung in englischer Sprache erbringen kann, etwa durch eine Referenz oder Sprachnachweise.",
+     "why": "Firms working only for German clients cannot bid.",
+     "suggestion": "Accept proof of English skills of the staff instead of an English project.",
+     "wordingDe": "Die Fähigkeit zur Leistungserbringung in englischer Sprache ist durch eine Referenz oder durch Nachweise über die Englischkenntnisse des eingesetzten Personals zu belegen.",
      "law": null,
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Three references, all from the last 3 years",
+     "requirement": "Three references from the last 3 years",
      "quote": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht.",
      "kind": "references",
      "effect": "medium",
-     "why": "Keeps out firms with fewer recent public-sector projects.",
-     "suggestion": "Accept references from the last 5 years.",
+     "why": "Firms with older suitable projects cannot bid.",
+     "suggestion": "Accept references from the last five years.",
      "wordingDe": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten [..] Jahre erbracht.",
      "law": {
       "name": "§ 46 (3) no. 1 VgV",
@@ -50,35 +51,46 @@
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Reference 1 must be done in Germany in German",
-     "quote": "sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde",
-     "kind": "references",
-     "effect": "low",
-     "why": "Keeps out capable firms with work mainly abroad.",
-     "suggestion": "Accept projects anywhere in the EU if German language skills are shown.",
-     "wordingDe": "Die Leistung wurde innerhalb der Europäischen Union erbracht, und der Bieter weist nach, dass er die Leistung in deutscher Sprache erbringen kann.",
-     "law": null,
-     "turnoverTimesValue": null
-    },
-    {
-     "requirement": "Yearly comparable turnover at least 250,000 EUR",
+     "requirement": "Yearly turnover of 250,000 euros",
      "quote": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen.",
      "kind": "turnover",
-     "effect": "low",
-     "why": "May keep out very small specialist testing firms.",
-     "suggestion": "Set a lower amount or use the average of the last three years.",
-     "wordingDe": "Der durchschnittliche jährliche Umsatz für vergleichbare Leistungen in den letzten drei Geschäftsjahren muss mindestens [..] € (netto) betragen.",
+     "effect": "medium",
+     "why": "Small specialist firms with lower turnover cannot bid.",
+     "suggestion": "Lower the yearly turnover to a value linked to the expected call-off volume.",
+     "wordingDe": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens [..] Euro (netto) betragen.",
      "law": {
       "name": "§ 45 (2) VgV",
       "says": "At most twice the estimated contract value. More only for special risks, with reasons.",
       "url": "https://www.gesetze-im-internet.de/vgv_2016/__45.html"
      },
      "turnoverTimesValue": null
+    },
+    {
+     "requirement": "Reference 1 in Germany and German",
+     "quote": "sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde",
+     "kind": "references",
+     "effect": "low",
+     "why": "Firms with German projects only abroad cannot bid.",
+     "suggestion": "Accept projects in German language performed anywhere in the EU.",
+     "wordingDe": "Die Leistung des Referenzprojektes muss in deutscher Sprache innerhalb der Europäischen Union erbracht worden sein.",
+     "law": null,
+     "turnoverTimesValue": null
+    },
+    {
+     "requirement": "Insurance of 500,000 euros per risk",
+     "quote": "i.H.v. mind. 500.000,00 Euro für Personenschäden, 500.000,00 Euro für Sachschäden",
+     "kind": "insurance",
+     "effect": "low",
+     "why": "Firms without such cover yet may hesitate to bid.",
+     "suggestion": "Accept a binding promise to take out the cover by contract start.",
+     "wordingDe": "Die geforderte Haftpflichtversicherung ist spätestens zum Vertragsbeginn nachzuweisen, eine verbindliche Zusage eines Versicherers genügt mit dem Angebot.",
+     "law": null,
+     "turnoverTimesValue": null
     }
    ],
    "alreadyGood": [
     {
-     "point": "Small minimum project size per reference",
+     "point": "Small minimum project size",
      "quote": "Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben."
     },
     {
@@ -99,7 +111,7 @@
      "singleBidShare": 0.3950617283950617
     }
    },
-   "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws apply to EU-wide tenders. Smaller tenders and utility companies follow other rules. Numbers: our sample of past IT contracts."
+   "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws cover most large, EU-wide tenders. Smaller tenders, and many by utilities or for defence, follow other rules. Numbers: our sample of past IT contracts."
   },
   {
    "tender": {
@@ -110,39 +122,40 @@
     "estimatedValueEur": 850000,
     "url": "https://ted.europa.eu/en/notice/-/detail/857653-2026"
    },
-   "summary": "Limited openness: a minimum of 50 staff and high insurance sums exclude many small firms.",
+   "headline": "Rather narrow",
+   "summary": "The staff minimum of 50 excludes many small firms.",
    "hurdles": [
     {
-     "requirement": "At least 50 employees on yearly average",
+     "requirement": "At least 50 staff on average",
      "quote": "Eine Unterschreitung der jahresdurchschnittlichen Mitarbeiterzahl von 50 Mitarbeitenden führt dazu",
      "kind": "staff",
      "effect": "high",
-     "why": "Small software firms with fewer than 50 staff are excluded.",
-     "suggestion": "Ask for a lower staff number or a named team suited to the project.",
-     "wordingDe": "Der Bewerber muss nachweisen, dass ihm für die Auftragsausführung mindestens [..] qualifizierte Mitarbeitende zur Verfügung stehen, wobei Mitarbeitende von Mitgliedern der Bewerbergemeinschaft und Nachunternehmern berücksichtigt werden.",
+     "why": "Small software firms with fewer than 50 staff cannot bid.",
+     "suggestion": "Lower the staff number to fit the project team, or ask for named key staff instead.",
+     "wordingDe": "Der Bewerber muss im Jahresdurchschnitt der letzten 3 Geschäftsjahre mindestens [..] Mitarbeitende beschäftigt haben.",
      "law": null,
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Liability insurance EUR 3,000,000 each for three damage types",
+     "requirement": "Insurance of EUR 3 million per risk",
      "quote": "3.000.000,00 € für Personenschäden, • 3.000.000,00 € für Sachschäden sowie",
      "kind": "insurance",
      "effect": "medium",
-     "why": "Small firms with standard lower cover may be kept out.",
-     "suggestion": "Set sums suited to the risk and accept a commitment to get cover by contract start.",
-     "wordingDe": "Der Bewerber weist eine Betriebshaftpflichtversicherung mit Deckungssummen von je [..] € für Personen-, Sach- und Vermögensschäden nach oder erklärt verbindlich, diese bis zum Vertragsbeginn abzuschließen.",
+     "why": "Small firms with lower standard cover may be kept out.",
+     "suggestion": "Lower the sums to fit the risk and accept proof of cover by contract start.",
+     "wordingDe": "Der Bewerber weist eine Betriebshaftpflichtversicherung mit Deckungssummen von je [..] € für Personen-, Sach- und Vermögensschäden oder eine entsprechende Zusage eines Versicherers für den Fall der Zuschlagserteilung nach.",
      "law": null,
      "turnoverTimesValue": null
     }
    ],
    "alreadyGood": [
     {
-     "point": "No minimum turnover required",
+     "point": "No minimum turnover",
      "quote": "Ein Mindestumsatz wird nicht gefordert."
     },
     {
-     "point": "Joint bids by bidder groups allowed",
-     "quote": "des Bewerbers/ des Mitgliedes der Bewerbergemeinschaft/des Nachunternehmers"
+     "point": "Joint bids are possible",
+     "quote": "Der Bewerber/das Mitglied der Bewerbergemeinschaft/der Nachunternehmer erklärt"
     }
    ],
    "market": {
@@ -155,7 +168,7 @@
     },
     "ownHistory": null
    },
-   "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws apply to EU-wide tenders. Smaller tenders and utility companies follow other rules. Numbers: our sample of past IT contracts."
+   "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws cover most large, EU-wide tenders. Smaller tenders, and many by utilities or for defence, follow other rules. Numbers: our sample of past IT contracts."
   }
  ]
 }
