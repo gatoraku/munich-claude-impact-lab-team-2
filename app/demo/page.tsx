@@ -1,12 +1,14 @@
 "use client";
-// The demo in one page: who you are, what fits, what is missing, and who you could win it with.
+// The demo in one page: who you are, what fits, what is missing, and which companies could be partners.
 // Saved results show at once and work without wifi. "Check live" runs the real thing.
 import { useEffect, useRef, useState } from "react";
+import { deadlineFile } from "@/lib/calendar";
 import { eligibilityFor } from "@/lib/eligibility";
 import type { CoachResponse } from "@/lib/coach";
 import type { SavedExample } from "@/lib/examples";
 import type { FirstLook } from "@/lib/first-look";
 import type { TenderHistory } from "@/lib/history";
+import { partnerMessage, type PartnerMessage } from "@/lib/outreach";
 import type { PartnersResponse } from "@/lib/partners";
 import type { GrantMatch, GrantsResponse, MarkStatus, Profile, TenderMatch } from "@/lib/types";
 import css from "./demo.module.css";
@@ -23,6 +25,7 @@ async function call<T>(path: string, body: unknown): Promise<T> {
 
 const message = (e: unknown) => (e instanceof TypeError ? "We can't reach the server. Please check the connection." : e instanceof Error ? e.message : "Something went wrong.");
 const day = (iso: string | null | undefined) => (iso ? new Date(iso.slice(0, 10)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "not stated");
+const bids = (n: number) => (n === 1 ? "1 bid" : Number.isInteger(n) ? `${n} bids` : `${Math.floor(n)} to ${Math.ceil(n)} bids`);
 const MARK = { met: ["✓", "You show this"], ask: ["?", "Still open"], missing: ["✗", "Missing"] } as const;
 const isTender = (m: TenderMatch | GrantMatch): m is TenderMatch => "tender" in m;
 /** The user's own "yes" or "no" per result and requirement. It replaces "still open", and the result is worked out again. */
@@ -34,6 +37,13 @@ function answered<M extends TenderMatch | GrantMatch>(match: M, answers: Answers
   return { ...match, marks, eligibility: eligibilityFor(marks) };
 }
 const idOf = (m: TenderMatch | GrantMatch) => (isTender(m) ? m.tender.id : m.grant.id);
+const reminderFor = (m: TenderMatch | GrantMatch) => deadlineFile(isTender(m) ? { ...m.tender, from: m.tender.buyer } : { ...m.grant, from: m.grant.funder });
+
+function saveFile(filename: string, text: string, type: string) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  Object.assign(document.createElement("a"), { href: url, download: filename }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export default function Demo() {
   const [examples, setExamples] = useState<SavedExample[]>([]);
@@ -53,6 +63,7 @@ export default function Demo() {
   const [error, setError] = useState<string | null>(null);
   const [seconds, setSeconds] = useState(0);
   const run = useRef(0); // answers of an earlier search are ignored
+  const detail = useRef<HTMLElement>(null);
 
   useEffect(() => {
     fetch("/api/examples").then((r) => r.json()).then((d) => setExamples(d.examples)).catch(() => setError("The saved examples did not load."));
@@ -117,24 +128,35 @@ export default function Demo() {
   const shownTenders = matches?.map((m) => answered(m, answers));
   const shownGrants = grants?.grants.map((g) => answered(g, answers));
   const all: (TenderMatch | GrantMatch)[] = [...(shownTenders ?? []), ...(shownGrants ?? [])];
-  const answer = (requirement: string, status: MarkStatus) => open && setAnswers((a) => ({ ...a, [open]: { ...a[open], [requirement]: status } }));
+  function answer(requirement: string, status: MarkStatus) {
+    if (!open) return;
+    setAnswers((a) => ({ ...a, [open]: { ...a[open], [requirement]: status } }));
+    // We did not look for partners for a point that was a "yes" at that time, so offer the search again.
+    if (status === "missing") setPartners((all) => {
+      const { [open]: found, ...rest } = all;
+      return found?.gaps.some((g) => g.requirement === requirement) === false ? rest : all;
+    });
+  }
   const current = all.find((m) => idOf(m) === open) ?? null;
+  const reminder = current && reminderFor(current);
   const urgent = grants?.recommendations.find((r) => r.kind === "urgent");
 
+  function pick(id: string) {
+    setOpen(id); setError(null);
+    // On a phone the result is below the list, so a tap would seem to do nothing.
+    if (matchMedia("(max-width: 760px)").matches) detail.current?.scrollIntoView();
+  }
+
   async function downloadPack(match: TenderMatch | GrantMatch) {
-    await load<{ filename: string; markdown: string }>(`pack ${idOf(match)}`, "/api/pack", { profile, goal: goal(), match }, (pack) => {
-      const url = URL.createObjectURL(new Blob([pack.markdown], { type: "text/markdown" }));
-      Object.assign(document.createElement("a"), { href: url, download: pack.filename }).click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    });
+    await load<{ filename: string; markdown: string }>(`pack ${idOf(match)}`, "/api/pack", { profile, goal: goal(), match }, (pack) => saveFile(pack.filename, pack.markdown, "text/markdown"));
   }
 
   return (
     <main className={css.page}>
       <header className={css.top}>
         <nav className={css.sides}><a aria-current="page">For companies</a><a href="/buyer">For public offices</a><a className={css.phoneLink} href="/phone">On your phone</a></nav>
-        <h1>Win public contracts you can&rsquo;t win alone.</h1>
-        <p>See which tenders and grants may fit your company, what is missing, and who has a public record of it.</p>
+        <h1>Find public tenders and grants that may fit.</h1>
+        <p>See what may fit and what is missing.</p>
         <form onSubmit={checkLive} className={css.form}>
           <label>Company<input required minLength={2} value={form.companyName} onChange={(e) => setForm({ ...form, companyName: e.target.value })} placeholder="Example GmbH" /></label>
           <label>Website<input value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} placeholder="example.de" /></label>
@@ -148,7 +170,7 @@ export default function Demo() {
         </div>
       </header>
 
-      {error && <p role="alert" className={css.error}>{error}</p>}
+      {error && <p role="alert" className={`${css.error} ${css.inView}`}>{error}</p>}
       {busy && <p role="status" className={css.busy}><i />{busy}… {seconds.toFixed(1)} s</p>}
       {savedAt && <p className={css.saved}>Saved result from {new Date(savedAt).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}, based on public data. Press &ldquo;Check live&rdquo; for a new one.</p>}
 
@@ -167,23 +189,27 @@ export default function Demo() {
         <div className={css.work}>
           <nav className={css.list} aria-label="Results">
             <h2>Tenders</h2>
-            {shownTenders ? shownTenders.map((m) => <Row key={m.tender.id} title={m.tender.title} from={m.tender.buyer} until={`Apply by ${day(m.tender.deadline)}`} match={m} on={open === m.tender.id} pick={() => setOpen(m.tender.id)} />)
+            {shownTenders ? shownTenders.map((m) => <Row key={m.tender.id} title={m.tender.title} from={m.tender.buyer} until={`Apply by ${day(m.tender.deadline)}`} match={m} on={open === m.tender.id} pick={() => pick(m.tender.id)} />)
               : look?.tenders.map((t) => <div key={t.tender.id} className={css.early}><b>{t.tender.title}</b><span>{t.tender.buyer}</span></div>)}
             {matches?.length === 0 && <p className={css.none}>No open tender fits well today.</p>}
             <h2>Grants</h2>
-            {shownGrants ? shownGrants.map((g) => <Row key={g.grant.id} title={g.grant.title} from={g.grant.funder} until={g.grant.deadline ? `Apply by ${day(g.grant.deadline)}` : "Deadline: see programme"} match={g} on={open === g.grant.id} pick={() => setOpen(g.grant.id)} />)
+            {shownGrants ? shownGrants.map((g) => <Row key={g.grant.id} title={g.grant.title} from={g.grant.funder} until={g.grant.deadline ? `Apply by ${day(g.grant.deadline)}` : "Deadline: see programme"} match={g} on={open === g.grant.id} pick={() => pick(g.grant.id)} />)
               : look?.grants.map((g) => <div key={g.grant.id} className={css.early}><b>{g.grant.title}</b><span>{g.grant.funder}</span></div>)}
             {grants?.grants.length === 0 && <p className={css.none}>No open grant fits well today.</p>}
             {urgent && <div className={css.urgent}><b>{urgent.title}</b><span>{urgent.action}</span></div>}
           </nav>
 
-          <article className={css.detail}>
+          <article ref={detail} className={css.detail}>
             {!current && <p className={css.none}>{busy ? "These are the first finds. The detailed check appears here in a few seconds." : "Choose a result on the left."}</p>}
             {current && (
               <>
                 <p className={css.level} data-level={current.eligibility.level}>{current.eligibility.headline}</p>
                 <h2>{isTender(current) ? current.tender.title : current.grant.title}</h2>
                 <p className={css.meta}>{isTender(current) ? current.tender.buyer : current.grant.funder} · <a href={isTender(current) ? current.tender.url : current.grant.url} target="_blank" rel="noreferrer">Official page</a></p>
+                {reminder && (
+                  <p className={css.until}><b>Apply by {day(isTender(current) ? current.tender.deadline : current.grant.deadline)}</b>
+                    <button type="button" onClick={() => saveFile(reminder.filename, reminder.text, "text/calendar")}>Add to calendar</button></p>
+                )}
                 {!isTender(current) && current.money && (
                   <p className={css.money}>
                     {current.money.rate && <span><b>Pays:</b> {current.money.rate}</span>}
@@ -210,7 +236,7 @@ export default function Demo() {
                   ))}
                 </ul>
 
-                {isTender(current) && <Tender match={current} history={history[current.tender.id]} partners={partners[current.tender.id]} working={working}
+                {isTender(current) && <Tender key={current.tender.id} match={current} profile={profile} history={history[current.tender.id]} partners={partners[current.tender.id]} working={working}
                   findHistory={() => load<TenderHistory>(`history ${current.tender.id}`, "/api/history", { tender: current.tender }, (v) => setHistory((h) => ({ ...h, [current.tender.id]: v })))}
                   findPartners={() => load<PartnersResponse>(`partners ${current.tender.id}`, "/api/partners", { profile, goal: goal(), match: current }, (v) => setPartners((p) => ({ ...p, [current.tender.id]: v })))} />}
 
@@ -241,11 +267,14 @@ function Row({ title, from, until, match, on, pick }: { title: string; from: str
   );
 }
 
-function Tender({ match, history, partners, working, findHistory, findPartners }: {
-  match: TenderMatch; history?: TenderHistory; partners?: PartnersResponse; working: Record<string, boolean>; findHistory: () => void; findPartners: () => void;
+function Tender({ match, profile, history, partners, working, findHistory, findPartners }: {
+  match: TenderMatch; profile: Profile | null; history?: TenderHistory; partners?: PartnersResponse; working: Record<string, boolean>; findHistory: () => void; findPartners: () => void;
 }) {
   const id = match.tender.id;
   const { competition } = match;
+  // Without a website the services are only a guess from the search words, so the user fills them in.
+  const shown = profile && { ...profile, services: profile.website ? profile.services : [] };
+  const [writeTo, setWriteTo] = useState<string | null>(null);
   // Only for what is really missing: an open question is no reason to look for a partner yet.
   const missing = new Set(match.marks.filter((m) => m.status === "missing").map((m) => m.requirement));
   const useful = partners?.partners.map((p) => ({ ...p, mayHelpWith: p.mayHelpWith.filter((h) => missing.has(h.requirement)) })).filter((p) => p.mayHelpWith.length);
@@ -259,26 +288,28 @@ function Tender({ match, history, partners, working, findHistory, findPartners }
       ))}
       {history && <p className={css.note}>{history.note}</p>}
       {!history && <button type="button" className={css.ask} disabled={working[`history ${id}`]} onClick={findHistory}>{working[`history ${id}`] ? "Searching past contracts…" : "Find earlier rounds of this tender"}</button>}
-      {competition.typicalBids !== null && !history?.rounds.length && <p className={css.note}>Similar contracts usually get {competition.typicalBids} bids. {competition.singleBidShare !== null && `${Math.round(competition.singleBidShare * 100)}% got only one.`}</p>}
+      {competition.typicalBids !== null && !history?.rounds.length && <p className={css.note}>Similar contracts usually get {bids(competition.typicalBids)}. {!!competition.singleBidShare && `${Math.round(competition.singleBidShare * 100)}% got only one.`}</p>}
 
       {missing.size === 0 && match.marks.some((m) => m.status === "ask") && <p className={css.hint}>Is something missing? Answer &ldquo;No&rdquo; above, and we look for companies with a public record of it.</p>}
       {missing.size > 0 && (
         <section className={css.partners}>
-          <h3>Who could you win it with?</h3>
+          <h3>Possible partners</h3>
           {!partners && <button type="button" className={css.ask} disabled={working[`partners ${id}`]} onClick={findPartners}>{working[`partners ${id}`] ? "Reading past contracts…" : "Find companies with a matching record"}</button>}
           {partners && (
             <>
               {useful!.length > 0 ? <p>These companies won public contracts like the ones you are missing.</p> : <p>We found no company with a matching public record for this point.</p>}
               <div className={css.cards}>
-                {useful!.map((p) => (
-                  <div key={p.name}>
+                {useful!.map((p) => { const draft = shown && partnerMessage({ profile: shown, match, partner: p }); return (
+                  <div key={p.name} data-open={writeTo === p.name}>
                     <b>{p.name}</b>
                     <small>{[p.size !== "unknown" && `${p.size} company`, p.city].filter(Boolean).join(", ")}{p.mayCompete && <em>may bid itself</em>}</small>
                     <strong>May help with {p.mayHelpWith.length} missing {p.mayHelpWith.length === 1 ? "point" : "points"}</strong>
                     <p>{p.mayHelpWith[0]?.why}</p>
                     {p.proof.map((x) => <a key={x.url} href={x.url} target="_blank" rel="noreferrer">{x.buyer}, {x.publishedAt.slice(0, 4)}</a>)}
+                    {draft && <button type="button" aria-expanded={writeTo === p.name} onClick={() => setWriteTo(writeTo === p.name ? null : p.name)}>{writeTo === p.name ? "Close message" : "Write a message"}</button>}
+                    {draft && writeTo === p.name && <Message key={draft.german} draft={draft} />}
                   </div>
-                ))}
+                ); })}
               </div>
               {other.map((g) => <p key={g.requirement}><b>{g.requirement}:</b> {g.how}</p>)}
               {own.length > 0 && <p><b>You must bring yourself:</b> {own.map((g) => g.requirement).join("; ")}.</p>}
@@ -288,6 +319,26 @@ function Tender({ match, history, partners, working, findHistory, findPartners }
         </section>
       )}
     </>
+  );
+}
+
+/** The user changes, copies and sends it. We never send anything. */
+function Message({ draft }: { draft: PartnerMessage }) {
+  const [text, setText] = useState(draft.german);
+  const [copied, setCopied] = useState<string | null>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
+  async function copy() {
+    try { await navigator.clipboard.writeText(text); setCopied("Copied."); }
+    catch { box.current?.select(); setCopied("Please copy it yourself."); } // without https there is no clipboard
+  }
+  return (
+    <div className={css.message}>
+      <label>German message<textarea ref={box} lang="de" rows={16} value={text} onChange={(e) => { setText(e.target.value); setCopied(null); }} /></label>
+      <p>Fill in the [ ]. Then send it yourself.</p>
+      <button type="button" onClick={copy}>Copy message</button> <span role="status">{copied}</span>
+      <details><summary>English version</summary><p>{draft.english}</p></details>
+      <details><summary>Before you send</summary><p>Change English words to German.<br />Check the facts about your company.<br />It says what you are missing.<br />Find the contact on their website.</p></details>
+    </div>
   );
 }
 
