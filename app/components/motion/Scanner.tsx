@@ -4,6 +4,8 @@ import type { PreviewPage } from "@/lib/preview";
 import type { Screenshot } from "@/lib/reader";
 import type { Profile } from "@/lib/types";
 import { Stars } from "../Stars";
+import { Award, Building2, CircleHelp, ListChecks, MapPin, Users, type LucideIcon } from "lucide-react";
+import { Icon } from "../../ui/Icon";
 import { planScan } from "./scan";
 
 export const SLOTS: [string, (p: Profile) => string, (p: Profile) => string[]][] = [
@@ -14,6 +16,7 @@ export const SLOTS: [string, (p: Profile) => string, (p: Profile) => string[]][]
   ["Certifications", (p) => p.certifications.join(", "), (p) => p.certifications],
   ["Open questions", (p) => p.openQuestions.length ? p.openQuestions.length + " open" : "", () => []],
 ];
+export const SLOT_ICONS: LucideIcon[] = [Building2, MapPin, ListChecks, Users, Award, CircleHelp]; // same order as SLOTS
 const STEP_MS = 400; // one chunk (about a line) of real text per step
 const shortUrl = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") || u;
 
@@ -140,7 +143,7 @@ export function Scanner({ address, pages, shot, filled, reduced }: { address: st
         )}
         <figcaption className="scan-caption">
           {pages || shot
-            ? <>The lamp shows where we read{pages ? <>: {plan.length} {plan.length === 1 ? "page" : "pages"} from the site, as plain text</> : ""}. {shot ? "The picture is the real page; m" : "M"}arked phrases only look like facts. The profile fields are filled by the model after reading{done && !filled ? "; it is still working" : ""}.</>
+            ? <>Claude fills in the profile after reading{done && !filled ? " and is still working" : ""}.</>
             : <>Fetching the pages of this website. Their text appears here as it arrives.</>}
         </figcaption>
       </figure>
@@ -183,14 +186,14 @@ export function Scanner({ address, pages, shot, filled, reduced }: { address: st
       )}
 
       <div className="scan-slots load-panel">
-        <p className="load-caption">Profile</p>
+        <p className="load-caption">Your profile</p>
         <dl className="slots">
           {SLOTS.map(([label, get], i) => {
             const value = filled ? get(filled) : "";
             const hit = filled && plan.some((p) => p.chunks.some((c) => c.some((x) => x.mark === i)));
             return (
               <div key={label} className="slot-row" style={{ animationDelay: i * 60 + "ms" }}>
-                <dt>{label}</dt>
+                <dt><Icon of={SLOT_ICONS[i]!} size={17} /> {label}</dt>
                 {filled
                   ? <dd className={value ? "slot-filled" : "slot-missing"} data-slot-value={hit ? i : undefined}>
                       {hit && <span className="hit-badge" aria-hidden="true">{i + 1}</span>}{value || "Not found on the site, please check"}

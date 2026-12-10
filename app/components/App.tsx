@@ -23,7 +23,7 @@ import { SiteFoot } from "./SiteFoot";
 import { SiteHead } from "./SiteHead";
 import { ClaudeHandoffBar } from "./ClaudeHandoff";
 import { StoryLanding } from "./StoryLanding";
-import { ArrowLeft, ArrowRight, Building2, ChevronRight, Clock, Eye, FileText, Globe, ListChecks, Lock, MapPin, ShieldCheck, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, ChevronRight, CircleHelp, Eye, FileText, Globe, Lightbulb, ListChecks, Lock, MapPin, ShieldCheck, Trash2 } from "lucide-react";
 import { Icon } from "../ui/Icon";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
@@ -242,23 +242,18 @@ export function App() {
               </li>
             ))}
           </ol>
-          <p className="data-asof num">Data as of 10 Dec 2026</p>
         </div>
       </SiteHead>
 
       <div className="live" aria-live="polite">
-        {progress && (
-          <p className="progress"><span>{progress} <span className="num"><Icon of={Clock} size={16} /> {seconds} s</span></span>
-            <span className="progress-actions"><button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}><Icon of={X} size={16} /> Cancel</button>
-              <small className="progress-note">Cancel stops waiting; the check may still finish on the server.</small></span></p>
-        )}
+        {progress && <p className="sr-only">{progress}</p>}
         {error && (
           <p className="error"><span aria-hidden="true">✕ </span>{error} {retryRef.current && !busy && <button type="button" className="link-btn error-retry" onClick={() => retryRef.current?.()}>Retry</button>}</p>
         )}
       </div>
 
-      {((busy as string) === "profile" || filledProfile) && <Loading stage="A" address={start.url} seconds={seconds} filled={filledProfile} pages={pages} shot={shot} />}
-      {(busy as string) === "matrix" && <Loading stage="B" seconds={seconds} />}
+      {((busy as string) === "profile" || filledProfile) && <Loading stage="A" address={start.url} seconds={seconds} filled={filledProfile} pages={pages} shot={shot} onCancel={() => abortRef.current?.abort()} />}
+      {(busy as string) === "matrix" && <Loading stage="B" seconds={seconds} onCancel={() => abortRef.current?.abort()} />}
 
       {screen === "start" && !busy && !filledProfile && (
         <>
@@ -348,34 +343,41 @@ export function App() {
         const answered = [start.purpose ? 1 : 0, s.answers.started ? 1 : 0, s.answers.group ? 1 : 0, s.answers.deMinimis ? 1 : 0].reduce((a, b) => a + b, 0);
         return (
         <form onSubmit={match}>
-          <h1 ref={headingRef} tabIndex={-1}>Check the profile</h1>
-          <p className="profile-count num">{readCount} of 8 fields read · {8 - readCount} empty · Source: {prof.website ? <SafeLink href={prof.website}>the website</SafeLink> : "your description"}</p>
+          <div className="review-head">
+            <div>
+              <h1 ref={headingRef} tabIndex={-1}>Check the profile</h1>
+              <p>Claude filled this in from {prof.website ? <SafeLink href={prof.website}>the website</SafeLink> : "your description"}. Please correct what is wrong.</p>
+            </div>
+            <Meter value={readCount} of={8} label="fields filled" />
+          </div>
           <div className="review-grid">
             <div className="review-fields">
-              <section aria-labelledby="rv-company"><h2 id="rv-company" className="rule-title"><span><Icon of={Building2} /> Company</span></h2>
+              <section className="rv-card" aria-labelledby="rv-company"><h2 id="rv-company" className="rv-title"><span><Icon of={Building2} /> Company</span></h2>
                 <label className="field"><span>Company name</span><input maxLength={2000} value={prof.companyName} onChange={(e) => setProfile({ companyName: e.target.value })} /></label>
                 <label className="field"><span>Summary</span><textarea rows={4} maxLength={2000} value={prof.summary} onChange={(e) => setProfile({ summary: e.target.value })} /></label>
               </section>
-              <section aria-labelledby="rv-what"><h2 id="rv-what" className="rule-title"><span><Icon of={ListChecks} /> What it does</span></h2>
+              <section className="rv-card" aria-labelledby="rv-what"><h2 id="rv-what" className="rv-title"><span><Icon of={ListChecks} /> What it does</span></h2>
                 <label className="field"><span>Services <small>one per line, at most 60</small></span><textarea rows={4} value={prof.services.join("\n")} onChange={(e) => setProfile({ services: lines(e.target.value).slice(0, 60) })} /></label>
                 <label className="field"><span>Technologies <small>one per line, at most 60</small></span><textarea rows={3} value={prof.technologies.join("\n")} onChange={(e) => setProfile({ technologies: lines(e.target.value).slice(0, 60) })} /></label>
               </section>
-              <section aria-labelledby="rv-where"><h2 id="rv-where" className="rule-title"><span><Icon of={MapPin} /> Where</span></h2>
+              <section className="rv-card" aria-labelledby="rv-where"><h2 id="rv-where" className="rv-title"><span><Icon of={MapPin} /> Where</span></h2>
                 <div className="row2">
                   <label className="field"><span>City</span><input maxLength={2000} autoComplete="address-level2" value={prof.city ?? ""} onChange={(e) => setProfile({ city: e.target.value })} /></label>
                   <label className="field"><span>Country</span><input maxLength={2000} autoComplete="country-name" value={prof.country ?? ""} onChange={(e) => setProfile({ country: e.target.value })} /></label>
                 </div>
                 {!prof.city?.trim() && <p className="hint">No city: region checks show a question mark.</p>}
               </section>
-              <section aria-labelledby="rv-cert"><h2 id="rv-cert" className="rule-title"><span><Icon of={ShieldCheck} /> Certifications</span></h2>
-                <label className="field"><span>Certifications <small>one per line, at most 60</small></span><textarea rows={2} value={prof.certifications.join("\n")} onChange={(e) => setProfile({ certifications: lines(e.target.value).slice(0, 60) })} /></label>
+              <section className="rv-card" aria-labelledby="rv-cert"><h2 id="rv-cert" className="rv-title"><span><Icon of={ShieldCheck} /> Certifications</span></h2>
+                <label className="field"><span><span className="sr-only">Certifications </span><small>one per line, at most 60</small></span><textarea rows={2} value={prof.certifications.join("\n")} onChange={(e) => setProfile({ certifications: lines(e.target.value).slice(0, 60) })} /></label>
               </section>
             </div>
             <aside className="review-side">
-              <h2 className="rule-title"><span>Four questions</span></h2>
-              <p className="answered-count num" aria-live="polite">{answered} of 4 answered</p>
+              <div className="rv-side-head">
+                <h2 className="rv-title"><span><Icon of={CircleHelp} /> Four questions</span></h2>
+                <div aria-live="polite"><Meter value={answered} of={4} label="answered" /></div>
+              </div>
               <div className="q">
-                <h3 className="q-title">1. What should be funded?</h3>
+                <h3 className="q-title"><QNumber n={1} />What should be funded?</h3>
                 <label className="field"><span>Purpose</span>
                   <select value={start.purpose} onChange={(e) => setStart({ purpose: e.target.value })} required>
                     <option value="">Choose a purpose</option>
@@ -386,7 +388,7 @@ export function App() {
               </div>
               <Choice n={2} title="Has the project already started?" hint="Begun, or contracts signed." value={s.answers.started} onChange={(v) => setAnswers({ started: v })} name="started" />
               <div className="q">
-                <h3 className="q-title">3. Size and group</h3>
+                <h3 className="q-title"><QNumber n={3} />Size and group</h3>
                 <label className="field"><span>Company size</span>
                   <select value={prof.size} onChange={(e) => setProfile({ size: e.target.value as CompanySize })}>
                     {SIZES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
@@ -400,7 +402,7 @@ export function App() {
               )}
               {prof.openQuestions.length > 0 && (
                 <section className="open-q" aria-labelledby="openq">
-                  <h3 id="openq">Good to know before applying</h3>
+                  <h3 id="openq"><Icon of={Lightbulb} /> Good to know before applying</h3>
                   <ul>{prof.openQuestions.map((q) => <li key={q}>{q}</li>)}</ul>
                 </section>
               )}
@@ -432,10 +434,19 @@ export function App() {
   );
 }
 
+const QNumber = ({ n }: { n: number }) => <span className="q-n num">{n}</span>;
+
+/** A small bar with its words: "4 of 8 fields filled". */
+function Meter({ value, of, label }: { value: number; of: number; label: string }) {
+  return (
+    <p className="meter"><span className="meter-dots" aria-hidden="true">{Array.from({ length: of }, (_, i) => <i key={i} className={i < value ? "on" : ""} />)}</span><span className="num">{value} of {of} {label}</span></p>
+  );
+}
+
 function Choice({ n, title, hint, name, value, onChange }: { n?: number; title: string; hint?: string; name: string; value: YesNo; onChange: (v: YesNo) => void }) {
   return (
     <fieldset className="q choice">
-      <legend className="q-title">{n ? n + ". " : ""}{title}</legend>
+      <legend className="q-title">{n && <QNumber n={n} />}{title}</legend>
       {hint && <p className="hint">{hint}</p>}
       <div className="radios">
         {YES_NO.map(([v, l], i) => (
