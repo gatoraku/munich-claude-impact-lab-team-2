@@ -39,7 +39,8 @@
 3. ✅ **See why:** each point is met, missing or still open. An open point never counts as a pass.
 4. 📜 **See the proof:** the official sentence, in the original language, one click away.
 5. 🙋 **Ask the office:** a rule is in your way? Bidders may ask the office before the deadline. Pick the rule, and GrantMax writes the question in German, with a fairer version where we have checked the tender. You can also read it in English, French, Italian or Spanish. You send it yourself.
-6. 📥 **Take it with you:** copy or download the result with the next steps.
+6. 💬 **Continue in Claude:** one click opens a Claude chat with your company and the best fits already written in.
+7. 📥 **Take it with you:** copy or download the result with the next steps.
 
 ![A rule is in the way: GrantMax writes the question to the office](docs/images/ask-office.png)
 
