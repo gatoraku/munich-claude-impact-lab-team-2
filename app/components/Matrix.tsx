@@ -2,7 +2,8 @@
 import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Cell, MatrixRow } from "@/lib/matrix";
-import { SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
+import { KEYWORD_HIT, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
+import { langOf, licenceOf } from "./validate";
 import { Star } from "./Stars";
 import { findQuote } from "./quote";
 import { exportFileName, matrixToMarkdown } from "@/lib/export";
@@ -16,7 +17,7 @@ const HINT_FOR: Partial<Record<keyof MatrixRow["expert"], keyof MatrixRow["keywo
 const FILTERS = {
   type: [["all", "Grants and tenders"], ["grant", "Grants"], ["tender", "Tenders"]],
   level: [["all", "All levels"], ["eu", "EU"], ["federal", "Federal"], ["state", "State"]],
-  fit: [["all", "Any fit"], ["likely", "Good possible fit"], ["possible", "Possible fit"], ["unlikely", "Probably not a fit"], ["unknown", "Can't tell yet"]],
+  fit: [["all", "Any fit"], ["fits", "Likely or possible fit"], ["likely", "Good possible fit"], ["possible", "Possible fit"], ["unlikely", "Probably not a fit"], ["unknown", "Can't tell yet"]],
 } as const;
 const LEVEL: Record<string, string> = { eu: "EU", federal: "Federal", state: "State" };
 const RECOMMENDATIONS: [string, string][] = [
@@ -43,7 +44,7 @@ function ExpertCellView({ row, colKey, cell }: { row: MatrixRow; colKey: keyof M
     <span className="cell-stack">
       <StatusMark cell={cell} />
       <span className="cell-word">{statusLabel(cell)}</span>
-      {hint && hint.status === "met" && <span className="keyword-hint" title={"Keyword view: " + hint.note}>keyword match</span>}
+      {hint && hint.status === "met" && <span className="keyword-hint" title={"Keyword view: " + hint.note}>keyword match, not checked</span>}
     </span>
   );
 }
@@ -98,9 +99,10 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
 
   const cols = view === "keyword" ? KEYWORD : EXPERT;
   const shown = rows.filter((r) =>
-    (type === "all" || r.kind === type) && (level === "all" || r.level === level) && (fit === "all" || r.fit === fit) && (funding === "all" || r.fundingTypes.includes(funding)));
+    (type === "all" || r.kind === type) && (level === "all" || r.level === level) && (fit === "all" || r.fit === fit || (fit === "fits" && (r.fit === "likely" || r.fit === "possible"))) && (funding === "all" || r.fundingTypes.includes(funding)));
   const watch = rows.filter((r) => r.warning);
   const daysLeft = Math.ceil((Date.parse(DUE) - Date.parse(new Date().toISOString().slice(0, 10))) / 86_400_000);
+  const kw = view === "keyword";
   const cellsOf = (r: MatrixRow) => cols.map(([k, label]) => [label, (view === "keyword" ? r.keyword : r.expert)[k as never] as Cell, k] as const);
   const fits = rows.filter((r) => r.fit === "likely" || r.fit === "possible").length;
   const confirm = rows.filter((r) => Object.values(r.expert).some((c) => c.status === "ask")).length;
@@ -114,7 +116,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
   };
   const reset = () => { setQuery({ view: null, type: null, level: null, fit: null, funding: null }); };
 
-  const renderDetail = (r: MatrixRow, detailId: string) => <Detail r={r} cells={cellsOf(r)} detailId={detailId} />;
+  const renderDetail = (r: MatrixRow, detailId: string) => <Detail r={r} cells={cellsOf(r)} keyword={kw} detailId={detailId} />;
 
   return (
     <div className="matrix-screen">
@@ -138,7 +140,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
       <p className="export-status" role="status" aria-live="polite">{exported && <><span aria-hidden="true">✓ </span>{exported}</>}</p>
 
       <div className="summary-bar" role="group" aria-label="Summary">
-        <span><strong className="num">{fits}</strong> possible fits</span>
+        <span><strong className="num">{fits}</strong> likely or possible fits</span>
         <span><strong className="num">{confirm}</strong> points to confirm</span>
         <span><strong className="num">{watch.length}</strong> paused, prepare now</span>
         <span><strong className="num">{notChecked}</strong> not checked</span>
@@ -172,7 +174,10 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
       </form>
       </div>
       {level !== "all" && <p className="hint view-note">Level applies to grants. Tenders are hidden while a level is chosen.</p>}
-      {view === "expert" && <p className="hint view-note">Expert columns grouped automatically. A dash means not checked yet, never a pass. A dotted “keyword match” is a hint from keywords only, not a verified tick.</p>}
+      <p className="hint view-note keyword-warning">
+        <StatusMark cell={{ status: "met", note: KEYWORD_HIT }} keyword /> <strong>{KEYWORD_HIT}:</strong> a hit from keywords only, never a verified pass.
+        {view === "expert" ? " Expert columns are grouped automatically; a dash means not checked yet." : " Switch to Expert check for what the model verified against the text."}
+      </p>
       <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown</p>
 
       {rows.length === 0 ? <p className="empty-box">No results were returned for this profile.</p> : (
@@ -209,7 +214,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
                     </td>
                     {cellsOf(r).map(([label, cell, k]) => (
                       <td key={label} className="c-cell">
-                        {view === "expert" ? <ExpertCellView row={r} colKey={k as keyof MatrixRow["expert"]} cell={cell} /> : <span className="cell-stack"><StatusMark cell={cell} /><span className="cell-word">{statusLabel(cell)}</span></span>}
+                        {view === "expert" ? <ExpertCellView row={r} colKey={k as keyof MatrixRow["expert"]} cell={cell} /> : <span className="cell-stack"><StatusMark cell={cell} keyword /><span className="cell-word">{statusLabel(cell, true)}</span></span>}
                       </td>
                     ))}
                     <td className="c-date num">{r.deadline ?? "None given"}</td>
@@ -237,7 +242,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
               </button>
               <p className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</p>
               <p><span className={"fit fit-" + r.fit}>{r.headline}</span> {r.score != null ? <span className="score num">{r.score} / 100</span> : <span className="score-none">No score yet</span>}</p>
-              {!isOpen && <p className="card-marks">{cellsOf(r).map(([label, cell]) => <span key={label} className="card-mark"><StatusMark cell={cell} /> {label}: {statusLabel(cell)}</span>)}</p>}
+              {!isOpen && <p className="card-marks">{cellsOf(r).map(([label, cell]) => <span key={label} className="card-mark"><StatusMark cell={cell} keyword={kw} /> {label}: {statusLabel(cell, kw)}</span>)}</p>}
               <div id={detail} hidden={!isOpen}>{isOpen && renderDetail(r, detail)}</div>
             </article>
           );
@@ -266,7 +271,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
           <h2 id="fz">Forschungszulage for 2022: claim by 31 December 2026</h2>
           <p>If the company did research and development in financial year 2022, it can still claim the research allowance for that year. The claim must reach the tax office by 31 December 2026{daysLeft > 0 ? <>, in <span className="num">{daysLeft}</span> days</> : ""}.</p>
           <p>A tax adviser makes the claim. We do not give tax advice.</p>
-          <p><a href="https://www.bescheinigung-forschungszulage.de/" target="_blank" rel="noreferrer">Official Forschungszulage site (BSFZ)</a></p>
+          <p><SafeLink href="https://www.bescheinigung-forschungszulage.de/">Official Forschungszulage site (BSFZ)</SafeLink></p>
         </section>
       </div>
 
@@ -278,7 +283,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
   );
 }
 
-function Detail({ r, cells, detailId }: { r: MatrixRow; cells: readonly (readonly [string, Cell, string])[]; detailId: string }) {
+function Detail({ r, cells, keyword, detailId }: { r: MatrixRow; cells: readonly (readonly [string, Cell, string])[]; keyword: boolean; detailId: string }) {
   const [active, setActive] = useState(0);
   const ranges = r.marks.map((m) => (m.quote ? findQuote(r.original, m.quote) : null));
   const segments: { text: string; mark?: number }[] = [];
@@ -295,28 +300,33 @@ function Detail({ r, cells, detailId }: { r: MatrixRow; cells: readonly (readonl
 
   const choose = (i: number) => {
     setActive(i);
-    if (ranges[i]) setTimeout(() => document.getElementById(detailId + "-phrase-" + i)?.scrollIntoView({ block: "center", behavior: "smooth" }), 0);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (ranges[i]) setTimeout(() => document.getElementById(detailId + "-phrase-" + i)?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }), 0);
   };
+  const licence = licenceOf(r), lang = langOf(r);
   const verdict = r.marks.some((m) => m.status === "missing") ? "A required point is not met." : r.marks.some((m) => m.status === "ask") ? "Some points still need confirming." : r.marks.length ? "All checked points are met." : "No requirements verified.";
 
   return (
     <div className="detail">
       {r.warning && <p className="warn"><strong>Prepare now, do not apply yet.</strong> {r.warning}</p>}
-      <div className="check-strip" role="group" aria-label="Expert check">
+      <div className="check-strip" role="group" aria-label={keyword ? "Keywords only" : "Expert check"}>
         {cells.map(([label, c]) => (
-          <span key={label} className="check-cell"><StatusMark cell={c} /><span>{label}: {statusLabel(c)}</span></span>
+          <span key={label} className="check-cell"><StatusMark cell={c} keyword={keyword} /><span>{label}: {statusLabel(c, keyword)}</span></span>
         ))}
         <strong className="verdict">{verdict}</strong>
       </div>
       <section>
         <h3>Original programme text</h3>
         <p className="muted small">Word for word from the source.</p>
-        <blockquote className="original" lang="de">
+        <blockquote className="original" lang={lang}>
           {segments.map((s, i) => s.mark === undefined
             ? <Fragment key={i}>{s.text}</Fragment>
             : <mark key={i} id={detailId + "-phrase-" + s.mark} className={"phrase" + (active === s.mark ? " phrase-on" : "")}>{s.text}<sup className="phrase-badge">{s.mark + 1}</sup></mark>)}
         </blockquote>
-        <p className="credit">Source: <SafeLink href={r.url}>{r.url}</SafeLink> · {r.source}</p>
+        <p className="credit">
+          Source: <SafeLink href={r.url}>{r.source || "the source page"}</SafeLink> ·{" "}
+          {licence ? <>Licence: <SafeLink href={licence.href} showHost={false}>{licence.label}</SafeLink></> : "See the source page for the terms."}
+        </p>
       </section>
       <section>
         <h3>Requirements we checked</h3>
@@ -329,7 +339,7 @@ function Detail({ r, cells, detailId }: { r: MatrixRow; cells: readonly (readonl
                   <StatusMark cell={{ status: m.status, note: m.requirement }} />
                   <span><strong>{m.requirement}</strong>{m.mandatory ? " (required)" : ""} — {m.status === "met" ? "Met" : m.status === "missing" ? "Not met" : "To confirm"}</span>
                 </button>
-                {m.quote && <p className="quote">“<span lang="de">{m.quote}</span>”</p>}
+                {m.quote && <p className="quote">“<span lang={lang}>{m.quote}</span>”</p>}
                 {m.evidence && <p className="muted small">{m.evidence}</p>}
               </li>
             ))}

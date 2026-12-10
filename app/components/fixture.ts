@@ -19,7 +19,7 @@ export const sampleProfile: Profile = {
 };
 
 const c = (status: Cell["status"], note: string): Cell => ({ status, note });
-const credit = "Förderdatenbank des Bundes (foerderdatenbank.de), CC BY-ND 3.0 DE";
+const credit = "Förderdatenbank des Bundes, BMWE";
 
 export const sampleRows: MatrixRow[] = [
   {
