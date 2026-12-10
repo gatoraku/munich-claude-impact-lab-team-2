@@ -12,7 +12,7 @@ The user gets a quick first look from public data, then a proper check once they
 | 4. Proper check, tenders | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "penetration testing", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
 | 4. Proper check, grants | `/api/grants` | the same as `/api/match` | `{ "grants": GrantMatch[], "standard", "watchList", "recommendations" }`, best first, up to 5 |
 
-**For the demo:** `GET /api/examples` returns three saved real companies with their results, so the screens work even if the wifi or a source fails. Always show `savedAt`. The proper checks in it stay `null` until we have the API key.
+**For the demo:** `GET /api/examples` returns three saved real companies with their results, so the screens work even if the wifi or a source fails. Always show `savedAt`. It also holds the proper checks and, in `history`, earlier winners by tender id.
 
 Call `/api/match` and `/api/grants` at the same time, so each list appears as soon as it is ready.
 
@@ -56,12 +56,16 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 - **Grant:** `grant.title`, `grant.funder`, `grant.deadline` or `grant.deadlineNote`, and a link to `grant.url`
 - **Warning:** `warning` at the top, for example when applications are paused
 - **Can we apply?** `eligibility`, shown the same way as for tenders
-- **Fit:** `score`, `summary`, `marks` and `tips`, as for tenders. There is no competition or chance, because that data doesn't exist for grants.
+- **Fit:** `score`, `summary`, `marks` and `tips`, as for tenders. There is no competition or chance: we have no such data for grants, and most are judged against the rules, not against other applicants.
 - **Standard check:** `standard`, four programmes we check for every company, each `fits`, `does not fit` or `ask`, with the reason
 - **Watch list:** `watchList`, paused or upcoming programmes. Show them in their own block as "Prepare now", never as open.
 - **Recommendations:** `recommendations`, cards that open up more funding. Put `kind: "urgent"` first.
 - **Credit:** `grant.source`. Show programme texts word for word, separate from Claude's explanations (see [`data/README.md`](../data/README.md)).
 - Hide keywords that start with `Bereich:`, `Branche:` or `Größe:`. They are database labels.
+
+## Who won it last time
+
+`POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts for the same service by the same buyer, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
 
 ## Application pack
 
