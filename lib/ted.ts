@@ -287,6 +287,9 @@ const wait = (ms: number, signal: AbortSignal) =>
 const PAUSE_MS = 30_000;
 const pausedUntil = new WeakMap<typeof fetch, number>();
 const isPaused = (f: typeof fetch) => (pausedUntil.get(f) ?? 0) > Date.now();
+/** Shared with lib/history.ts and lib/credibility.ts: one "too many requests" pauses every TED call made with this fetch. */
+export const tedPaused = isPaused;
+export const pauseTed = (f: typeof fetch) => void pausedUntil.set(f, Date.now() + PAUSE_MS);
 
 /** TED sometimes answers with an empty or HTML page, so retry a few times. */
 async function runQuery(query: string, fetchImpl: typeof fetch, signal: AbortSignal): Promise<Raw[]> {
@@ -365,7 +368,7 @@ const SUBJECTS: Subject[] = [
   [/contact cent(er|re)|call cent(er|re)|telefonanlage|telephon/i, ["Contact Center", "Callcenter", "Telefonanlage", "Telefonie"], ["79510000"]],
   [/leittechnik|\bscada\b|process control|building automation|gebäudeautomation|control (system|room)/i, ["Leittechnik", "Prozessleittechnik", "Gebäudeautomation", "Leitsystem", "SCADA"], []],
   [/software test|test automation|testautomatisierung|testmanagement/i, ["Testautomatisierung", "Softwaretest", "Testmanagement"], ["72254000"]],
-  [/software ?-?(dev|eng|entwick|programm)|develop\w* (\w+ ){0,3}software|custom software|individualsoftware|fachanwendung|fachverfahren|anwendungsentwicklung|softwarelösung.*entwick/i, ["Softwareentwicklung", "Anwendungsentwicklung", "Individualsoftware", "Fachverfahren", "Fachanwendung", "Weiterentwicklung der Software", "Softwareentwicklungsleistungen"], ["72230000", "72240000", "72262000"]],
+  [/software ?-?(dev|eng|entwick|programm)|(develop|entwick|build|writ|programm)\w* (\w+ ){0,3}software|custom software|individualsoftware|fachanwendung|fachverfahren|anwendungsentwicklung|softwarelösung.*entwick/i, ["Softwareentwicklung", "Anwendungsentwicklung", "Individualsoftware", "Fachverfahren", "Fachanwendung", "Weiterentwicklung der Software", "Softwareentwicklungsleistungen"], ["72230000", "72240000", "72262000"]],
   // Running IT
   [/cloud|kubernetes|openstack|openshift|devops|\b(aws|azure)\b/i, ["Cloud", "Multicloud", "Cloudbasiert", "Cloud-Dienste", "Kubernetes", "OpenStack", "OpenShift", "DevOps"], []],
   [/hosting|rechenzentrum|data cent(er|re)/i, ["Hosting", "Rechenzentrum", "Rechenzentrumsbetrieb", "Rechenzentrumsleistungen", "Colocation"], ["72415000"]],
@@ -376,7 +379,7 @@ const SUBJECTS: Subject[] = [
   [/laptop|notebook|tablet|\bpcs?\b|endgeräte|\bhardware/i, ["Notebooks", "Laptops", "Tablets", "Endgeräte", "Monitore", "Hardware"], ["30210000"]],
   [/\bservers?\b|storage|speichersystem|\bhardware/i, ["Server", "Storage", "Speichersystem", "Hardware"], ["48820000"]],
   [/licen[cs]|lizenz|subscription/i, ["Lizenzen", "Softwarelizenzen", "Lizenz", "Subscription"], ["72268000"]],
-  [/it[ -]?(consult|beratung|strateg|projekt|project)|enterprise architect|digital(e|er)? (transformation|strateg)|digitalisierungs(strateg|beratung)/i, ["IT-Beratung", "IT-Projektmanagement", "Projektleitung", "Projektmanagement", "Enterprise Architecture", "Digitalisierungsstrategie", "IT-Strategie", "Digitale Transformation"], ["72224000", "72246000"]],
+  [/it[ -]?(consult|beratung|strateg|projekt|project)|enterprise architect|digital(e|er)? (transformation|strateg)|digitalisierungs(strateg|beratung)/i, ["IT-Beratung", "IT-Beratungsleistungen", "Beratungs- und Unterstützungsleistungen", "IT-Dienstleistungen", "IT-Projektmanagement", "Projektleitung", "Projektmanagement", "Enterprise Architecture", "Digitalisierungsstrategie", "IT-Strategie", "Digitale Transformation"], ["72224000", "72246000"]],
   // Learning and communication
   [/e-?learning|learning (platform|management)|lernplattform|lernmanagement/i, ["E-Learning", "Lernplattform", "Lernmanagementsystem", "LMS"], ["80420000", "48190000"]],
   [/language course|sprachkurs|german (course|lesson|class)|deutschkurs|sprachunterricht/i, ["Sprachkurse", "Deutschkurse", "Sprachkurs", "Integrationskurse", "Sprachunterricht"], ["80580000"]],
@@ -423,7 +426,8 @@ const FILLER = new Set(
 );
 
 /** "Drohnen" and "bridges" should also find "Drohne" and "bridge". */
-const stem = (w: string) => (w.length > 6 && w === w.toLocaleLowerCase("de") || /^\p{Lu}\p{Ll}{6,}$/u.test(w) ? w.replace(/(en|es|e|n|s)$/u, "") : w);
+// Long words also lose "-er" and "-em": "Datenschutzbeauftragter" finds "Datenschutzbeauftragten". Short ones keep it ("Drucker" is not "Druck").
+const stem = (w: string) => (w.length > 6 && w === w.toLocaleLowerCase("de") || /^\p{Lu}\p{Ll}{6,}$/u.test(w) ? w.replace(w.length >= 12 ? /(en|er|em|es|e|n|s)$/u : /(en|es|e|n|s)$/u, "") : w);
 
 /** Subject words of a text, letters only, so they are safe inside a query. */
 function contentWords(s: string): string[] {
@@ -445,6 +449,8 @@ const INTENTS: [RegExp, RegExp][] = [
 
 /** Goods, licences and courses on the right subject are still something else, unless the purpose asks for them. */
 const GOODS = /lizenz|licen[cs]e|renewal|subscription|subskription|\bliefer|lieferung|\bbezug\b|\bprodukten?\b|wartungsverlängerung|hardware|\btools?\b|\bsuite\b/i;
+/** Main codes for goods (divisions 03 to 44), and subject codes for services other than IT. */
+const GOODS_CPV = /^(0[3-9]|[123]\d|4[0-4])/, SERVICE_CPV = /^(5|6|7[^2]|8|9)/;
 const OTHER_KINDS: [RegExp, RegExp][] = [
   [/licen[cs]|lizenz|hardware|reseller|\bsell|verkauf|liefer|suppl|laptop|notebook|tablet|server|möbel|furniture|software|\btools?\b|einführ|implement|introduc/i, GOODS],
   [/train|schul|teach|coach|course|kurs|fortbildung|weiterbildung|learning platform|lern/i, /schulung|training|kompetenz|qualifizierung|fortbildung/i],
@@ -489,6 +495,8 @@ function purposeQueries(plan: PurposePlan, today: string): string[] {
 
 const INTRO_CHARS = 400; // what is being bought is said at the start of a description
 const MIN_PURPOSE_SCORE = 6;
+/** For each other word of the purpose that the title names too: "Microsoft" in "Microsoft 365 Lizenzen". */
+const CONTEXT_BONUS = 8;
 
 /** The parts of a notice that are compared with the purpose. */
 interface NoticeText { main: string; title: string; intro: string; body: string; original: string[] }
@@ -535,6 +543,8 @@ function purposeRelevance(tender: Tender, text: NoticeText, plan: PurposePlan): 
   const scores = plan.subjects.map(({ words, cpv }, i) => {
     const code = cpv.find((c) => tender.cpv.some((x) => x.startsWith(cpvStem(c))));
     const mainCode = cpv.some((c) => tender.cpv[0]?.startsWith(cpvStem(c)));
+    // A service is not a delivery of goods: the cars rented for an "EU Training Mission" are no training.
+    if (!code && cpv.length && cpv.every((c) => SERVICE_CPV.test(c)) && GOODS_CPV.test(tender.cpv[0] ?? "")) return 0;
     const inTitle = hitsIn(words, text.title), inIntro = hitsIn(words, text.intro);
     if (!inTitle.length && !mainCode && !inIntro.length) return 0;
     const inMain = hitsIn(words, text.main).length;
@@ -559,7 +569,7 @@ function purposeRelevance(tender: Tender, text: NoticeText, plan: PurposePlan): 
   if (score < MIN_PURPOSE_SCORE) return { score: 0, terms: [], category: null };
   const context = hitsIn(plan.context, text.title, stem);
   for (const w of context) terms.add(stem(w));
-  return { score: score + 2 * Math.min(2, context.length) + 2 * plan.intents.filter((i) => i.test(tender.title)).length, terms: [...terms], category };
+  return { score: score + CONTEXT_BONUS * Math.min(2, context.length) + 2 * plan.intents.filter((i) => i.test(tender.title)).length, terms: [...terms], category };
 }
 
 /** What to show as the reason: the notice's own words, or its category when only that fits. */
@@ -590,7 +600,7 @@ export function searchSaved(
   const seen = new Set<string>();
   return hits
     .filter(({ tender: t }) => {
-      const title = normalise(t.title), key = title.length > 25 ? title : `${title}|${normalise(t.buyer)}`;
+      const title = normalise(t.title.replace(/\blos(e|en)?\s*\d+/gi, "")), key = title.length > 25 ? title : `${title}|${normalise(t.buyer)}`; // lots of one tender count once
       return !seen.has(key) && !!seen.add(key);
     })
     .slice(0, Math.max(0, limit))

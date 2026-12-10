@@ -1,0 +1,135 @@
+/* The look of every page. `Page.tsx` puts .theme around it.
+   Like an app: the window never scrolls, only .content or a panel inside it. */
+.theme { --bg: #f2f4f8; --surface: #fff; --ink: #0d1b3d; --ink-2: #55607a; --line: #dbe0ea; --field: #8a94a8;
+  --deep: #12235a; --deep-2: #b9c5ea;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; /* the only distances: s1 and s2 beside icons, s3 and s4 in and between boxes, s5 between groups, s6 around the page */
+  --accent: #2447c9; --accent-soft: #e6ebfb;
+  --met: #0b7a53; --met-bg: #dcf3ea; --ask: #8a5a00; --ask-bg: #fbf0d9; --miss: #9b2c2c; --miss-bg: #f8e3e1;
+  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: var(--sans);
+  position: fixed; inset: 0; display: flex; overflow: hidden; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+.theme, .theme *, .theme *::before { box-sizing: border-box; }
+.theme [hidden] { display: none; }
+.main { display: flex; flex: 1; flex-direction: column; min-width: 0; max-width: 1360px; min-height: 0; margin: 0 auto; }
+.content { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: var(--s5) var(--s6) 0; overflow: auto; }
+
+/* :where keeps these weak, so any class on a page can change them. */
+:where(.theme) h1 { margin: 0; font: 700 34px/1.08 var(--serif); letter-spacing: -0.025em; text-wrap: balance; }
+:where(.theme) h2 { margin: 0; font: 700 22px/1.22 var(--serif); letter-spacing: -0.015em; overflow-wrap: anywhere; }
+:where(.theme) h3 { margin: var(--s5) 0 var(--s2); font: 600 16px/1.4 var(--sans); }
+:where(.theme) p { margin: 0; }
+:where(.theme) a { color: var(--accent); text-underline-offset: 3px; }
+:where(.theme) q, :where(.theme) blockquote { margin: 0; font: 400 15px/1.47 var(--serif); overflow-wrap: anywhere; }
+:where(.theme) button, :where(.theme) input, :where(.theme) textarea, :where(.theme) select { font: inherit; color: inherit; }
+:where(.theme) button { cursor: pointer; } :where(.theme) button:disabled { cursor: not-allowed; opacity: .55; }
+.theme :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Navigation: a column on the left, and a bar at the bottom on phones. */
+.nav { display: flex; flex: none; flex-direction: column; gap: 24px; width: 208px; padding: 24px 12px; background: var(--deep); }
+.brand { display: flex; gap: 10px; align-items: center; padding: 0 12px; color: #fff; font: 700 18px/1.3 var(--serif); text-decoration: none; }
+.nav > div { display: grid; gap: 4px; }
+.nav > div a { display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--deep-2); font-weight: 500; text-decoration: none; }
+.nav > div a:hover { color: #fff; } .nav > div a[aria-current] { background: #fff; color: var(--deep); font-weight: 600; }
+.foot { display: flex; flex: none; flex-wrap: wrap; gap: 2px 24px; padding: 8px clamp(16px, 4vw, 48px); color: var(--ink-2); font-size: 13px; }
+
+/* Tabs.tsx. In a column with a fixed height, the open panel scrolls. */
+.tabs { display: flex; flex: none; gap: var(--s1); overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.tabs button { display: flex; gap: var(--s2); align-items: center; min-height: 44px; padding: 0 var(--s4); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-2); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.tabs button:hover { color: var(--ink); } .tabs button[aria-selected="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.theme .tabs button:focus-visible, .theme .panel:focus-visible { outline-offset: -3px; }
+.tabs i { min-width: 22px; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-style: normal; text-align: center; }
+.panel { flex: 1; min-height: 0; padding: var(--s4) 0; overflow: auto; }
+
+/* A quiet button with an icon. It stands before .back, which hides it on wide screens. */
+.close { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: none; color: var(--accent); font-weight: 600; } .close:hover { background: var(--accent-soft); }
+
+/* Split.tsx: a list on the left, one result on the right. On a phone the result covers the list. */
+.split { display: grid; flex: 1; grid-template: minmax(0, 1fr) / minmax(280px, 360px) minmax(0, 1fr); gap: var(--s5); min-height: 0; }
+.list { min-height: 0; overflow: auto; }
+.detail { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: var(--s5) var(--s5) 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.detail > .back { display: none; }
+
+/* Dialog.tsx */
+.dialog { width: min(640px, calc(100vw - 32px)); max-height: min(85vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); }
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog::backdrop { background: rgb(20 33 61 / .45); }
+.dialog > header { display: flex; gap: 12px; align-items: center; padding: var(--s2) var(--s2) var(--s2) var(--s5); border-bottom: 1px solid var(--line); }
+.dialog > header h2 { flex: 1; font-size: 20px; } .dialog > header > svg { color: var(--accent); }
+.dialog > div { flex: 1; padding: var(--s5); overflow: auto; overscroll-behavior: contain; }
+
+/* FitBar.tsx and How.tsx: one segment per point. Only the colour moves. */
+.fit { display: grid; gap: var(--s2); min-width: 0; }
+.fitbar { display: flex; gap: 3px; width: 100%; max-width: 560px; }
+.fitbar i { display: block; flex: 1; width: 100%; height: 14px; border: 2px solid var(--field); border-radius: 2px; background: var(--surface); transition: background-color 240ms ease-out, border-color 240ms ease-out; transition-delay: calc(var(--i) * 80ms); }
+.fitbar i[data-status="met"] { border-color: var(--met); background: var(--met); }
+.fitbar i[data-status="ask"] { border-color: var(--ask); background: var(--ask-bg); }
+.fitbar i[data-status="missing"] { border-color: var(--miss); background: var(--miss-bg); }
+.fitbar i[data-status="partner"] { border-color: var(--accent); background: var(--accent); }
+.fitbar button { display: flex; flex: 1; align-items: center; height: 44px; padding: 0; border: 0; background: none; } .fitbar button:hover i { box-shadow: 0 0 0 2px var(--accent); }
+.fitbar[data-size="sm"] { gap: 2px; width: 72px; } .fitbar[data-size="sm"] i { height: 6px; border-width: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: 14px; font-weight: 500; } .legend span { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
+.legend [data-status="met"] { color: var(--met); } .legend [data-status="ask"] { color: var(--ask); } .legend [data-status="missing"] { color: var(--miss); } .legend [data-status="partner"] { color: var(--accent); }
+.how { width: 100%; max-width: 480px; margin: 0; } .how figcaption { color: var(--ink-2); font-size: 14px; }
+.how > div { display: grid; grid-template-columns: 170px minmax(0, 280px); align-items: center; min-height: 40px; font-size: 14px; font-weight: 500; } .how > div + div { border-top: 1px solid var(--line); }
+
+/* Boxes. Put .pick on a button or link that is a box, and its icon in a .square. */
+.box { min-width: 0; padding: var(--s4); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.boxes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
+.pick { display: flex; gap: var(--s3); align-items: flex-start; width: 100%; color: var(--ink); text-align: left; text-decoration: none; transition: border-color 120ms; } .pick:hover, .pick[aria-pressed="true"] { border-color: var(--accent); }
+.square { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+
+/* Small parts for every page. */
+.button, .second { display: inline-flex; gap: 8px; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s4); border: 1px solid var(--accent); border-radius: 8px; font-weight: 600; text-decoration: none; }
+.button { background: var(--accent); color: #fff; } .button:hover:not(:disabled) { background: #17326f; }
+.second { background: var(--surface); color: var(--accent); } .second:hover:not(:disabled) { background: var(--accent-soft); }
+.field { display: grid; gap: var(--s2); align-content: start; min-width: 0; font-size: 14px; font-weight: 600; }
+.field > span { display: flex; gap: var(--s2); align-items: center; } .field small { color: var(--ink-2); font-size: 14px; font-weight: 400; }
+.field input, .field textarea, .field select { width: 100%; min-height: 44px; padding: var(--s2) var(--s3); border: 1px solid var(--field); border-radius: 8px; background: var(--surface); font-size: 16px; font-weight: 400; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--s2); margin: 0; padding: 0; list-style: none; }
+.tag { display: inline-flex; gap: var(--s1); align-items: center; min-width: 0; min-height: 28px; padding: 2px var(--s2); border-radius: 4px; background: var(--accent-soft); font-size: 14px; overflow-wrap: anywhere; }
+.line { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); align-items: center; color: var(--ink-2); font-size: 14px; } .line > * { display: inline-flex; gap: var(--s1); align-items: center; }
+.note { color: var(--ink-2); font-size: 14px; }
+.error, .busy, .done { display: flex; flex: none; gap: var(--s2); align-items: center; margin: 0 0 var(--s3); padding: var(--s3) var(--s4); border-radius: 8px; font-weight: 500; }
+.error { background: var(--miss-bg); color: var(--miss); }
+.busy { background: var(--accent-soft); color: var(--accent); } .done { background: var(--met-bg); color: var(--met); }
+.busy svg { animation: turn 1s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+/* A coloured word: data-status="met", "ask" or "missing". */
+.status { display: inline-flex; gap: var(--s1); align-items: center; min-height: 28px; padding: 0 var(--s2); border-radius: 4px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.status[data-status="met"] { background: var(--met-bg); color: var(--met); }
+.status[data-status="ask"] { background: var(--ask-bg); color: var(--ask); }
+.status[data-status="missing"] { background: var(--miss-bg); color: var(--miss); }
+
+@media (prefers-reduced-motion: reduce) { .busy svg { animation: none; } .fitbar i, .pick { transition: none; } }
+@media (max-width: 640px) {
+  .theme { flex-direction: column; }
+  :where(.theme) h1 { font-size: 26px; }
+  .main { overflow: auto; }
+  .content { flex: 1 0 auto; padding: var(--s4) var(--s4) 0; overflow: visible; }
+  .panel { overflow: visible; }
+  .error { position: sticky; top: 8px; z-index: 3; }
+  .nav { order: 2; width: auto; padding: 0 0 env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: var(--surface); } .brand { display: none; }
+  .nav > div { display: flex; gap: 0; }
+  .nav > div a { flex: 1; flex-direction: column; gap: 2px; justify-content: center; height: 56px; padding: 0 4px; border-radius: 0; font-size: 13px; line-height: 1.2; }
+  .nav > div a { color: var(--ink-2); } .nav > div a[aria-current] { background: none; color: var(--accent); }
+  .foot { padding-top: 24px; padding-bottom: 16px; }
+  .how > div { grid-template-columns: 140px minmax(0, 1fr); }
+  .dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+}
+/* Below this width, list and result do not fit side by side. */
+@media (max-width: 860px) {
+  .split { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .detail { display: none; position: fixed; inset: 0 0 0 208px; z-index: 4; padding: var(--s1) var(--s4) 0; border: 0; border-radius: 0; }
+  .split[data-open="true"] .detail { display: flex; } .split[data-open="true"] .list { visibility: hidden; }
+  .detail > .back { display: inline-flex; flex: none; align-self: start; margin-left: -12px; }
+}
+@media (max-width: 640px) {
+  .split { display: block; } .list { overflow: visible; } .detail .panel { overflow: auto; }
+  .detail { inset: 0 0 calc(57px + env(safe-area-inset-bottom)); }
+}
+/* A real phone needs no page about phones. */
+@media (max-width: 500px) { .nav > div a[href="/phone"] { display: none; } }
+@media print {
+  .theme, .main, .content, .panel, .detail, .split { display: block; position: static; overflow: visible; }
+  .nav, .foot, .tabs, .detail > .back { display: none; }
+}

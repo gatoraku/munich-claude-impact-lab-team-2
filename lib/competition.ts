@@ -566,7 +566,7 @@ export function chanceFor(marks: RequirementMark[], score: number | null, compet
   return result(level, metReason, openReason, bidsReason(competition));
 }
 
-function bidsReason({ typicalBids: n, singleBidShare }: Competition): string {
+export function bidsReason({ typicalBids: n, singleBidShare }: Competition): string {
   if (n === null) return "We have too few similar past awards to say how many bids are usual.";
   // A median can fall between two numbers.
   const count = Number.isInteger(n) ? `${n}` : `${Math.floor(n)} to ${Math.ceil(n)}`;

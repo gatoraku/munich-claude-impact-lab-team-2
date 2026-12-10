@@ -99,6 +99,7 @@ bun run dev
 | `bun run typecheck` | Checks the types |
 | `bun run data` | Refreshes tenders and past winners |
 | `bun run data:grants` | Refreshes grants and the EU sources |
+| `bun run test:company` | Follows one company through the whole app, live: search, partners, coach, joining, and being found by an office. Start the app first. Costs about 1 dollar |
 | `bun run data:examples` | Saves all demo results again. Needs the API key. For one company: `bun scripts/save-examples.ts <website>` |
 
 ## Find your way around
