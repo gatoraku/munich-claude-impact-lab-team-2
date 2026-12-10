@@ -1,22 +1,22 @@
-/* Ask Max chat widget. Navy + gold tokens only; modelled on AskOffice's bordered panel and honest note. */
+/* Ask Max chat widget. Theme colours only; modelled on AskOffice's bordered panel and honest note. */
 .bubble {
   position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40;
   display: inline-flex; align-items: center; gap: 0.5rem;
   min-height: 56px; padding: 0.35rem 1rem 0.35rem 0.5rem;
-  border: 1px solid var(--ink); border-radius: 999px;
-  background: var(--ink); color: #fff; font: inherit; font-weight: 650; cursor: pointer;
-  box-shadow: 0 8px 28px -10px rgba(20, 33, 61, 0.55);
+  border: 1px solid var(--accent); border-radius: 999px;
+  background: var(--accent); color: #fff; font: inherit; font-weight: 650; cursor: pointer;
+  box-shadow: 0 8px 28px -10px rgba(31, 43, 56, 0.55);
 }
-.bubble:hover { background: #1d3157; }
+.bubble:hover { background: var(--accent); }
 .bubbleAvatar { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; overflow: hidden; flex: none; }
-.goldDot { width: 9px; height: 9px; border-radius: 50%; background: #F2C94C; flex: none; }
+.goldDot { width: 9px; height: 9px; border-radius: 50%; background: #8DB4C8; flex: none; }
 
 .panel {
   position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 41;
   display: flex; flex-direction: column;
   width: min(26rem, calc(100vw - 2rem)); height: min(34rem, calc(100dvh - 6rem));
   background: var(--panel); border: 1px solid var(--accent); border-radius: var(--r-lg);
-  box-shadow: 0 24px 60px -24px rgba(20, 33, 61, 0.5);
+  box-shadow: 0 24px 60px -24px rgba(31, 43, 56, 0.5);
   animation: askIn 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 @keyframes askIn { from { opacity: 0; transform: translateY(10px) scale(0.98); } }
@@ -29,7 +29,7 @@
 .headAvatar { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff; overflow: hidden; flex: none; }
 .headText { flex: 1; min-width: 0; }
 .headText strong { display: block; font-family: var(--font-serif); font-size: var(--text-h3); line-height: 1.2; }
-.headText span { display: block; font-size: var(--text-meta); color: #C9D4F2; }
+.headText span { display: block; font-size: var(--text-meta); color: #D6E0E7; }
 .iconBtn {
   display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none;
   border: 1px solid transparent; border-radius: var(--r-md); background: none; color: #fff; cursor: pointer;

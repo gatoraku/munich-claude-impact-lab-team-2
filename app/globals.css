@@ -1010,3 +1010,13 @@ body { overflow-x: clip; }
 
 /* Calm theme: the story is light now, so filled buttons and badges carry white text. */
 .act-cta, .ds-beta, .handoff-bar-go, .hero-pile .hero-btn, .act-cta:hover, .handoff-bar-go:hover, .hero-pile .hero-btn:hover { color: #fff; }
+
+/* The header stays in view while the page scrolls. */
+.page > .site-head { position: sticky; top: 0; z-index: 45; margin-top: -1.25rem; padding-top: 0.9rem; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper); clip-path: inset(0 -100vmax -1px); }
+.page { animation: none; }
+html { scroll-padding-top: 6rem; }
+.page .filters-sticky { top: 78px; } .page .review-side { top: 92px; }
+@media (max-width: 1040px) { .page .filters-sticky { position: static; } .page .review-side { position: static; } }
+@media (max-width: 820px) { .page > .site-head { padding-top: 0.5rem; } .page .site-head .tagline { display: none; } html { scroll-padding-top: 8rem; } }
+/* One box is enough around the graph. */
+.analysis-looking { padding: 0; border: 0; background: none; box-shadow: none; }
