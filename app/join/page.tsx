@@ -151,7 +151,7 @@ export default function Join() {
 
   return (
     <Page>
-      <div className={css.top}><Band title="Let offices find you." bar={tab === "add" && step === 0} /></div>
+      <div className={css.top}><Band title="Let offices find you." /></div>
       {error && <p role="alert" className={ui.error}><Icon of={TriangleAlert} />{error}</p>}
       {busy && <p role="status" className={ui.busy}><Icon of={LoaderCircle} />{busy}</p>}
       {joined && tab === "all" && <p role="status" className={ui.done}><Icon of={CircleCheck} />Your profile is public.<Link href="/calls" className={css.next}><Icon of={Megaphone} />See open calls</Link></p>}

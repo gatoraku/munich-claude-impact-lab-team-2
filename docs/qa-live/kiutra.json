@@ -1,0 +1,680 @@
+{
+  "slug": "kiutra",
+  "ranAt": "2026-12-10T11:40:06.926Z",
+  "base": "http://localhost:3200",
+  "profileInput": {
+    "companyName": "kiutra",
+    "url": "https://kiutra.com"
+  },
+  "goal": {
+    "purpose": "research and development of cryogenic cooling systems",
+    "durationMonths": null
+  },
+  "profile": {
+    "status": 200,
+    "seconds": 12.021,
+    "body": {
+      "companyName": "kiutra",
+      "summary": "kiutra builds helium-3-free cryostats and offers cryogenic measurement services for quantum technology teams. Its customers are quantum computing and device research groups and companies.",
+      "services": [
+        "Cryostats for quantum device characterization (L-Type Rapid)",
+        "Modular scalable cooling systems (X-Type)",
+        "Optical cryostats for trapped-ion R&D (T-Type Optical)",
+        "Measurement as a Service",
+        "Lab Access to cryostats and measurement equipment",
+        "Cryogenic R&D projects"
+      ],
+      "technologies": [
+        "Continuous adiabatic demagnetization refrigeration (cADR)",
+        "Adiabatic demagnetization refrigeration (ADR)",
+        "Helium-3-free cooling",
+        "Millikelvin and kelvin cryogenics"
+      ],
+      "city": "Munich",
+      "country": "Germany",
+      "size": "unknown",
+      "references": [],
+      "certifications": [],
+      "languages": [],
+      "openQuestions": [
+        "Do you hold ISO 27001, ISO 9001 or other certificates?",
+        "Can you name public-sector or research-institute customers from the last three years, with contract sizes?",
+        "How many people do you employ, and what is your yearly turnover?",
+        "Do you carry liability insurance, and for what amount?"
+      ],
+      "website": "https://kiutra.com/"
+    }
+  },
+  "matrix": {
+    "status": 200,
+    "seconds": 11.995,
+    "body": {
+      "rows": [
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmbf-kmu-innovativ-photonik-und-quantentechnologien",
+          "title": "Förderungen von – KMU -innovativ: Photonik und Quantentechnologien? im Rahmen des Programms „Photonik Forschung Deutschland“",
+          "org": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/kmu-innovativ-photonik-und-quantentechnologien.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie risikoreiche und anwendungsbezogene Forschungs- und Entwicklungsvorhaben aus den Bereichen der Photonik und Quantentechnologie planen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.\n\nDer Bund unterstützt Sie als kleines und mittleres sowie mittelständisches Unternehmen bei der Finanzierung von industriellen Forschungs- und vorwettbewerblichen Entwicklungsvorhaben in den Bereichen der Photonik und Quantentechnologie. Sie können die Förderung als KMU für Ihr Einzelvorhaben erhalten oder im Rahmen von Verbundprojekten mit Unternehmen, Hochschulen und außeruniversitären Forschungseinrichtungen. Sie können themenübergreifend beispielhaft folgende Fragestellungen einbeziehen: Photonik in der Produktion, optische Messtechnik und Sensorik, optische Komponenten und Systeme, Beleuchtungs- und Displaytechnologie, organische Elektronik, Photonik in Medizintechnik und Lebenswissenschaften, Photonik für die Kommunikation, Schlüsselkomponenten für Quantentechnologien, Quantentechnologien für Sensorik und Bildgebung, Quantentechnologien für Simulation und Computing, Quantentechnologien für Kommunikation. Sie erhalten die Förderung als Zuschuss für die Dauer von normalerweise bis zu 3 Jahren. Als Unternehmen der gewerblichen Wirtschaft und als Forschungseinrichtung mit einem wirtschaftlichen Vorhaben erhalten Sie normalerweise 50 % Ihrer förderfähigen Kosten. Als kleines oder mittleres Unternehmen können Sie unter bestimmten Voraussetzungen einen Bonus erhalten. Hierfür müssen Sie die Kriterien der EU für KMU erfüllen. Als Hochschule oder außeruniversitäre Einrichtung können Sie bis zu 100 % der zuwendungsfähigen Ausgaben erhalten. Wenn Sie als Hochschule ein Forschungsvorhaben planen, können Sie zusätzlich zu Ihren zuwendungsfähigen Ausgaben eine Projektpauschale in Höhe von 20 % erhalten.\n\nInteressierte Unternehmen – insbesondere Erstantragsteller – wenden sich bitte an die Förderberatung „Forschung und Innovation“ des Bundes, Lotsendienst für Unternehmen.\n\nAntragsberechtigt sind Unternehmen gemäß KMU -Definition der EU , mittelständische Unternehmen mit bis zu 1.000 Mitarbeitenden und einem Jahresumsatz von bis zu 100 Millionen EUR (100.000.000 EUR). sowie im Rahmen von Verbundprojekten auch Hochschulen, außeruniversitäre Forschungseinrichtungen und Unternehmen. Für die Förderung gelten folgende Bedingungen: Ihr Projekt hat ein hohes wissenschaftlich-technisches Risiko. Sie müssen das Vorhaben in Deutschland durchführen und die Ergebnisse nur in Deutschland oder dem Europäischen Wirtschaftsraum (EWR) und der Schweiz nutzen. Ihre Zusammenarbeit im Verbundprojekt regeln Sie in einer schriftlichen Kooperationsvereinbarung. Antragstellende benötigen zum Zeitpunkt der Auszahlung eine Betriebsstätte, Niederlassung oder sonstige Einrichtung in Deutschland.",
+          "score": 62,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "kiutra builds cryogenic systems for quantum technology, which fits the call's focus on quantum key components. A cryogenic R&D project could be funded, if size and project conditions hold. Duration of up to 3 years has no conflict with the goal.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant is an EU-defined SME or mid-sized firm (up to 1,000 staff, EUR 100M turnover)",
+              "quote": "mittelständische Unternehmen mit bis zu 1.000 Mitarbeitenden und einem Jahresumsatz von bis zu 100 Millionen EUR",
+              "mandatory": true,
+              "evidence": "Company size and turnover are not stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project is carried out in Germany, results used only in Germany, EEA or Switzerland",
+              "quote": "Sie müssen das Vorhaben in Deutschland durchführen und die Ergebnisse nur in Deutschland",
+              "mandatory": true,
+              "evidence": "Based in Munich, Germany; where results would be used is not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project has high scientific-technical risk, in photonics or quantum technology",
+              "quote": "Ihr Projekt hat ein hohes wissenschaftlich-technisches Risiko.",
+              "mandatory": true,
+              "evidence": "Cryogenic R&D for quantum teams fits, but no concrete risky project is described.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Written cooperation agreement if applying as a joint project",
+              "quote": "Ihre Zusammenarbeit im Verbundprojekt regeln Sie in einer schriftlichen Kooperationsvereinbarung.",
+              "mandatory": false,
+              "evidence": "No partners or joint projects are named in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Permanent site or branch in Germany at time of payout",
+              "quote": "Antragstellende benötigen zum Zeitpunkt der Auszahlung eine Betriebsstätte, Niederlassung oder sonstige Einrichtung in Deutschland.",
+              "mandatory": true,
+              "evidence": "Company is located in Munich, Germany.",
+              "status": "met"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Applicant is an EU-defined SME or mid-sized firm (up to 1,000 staff, EUR 100M turnover) — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project has high scientific-technical risk, in photonics or quantum technology — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Project is carried out in Germany, results used only in Germany, EEA or Switzerland — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 62"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "eu-horizon-ju-chips-2026-quantum-2-ria",
+          "title": "Quantum Chips: Enabling Technologies",
+          "org": "European Union, Horizon Europe",
+          "level": "eu",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": "2027-03-31",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-JU-CHIPS-2026-QUANTUM-2-RIA",
+          "source": "EU Funding & Tenders Portal, European Commission",
+          "original": "Projects are encouraged to demonstrate: - Platform-agnostic usability of enabling subsystems across at least two quantum platforms, with documented interfaces to foundries or pilot lines. - Miniaturisation and subsystem assembling enabling higher-scale quantum systems via co-packaging, heterogeneous integration or monolithic integration; - Manufacturability and reliability gains, evidenced via pilot-line runs/MPWs, test reports and BoMs.\n\nExpected Outcome:\nProjects are encouraged to demonstrate:\n- Platform-agnostic usability of enabling subsystems across at least two quantum platforms, with documented interfaces to foundries or pilot lines.\n- Miniaturisation and subsystem assembling enabling higher-scale quantum systems via co-packaging, heterogeneous integration or monolithic integration;\n- Manufacturability and reliability gains, evidenced via pilot-line runs/MPWs, test reports and BoMs.\n- Strengthened European supply capability and reduced dependency on non-EU sources for critical parts, through EU-based components and supply agreements.\n- Compatibility with microelectronics infrastructure, and new paradigms enabling low-power and low-size enabling technologies (e.g. control and readout electronics), up to monolithic integration if/where possible.\nAll proposals should:\n- Respect the boundary condition that this topic does not fund the manufacturing of quantum chips/QPUs.\n- Clearly state interfaces (e.g. LoIs/MoUs) to at least one EU foundry/pilot line and provide a bench-plus-pilot-line/MPW validation plan.\n- Provide quantitative metrics/targets (e.g. noise figure, dynamic range, cryo power, thermal load, channel count, footprint, reliability) demonstrating miniaturisation, integration and manufacturability progress.\n- Deliver reference designs, design kits or integration notes enabling reuse across platforms and uptake by SMEs and pilot lines, with IPR and supply-chain plans ensuring EU access.\nScope:\nThis topic focuses on enabling technologies that support, control, and read out quantum systems. Proposals should develop components and subsystems that ensure stable, high-fidelity, low-latency operation, maintain coherence, mitigate errors, and enable scaling across multiple quantum platforms.\nProposals should target system-level integration and interfaces and validate solutions in relevant environments, preferably via EU pilot lines/MPWs. Solutions may include, for example:\n- Control and readout electronics across temperature stages including cryogenic.\n- Photonic/optical components for routing, modulation, detection and timing.\n- Transduction and networking technologies such as microwave-optical conversion.\n- Cryogenics, interconnects, packaging and heterogeneous integration for modular assemblies.\nThe topic covers two complementary categories of enabling technologies: Process Enabling Technologies and Operations Enabling Technologies.\nThis topic does not fund the manufacturing of core quantum chips/QPUs. It supports enabling subsystems up to pilot-line validation / MPW tape-out where relevant, in alignment with Chips JU pilot-line access.\n\n2. Eligible countries\n3. Other Eligibility Conditions\n4. Financial and operational capacity and exclusion\nSpecific conditions\nSpecific Call Documents\n- Guide for applicants - 2026 Quantum RIA\n- Template of Application Form - Part B - RTF file - Quantum RIA\n- Template of Evaluation Form - Quantum RIA\n- Ownership Control Declaration form template\n- National Budgets Table template (xls)",
+          "score": 62,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "kiutra's cryogenics work fits one of the listed enabling areas, but the call centres on chip-level integration and foundry links. A cryogenic R&D project could be funded here, though duration is not stated.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant based in a possibly fitting country",
+              "quote": "2. Eligible countries",
+              "mandatory": true,
+              "evidence": "kiutra is based in Munich, Germany, an EU member state.",
+              "status": "met"
+            },
+            {
+              "requirement": "Interface (LoI/MoU) to at least one EU foundry or pilot line",
+              "quote": "Clearly state interfaces (e.g. LoIs/MoUs) to at least one EU foundry/pilot line",
+              "mandatory": true,
+              "evidence": "Profile mentions no foundry or pilot-line contacts or agreements.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Enabling subsystem usable across at least two quantum platforms",
+              "quote": "Platform-agnostic usability of enabling subsystems across at least two quantum platforms",
+              "mandatory": false,
+              "evidence": "Modular and trapped-ion cryostats exist, but cross-platform use is not documented.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Quantitative metrics for miniaturisation, integration and manufacturability progress",
+              "quote": "Provide quantitative metrics/targets (e.g. noise figure, dynamic range, cryo power, thermal load",
+              "mandatory": true,
+              "evidence": "Profile gives no performance figures; cryo power and thermal load would be relevant.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Financial and operational capacity",
+              "quote": "4. Financial and operational capacity and exclusion",
+              "mandatory": true,
+              "evidence": "Company size, turnover and staff are not stated in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Interface (LoI/MoU) to at least one EU foundry or pilot line — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open until 2027-03-31"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 62"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of eu"
+            },
+            "size": {
+              "status": "ask",
+              "note": "No size stated"
+            },
+            "timing": {
+              "status": "met",
+              "note": "Until 2027-03-31"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "tender",
+          "id": "850237-2026",
+          "title": "Germany – Laboratory, optical and precision equipments (excl. glasses) – SNSPD-System",
+          "org": "Friedrich-Schiller-Universität Jena",
+          "level": null,
+          "fundingTypes": [],
+          "deadline": "2027-01-06",
+          "url": "https://ted.europa.eu/en/notice/-/detail/850237-2026",
+          "source": "TED, Tenders Electronic Daily",
+          "original": "Die Friedrich-Schiller-Universität Jena beabsichtigt den Kauf eines (1) fasergekoppelten supraleiten-den Nanodraht-Einzelphotonendetektorsystems (SNSPD-System) mit ≥10 Kanälen für 1550 nm, ein-schließlich Kryostaten mit geschlossenem Kühlkreislauf und Ausleseelektronik, welches folgende Bedingungen erfüllen muss, siehe Mindestanforderungen: Anlage 2 Friedrich Schiller University Jena intends to purchase one (1) fibre-coupled superconducting nanowire single-photon detector system (SNSPD system) with ≥10 channels for 1550 nm, including cryostats with a closed cooling circuit and readout electronics, which must meet the following conditions; see minimum requirements.: Appendix 2.\n\nSelection criteria:\n\n• Unternehmensdarstellung o Allgemeine Unternehmensdarstellung o Firmenname, Rechtsform, Umsatzsteuerident-Nr. o Anschrift (Hauptsitz/Niederlassungen/Sitz der Niederlassung, die den Auftraggeber betreuen würde) o Telefon-/Faxnummer und E-Mailadresse o Organisationsstruktur des Unternehmens, Geschäftsfelder/-zweige o Leistungsspektrum, Gründungsdatum, Unternehmenshistorie etc. • Einen aktuellen (nicht älter als 6 Monate) Nachweis der Eintragung in das Handelsregister oder ein vergleichbares Register nach Maßgabe der Rechtsvorschriften des Landes, in dem das Unternehmen ansässig ist\n\n#Angaben zu den Umsätzen der letzte drei Jahre (ersatzweise Geschäftsberichte der letzten drei Jahre) sowie den Umsätzen des im Rahmen der Ausschreibung maßgeblichen Geschäftsbereiches. Geeignet sind Unternehmen, die 564.000 EUR im benannten Geschäftsbereich pro Jahr umgesetzt haben. #Bescheinigung/Nachweis über eine bestehende Betriebshaftpflichtversicherung einschließlich der Angabe der Deckungssummen. Mindestanforderung: Die Betriebshaftpflichtversicherung hat mindestens folgende Deckungssummen (bei mindestens zweifacher Maximierung je Versicherungsjahr) pro Schadensfall aufzuweisen: Personenschäden: 1.000.000 €, Sach- und Umweltschäden 500.000 €, Vermögensschäden 100.000 €. Sollte die Betriebshaftpflichtversicherung die vorgenannten Deckungssummen derzeit nicht erreichen oder noch keine Betriebshaftpflichtversicherung abgeschlossen sein, so ist der Bieter verpflichtet, im Falle der Zuschlagserteilung die Deckungssummen entsprechend zu erhöhen bzw. abzuschließen.\n\n#Nachweis vergleichbarer Referenzaufträge Zur Feststellung der technisch-beruflichen Leistungsfähigkeit hat der Bieter drei(3) Referenzaufträge der letzten 3 Geschäftsjahre mit dem Angebot vorzulegen. Der jeweilige Referenzauftrag muss mit der im vorliegenden Ausschreibungsverfahren zu vergebender Leistung inhaltlich und vom Komplexitätsgehalt (= Leistungsanforderungen gemäß Anlage 2) mindestens vergleichbar sein. Nur vergleichbare Referenzen können im Rahmen der Eignungsprüfung berücksichtigt werden. Die Referenzen müssen mindestens die folgenden Angaben enthalten: Name des Unternehmens (Referenzgeber) Ansprechpartner beim Referenzgeber (Name, Telefon, E-Mail) Art der ausgeführten Leistung Ausführungszeitraum / Vertragslaufzeit Die o.g. Referenzangaben sind mit dem Angebot vorzulegen.",
+          "score": 30,
+          "fit": "unlikely",
+          "headline": "Probably not a fit yet",
+          "summary": "kiutra makes cryostats, but the tender is for a full SNSPD detector system with readout electronics; the cooling part fits, the detectors do not. No contract length is stated, so it fits the no-preference goal.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Three comparable reference orders from the last 3 business years, with contact details",
+              "quote": "drei(3) Referenzaufträge der letzten 3 Geschäftsjahre mit dem Angebot vorzulegen",
+              "mandatory": true,
+              "evidence": "Profile lists no references; no SNSPD system delivery is shown.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Turnover of at least 564,000 EUR per year in the relevant business area",
+              "quote": "Geeignet sind Unternehmen, die 564.000 EUR im benannten Geschäftsbereich pro Jahr umgesetzt haben.",
+              "mandatory": true,
+              "evidence": "Turnover is not stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Liability insurance: 1,000,000 EUR personal injury, 500,000 EUR property, 100,000 EUR financial loss",
+              "quote": "Personenschäden: 1.000.000 €, Sach- und Umweltschäden 500.000 €, Vermögensschäden 100.000 €",
+              "mandatory": true,
+              "evidence": "Insurance and cover amounts are not stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Supply fibre-coupled SNSPD system with at least 10 channels for 1550 nm, with closed-cycle cryostat",
+              "quote": "fasergekoppelten supraleiten-den Nanodraht-Einzelphotonendetektorsystems (SNSPD-System) mit ≥10 Kanälen für 1550 nm",
+              "mandatory": true,
+              "evidence": "Profile shows cryostats only; no single-photon detectors or readout electronics mentioned.",
+              "status": "missing"
+            },
+            {
+              "requirement": "Commercial register extract not older than 6 months",
+              "quote": "Nachweis der Eintragung in das Handelsregister oder ein vergleichbares Register",
+              "mandatory": true,
+              "evidence": "Profile is silent on registration, though a German company can usually supply it.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "missing",
+              "note": "Supply fibre-coupled SNSPD system with at least 10 channels for 1550 nm, with closed-cycle cryostat — Profile shows cryostats only; no single-photon detectors or readout electronics mentioned."
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Turnover of at least 564,000 EUR per year in the relevant business area — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open until 2027-01-06"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "Match score 30"
+            },
+            "region": {
+              "status": "info",
+              "note": "Buyer in Jena"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Check the selection criteria"
+            },
+            "timing": {
+              "status": "met",
+              "note": "Until 2027-01-06"
+            },
+            "type": {
+              "status": "info",
+              "note": "tender"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmbf-zulage-forschung-entwicklung",
+          "title": "Förderung von Forschung und Entwicklung (Forschungszulagengesetz – FZulG)",
+          "org": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/zulage-forschung-entwicklung.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Beantragen Sie bei der Bescheinigungsstelle Forschungszulage (BSFZ) für Ihr Unternehmen eine steuerliche Forschungsförderung für Grundlagen-, industrielle Forschung oder experimentelle Entwicklung.\n\nOb Start-Up, kleines, mittelständisches oder Großunternehmen: Alle in Deutschland steuerpflichtigen Unternehmen, die Forschung und Entwicklung betreiben, können von der Forschungszulage profitieren. Stellen Sie dafür einen \"Antrag auf Bescheinigung eines FuE -Vorhabens\" bei der Bescheinigungsstelle Forschungszulage (BSFZ). Diese prüft, ob es sich bei Ihrem Vorhaben um ein förderfähiges Forschungsprojekt handelt. Die BSFZ--Bescheinigungsstelle Forschungszulage untersucht dazu Ihre Eingaben auf Neuartigkeit, Risiko oder Unwägbarkeit und auf Planmäßigkeit. Eine Bescheinigung für eine Forschungszulage können Sie vor, während oder nach Abschluss Ihres Vorhabens beantragen. Beachten Sie dabei, dass Sie immer zuerst die Bescheinigung beantragen. Sie ist Voraussetzung dafür, dass Sie anschließend bei Ihrem zuständigen Finanzamt den \"Antrag auf Forschungszulage\" stellen können.\n\nUm die Bescheinigung für die Forschungszulage zu beantragen, folgen Sie diesen Schritten: Registrierung und Anmeldung: Besuchen Sie das Web-Portal der Bescheinigungsstelle Forschungszulage (BSFZ) (siehe weiterführende Links) und registrieren Sie sich dort. Nach der Registrierung können Sie sich mit Ihren Zugangsdaten anmelden. Antragsformular ausfüllen: Füllen Sie das Online-Antragsformular aus. Hier müssen Sie detaillierte Informationen zu Ihrem Forschungs- und Entwicklungsvorhaben (FuE-Vorhaben) angeben. Dazu gehören: Beschreibung des Projekts Zielsetzung und erwartete Ergebnisse Zeitplan und Meilensteine Budget und geplante Ausgaben Einreichung des Antrags: Reichen Sie den ausgefüllten Antrag online ein. Prüfung durch die BSFZ--Bescheinigungsstelle Forschungszulage : Die BSFZ--Bescheinigungsstelle Forschungszulage prüft Ihren Antrag auf Begünstigungsfähigkeit. Bescheinigung erhalten: Nach erfolgreicher Prüfung erhalten Sie eine Bescheinigung über die Begünstigungsfähigkeit Ihres FuE -Vorhabens. Diese Bescheinigung wird auch direkt an das zuständige Finanzamt übermittelt. Forschungszulage beim Finanzamt beantragen: Mit der Bescheinigung können Sie nun die Forschungszulage beim zuständigen Finanzamt über das ELSTER--Elektron ische Steuererklärung -Portal (siehe weiterführende Links) beantragen. Das Finanzamt prüft Ihren Antrag und setzt die Forschungszulage fest.\n\nIhr Unternehmen unterliegt der Steuerpflicht in Deutschland. Ihr Unternehmen erzielt Einkünfte. Sie haben sich auf dem Webportal der Bescheinigungsstelle Forschungszulage (BSFZ) registriert und einen Antrag gestellt. Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung. Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "kiutra develops cryogenic cooling systems in Munich, so a project in this area could qualify for the research allowance. This programme serves the goal; length is not set and you have no preference.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Company is subject to tax in Germany",
+              "quote": "Ihr Unternehmen unterliegt der Steuerpflicht in Deutschland.",
+              "mandatory": true,
+              "evidence": "Based in Munich, Germany; tax status is not stated but is likely.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Company earns income",
+              "quote": "Ihr Unternehmen erzielt Einkünfte.",
+              "mandatory": true,
+              "evidence": "Sells cryostats and services, but revenue figures are not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project is basic research, industrial research or experimental development",
+              "quote": "Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung.",
+              "mandatory": true,
+              "evidence": "Offers cryogenic R&D and develops cADR cooling; no specific project is described.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Registered on BSFZ portal and applied for certification",
+              "quote": "Sie haben sich auf dem Webportal der Bescheinigungsstelle Forschungszulage (BSFZ) registriert und einen Antrag gestellt.",
+              "mandatory": true,
+              "evidence": "Profile does not say whether a BSFZ registration or application exists.",
+              "status": "ask"
+            },
+            {
+              "requirement": "fundable expenses incurred, for example employee wages",
+              "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+              "mandatory": true,
+              "evidence": "Staff numbers and R&D costs are not stated in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Company earns income — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project is basic research, industrial research or experimental development — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "fundable expenses incurred, for example employee wages — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Company is subject to tax in Germany — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "No size stated"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-land-bayern-bayerisches-technologiefoerderungs-programm-plus",
+          "title": "Bayerisches Technologieförderungs-Programm plus (BayTP+)",
+          "org": "Land Bayern, Bayern Innovativ GmbH",
+          "level": "state",
+          "fundingTypes": [
+            "loan",
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/bayerisches-technologiefoerderungs-programm-plus.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als mittelständisches Unternehmen in Forschung, Entwicklung und Innovation im Bereich der allgemeinen Technologien investieren, können Sie unter bestimmten Voraussetzungen einen Zuschuss oder ein Darlehen erhalten.\n\nDer Freistaat Bayern unterstützt Sie als mittelständisches Unternehmen bei der Finanzierung von Investitionen in Forschung, Entwicklung und Innovation im Bereich der allgemeinen Technologien. Sie erhalten die Förderung für folgende Vorhaben: Entwicklung technologisch neuer oder deutlich verbesserter Produkte, Produktionsverfahren und wissensbasierter Dienstleistungen (in begründeten Ausnahmefällen auch technische Durchführbarkeitsstudien, um Entwicklungsvorhaben vorzubereiten), Technologievorhaben, die von außergewöhnlicher strategischer Bedeutung für den Forschungs- und Technologiestandort Bayern sind, Anwendung neuer Technologien im Unternehmen. Sie erhalten die Förderung bei Entwicklungsvorhaben und standortrelevanten Technologievorhaben als Zuschuss und bei Anwendungsvorhaben als Darlehen. Die Höhe des Zuschusses hängt von der Art Ihres Vorhabens und der Größe Ihres Unternehmens ab. Sie beträgt bei Entwicklungsvorhaben bis zu 25 Prozent und bei standortrelevanten Technologievorhaben bis zu 50 Prozent der zuwendungsfähigen Kosten. Die Förderung erhöht sich um 10 Prozent bei mittleren und um 20 Prozent bei kleinen Unternehmen. Für standortrelevante Technologievorhaben können Sie die Förderung nur erhalten, wenn die zuwendungsfähigen Ausgaben mindestens EUR 1 Million betragen. Die Höhe des Darlehens beträgt bei Anwendungsvorhaben bis zu 100 Prozent der förderfähigen Ausgaben. Die Beihilfeintensität beträgt bis zu 10 Prozent bei mittleren und 20 Prozent bei kleinen Unternehmen. Für Entwicklungsvorhaben und standortrelevante Technologievorhaben reichen Sie die Projektskizzen und den Antrag bitte vor Beginn der Maßnahme über das elektronische Antragsverfahren (ELAN-FIPS) beim Projektträger Bayern Innovativ – Bayerische Gesellschaft für Innovation und Wissenstransfer mbH ein. Eine frühzeitige Kontaktaufnahme mit dem Projektträger wird empfohlen. Bei Anwendungsvorhaben stellen Sie den Antrag bitte bei Ihrer Hausbank, die ihn an die LfA Förderbank Bayern weiterleitet.\n\nAntragsberechtigt sind bei Entwicklungsvorhaben mittelständische Unternehmen der gewerblichen Wirtschaft mit weniger als 400 Beschäftigten (im Unternehmensverbund), standortrelevanten Technologievorhaben Unternehmen der gewerblichen Wirtschaft, Anwendungsvorhaben ausschließlich kleine und mittlere Unternehmen ( KMU ) gemäß KMU -Definition der EU mit Sitz, Niederlassung oder Betriebsstätte in Bayern. Die Förderung ist an folgende Bedingungen geknüpft: Ihr Vorhaben muss sich der experimentellen Forschung zuordnen lassen, sich durch einen Innovationsgehalt auszeichnen, der über den Stand von Technik und Wissenschaft hinausgeht, mit einem erheblichen technischen und wirtschaftlichen Risiko verbunden, aber technisch machbar sein und mittelfristig wirtschaftlichen Erfolg versprechen. Sie müssen das Vorhaben selbst und in seinen wesentlichen Teilen in Bayern durchführen, über das notwendige technologische und betriebswirtschaftliche Potenzial verfügen. Technologievorhaben müssen eine außergewöhnliche Bedeutung für den Wirtschaftsstandort Bayern haben. Das betrifft folgende Bereiche: Beschäftigungseffekte, volkswirtschaftlicher Nutzen, anschließende wirtschaftliche Verwertung, technologische Ambition. Für Projekte, die Sie im Auftrag und auf Rechnung Dritter durchführen, können Sie die Förderung nicht erhalten.",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "kiutra is a Munich deep-tech firm developing cryogenic cooling systems, so a development project could be funded here. The programme serves the search goal; it is a grant, so duration does not apply.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Mid-sized company, under 400 employees (including group), based or with a site in Bayern",
+              "quote": "mittelständische Unternehmen der gewerblichen Wirtschaft mit weniger als 400 Beschäftigten (im Unternehmensverbund)",
+              "mandatory": true,
+              "evidence": "Based in Munich, but headcount and group structure are not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project is experimental research going beyond the state of the art, with high risk",
+              "quote": "Ihr Vorhaben muss sich der experimentellen Forschung zuordnen lassen",
+              "mandatory": true,
+              "evidence": "Profile shows cryogenic R&D, but no specific planned project is described.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project carried out by the applicant itself, mainly in Bayern",
+              "quote": "Sie müssen das Vorhaben selbst und in seinen wesentlichen Teilen in Bayern durchführen",
+              "mandatory": true,
+              "evidence": "Munich base is likely, but where the project work would happen is not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "No funding for projects done on behalf and account of third parties",
+              "quote": "Für Projekte, die Sie im Auftrag und auf Rechnung Dritter durchführen, können Sie die Förderung nicht erhalten.",
+              "mandatory": true,
+              "evidence": "Company offers contract R&D projects; the planned project must be its own development.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Application submitted before the project starts, via ELAN-FIPS",
+              "quote": "reichen Sie die Projektskizzen und den Antrag bitte vor Beginn der Maßnahme",
+              "mandatory": true,
+              "evidence": "No project or start date is stated in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Project carried out by the applicant itself, mainly in Bayern — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "No funding for projects done on behalf and account of third parties — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Mid-sized company, under 400 employees (including group), based or with a site in Bayern — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Project is experimental research going beyond the state of the art, with high risk — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Application submitted before the project starts, via ELAN-FIPS — to confirm"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Bayern"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "loan, grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmbf-eurostars-3",
+          "title": "Förderung von Projekten im Programm Eurostars 3",
+          "org": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/eurostars-3.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als kleines oder mittleres Unternehmen ein Forschungs- und Entwicklungsprojekt mit europäischen Partnern durchführen wollen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.\n\nDas themenoffene Förderprogramm Eurostars unterstützt kleine und mittlere Unternehmen ( KMU ), die im Rahmen der europäischen Forschungsinitiative EUREKA mit Partnern in anderen Mitgliedsländern gemeinsam Forschungs- und Entwicklungsprojekte durchführen. Sie erhalten die Förderung für zivile Verbundprojekte zur Entwicklung neuer Produkte, Verfahren und Dienstleistungen. Sie erhalten die Förderung als Zuschuss für bis zu 3 Jahre. Als Unternehmen der gewerblichen Wirtschaft beträgt Ihr Zuschuss bis zu 50 Prozent der zuwendungsfähigen Kosten. Als Hochschule und außeruniversitäre Forschungseinrichtung beträgt Ihr Zuschuss bis zu 100 Prozent der zuwendungsfähigen Ausgaben. Die maximale Förderhöhe für deutsche Teilnehmer an einem Eurostars-Projekt beträgt 500.000 EUR . Das gesamte Antragsverfahren erfolgt über das elektronische Antragsportal des EUREKA-Sekretariates. Außerdem müssen Sie bei dem DLR Projektträger einen formlosen easy-Antrag (nur Kosten-/Ausgabenkalkulation) einreichen. Für die Erstellung Ihres Antrags nutzen Sie bitte das elektronische Antragssystem easy-Online. Nehmen Sie bitte Kontakt mit dem Projektträger auf, bevor Sie Ihren Projektvorschlag einreichen.\n\nAntragsberechtigt sind innovative kleine und mittlere Unternehmen gemäß KMU -Definition der EU mit Betriebsstätte oder Niederlassung in Deutschland sowie – in Verbindung mit diesen – Forschungseinrichtungen und Hochschulen in Deutschland. Forschungseinrichtungen, die von Bund und/oder Ländern grundfinanziert werden, kann nur unter bestimmten Voraussetzungen ergänzend zu ihrer Grundfinanzierung eine Projektförderung für ihren zusätzlichen Aufwand bewilligt werden. Ausländische Kooperationspartner aus den Eurostars-Mitgliedsländern sind in ihrem Herkunftsland antragsberechtigt. Die Förderung ist an folgende Bedingungen geknüpft: Ihr Projekt muss auf die Entwicklung eines innovativen Produkts, Verfahrens oder einer Dienstleistung abzielen und zivilen Zwecken dienen. An dem Forschungsprojekt müssen sich Partner aus mindestens 2 verschiedenen Teilnehmerstaaten beteiligen. Die Projektkoordination (Projektleitung) hat durch ein innovatives KMU zu erfolgen. Mindestens 50 Prozent der Forschungs- und Entwicklungs-Gesamtkosten des Vorhabens müssen von KMU aufgebracht werden. Die Beteiligung der Projektpartner muss ausgewogen sein, das heißt, kein Teilnehmer beziehungsweise Teilnehmerstaat darf mehr als 70 Prozent der Gesamtkosten tragen. Ihr Produkt oder Verfahren sollte innerhalb von 2 Jahren nach Abschluss des Vorhabens Marktreife erlangen.",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "kiutra is a Munich cryogenics firm with cryogenic R&D projects, so a Eurostars project on cooling systems could be funded here. Fit depends on SME status and partners; funding runs up to 3 years.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant is an innovative SME under the EU definition, with a site in Germany",
+              "quote": "Antragsberechtigt sind innovative kleine und mittlere Unternehmen gemäß KMU -Definition der EU",
+              "mandatory": true,
+              "evidence": "Based in Munich, but staff count and turnover are not stated, so SME status is unclear.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project partners from at least 2 different participating countries",
+              "quote": "An dem Forschungsprojekt müssen sich Partner aus mindestens 2 verschiedenen Teilnehmerstaaten beteiligen.",
+              "mandatory": true,
+              "evidence": "The profile names no foreign partners or planned consortium.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project coordinated by an innovative SME",
+              "quote": "Die Projektkoordination (Projektleitung) hat durch ein innovatives KMU zu erfolgen.",
+              "mandatory": true,
+              "evidence": "Profile does not say whether kiutra would lead; it develops novel cooling technology.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project develops an innovative product, process or service for civil use",
+              "quote": "Ihr Projekt muss auf die Entwicklung eines innovativen Produkts, Verfahrens oder einer Dienstleistung abzielen und zivilen Zwecken dienen.",
+              "mandatory": true,
+              "evidence": "Helium-3-free cooling is innovative and civil, but no concrete project is described.",
+              "status": "ask"
+            },
+            {
+              "requirement": "SMEs bear at least 50% of costs; no partner or country above 70%",
+              "quote": "kein Teilnehmer beziehungsweise Teilnehmerstaat darf mehr als 70 Prozent der Gesamtkosten tragen",
+              "mandatory": true,
+              "evidence": "No project budget or cost split is given in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Applicant is an innovative SME under the EU definition, with a site in Germany — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project partners from at least 2 different participating countries — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Project coordinated by an innovative SME — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "SMEs bear at least 50% of costs; no partner or country above 70% — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        }
+      ],
+      "notes": []
+    }
+  }
+}

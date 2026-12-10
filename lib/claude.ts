@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";
 
-export const MODEL = "claude-opus-5-5";
+export const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5"; // Haiku or Sonnet only: never Opus. Set CLAUDE_MODEL=claude-haiku-5-5 for a cheaper, slower run
 
 /** An error whose message is safe to show to the user. */
 export class UserError extends Error {}
@@ -39,7 +39,7 @@ const status = (error: unknown) => (error instanceof Anthropic.APIError ? error.
 // The longest any call may take, including its retries. Steps the user waits for pass a shorter `timeoutMs`.
 const CALL_MS = 50_000;
 
-export const askJson: AskJson = async ({ schema, system, user, effort = "low", maxTokens = 16000, timeoutMs = CALL_MS }) => {
+const askClaude: AskJson = async ({ schema, system, user, effort = "low", maxTokens = 16000, timeoutMs = CALL_MS }) => {
   const format = zodOutputFormat(schema);
   const signal = AbortSignal.timeout(timeoutMs);
   // Not messages.parse(): it throws on a cut-off answer before we can see why it stopped.
@@ -54,8 +54,9 @@ export const askJson: AskJson = async ({ schema, system, user, effort = "low", m
     output_config: { effort, format },
   }, { signal, maxRetries: speed === "fast" ? 0 : 2 });
   // Fast mode is the same model with quicker output, at double the price. It has its own rate limit, so fall back to normal speed.
-  const res = await send("fast").catch((error) => {
-    if (signal.aborted || status(error) === 401 || /credit balance|usage limits/i.test(String(error))) throw error;
+  // Only Opus has it.
+  const res = await send(MODEL.includes("opus") ? "fast" : "standard").catch((error) => {
+    if (signal.aborted || !MODEL.includes("opus") || status(error) === 401 || /credit balance|usage limits/i.test(String(error))) throw error;
     return send("standard");
   }).catch((error) => {
     if (signal.aborted) throw new UserError("Claude took too long to answer. Please try again.");
@@ -77,3 +78,7 @@ export const askJson: AskJson = async ({ schema, system, user, effort = "low", m
   console.error(`Claude gave no usable answer: stop_reason ${res.stop_reason}, ${res.usage.output_tokens} output tokens`);
   throw new UserError("Claude could not answer this one. Please try again.");
 };
+
+/** Claude by default. LLM_PROVIDER=openrouter sends the same questions to OpenRouter models instead. */
+export const askJson: AskJson = async (args) =>
+  process.env.LLM_PROVIDER === "openrouter" ? (await import("./openrouter")).askOpenRouter(args) : askClaude(args);

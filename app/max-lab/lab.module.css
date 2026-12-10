@@ -1,0 +1,28 @@
+.page { max-width: 1320px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 64px; }
+.page section { margin-top: 48px; }
+.head p { color: var(--muted); margin: 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 0; border-block: 1px solid var(--rule); margin-top: 24px; }
+.controls fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 16px; align-items: center; }
+.controls legend { float: left; margin-right: 8px; color: var(--muted); }
+.controls input { width: auto; height: auto; margin: 0; }
+.controls label { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+.controls button { min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: inherit; }
+.controls button:active { transform: scale(0.97); }
+.looks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.looks figure { margin: 0; padding: 24px 16px 16px; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--paper); display: grid; justify-items: center; gap: 16px; }
+.looks .picked { border-color: var(--accent); }
+.looks figcaption { color: var(--muted); text-wrap: pretty; }
+.looks strong { color: var(--ink); text-transform: capitalize; }
+.grid { display: grid; grid-template-columns: 80px 64px 128px 1fr; align-items: center; gap: 8px 16px; }
+.row { display: contents; }
+.colhead, .rowhead { color: var(--muted); font-size: var(--text-meta); }
+.cell > span { max-width: 100%; }
+.cell { min-width: 0; display: flex; align-items: center; min-height: 40px; padding: 8px 0; }
+.rule { border-top: 1px solid var(--rule); }
+.sweep { display: flex; align-items: center; gap: 32px 150px; flex-wrap: wrap; }
+.sweep p { color: var(--muted); }
+.field { display: grid; gap: 6px; max-width: 520px; }
+.field input { height: 56px; font: inherit; font-size: 1.125rem; padding: 0 16px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--panel); }
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 48px 32px 1fr 1fr; gap: 8px; }
+}

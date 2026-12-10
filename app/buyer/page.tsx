@@ -147,7 +147,7 @@ export default function Buyer() {
   const row = (t: Listed, ready: BuyerCheck | null) => (
     <li key={t.id}>
       <button type="button" aria-pressed={open && chosen?.id === t.id && chosen.saved === !!ready} onClick={() => check(choice(t, !!ready), ready)}>
-        <span className={css.text}><b lang="de">{t.title}</b><span>{t.buyer}</span></span><Icon of={ChevronRight} />
+        <span className={css.text}><b>{t.title}</b><span>{t.buyer}</span></span><Icon of={ChevronRight} />
       </button>
     </li>
   );
@@ -179,14 +179,14 @@ export default function Buyer() {
       <div className={css.screen}>
         {!open || !chosen ? (
           <div className={css.start}>
-            <Band title="Find companies that fit." text="Check your tender first." bar />
+            <Band title="Find companies that fit." text="Check your tender first." />
             {list}
           </div>
         ) : (
           <Split label="Result" list={list} open onBack={() => show(null)} back="All tenders">
               <header className={css.head}>
                 <p>{mine?.office ?? chosen.buyer}</p>
-                <h1 lang="de">{chosen.title}</h1>
+                <h1>{chosen.title}</h1>
                 {"tenderId" in chosen.body && <div>
                   {rules?.tender.deadline && <span><Icon of={CalendarClock} />Until {day(rules.tender.deadline)}</span>}
                   {rules?.tender.url && <a href={rules.tender.url} target="_blank" rel="noreferrer"><Icon of={ExternalLink} />Official page</a>}

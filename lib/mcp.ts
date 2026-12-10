@@ -1,5 +1,6 @@
 // Our search as tools for AI chats (Claude, ChatGPT and others), through the Model Context Protocol.
 // Read-only, public data, and no Claude call of ours: the chat's own AI reads the answers. Address: /api/mcp
+import { englishName } from "./english";
 import { restrictionOf } from "./access";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
@@ -42,8 +43,8 @@ const safely = <A>(run: (input: A) => Promise<unknown>) => async (input: A) => {
 };
 
 const value = (t: Tender) => (t.estimatedValue ? money(t.estimatedValue) : t.estimatedValueEur ? money({ amount: t.estimatedValueEur, currency: "EUR" }) : "not stated");
-const brief = (t: Tender) => ({ id: t.id, title: t.title, titleEnglish: t.titleEn ?? undefined, buyer: t.buyer, city: t.buyerCity ?? undefined, deadline: t.deadline, value: value(t), whoMayBid: restrictionOf(t)?.warning, officialNotice: t.url });
-const briefGrant = (g: Grant) => ({ id: g.id, title: g.title, funder: g.funder, regions: g.regions.length ? g.regions : undefined, deadline: g.deadline ?? (g.deadlineNote || "not stated"), pays: moneyFor(g.id) ?? undefined, officialPage: g.url });
+const brief = (t: Tender) => ({ id: t.id, title: englishName(t), officialTitle: t.title, buyer: t.buyer, city: t.buyerCity ?? undefined, deadline: t.deadline, value: value(t), whoMayBid: restrictionOf(t)?.warning, officialNotice: t.url });
+const briefGrant = (g: Grant) => ({ id: g.id, title: englishName(g), officialTitle: g.title, funder: g.funder, regions: g.regions.length ? g.regions : undefined, deadline: g.deadline ?? (g.deadlineNote || "not stated"), pays: moneyFor(g.id) ?? undefined, officialPage: g.url });
 const won = ({ competitors, typicalBids }: Competition) => ({
   typicalNumberOfBids: typicalBids ?? "not known",
   pastWinners: competitors.map((c) => ({ company: c.name, city: c.city ?? undefined, similarContracts: c.wins, proof: c.examples.slice(0, 2).map((e) => ({ title: e.title, buyer: e.buyer, date: e.publishedAt, notice: e.url })) })),
@@ -70,7 +71,7 @@ const look = (input: { what: string; city?: string; months?: number; country: Co
 const credit = (from: Country) => (from === "DE" ? undefined : COUNTRIES[from]?.credit);
 
 export function createMcpServer(site: string): McpServer {
-  const server = new McpServer({ name: "grantmax", title: "GrantMax", version: "1.0.0", websiteUrl: `${site}/demo` }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "grantmax", title: "GrantMax", version: "1.0.0", websiteUrl: site }, { instructions: INSTRUCTIONS });
 
   server.registerTool("find_tenders", {
     title: "Find open public tenders", annotations: { title: "Find open public tenders", ...ReadOnly },
@@ -79,7 +80,7 @@ export function createMcpServer(site: string): McpServer {
   }, safely(async (input) => {
     const { tenders, note } = await look(input, 8);
     remember(tenders.map((t) => t.tender));
-    return { tenders: tenders.map(({ tender, reasons }) => ({ ...brief(tender), whyFound: reasons })), ...(tenders.length ? {} : { hint: "Nothing found. Try one or two other words for the same work, also in German for Germany." }), note, credit: credit(input.country), seeInApp: `${site}/demo` };
+    return { tenders: tenders.map(({ tender, reasons }) => ({ ...brief(tender), whyFound: reasons })), ...(tenders.length ? {} : { hint: "Nothing found. Try one or two other words for the same work, also in German for Germany." }), note, credit: credit(input.country), seeInApp: site };
   }));
 
   server.registerTool("get_tender", {
@@ -103,7 +104,7 @@ export function createMcpServer(site: string): McpServer {
     inputSchema: { what, country, city: z.string().trim().max(100).optional().describe("Where the company is, such as 'Munich'") },
   }, safely(async (input) => {
     const { grants, note } = await look(input, 8);
-    return { grants: grants.map(({ grant, warning }) => ({ ...briefGrant(grant), warning: warning ?? undefined })), ...(grants.length ? {} : { hint: "Nothing found. Try the goal instead, such as 'digitalisation', 'training' or 'energy saving'." }), note, credit: credit(input.country), seeInApp: `${site}/demo` };
+    return { grants: grants.map(({ grant, warning }) => ({ ...briefGrant(grant), warning: warning ?? undefined })), ...(grants.length ? {} : { hint: "Nothing found. Try the goal instead, such as 'digitalisation', 'training' or 'energy saving'." }), note, credit: credit(input.country), seeInApp: site };
   }));
 
   server.registerTool("get_grant", {

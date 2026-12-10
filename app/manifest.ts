@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "GrantMax",
     short_name: "GrantMax",
     description: "Find public tenders and grants that may fit your company, and who you could win them with.",
-    start_url: "/demo",
+    start_url: "/",
     display: "standalone",
     background_color: "#12235a",
     theme_color: "#12235a",

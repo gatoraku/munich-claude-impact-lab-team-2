@@ -1,3 +1,0 @@
-.phone { box-sizing: border-box; flex: none; max-width: 100%; background: #0b1026; box-shadow: 0 24px 60px rgb(13 27 61 / .28); }
-.screen { overflow: hidden; width: 100%; height: 100%; background: #12235a; }
-.screen iframe { display: block; border: 0; transform-origin: 0 0; }
