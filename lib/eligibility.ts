@@ -20,5 +20,5 @@ export function eligibilityFor(marks: RequirementMark[]): Eligibility {
     return { ...numbers, level: "possible", headline: "Possible fit, some points open", reason: met
       ? `${count(met, "requirement", "requirements")} met, ${toConfirm} still to confirm${missing ? `, ${missing} optional missing` : ""}.`
       : `Nothing is confirmed yet. ${count(toConfirm, "point is", "points are")} still open, so please add more about your company.`, blocking };
-  return { ...numbers, level: "likely", headline: "Good possible fit", reason: `You meet ${must.length ? "every required condition" : `${met} of ${marks.length} requirements`} we could check. The official documents may ask for more.`, blocking };
+  return { ...numbers, level: "likely", headline: "Good possible fit", reason: `You meet ${must.length ? `the ${count(must.length, "required condition", "required conditions")}` : `${met} of ${marks.length} requirements`} we checked. The official documents may ask for more.`, blocking };
 }

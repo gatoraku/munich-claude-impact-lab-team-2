@@ -4,16 +4,16 @@ import grantData from "../data/grants.json";
 import nationalData from "../data/tenders-national.json";
 import euTenderData from "../data/tenders-eu.json";
 import tenderData from "../data/tenders.json";
-import { UserError } from "./claude";
+import { UserError, type AskJson } from "./claude";
 import { chanceFor, competitionFor } from "./competition";
 import { eligibilityFor } from "./eligibility";
 import { moneyFor, statusWarning } from "./facts";
 import { recommendations, standardCheck, watchList } from "./funding";
 import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
-import { checkTender, shortlist } from "./match";
+import { CHECK_MS, SHORTLIST_MS, checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
-import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TopicFit } from "./types";
+import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TimeLeft, TopicFit } from "./types";
 
 const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[]), ...(euTenderData as Tender[])];
 const grants = [...(grantData as Grant[]), ...(cascadeData as Grant[])];
@@ -30,9 +30,34 @@ function candidates(profile: Profile, all: Tender[]): Tender[] {
 }
 
 const FIT_RANK: Record<TopicFit, number> = { strong: 0, partial: 1, weak: 2 };
-/** Better topic first, then the higher score. A score that is still open ranks between a good one and a bad one. */
-const bestFirst = (a: { fit: TopicFit; score: number | null }, b: { fit: TopicFit; score: number | null }) =>
-  FIT_RANK[a.fit] - FIT_RANK[b.fit] || (b.score ?? 50) - (a.score ?? 50);
+type Ranked = { fit: TopicFit; eligibility: { level: string } };
+/**
+ * Better topic first, then anything with a missing required condition last. Within that, the order of the
+ * shortlist stays (the sort is stable): Claude picked best first, and a score built on open points is too rough to overrule it.
+ */
+const bestFirst = (a: Ranked, b: Ranked) =>
+  FIT_RANK[a.fit] - FIT_RANK[b.fit] || Number(a.eligibility.level === "unlikely") - Number(b.eligibility.level === "unlikely");
+
+/** Stops waiting after `ms`. The work itself has its own limit in lib/claude.ts; this one also holds if that fails. */
+const inTime = <T>(work: Promise<T>, ms: number): Promise<T> => {
+  let timer: ReturnType<typeof setTimeout>;
+  return Promise.race([work, new Promise<never>((_, fail) => { timer = setTimeout(() => fail(new Error("took too long")), ms); })]).finally(() => clearTimeout(timer));
+};
+const SLACK_MS = 500;
+
+const todayInBerlin = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+
+/** How long is left, and how much is still open. Null without a usable deadline. Only code works this out. */
+export function timeLeftFor(deadline: string, marks: RequirementMark[], today = todayInBerlin()): TimeLeft | null {
+  const days = Math.round((Date.parse(deadline.slice(0, 10)) - Date.parse(today)) / 86_400_000);
+  if (!Number.isFinite(days) || days < 0) return null;
+  const open = marks.filter((m) => m.mandatory && m.status !== "met").length;
+  const left = `${days} ${days === 1 ? "day" : "days"} left`;
+  return { days, note: open ? `${left}, ${open} required ${open === 1 ? "point" : "points"} open` : left };
+}
+
+/** What tests replace: Claude, the live search and the time limits. */
+export interface MatchDeps { ask?: AskJson; live?: (profile: Profile) => Promise<Tender[] | null>; shortlistMs?: number; checkMs?: number; today?: string }
 
 /** The marks that count, shown or not, and what follows from them. */
 function judge(marks: RequirementMark[], unproven: RequirementMark[]) {
@@ -51,46 +76,76 @@ const SPARE = 2; // checked on top, because weak fits are dropped afterwards
 /** The first look has just asked TED, so its answer is usually cached. Otherwise our saved tenders are enough. */
 const TED_WAIT_MS = 1000;
 /** Our saved tenders are mostly IT. For other trades the live search is the main source, so it gets more time. */
-const TED_WAIT_OTHER_MS = 4500;
+const TED_WAIT_OTHER_MS = 3500;
 const ENOUGH_SAVED = 5;
 const liveTenders = (profile: Profile) => {
   const enough = searchSaved(profile.services.slice(0, 1).join(" "), tenders, { limit: ENOUGH_SAVED }).length >= ENOUGH_SAVED;
-  return Promise.race([searchTenders(profile).catch(() => []), new Promise<Tender[]>((done) => setTimeout(done, enough ? TED_WAIT_MS : TED_WAIT_OTHER_MS, []))]);
+  // Null means the live search failed or was too slow, so the answer can say that it rests on saved tenders only.
+  return Promise.race<Tender[] | null>([searchTenders(profile).catch(() => null), new Promise<null>((done) => setTimeout(done, enough ? TED_WAIT_MS : TED_WAIT_OTHER_MS, null))]);
 };
 
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
-export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5): Promise<MatchResponse> {
+export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5, deps: MatchDeps = {}): Promise<MatchResponse> {
+  const { ask, live = liveTenders, shortlistMs = SHORTLIST_MS + SLACK_MS, checkMs = CHECK_MS + SLACK_MS, today = todayInBerlin() } = deps;
   // What the user is looking for leads the live search, before the company's general services.
   const wanted = goal?.purpose.trim() ? { ...profile, services: [goal.purpose, ...profile.services] } : profile;
   // Live results first; the saved copy keeps working when TED is slow or down.
-  const all = oncePerTitle(mergeTenders(await liveTenders(wanted), tenders));
-  const picked = await shortlist(profile, candidates(wanted, all), { limit: limit + SPARE, goal });
-  const results = await Promise.allSettled(picked.map(async (tender): Promise<TenderMatch> => {
-    const { fit, summary, marks, tips, unproven } = await checkTender(profile, tender, { goal });
+  const found = await live(wanted);
+  const all = oncePerTitle(mergeTenders(found ?? [], tenders));
+  const pool = candidates(wanted, all);
+  // If Claude is too slow to pick, the search order decides: the best hits for the goal and each service come first.
+  let pickedByCode = false;
+  const picked = await inTime(shortlist(profile, pool, { limit: limit + SPARE, goal, today, ...(ask && { ask }) }), shortlistMs).catch((error) => {
+    console.error(error);
+    pickedByCode = true;
+    return pool.filter((t) => t.deadline > today).slice(0, limit + SPARE);
+  });
+  const results = await Promise.allSettled(picked.map((tender) => inTime((async (): Promise<TenderMatch> => {
+    const { fit, summary, marks, tips, unproven } = await checkTender(profile, tender, { goal, today, ...(ask && { ask }) });
     const { counted, score, eligibility } = judge(marks, unproven);
     const competition = competitionFor(tender, awards, { excludeCompany: profile.companyName });
-    return { tender, fit, eligibility, score, summary, marks, tips, competition, chance: chanceFor(counted, score, competition) };
-  }));
+    const timeLeft = timeLeftFor(tender.deadline, counted, today);
+    return { tender, fit, eligibility, score, summary, marks, tips, competition, chance: chanceFor(counted, score, competition), ...(timeLeft && { timeLeft }) };
+  })(), checkMs)));
   // One failed check should not cost the user the others.
   const matches = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
-  if (picked.length && !matches.length) throw new UserError("We could not check the tenders just now. Please try again.");
-  return { matches: matches.filter((m) => m.fit !== "weak").sort(bestFirst).slice(0, limit) };
+  if (picked.length && !matches.length) {
+    // Keep a message meant for the user, such as a missing API key.
+    const reason = results.flatMap((r) => (r.status === "rejected" && r.reason instanceof UserError ? [r.reason] : []))[0];
+    throw reason ?? new UserError("We could not check the tenders just now. Please try again.");
+  }
+  const notChecked = picked.length - matches.length;
+  const fitting = matches.filter((m) => m.fit !== "weak");
+  return {
+    matches: fitting.sort(bestFirst).slice(0, limit),
+    checked: picked.length,
+    weak: matches.length - fitting.length,
+    notChecked,
+    live: !!found?.length,
+    // The server does not keep a partial answer, so asking again really tries again.
+    partial: notChecked > 0 || pickedByCode,
+  };
 }
 
 /** Profile in, best grants out. A separate call, so the screen can load tenders and grants side by side. */
-export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5): Promise<GrantsResponse> {
+export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5, { checkMs = CHECK_MS + SLACK_MS }: Pick<MatchDeps, "checkMs"> = {}): Promise<GrantsResponse> {
   // Paused programmes belong on the watch list, not among the things to apply for now.
   const picked = await shortlistGrants(profile, openGrants, { limit: limit + SPARE, goal });
-  const results = await Promise.allSettled(picked.map(async (grant): Promise<GrantMatch> => {
+  const results = await Promise.allSettled(picked.map((grant) => inTime((async (): Promise<GrantMatch> => {
     const { fit, summary, marks, tips, unproven } = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
     const { score, eligibility } = judge(marks, unproven);
     return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant) ?? statusWarning(grant.id), money: moneyFor(grant.id) };
-  }));
+  })(), checkMs)));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");
   const state = homeState(profile);
+  const fitting = found.filter((g) => g.fit !== "weak");
   return {
-    grants: found.filter((g) => g.fit !== "weak").sort(bestFirst).slice(0, limit),
+    grants: fitting.sort(bestFirst).slice(0, limit),
+    checked: picked.length,
+    weak: found.length - fitting.length,
+    notChecked: picked.length - found.length,
+    partial: picked.length > found.length,
     standard: standardCheck(profile, goal),
     watchList: watchList().filter((w) => !w.regions.length || (state !== null && w.regions.includes(state))),
     recommendations: recommendations(profile, goal),
