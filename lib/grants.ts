@@ -221,7 +221,8 @@ export function rankGrants(profile: Profile, grants: Grant[], today: string, { g
   const purpose = fold(goal?.purpose ?? "");
   const terms = searchTerms(profile, purpose);
   const about = `${companyText(profile)}${purpose}`;
-  const liberal = LIBERAL.test(about);
+  // A software company that sells to law firms is not a law firm.
+  const liberal = LIBERAL.test(about) && !/software|saas|plattform|platform/.test(companyText(profile));
   const usable = grants.filter((g) => open(g, state, today) && !(liberal && notForLiberal(g)));
   // Ranked apart, because word counts of German programmes and long English calls do not compare.
   const programmes = rankList(usable.filter((g) => !g.id.startsWith("eu-")), terms, profile, about);

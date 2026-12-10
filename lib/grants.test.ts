@@ -160,6 +160,8 @@ describe("what must not show as a programme", () => {
     expect(ids(profile, digital)).toContain("fdb-land-bayern-digitalbonus");
     const dentist: Profile = { ...profile, companyName: "Zahnkonzept München", summary: "A dental practice in Munich-Schwabing.", services: ["Dentistry", "Implants"], technologies: [] };
     expect(ids(dentist, digital)).not.toContain("fdb-land-bayern-digitalbonus");
+    const seller: Profile = { ...dentist, companyName: "Praxissoft", summary: "Software for dental practices and law firms.", services: ["Practice software"] };
+    expect(ids(seller, digital)).toContain("fdb-land-bayern-digitalbonus");
     // Programmes that name liberal professions stay.
     expect(all.filter((g) => g.keywords.includes("Branche: Freie Berufe")).some((g) => ids(dentist, digital).includes(g.id))).toBe(true);
   });
