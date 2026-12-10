@@ -12,12 +12,13 @@ const PAGES = [
   { href: "/phone", word: "Phone", icon: Smartphone },
 ];
 
-/** At the top on a computer, at the bottom on a phone. */
+/** A column on the left on a computer, a bar at the bottom on a phone. */
 export function Nav() {
   const here = usePathname();
   return (
     <nav className={css.nav} aria-label="Pages">
-      <div>{PAGES.map(({ href, word, icon }) => <Link key={href} href={href} aria-current={here === href ? "page" : undefined}><Icon of={icon} />{word}</Link>)}</div>
+      <Link href="/demo" className={css.brand}>Tender match</Link>
+      <div>{PAGES.map(({ href, word, icon }) => <Link key={href} href={href} aria-current={here === href ? "page" : undefined}><Icon of={icon} size={20} />{word}</Link>)}</div>
     </nav>
   );
 }

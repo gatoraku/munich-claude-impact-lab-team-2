@@ -2,6 +2,7 @@
 import { Compass, Share, SquareArrowOutUpRight } from "lucide-react";
 import { Icon } from "../ui/Icon";
 import { Page } from "../ui/Page";
+import { PhonePreview } from "../ui/PhonePreview";
 import css from "./phone.module.css";
 
 export const metadata = { title: "Use it on your phone" };
@@ -21,7 +22,7 @@ export default function Phone() {
           <p className={css.sub}>This is the real app.</p>
           <ol className={css.steps}>{STEPS.map(({ icon, text }) => <li key={text}><Icon of={icon} size={22} />{text}</li>)}</ol>
         </div>
-        <div className={css.phone}><iframe src="/demo" title="The app, ready to use" /></div>
+        <div className={css.phone}><PhonePreview width={320} /></div>
       </div>
     </Page>
   );
