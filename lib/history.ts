@@ -1,7 +1,7 @@
 // Earlier rounds of an open tender: past award notices where the same buyer bought the same service.
 // Award notices name the winner, hardly ever the companies that lost, so this is never a list of applicants.
 import awardData from "../data/awards.json";
-import { parseTender } from "./ted";
+import { parseTender, pauseTed, tedPaused } from "./ted";
 import type { Award, Tender } from "./types";
 
 export interface PastRound {
@@ -246,7 +246,7 @@ const unescapeXml = (s: string) =>
   s.replace(/<[^>]+>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 const tags = (xml: string, tag: string) => [...xml.matchAll(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "g"))].map((m) => m[1]!);
 
-interface OldNotice { title: string; winners: string[]; bids: number[]; valueEur: number | null; awarded: boolean }
+interface OldNotice { title: string; winners: string[]; bids: number[]; valueEur: number | null; awarded: boolean; unread?: boolean }
 
 /** Older notices hold winner, bids and value only in their XML. Nothing but these fields is read from it. */
 export function readOldNotice(xml: string): OldNotice | null {
@@ -288,10 +288,10 @@ const pause = (ms: number, signal: AbortSignal) =>
   });
 
 /** Runs a request until it works or the time is up. TED answers 429 or an empty page when it is busy. */
-async function keepTrying<T>(request: (signal: AbortSignal) => Promise<T | null>, attemptMs: number, signal: AbortSignal): Promise<T | null> {
-  for (let attempt = 0; attempt < 4 && !signal.aborted; attempt++) {
+async function keepTrying<T>(request: (signal: AbortSignal) => Promise<T | null>, attemptMs: number, signal: AbortSignal, stop: () => boolean = () => false): Promise<T | null> {
+  for (let attempt = 0; attempt < 4 && !signal.aborted && !stop(); attempt++) {
     if (attempt) await pause(250 * 2 ** attempt + Math.random() * 250, signal);
-    if (signal.aborted) break;
+    if (signal.aborted || stop()) break;
     try {
       const answer = await request(AbortSignal.any([signal, AbortSignal.timeout(attemptMs)]));
       if (answer !== null) return answer;
@@ -303,15 +303,17 @@ async function keepTrying<T>(request: (signal: AbortSignal) => Promise<T | null>
 const search = (query: string, fields: string[], limit: number, fetchImpl: typeof fetch, signal: AbortSignal) =>
   keepTrying<Raw[]>(async (s) => {
     const res = await fetchImpl(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ query, fields, limit, page: 1, scope: "ALL" }), signal: s });
+    if (res.status === 429) pauseTed(fetchImpl); // asking again only makes it worse, see lib/ted.ts
     const body = JSON.parse(await res.text());
     return res.ok && Array.isArray(body?.notices) ? body.notices : null;
-  }, ATTEMPT_MS, signal);
+  }, ATTEMPT_MS, signal, () => tedPaused(fetchImpl));
 
 const openOld = (id: string, fetchImpl: typeof fetch, signal: AbortSignal) =>
   keepTrying<OldNotice>(async (s) => {
     const res = await fetchImpl(`https://ted.europa.eu/en/notice/${id}/xml`, { signal: s });
-    return res.ok ? (readOldNotice(await res.text()) ?? { title: "", winners: [], bids: [], valueEur: null, awarded: true }) : null;
-  }, XML_ATTEMPT_MS, signal);
+    if (res.status === 429) pauseTed(fetchImpl);
+    return res.ok ? (readOldNotice(await res.text()) ?? { title: "", winners: [], bids: [], valueEur: null, awarded: true, unread: true }) : null;
+  }, XML_ATTEMPT_MS, signal, () => tedPaused(fetchImpl));
 
 /** Only letters and digits get into a query, so nothing in a title can change what it asks for. */
 const clause = (field: string, word: string) => (/^\p{L}{5,}$/u.test(word) ? `${field}~${word}*` : `${field}~"${word.replace(/[^\p{L}\p{N} -]/gu, " ")}"`);
@@ -414,9 +416,11 @@ async function findRounds(tender: Tender, awards: Award[], fetchImpl: typeof fet
     .sort((a, b) => b.share - a.share)
     .slice(0, MAX_XML);
   let next = 0;
+  let unread = false; // an old notice we found but could not open: its round is shown without winner and bids
   await Promise.all(Array.from({ length: XML_AT_ONCE }, async () => {
     for (let c = candidates[next++]; c; c = candidates[next++]) {
       const notice = await openOld(c.base.id, fetchImpl, signal);
+      if (!notice || notice.unread) unread = true;
       const { shown, hidden } = companies(notice?.winners ?? []);
       keep({
         id: c.base.id, publishedAt: c.base.publishedAt, buyer: c.base.buyer, url: c.base.url, title: notice?.title || c.title.replace(EMAIL, "").trim(),
@@ -435,7 +439,7 @@ async function findRounds(tender: Tender, awards: Award[], fetchImpl: typeof fet
   }
 
   const result = mergeRounds(rounds).slice(0, MAX_ROUNDS);
-  const incomplete = recent === null || older === null;
+  const incomplete = recent === null || older === null || unread;
   const failedNote = failed.length ? ` An earlier attempt to buy this ended without a contract (notice of ${failed.sort().at(-1)}).` : "";
   if (failedNote && !result.length) return { rounds: [], note: `We found no earlier round with a winner.${failedNote}` };
   return { rounds: result, note: result.length ? (incomplete ? `${foundNote} TED did not answer in full, so there may be more.` : foundNote) + failedNote : incomplete ? offlineNote : emptyNote };

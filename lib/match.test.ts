@@ -154,7 +154,7 @@ describe("checkTender", () => {
     const result = await checkTender(profile, move, { ask });
     expect(result.marks).toHaveLength(5);
     expect(result.marks[0].status).toBe("ask");
-    expect(result.tips).toHaveLength(2);
+    expect(result.tips).toHaveLength(1);
   });
 
   test("says so when there is nothing to check", async () => {

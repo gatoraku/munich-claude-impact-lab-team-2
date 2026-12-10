@@ -149,6 +149,13 @@ export interface TenderMatch {
   tips: Tip[];
   competition: Competition;
   chance: Chance;
+  /** Worked out by code from the deadline and the marks. Missing in older saved results. */
+  timeLeft?: TimeLeft;
+}
+
+export interface TimeLeft {
+  days: number; // whole days until the deadline, 0 on the last day
+  note: string; // at most 8 words, such as "8 days left, 5 required points open"
 }
 
 /** One funding programme or EU call, checked against the profile. */
@@ -178,8 +185,18 @@ export interface GrantMoney {
 // API: POST /api/match   {profile: Profile, goal?: SearchGoal}                -> {matches: TenderMatch[]}
 // API: POST /api/grants  {profile: Profile, goal?: SearchGoal}                -> {grants: GrantMatch[]}
 // Errors: any non-2xx returns {error: string}, safe to show to the user.
-export interface MatchResponse { matches: TenderMatch[] }
-export interface GrantsResponse {
+/** How complete an answer is. All optional, so saved results stay valid. */
+export interface CheckStatus {
+  checked?: number; // how many we looked at in detail
+  weak?: number; // of those, left out because the work is about something else
+  notChecked?: number; // of those, failed or took too long
+  partial?: boolean; // true when something is missing from this answer; the server does not keep such an answer
+}
+export interface MatchResponse extends CheckStatus {
+  matches: TenderMatch[];
+  live?: boolean; // false when the live search gave nothing in time and only saved tenders were used
+}
+export interface GrantsResponse extends CheckStatus {
   grants: GrantMatch[];
   /** Four programmes our funding expert checks for every company, whatever the match says. */
   standard: StandardCheck[];

@@ -6,9 +6,7 @@ import { buyerReport, EFFECT, EQUAL_NOTE, LEVEL, LIST_NOTES, SIZE } from "@/lib/
 import { Icon } from "../ui/Icon";
 import ui from "../ui/theme.module.css";
 import css from "./buyer.module.css";
-import { SIGN } from "./Rules";
-
-export const percent = (share: number) => `${Math.round(share * 100)}%`;
+import { percent } from "./Rules";
 
 export function Report({ check, chosen, fits, waiting, onToggle }: { check: BuyerCheck; chosen: Hurdle[]; fits: BestFits | null; waiting: boolean; onToggle: (quote: string) => void }) {
   function download() {
@@ -19,16 +17,18 @@ export function Report({ check, chosen, fits, waiting, onToggle }: { check: Buye
   }
   return (
     <div className={css.groups}>
-      <div className={css.actions}>
-        <button type="button" className={ui.button} disabled={waiting} onClick={download}><Icon of={FileDown} />Download report</button>
-        <button type="button" className={ui.second} disabled={waiting} onClick={() => window.print()}><Icon of={Printer} />Print</button>
-      </div>
-      <fieldset className={`${ui.box} ${css.choose}`}>
-        <legend>What goes in?</legend>
-        {check.hurdles.map((h) => <label key={h.quote} className={css.check}><input type="checkbox" checked={chosen.includes(h)} onChange={() => onToggle(h.quote)} /><Icon of={SIGN[h.effect]} />{h.requirement}</label>)}
-        <p className={ui.note}>{waiting ? "The best fits are still loading." : "The numbers and best fits are always in."}</p>
-      </fieldset>
-      <p className={ui.note}>This is a suggestion, not legal advice. You decide.</p>
+      <section>
+        <h2 className={css.big}>{chosen.length} {chosen.length === 1 ? "rule" : "rules"} included</h2>
+        <div className={css.actions}>
+          <button type="button" className={ui.button} disabled={waiting} onClick={download}><Icon of={FileDown} />Download report</button>
+          <button type="button" className={ui.second} disabled={waiting} onClick={() => window.print()}><Icon of={Printer} />Print</button>
+        </div>
+        {waiting && <p className={ui.note}>The best fits are still loading.</p>}
+      </section>
+      <ul className={css.rows}>
+        {check.hurdles.map((h) => <li key={h.quote}><label className={css.check}><input type="checkbox" checked={chosen.includes(h)} onChange={() => onToggle(h.quote)} /><b>{h.requirement}</b></label></li>)}
+      </ul>
+      <p className={ui.note}>Not legal advice. You decide.</p>
     </div>
   );
 }
