@@ -12,7 +12,7 @@ The user gets a quick first look from public data, then a proper check once they
 | 4. Proper check, tenders | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "penetration testing", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
 | 4. Proper check, grants | `/api/grants` | the same as `/api/match` | `{ "grants": GrantMatch[], "standard", "watchList", "recommendations" }`, best first, up to 5 |
 
-**For the demo:** `GET /api/examples` returns three saved real companies with their results, so the screens work even if the wifi or a source fails. Always show `savedAt`. It also holds the proper checks and, in `history`, earlier winners by tender id.
+**For the demo:** `GET /api/examples` returns three saved real companies with their results, so the screens work even if the wifi or a source fails. Always show `savedAt`. It also holds the proper checks and, in `history`, earlier winners by tender id. `partners` and `coach` hold saved answers for the first tenders, also by tender id.
 
 Call `/api/match` and `/api/grants` at the same time, so each list appears as soon as it is ready.
 
@@ -78,6 +78,18 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 ## Who won it last time
 
 `POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts for the same service by the same buyer, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
+
+## Partner finder
+
+`POST /api/partners` with `{ "profile", "goal", "match" }`, where `match` is one unchanged tender result. It takes 2 to 6 seconds. Tenders only, not grants.
+
+| Field | What to show |
+|---|---|
+| `gaps` | Each requirement the company can't show yet, with the official `quote`. `partnerCanHelp` says whether another company could fill it, and `how` says what it would bring |
+| `partners` | Up to 6 companies that won similar public contracts. `mayHelpWith` lists the gaps, `proof` links to the official award notices. When `mayCompete` is true, show "may bid itself" |
+| `note` | Always show it: nobody was asked, and joint bids have legal limits |
+
+Say "companies with a matching public record", not "partners who are available".
 
 ## Application coach
 

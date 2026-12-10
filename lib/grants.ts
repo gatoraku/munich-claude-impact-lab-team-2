@@ -29,13 +29,29 @@ const NOT_OPEN_NOW = new Set([
   "fdb-land-hessen-gum-zuschuss-digitalisierungsmassnahmen", // https://www.wibank.de/wibank/digital-zuschuss
   "fdb-land-thueringen-digitalbonus", // https://www.aufbaubank.de/Foerderprogramme/Digitalbonus-Thueringen
   "fdb-land-bayern-verbundforschungsprogramm-bayvfp-digitalisierung", // last cut-off 16 April 2026, bayern-innovativ.de
+  "fdb-bund-bmds-digital-to-tech-products", // first call ended on 11 October 2026, next one not announced
+  "fdb-bund-bmbf-kmu-innovativ-produktionsforschung", // no submissions on the dates up to October 2027
   "fdb-bund-bmwi-bik-modul1-2", // last call closed on 6 December 2026
   "fdb-eu-verordnung-umwelt-und-klimapolitik-life", // 2026 calls closed in September
 ]);
 
+/**
+ * The official database keeps programmes whose only deadline has passed ("bis zum 18.11.2025").
+ * Only full dates count, and only when nothing points to another round.
+ */
+export function deadlinePassed(grant: Grant, today: string): boolean {
+  if (grant.deadline) return grant.deadline < today;
+  const sentences = `${grant.deadlineNote} ${grant.description} ${grant.requirements}`.split(/(?<=[a-zäöü)]\s?)\.\s+(?=\p{Lu})/u);
+  const about = sentences.filter((s) => /antr[aä]g|skizze|einreich|bewerb|förderaufruf|frist/i.test(s));
+  const dates = about.flatMap((s) => [...s.matchAll(/(?:bis(?: spätestens)?(?: zum| einschließlich)?|endete?(?: am)?|spätestens(?: am| zum)?)\s+(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)/gi)])
+    .map((m) => `${m[3]}-${m[2]!.padStart(2, "0")}-${m[1]!.padStart(2, "0")}`);
+  const again = /jährlich|jedes jahr|jeden jahres|eines jahres|jeweils (?:der|am|zum|bis)|laufend|jederzeit|fortlaufend|nächste[rn]? (?:stichtag|aufruf|antrags)|weitere[rn]? (?:stichtag|aufruf|antragsrunde)/i;
+  const laterDate = [...`${grant.deadlineNote} ${about.join(" ")}`.matchAll(/(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d\d)/g)].some((m) => `${m[3]}-${m[2]!.padStart(2, "0")}-${m[1]!.padStart(2, "0")}` >= today);
+  return dates.length > 0 && !laterDate && !about.some((s) => again.test(s));
+}
+
 function open(grant: Grant, state: string | null, today: string): boolean {
-  if (NOT_OPEN_NOW.has(grant.id)) return false;
-  if (grant.deadline && grant.deadline < today) return false;
+  if (NOT_OPEN_NOW.has(grant.id) || deadlinePassed(grant, today)) return false;
   // Without a known state, a state programme would look as if it applied. "abroad" never matches a region either.
   if ((grant.level === "state" || grant.regions.length) && !grant.regions.includes(state ?? "")) return false;
   if (EU_NOT_FOR_COMPANIES.test(grant.id)) return false;

@@ -362,7 +362,7 @@ function readImprint(site: string, asked: string, city: string | null): Imprint 
   const elsewhere = () => site.split("\n").map((l) => statedName(l, asked)).filter((n) => n !== null);
   const names = named.length > 0 ? named : elsewhere();
   if (stranger || names.length === 0 || new Set(names.map(companyKey)).size > 1)
-    return "Not matched: the website's Impressum does not clearly name this company.";
+    return "Not matched: we could not read this company's name in the website's Impressum automatically. That says nothing about the company.";
 
   const others = lines.findIndex((l) => OTHER_PARTIES.test(l));
   const towns = (others < 0 ? lines : lines.slice(0, others)).flatMap(segmentsOf).flatMap((s) => {

@@ -35,7 +35,7 @@ const LEGAL_FORM =
 export const withoutLegalForm = (name: string) => companyKey(fold(name).replace(LEGAL_FORM, " "));
 
 /** Users often type their name without a legal form. Then, and only then, any legal form matches. */
-function isSameCompany(winner: string, own: string): boolean {
+export function isSameCompany(winner: string, own: string): boolean {
   if (companyKey(winner) === companyKey(own)) return true;
   const ownCore = withoutLegalForm(own);
   const hasNoForm = (name: string, core: string) => companyKey(name) === core;
@@ -431,11 +431,17 @@ function median(numbers: number[]): number {
  * Past winners of contracts similar to this tender. They are evidence of who is active in
  * this field, not confirmed bidders.
  */
+/** Product and service codes our past awards cover: software, IT services, computers, telecoms equipment and networks. */
+const IT_CPV = /^(48|72|30[0-3]|32|642|643|5031|5032|5033|5161|7995)/;
+
 export function competitionFor(
   tender: Tender,
   awards: Award[],
   opts: { excludeCompany?: string } = {},
 ): Competition {
+  // Our past awards are IT contracts. For other trades they would name the wrong rivals and the wrong number of bids.
+  if (tender.cpv.length && !tender.cpv.some((c) => IT_CPV.test(c)))
+    return { competitors: [], typicalBids: null, singleBidShare: null, similarAwards: 0, basis: "We only have past IT contracts, so we can't compare this one." };
   const index = indexOf(awards);
   const { close, sample } = findSimilar(tender, index);
 

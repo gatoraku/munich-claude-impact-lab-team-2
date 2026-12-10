@@ -119,6 +119,7 @@ summary: one sentence, or two if there is a search goal, under 35 words in total
 
 marks: the requirements that decide whether this company can bid, most decisive first, at most ${MAX_MARKS}.
 - Pick concrete, checkable ones: references (number, size, age), turnover, staff and qualifications, certificates, insurance, languages, security clearance, technical experience.
+- The company's own wishes in search_goal, such as a preferred duration, are never a requirement. Every mark comes from the notice.
 - Leave out formal declarations every bidder signs (no exclusion grounds, taxes and social security paid, no insolvency, sanctions, minimum wage, register extracts), unless the notice asks for nothing else; then list at most two.
 - Use the selection criteria. Only if there are none, use requirements for the bidder stated in the descriptions. If there are none either, return empty marks and tips. Never invent requirements.
 - requirement: under 15 words, with the numbers from the notice.

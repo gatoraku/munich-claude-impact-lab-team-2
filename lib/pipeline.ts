@@ -47,8 +47,13 @@ const SPARE = 2; // checked on top, because weak fits are dropped afterwards
 
 /** The first look has just asked TED, so its answer is usually cached. Otherwise our saved tenders are enough. */
 const TED_WAIT_MS = 1000;
-const liveTenders = (profile: Profile) =>
-  Promise.race([searchTenders(profile).catch(() => []), new Promise<Tender[]>((done) => setTimeout(done, TED_WAIT_MS, []))]);
+/** Our saved tenders are mostly IT. For other trades the live search is the main source, so it gets more time. */
+const TED_WAIT_OTHER_MS = 4500;
+const ENOUGH_SAVED = 5;
+const liveTenders = (profile: Profile) => {
+  const enough = searchSaved(profile.services.slice(0, 1).join(" "), tenders, { limit: ENOUGH_SAVED }).length >= ENOUGH_SAVED;
+  return Promise.race([searchTenders(profile).catch(() => []), new Promise<Tender[]>((done) => setTimeout(done, enough ? TED_WAIT_MS : TED_WAIT_OTHER_MS, []))]);
+};
 
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
 export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5): Promise<MatchResponse> {

@@ -3,6 +3,8 @@
 import { writeFile } from "node:fs/promises";
 import { enrichProfile } from "../lib/credibility";
 import { firstLook } from "../lib/first-look";
+import { coach } from "../lib/coach";
+import { findPartners } from "../lib/partners";
 import { previousRounds } from "../lib/history";
 import { matchGrants, matchProfile } from "../lib/pipeline";
 import { buildProfile } from "../lib/profile";
@@ -22,7 +24,7 @@ for (const input of INPUTS) {
     await new Promise((r) => setTimeout(r, 20_000));
     look = await firstLook(input);
   }
-  const example: SavedExample = { input, savedAt: new Date().toISOString(), firstLook: look, profile: null, matches: null, grants: null, history: {} };
+  const example: SavedExample = { input, savedAt: new Date().toISOString(), firstLook: look, profile: null, matches: null, grants: null, history: {}, partners: {}, coach: {} };
   if (process.env.ANTHROPIC_API_KEY) {
     example.profile = enrichProfile(await buildProfile({ companyName: input.companyName, url: input.website }), look.company);
     const goal = { purpose: input.purpose, durationMonths: input.durationMonths };
@@ -35,6 +37,12 @@ for (const input of INPUTS) {
     const history = await previousRounds(tender);
     if (history.rounds.length) example.history[tender.id] = history;
     await new Promise((r) => setTimeout(r, 1500)); // TED refuses fast callers
+  }
+  const { profile } = example;
+  for (const match of (example.matches ?? []).filter((m) => m.marks.some((k) => k.status !== "met")).slice(0, 2)) {
+    if (!profile) break;
+    const request = { profile, goal: { purpose: input.purpose, durationMonths: input.durationMonths }, match };
+    [example.partners[match.tender.id], example.coach[match.tender.id]] = await Promise.all([findPartners(request), coach(request)]);
   }
   examples.push(example);
   console.log(`${input.companyName}: ${look.company.facts.length} facts, ${look.tenders.length} tenders, ${look.grants.length} grants, full check: ${example.profile ? "yes" : "no key"}`);
