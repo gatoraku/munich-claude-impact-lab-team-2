@@ -802,7 +802,10 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 
 /* ACT 3 — the try-it call to action. */
 .act-tryit { margin: 0; }
-.act-cta { background: var(--story-gold); color: var(--story-navy-2); border-color: var(--story-gold); font-weight: 700; }
+.act-cta { background: var(--story-gold); color: var(--story-navy-2); border-color: var(--story-gold); font-weight: 700; text-decoration: none; }
+/* Text-only acts need less air than the graph and matrix acts. */
+.act-3 { padding-top: 3rem; padding-bottom: 3rem; }
+@media (max-width: 760px) { .act, .ds, .story-close { padding: 3rem 1.25rem; } .act-3 { padding-top: 2.25rem; padding-bottom: 2.25rem; } }
 .act-cta:hover { background: #ffd964; }
 
 /* ACT 5 — four questions + matrix preview. */
