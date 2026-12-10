@@ -75,6 +75,7 @@ curl -X POST localhost:3000/api/first-look -H 'content-type: application/json' \
 | `bun test` | Runs the tests |
 | `bun run data` | Refreshes tenders and past winners |
 | `bun run data:grants` | Refreshes the grants |
+| `bun scripts/jev-spike.ts` | Spike (#18): checks 2 programmes × 3 example companies with Jev. Needs `TYPESAFE_API_KEY`; add `--dry` to see the request without a key |
 
 The API is described in [`docs/api.md`](docs/api.md).
 
