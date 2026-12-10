@@ -51,6 +51,13 @@ test("a failed site falls back to the text, or asks for one", async () => {
   expect(calls).toHaveLength(0);
 });
 
+test("register entry detail says register court, not Amtsgericht", async () => {
+  const { ask } = fakeAsk();
+  const legal = `## https://muster.example/impressum\nImpressum\nMuster IT GmbH\nHauptstraße 1\n45886 Gelsenkirchen\nRegistergericht: Amtsgericht Gelsenkirchen\nRegisternummer: HRB 15389\n${"Muster IT GmbH builds software for public bodies. ".repeat(6)}`;
+  const profile = await buildProfile({ url: "muster.example" }, { ask, fetchSite: site(legal) });
+  expect(profile.details).toContainEqual({ topic: "Register entry", detail: "HRB 15389, register court Gelsenkirchen" });
+});
+
 test("the schema converts to a Claude output format", () => {
   expect(zodOutputFormat(profileSchema).type).toBe("json_schema");
 });
