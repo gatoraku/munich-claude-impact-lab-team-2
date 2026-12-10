@@ -1,0 +1,49 @@
+/* Motion kit. Tokens only from app/globals.css. Motion explains a change; reduced motion removes movement. */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; color: var(--ink); font-family: var(--font-sans); }
+.card h3 { font-family: var(--font-serif); font-size: var(--text-lg); margin: 0 0 8px; text-wrap: balance; }
+.muted { color: var(--ink-2); font-size: var(--text-sm); }
+.clock { font-variant-numeric: tabular-nums; font-weight: 600; }
+.steps { list-style: none; margin: 12px 0 0; padding: 0; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.steps li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1px solid var(--line-2); color: var(--ink-2); min-height: 24px; }
+.steps li:first-child { border-top: 0; }
+.steps li[data-state="current"] { color: var(--ink); font-weight: 600; background: var(--accent-soft); }
+.steps li[data-state="done"] { color: var(--ink); }
+.stateWord { font-size: var(--text-xs); font-weight: 400; white-space: nowrap; }
+
+/* ReaderSweep */
+.reader { position: relative; overflow: hidden; font-family: var(--font-serif); font-size: var(--text-md); line-height: 1.6; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; color: var(--ink); }
+.sweep { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); left: 0; opacity: 0; pointer-events: none; }
+.sweepOn { animation: sweep 1.4s cubic-bezier(0.23, 1, 0.32, 1) 1 forwards; }
+@keyframes sweep { 0% { left: 0; opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
+.reader mark { background: var(--accent-soft); color: var(--ink); padding: 0 2px; border-radius: 2px; animation: tint .3s ease-out both; }
+@keyframes tint { from { background: transparent; } to { background: var(--accent-soft); } }
+.badge { display: inline-block; min-width: 18px; text-align: center; font-family: var(--font-sans); font-size: var(--text-xs); background: var(--accent); color: var(--accent-ink); border-radius: 9px; padding: 0 4px; margin-left: 3px; vertical-align: super; }
+
+/* FlowLine */
+.flow { display: flex; align-items: center; gap: 12px; color: var(--accent); font-family: var(--font-sans); }
+.flowEnd { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: var(--r-sm); padding: 8px 12px; font-size: var(--text-sm); white-space: nowrap; }
+.flowSvg { flex: 1; min-width: 60px; height: 20px; }
+.flowLine { animation: dash 1.6s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -20; } }
+.chip { display: inline-block; margin-top: 8px; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px 10px; font-size: var(--text-sm); color: var(--ink); background: var(--bg); }
+
+/* StarProgress */
+.starRow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: var(--font-sans); color: var(--ink); }
+.starLabel { font-size: var(--text-sm); }
+
+/* DatabaseMap */
+.mapWrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px; color: var(--ink); font-family: var(--font-sans); }
+.mapSvg { width: 100%; height: auto; display: block; }
+.dot { fill: var(--accent); opacity: .55; cursor: pointer; }
+.dot:focus { outline: none; stroke: var(--accent); stroke-width: 2; opacity: 1; }
+.dotMatched { fill: var(--met); opacity: .9; }
+.hub { fill: var(--ink); }
+.hubLabel { font-size: 11px; fill: var(--ink); font-family: var(--font-sans); }
+.company { fill: var(--ask); stroke: var(--surface); stroke-width: 1.5; }
+.mapCaption { font-size: var(--text-xs); color: var(--ink-2); margin-top: 8px; }
+.mapSelected { font-size: var(--text-sm); min-height: 1.4em; margin-top: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sweepOn, .flowLine, .reader mark { animation: none; }
+  .reader mark { background: var(--accent-soft); }
+}
