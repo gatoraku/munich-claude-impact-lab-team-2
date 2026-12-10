@@ -1,6 +1,7 @@
 // Saves complete results for a few real companies, so the demo still works if the wifi or a source fails.
 // Run: bun run data:examples. The first look needs no key; profile, tenders and grants are added once ANTHROPIC_API_KEY is set.
 import { writeFile } from "node:fs/promises";
+import { enrichProfile } from "../lib/credibility";
 import { firstLook } from "../lib/first-look";
 import { matchGrants, matchProfile } from "../lib/pipeline";
 import { buildProfile } from "../lib/profile";
@@ -22,7 +23,7 @@ for (const input of INPUTS) {
   }
   const example: SavedExample = { input, savedAt: new Date().toISOString(), firstLook: look, profile: null, matches: null, grants: null };
   if (process.env.ANTHROPIC_API_KEY) {
-    example.profile = await buildProfile({ companyName: input.companyName, url: input.website });
+    example.profile = enrichProfile(await buildProfile({ companyName: input.companyName, url: input.website }), look.company);
     const goal = { purpose: input.purpose, durationMonths: input.durationMonths };
     const [tenders, grants] = await Promise.all([matchProfile(example.profile, goal), matchGrants(example.profile, goal)]);
     example.matches = tenders.matches;

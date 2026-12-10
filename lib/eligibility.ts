@@ -17,6 +17,8 @@ export function eligibilityFor(marks: RequirementMark[]): Eligibility {
   if (blocking.length)
     return { ...numbers, level: "unlikely", headline: "Probably not a fit yet", reason: `${count(blocking.length, "required condition is", "required conditions are")} missing from your profile.`, blocking };
   if (must.some((m) => m.status === "ask") || met === 0)
-    return { ...numbers, level: "possible", headline: "Possible fit, some points open", reason: `${count(met, "requirement", "requirements")} met, ${toConfirm} still to confirm${missing ? `, ${missing} optional missing` : ""}.`, blocking };
+    return { ...numbers, level: "possible", headline: "Possible fit, some points open", reason: met
+      ? `${count(met, "requirement", "requirements")} met, ${toConfirm} still to confirm${missing ? `, ${missing} optional missing` : ""}.`
+      : `Nothing is confirmed yet. ${count(toConfirm, "point is", "points are")} still open, so please add more about your company.`, blocking };
   return { ...numbers, level: "likely", headline: "Good possible fit", reason: `You meet ${must.length ? "every required condition" : `${met} of ${marks.length} requirements`} we could check. The official documents may ask for more.`, blocking };
 }

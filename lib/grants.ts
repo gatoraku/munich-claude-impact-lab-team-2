@@ -21,7 +21,18 @@ const COMPANIES = /untern?ehm|betrieb|gewerb|firm|kmu|start.?up|gruend|mittelst|
 /** Programmes for universities, students or public bodies, whatever their topic. */
 const EU_NOT_FOR_COMPANIES = /^eu-(?:erc-|horizon-msca-|erasmus-(?:edu|jmo|youth|sport)-|esc-|cerv-|euba-|just-|ep-|ndici-|socpl-|horizon-widera-)/;
 
+/**
+ * Closed or between two calls although the official database still lists them. Checked on the funders' own pages on 10 December 2026.
+ * The ones expected to return are on the watch list in lib/funding.ts.
+ */
+const NOT_OPEN_NOW = new Set([
+  "fdb-land-hessen-gum-zuschuss-digitalisierungsmassnahmen", // https://www.wibank.de/wibank/digital-zuschuss
+  "fdb-land-thueringen-digitalbonus", // https://www.aufbaubank.de/Foerderprogramme/Digitalbonus-Thueringen
+  "fdb-land-bayern-verbundforschungsprogramm-bayvfp-digitalisierung", // last cut-off 16 April 2026, bayern-innovativ.de
+]);
+
 function open(grant: Grant, state: string | null, today: string): boolean {
+  if (NOT_OPEN_NOW.has(grant.id)) return false;
   if (grant.deadline && grant.deadline < today) return false;
   // Without a known state, a state programme would look as if it applied. "abroad" never matches a region either.
   if ((grant.level === "state" || grant.regions.length) && !grant.regions.includes(state ?? "")) return false;

@@ -5,11 +5,12 @@ import tenderData from "../data/tenders.json";
 import { UserError } from "./claude";
 import { chanceFor, competitionFor } from "./competition";
 import { eligibilityFor } from "./eligibility";
-import { grantAsTender, grantWarning, shortlistGrants } from "./grants";
+import { recommendations, standardCheck, watchList } from "./funding";
+import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
 import { checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
-import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, SearchGoal, Tender, TenderMatch } from "./types";
+import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TopicFit } from "./types";
 
 const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[])];
 const grants = grantData as Grant[];
@@ -25,37 +26,60 @@ function candidates(profile: Profile, all: Tender[]): Tender[] {
   return [...new Set([...inTurn, ...newest])].slice(0, MAX_CANDIDATES);
 }
 
+const FIT_RANK: Record<TopicFit, number> = { strong: 0, partial: 1, weak: 2 };
+/** Better topic first, then the higher score. A score that is still open ranks between a good one and a bad one. */
+const bestFirst = (a: { fit: TopicFit; score: number | null }, b: { fit: TopicFit; score: number | null }) =>
+  FIT_RANK[a.fit] - FIT_RANK[b.fit] || (b.score ?? 50) - (a.score ?? 50);
+
+/** The marks that count, shown or not, and what follows from them. */
+function judge(marks: RequirementMark[], unproven: RequirementMark[]) {
+  const counted = marks.length ? [...marks, ...unproven] : [];
+  // With only open questions there is nothing to score yet.
+  const score = counted.some((m) => m.status !== "ask") ? scoreMatch(counted) : null;
+  return { counted, score, eligibility: eligibilityFor(counted) };
+}
+
+/** Watch-list programmes that also sit in the grants database. They must not show up as open. */
+const pausedUrls = new Set(watchList().flatMap((w) => w.links.map((l) => l.url)));
+const openGrants = grants.filter((g) => !grantWarning(g) && !pausedUrls.has(g.url));
+
+const SPARE = 2; // checked on top, because weak fits are dropped afterwards
+
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
 export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5): Promise<MatchResponse> {
   // What the user is looking for leads the live search, before the company's general services.
   const wanted = goal?.purpose.trim() ? { ...profile, services: [goal.purpose, ...profile.services] } : profile;
   // Live results first; the saved copy keeps working when TED is slow or down.
   const all = oncePerTitle(mergeTenders(await searchTenders(wanted), tenders));
-  const picked = await shortlist(profile, candidates(wanted, all), { limit, goal });
+  const picked = await shortlist(profile, candidates(wanted, all), { limit: limit + SPARE, goal });
   const results = await Promise.allSettled(picked.map(async (tender): Promise<TenderMatch> => {
-    const { summary, marks, tips, unproven } = await checkTender(profile, tender, { goal });
-    const counted = marks.length ? [...marks, ...unproven] : [];
-    const score = scoreMatch(counted);
+    const { fit, summary, marks, tips, unproven } = await checkTender(profile, tender, { goal });
+    const { counted, score, eligibility } = judge(marks, unproven);
     const competition = competitionFor(tender, awards, { excludeCompany: profile.companyName });
-    return { tender, eligibility: eligibilityFor(counted), score, summary, marks, tips, competition, chance: chanceFor(counted, score, competition) };
+    return { tender, fit, eligibility, score, summary, marks, tips, competition, chance: chanceFor(counted, score, competition) };
   }));
-  // One failed check should not cost the user the other four.
+  // One failed check should not cost the user the others.
   const matches = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !matches.length) throw new UserError("We could not check the tenders just now. Please try again.");
-  return { matches: matches.sort((a, b) => (b.score ?? -1) - (a.score ?? -1)) };
+  return { matches: matches.filter((m) => m.fit !== "weak").sort(bestFirst).slice(0, limit) };
 }
 
 /** Profile in, best grants out. A separate call, so the screen can load tenders and grants side by side. */
 export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5): Promise<GrantsResponse> {
-  const picked = await shortlistGrants(profile, grants, { limit, goal });
+  // Paused programmes belong on the watch list, not among the things to apply for now.
+  const picked = await shortlistGrants(profile, openGrants, { limit: limit + SPARE, goal });
   const results = await Promise.allSettled(picked.map(async (grant): Promise<GrantMatch> => {
-    const { unproven, ...check } = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
-    const counted = check.marks.length ? [...check.marks, ...unproven] : [];
-    return { grant, eligibility: eligibilityFor(counted), score: scoreMatch(counted), ...check, warning: grantWarning(grant) };
+    const { fit, summary, marks, tips, unproven } = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
+    const { score, eligibility } = judge(marks, unproven);
+    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant) };
   }));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");
-  // Paused programmes are still worth preparing for, but never belong on top.
-  const rank = (g: GrantMatch) => (g.warning ? -2 : (g.score ?? -1));
-  return { grants: found.sort((a, b) => rank(b) - rank(a)) };
+  const state = homeState(profile);
+  return {
+    grants: found.filter((g) => g.fit !== "weak").sort(bestFirst).slice(0, limit),
+    standard: standardCheck(profile, goal),
+    watchList: watchList().filter((w) => !w.regions.length || (state !== null && w.regions.includes(state))),
+    recommendations: recommendations(profile, goal),
+  };
 }
