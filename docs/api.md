@@ -36,6 +36,26 @@ Call `/api/match` and `/api/grants` at the same time, so each list appears as so
 
 If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The message is written for users, so you can show it as it is.
 
+## Germany or the United Kingdom (beta)
+
+Send `"country": "UK"` with `/api/first-look`, `/api/match` and `/api/grants`. Without it, or with `"DE"`, everything works as before. Use the same country in all three calls. The other calls need nothing new: they see the country from the tender or grant you send.
+
+| What | For the United Kingdom |
+|---|---|
+| `country`, `note`, `credit` | Come with the first look, matches and grants. Always show `note` and `credit`. The licence asks for the credit line |
+| `live` | Always `false`, because UK tenders are a saved list. `checked`, `weak`, `notChecked`, `partial`, `timeLeft` and the time limits work as for Germany |
+| `tender.estimatedValue` | `{ "amount": 120000, "currency": "GBP" }` or `null`. Format it with its own currency. `estimatedValueEur` is always `null`, so never print a euro sign |
+| `grant.level` | Can also be `"national"` |
+| `detailsNeeded[].unit` | `"GBP"` instead of `"EUR"` |
+| `standard`, `watchList`, `recommendations` | Always empty. Hide these blocks |
+| `/api/history` | Always an empty list with a `note` |
+| `/api/coach` | `draft.language` is `"en"`, and `draft.german` holds the English text too. Show one text without a language switch |
+| Message to a partner | `german` and `english` are the same English text |
+
+An unknown country gives a 422. To empty the results when the user switches, call again with the new country. Saved examples are for Germany only.
+
+**Add a country:** put its files in `data/` with ids that start with its code, such as `us-`, and add one entry to `COUNTRIES` in `lib/countries.ts`.
+
 ## What to show in the first look
 
 - **Call it a first look,** and show `note`. It is not a judgement on whether the company qualifies.

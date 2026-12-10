@@ -3,8 +3,9 @@
 import { careful } from "./wording";
 import { z } from "zod";
 import { askJson, UserError, type AskJson } from "./claude";
+import { abroadOf } from "./countries";
 import { grantAsTender } from "./grants";
-import { goalBlock, verifyQuotes } from "./match";
+import { goalBlock, valueLine, verifyQuotes } from "./match";
 import { readPackRequest, type PackInput } from "./pack";
 import type { Competitor, Profile, RequirementMark, Tender } from "./types";
 
@@ -36,7 +37,8 @@ export interface CoachResponse {
   strengths: Strength[];
   improvements: Improvement[]; // most useful first
   comparison: Comparison;
-  draft: { german: string; english: string } | null; // null for the research tax allowance
+  /** null for the research tax allowance. Outside Germany `language` is "en" and both texts are the English one. */
+  draft: { german: string; english: string; language?: "en" } | null;
   answer: string | null; // null when no question was asked
   note: string; // always show it
 }
@@ -124,6 +126,15 @@ draft: the opening paragraph of the application, 60 to 100 words in German (form
 
 answer: the reply to the question, under 110 words, first sentence first with the actual answer. Use only the data here, and say when it does not tell. If the question is not about this application, this company's chances in it or the past winners, decline politely in one sentence and say what you can help with. Empty if there is no question.`;
 
+/** The same rules for another country: English only, and no German terms. */
+export const rulesAbroad = (name: string) => RULES
+  .replace("a German public tender or a funding programme", `a public tender or a funding programme in ${name}`)
+  .replace(" Explain a German term in a few words the first time.", " Give amounts in the currency of the notice and never convert them. Make no claim about whether a foreign company may apply.")
+  .replace(/- Tenders: a gap in references.*\n- Funding: never suggest those two\./, "- Tenders: a gap in references, staff or turnover can sometimes be closed with a partner or subcontractor. Suggest it only for a real gap, and say that the tender documents decide whether it counts.\n- Funding: never suggest that.")
+  .replace('60 to 100 words in German (formal, factual, "wir"), and the same in English.', '60 to 100 words in English (formal, factual, "we"). Put it in "english" and leave "german" empty.')
+  .replace("such as [Anzahl Mitarbeitende] in German and [number of staff] in English. Both versions say the same.", "such as [number of staff].")
+  .replace("write [KMU-Status bestätigen] and [confirm SME status] instead", "write [confirm SME status] instead");
+
 // No length limits in the schema: an extra item should be cut off, not fail the whole answer.
 const AdviceSchema = z.object({
   strengths: z.array(z.object({ factNumber: z.number(), point: z.string() })),
@@ -173,7 +184,7 @@ export async function coach(
     `Deadline: ${notice.deadline || grant?.deadlineNote || "not stated"}`,
     ...(grant
       ? [`Kind of funding: ${grant.fundingTypes.join(", ")}`, `Apply before the project starts: ${grant.applyBeforeStart ? "yes" : "not stated"}`, ...("warning" in match && match.warning ? [`Warning: ${match.warning}`] : [])]
-      : [`Contract length in months: ${notice.durationMonths ?? "not stated"}`, `Estimated value in EUR: ${notice.estimatedValueEur ?? "not stated"}`]),
+      : [`Contract length in months: ${notice.durationMonths ?? "not stated"}`, valueLine(notice)]),
   ].join("\n");
   const list = (items: string[]) => [...new Set(items)].map((x) => `- ${x}`).join("\n") || "(none)";
   const pointLine = (m: RequirementMark) =>
@@ -198,7 +209,8 @@ export async function coach(
   ].filter(Boolean).join("\n\n");
 
   // Two calls side by side take about half as long as one.
-  const call = { system: RULES, effort: "low", maxTokens: 8000 } as const;
+  const abroad = abroadOf(notice.id);
+  const call = { system: abroad ? rulesAbroad(abroad.name) : RULES, effort: "low", maxTokens: 8000 } as const;
   const [advice, texts] = await Promise.all([
     ask({ ...call, schema: AdviceSchema, user: `${user}\n\nWrite the strengths and improvements.` }),
     ask({ ...call, schema: TextsSchema, user: `${user}\n\nWrite the comparison, draft and answer.` }),
@@ -223,9 +235,10 @@ export async function coach(
   }).slice(0, MAX_IMPROVEMENTS);
 
   const known = new Set(digits(`${JSON.stringify(profile)} ${JSON.stringify(goal ?? {})} ${header} ${notice.selectionCriteria.join(" ")} ${notice.descriptions.join(" ")}`));
-  const draft = tax || !texts.draft.german.trim() || !texts.draft.english.trim() ? null : {
+  const english = checkNumbers(careful(texts.draft.english), known, "[check number]");
+  const draft = tax || !texts.draft.english.trim() || (!abroad && !texts.draft.german.trim()) ? null : abroad ? { german: english, english, language: "en" as const } : {
     german: checkNumbers(texts.draft.german.trim(), known, "[Zahl prüfen]"),
-    english: checkNumbers(careful(texts.draft.english), known, "[check number]"),
+    english,
   };
 
   return {

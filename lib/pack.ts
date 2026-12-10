@@ -2,6 +2,7 @@
 // Plain code, no Claude call. Everything in the profile and the match comes from outside, so it goes through `text` or `link`.
 import { z } from "zod";
 import { UserError } from "./claude";
+import { abroadOf, money } from "./countries";
 import { readMatchRequest } from "./requests";
 import type { Competition, Grant, GrantMatch, Profile, RequirementMark, SearchGoal, Tender, TenderMatch } from "./types";
 
@@ -137,7 +138,14 @@ const DOCUMENTS = {
   tax: ["Project description, cost estimate and project plan for the research certificate (BSFZ)", "ELSTER organisation certificate"],
 };
 
+/** General lists without German or EU forms. */
+const DOCUMENTS_ABROAD = {
+  tender: ["The buyer's response form and price sheet", "Self-declarations the buyer asks for", "Proof of experience, turnover, staff, certificates and insurance", "Company registration details", "Technical or delivery plan, if the buyer scores quality", "Details of partners or subcontractors, if you bid with others"],
+  grant: ["Application form", "Project description with goals, measures, schedule and location", "Cost and financing plan, including your own share", "Company registration details", "Recent annual accounts", "Other public funding you received, if the programme asks for it"],
+};
+
 function documents(match: PackMatch): string[] {
+  if (abroadOf("tender" in match ? match.tender.id : match.grant.id)) return "tender" in match ? DOCUMENTS_ABROAD.tender : DOCUMENTS_ABROAD.grant;
   if ("tender" in match) return DOCUMENTS.tender;
   const { grant } = match;
   if (isTaxAllowance(grant)) return DOCUMENTS.tax;
@@ -209,7 +217,7 @@ function openQuestions({ profile, match }: PackInput): string[] {
     ...asks,
     ...profile.openQuestions.filter((q) => q.trim()).map(text),
     t && !t.durationMonths && "How long does the contract run? Our data does not say.",
-    t && t.estimatedValueEur === null && "What is the contract worth? Our data does not say.",
+    t && t.estimatedValueEur === null && !t.estimatedValue && "What is the contract worth? Our data does not say.",
     t && match.marks.length > 0 && "Do the tender documents set further requirements?",
     "grant" in match && "How much funding is possible, and what share must the company pay itself?",
   ]);
@@ -221,13 +229,16 @@ export function applicationPack(input: PackInput, today = todayInBerlin()): stri
   const { profile, goal, match } = input;
   const tender = "tender" in match ? match.tender : null;
   const source = "tender" in match ? match.tender : match.grant;
+  const abroad = abroadOf(source.id);
   const host = webUrl(source.url)?.hostname;
   const about = "tender" in match ? [...new Set(match.tender.descriptions.map((d) => d.trim()))].slice(0, 3) : [match.grant.summary.trim() || match.grant.description];
   const warned = warnings(match, today);
   const section = (title: string, body: string) => (body.trim() ? `## ${title}\n\n${body}` : "");
 
   return [
-    "<!-- ai_generated: true · Entwurf/Draft – vor Verwendung prüfen / review before use · keine Rechts-/Steuerberatung / not legal or tax advice -->",
+    abroad
+      ? "<!-- ai_generated: true · Draft, review before use · not legal or tax advice -->"
+      : "<!-- ai_generated: true · Entwurf/Draft – vor Verwendung prüfen / review before use · keine Rechts-/Steuerberatung / not legal or tax advice -->",
     `# Application pack: ${text(source.title)}`,
     ...warned.map((w) => `> **Warning:** ${w}`),
     bullets(present([
@@ -236,6 +247,8 @@ export function applicationPack(input: PackInput, today = todayInBerlin()): stri
       host ? `**Official page:** ${link(`${"tender" in match ? "notice" : "programme"} on ${text(host)}`, source.url)}` : "**Official page:** no valid link in our data",
       !!tender?.durationMonths && `**Contract length:** ${count(tender.durationMonths, "month")}`,
       tender && tender.estimatedValueEur !== null && `**Estimated value:** ${tender.estimatedValueEur.toLocaleString("en-GB")} euros`,
+      !!tender?.estimatedValue && `**Estimated value:** ${money(tender.estimatedValue)}`,
+      abroad && `**Data credit:** ${text(abroad.credit)}`,
       "grant" in match && match.grant.fundingTypes.length > 0 && !isTaxAllowance(match.grant) && `**Type of funding:** ${text(match.grant.fundingTypes.join(", "))}`,
       "grant" in match && `**Source of the programme text:** ${text(match.grant.source)}`,
       `**Prepared for:** ${text(profile.companyName) || "company name not given"}, on ${day(today)}`,
@@ -284,7 +297,7 @@ const MatchInput: z.ZodType<PackMatch> = z.union([z.object({
   ...checked,
   tender: z.object({
     id: str, title: str, titleEn: nullable, buyer: str, buyerCity: nullable, publishedAt: str, deadline: str, cpv: strs, descriptions: strs,
-    selectionCriteria: strs, awardCriteria: strs, estimatedValueEur: z.number().nullable(), durationMonths: z.number().nullable().optional(), url: str,
+    selectionCriteria: strs, awardCriteria: strs, estimatedValueEur: z.number().nullable(), estimatedValue: z.object({ amount: z.number(), currency: z.string().regex(/^[A-Z]{3}$/) }).nullish(), durationMonths: z.number().nullable().optional(), url: str,
   }),
   competition: z.object({
     competitors: z.array(z.object({
@@ -296,7 +309,7 @@ const MatchInput: z.ZodType<PackMatch> = z.union([z.object({
 }), z.object({
   ...checked,
   grant: z.object({
-    id: str, title: str, funder: str, level: z.enum(["eu", "federal", "state"]), regions: strs, fundingTypes: strs, summary: str, description: str,
+    id: str, title: str, funder: str, level: z.enum(["eu", "federal", "state", "national"]), regions: strs, fundingTypes: strs, summary: str, description: str,
     requirements: str, deadline: nullable, deadlineNote: str, keywords: strs, applyBeforeStart: z.boolean(), url: str, source: str,
   }),
   warning: nullable,

@@ -5,15 +5,19 @@ import nationalData from "../data/tenders-national.json";
 import euTenderData from "../data/tenders-eu.json";
 import tenderData from "../data/tenders.json";
 import { UserError, type AskJson } from "./claude";
+import { competitionAbroad } from "./awards-en";
 import { chanceFor, competitionFor } from "./competition";
+import { dataFor, grantNote, infoFor, tenderNote, type Country, type CountryAbroad } from "./countries";
 import { eligibilityFor } from "./eligibility";
 import { moneyFor, statusWarning } from "./facts";
 import { recommendations, standardCheck, watchList } from "./funding";
 import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
+import { shortlistGrantsAbroad } from "./grants-abroad";
 import { CHECK_MS, SHORTLIST_MS, checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
+import { sameField, searchEnglish } from "./search-en";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
-import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TimeLeft, TopicFit } from "./types";
+import type { Award, Competition, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TimeLeft, TopicFit } from "./types";
 
 const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[]), ...(euTenderData as Tender[])];
 const grants = [...(grantData as Grant[]), ...(cascadeData as Grant[])];
@@ -27,6 +31,17 @@ function candidates(profile: Profile, all: Tender[]): Tender[] {
   const inTurn = Array.from({ length: 20 }, (_, i) => hits.flatMap((h) => h[i] ?? [])).flat();
   const newest = [...all].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return [...new Set([...inTurn, ...newest])].slice(0, MAX_CANDIDATES);
+}
+
+const ENOUGH_ABROAD = 15;
+/** The same for saved English notices. Other trades never fill the list up: no result is better than a wrong one. */
+export function candidatesAbroad(profile: Profile, goal: SearchGoal | undefined, all: Tender[], today: string): Tender[] {
+  const purpose = goal?.purpose.trim() ?? "";
+  const asked = purpose ? searchEnglish(purpose, all, { limit: 40, today, wide: true }).map((h) => h.tender) : [];
+  const hits = profile.services.slice(0, 10).map((s) => searchEnglish(s, all, { limit: 8, today }).map((h) => h.tender));
+  const inTurn = Array.from({ length: 8 }, (_, i) => hits.flatMap((h) => h[i] ?? [])).flat();
+  const found = [...new Set([...asked, ...inTurn])].slice(0, 50);
+  return found.length >= ENOUGH_ABROAD ? found : [...new Set([...found, ...sameField(purpose || profile.services.join(". "), all, today)])].slice(0, MAX_CANDIDATES);
 }
 
 const FIT_RANK: Record<TopicFit, number> = { strong: 0, partial: 1, weak: 2 };
@@ -57,7 +72,7 @@ export function timeLeftFor(deadline: string, marks: RequirementMark[], today = 
 }
 
 /** What tests replace: Claude, the live search and the time limits. */
-export interface MatchDeps { ask?: AskJson; live?: (profile: Profile) => Promise<Tender[] | null>; shortlistMs?: number; checkMs?: number; today?: string }
+export interface MatchDeps { ask?: AskJson; live?: (profile: Profile) => Promise<Tender[] | null>; shortlistMs?: number; checkMs?: number; today?: string; country?: Country }
 
 /** The marks that count, shown or not, and what follows from them. */
 function judge(marks: RequirementMark[], unproven: RequirementMark[]) {
@@ -86,24 +101,45 @@ const liveTenders = (profile: Profile) => {
 
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
 export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5, deps: MatchDeps = {}): Promise<MatchResponse> {
-  const { ask, live = liveTenders, shortlistMs = SHORTLIST_MS + SLACK_MS, checkMs = CHECK_MS + SLACK_MS, today = todayInBerlin() } = deps;
+  const { country = "DE", live = liveTenders, today = todayInBerlin() } = deps;
+  if (country !== "DE") return matchAbroad(country, profile, goal, limit, { ...deps, today });
   // What the user is looking for leads the live search, before the company's general services.
   const wanted = goal?.purpose.trim() ? { ...profile, services: [goal.purpose, ...profile.services] } : profile;
   // Live results first; the saved copy keeps working when TED is slow or down.
   const found = await live(wanted);
   const all = oncePerTitle(mergeTenders(found ?? [], tenders));
-  const pool = candidates(wanted, all);
+  const result = await pickAndCheck(candidates(wanted, all), profile, goal, limit, { ...deps, today }, (tender) => competitionFor(tender, awards, { excludeCompany: profile.companyName }));
+  return { ...result, live: !!found?.length };
+}
+
+/** Outside Germany: saved notices only, searched with English words. The same limits and status fields apply. */
+async function matchAbroad(country: CountryAbroad, profile: Profile, goal: SearchGoal | undefined, limit: number, deps: MatchDeps & { today: string }): Promise<MatchResponse> {
+  const info = infoFor(country), data = await dataFor(country);
+  const result = await pickAndCheck(candidatesAbroad(profile, goal, data.tenders, deps.today), profile, goal, limit, deps,
+    (tender) => competitionAbroad(tender, data.awards, { excludeCompany: profile.companyName }), info.name);
+  return { ...result, live: false, country, note: tenderNote(info), credit: info.credit };
+}
+
+/** Shortlist, check in parallel, score, add competition. `abroad` is the country's name outside Germany. */
+async function pickAndCheck(
+  pool: Tender[], profile: Profile, goal: SearchGoal | undefined, limit: number, deps: MatchDeps & { today: string }, compete: (tender: Tender) => Competition, abroad?: string,
+): Promise<MatchResponse> {
+  const { ask, shortlistMs = SHORTLIST_MS + SLACK_MS, checkMs = CHECK_MS + SLACK_MS, today } = deps;
   // If Claude is too slow to pick, the search order decides: the best hits for the goal and each service come first.
   let pickedByCode = false;
-  const picked = await inTime(shortlist(profile, pool, { limit: limit + SPARE, goal, today, ...(ask && { ask }) }), shortlistMs).catch((error) => {
+  const inOrder = () => pool.filter((t) => t.deadline > today).slice(0, limit + SPARE);
+  let picked = await inTime(shortlist(profile, pool, { limit: limit + SPARE, goal, today, ...(abroad && { abroad }), ...(ask && { ask }) }), shortlistMs).catch((error) => {
     console.error(error);
     pickedByCode = true;
-    return pool.filter((t) => t.deadline > today).slice(0, limit + SPARE);
+    return inOrder();
   });
+  // Abroad Claude may return fewer. It once returned none for a list full of fitting notices, so an empty pick is
+  // replaced by the search order as well. Each notice is still checked, and weak fits are dropped.
+  if (abroad && !picked.length) picked = inOrder();
   const results = await Promise.allSettled(picked.map((tender) => inTime((async (): Promise<TenderMatch> => {
     const { fit, summary, marks, tips, unproven } = await checkTender(profile, tender, { goal, today, ...(ask && { ask }) });
     const { counted, score, eligibility } = judge(marks, unproven);
-    const competition = competitionFor(tender, awards, { excludeCompany: profile.companyName });
+    const competition = compete(tender);
     const timeLeft = timeLeftFor(tender.deadline, counted, today);
     return { tender, fit, eligibility, score, summary, marks, tips, competition, chance: chanceFor(counted, score, competition), ...(timeLeft && { timeLeft }) };
   })(), checkMs)));
@@ -121,16 +157,17 @@ export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 
     checked: picked.length,
     weak: matches.length - fitting.length,
     notChecked,
-    live: !!found?.length,
     // The server does not keep a partial answer, so asking again really tries again.
     partial: notChecked > 0 || pickedByCode,
   };
 }
 
 /** Profile in, best grants out. A separate call, so the screen can load tenders and grants side by side. */
-export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5, { checkMs = CHECK_MS + SLACK_MS }: Pick<MatchDeps, "checkMs"> = {}): Promise<GrantsResponse> {
+export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5, { checkMs = CHECK_MS + SLACK_MS, country = "DE" }: Pick<MatchDeps, "checkMs" | "country"> = {}): Promise<GrantsResponse> {
   // Paused programmes belong on the watch list, not among the things to apply for now.
-  const picked = await shortlistGrants(profile, openGrants, { limit: limit + SPARE, goal });
+  const picked = country === "DE"
+    ? await shortlistGrants(profile, openGrants, { limit: limit + SPARE, goal })
+    : await shortlistGrantsAbroad(country, infoFor(country).name, profile, (await dataFor(country)).grants, { limit: limit + SPARE, goal });
   const results = await Promise.allSettled(picked.map((grant) => inTime((async (): Promise<GrantMatch> => {
     const { fit, summary, marks, tips, unproven } = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
     const { score, eligibility } = judge(marks, unproven);
@@ -138,14 +175,19 @@ export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5
   })(), checkMs)));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");
-  const state = homeState(profile);
   const fitting = found.filter((g) => g.fit !== "weak");
-  return {
+  const result = {
     grants: fitting.sort(bestFirst).slice(0, limit),
     checked: picked.length,
     weak: found.length - fitting.length,
     notChecked: picked.length - found.length,
     partial: picked.length > found.length,
+  };
+  // The standard check, the watch list and the recommendations follow German rules.
+  if (country !== "DE") return { ...result, standard: [], watchList: [], recommendations: [], country, note: grantNote(infoFor(country)), credit: infoFor(country).credit };
+  const state = homeState(profile);
+  return {
+    ...result,
     standard: standardCheck(profile, goal),
     watchList: watchList().filter((w) => !w.regions.length || (state !== null && w.regions.includes(state))),
     recommendations: recommendations(profile, goal),
