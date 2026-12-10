@@ -241,7 +241,6 @@ export function ClusterGraph({ nodes, ghosts = [], backbone = [], hubs, companyN
       </p>
       <div ref={stageRef} className={styles.stage} tabIndex={0} role="application"
         aria-label={mode === "result" ? "Cluster graph of the funding database with your matched programmes" : "Cluster graph of the funding database while we search"}
-        onWheel={(e) => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.12 : 0.9); }}
         onKeyDown={(e) => {
           const pan = 45;
           if (e.key === "ArrowLeft") { e.preventDefault(); setView((v) => ({ ...v, x: v.x + pan })); }
