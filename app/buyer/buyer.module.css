@@ -19,10 +19,10 @@
 .head { display: grid; flex: none; gap: var(--s3); padding-bottom: var(--s2); } .head h2 { margin-bottom: var(--s2); text-wrap: balance; hyphens: auto; }
 .numbers { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: var(--s3); } .numbers button { align-items: center; padding-block: var(--s3); }
 .number b { display: block; font: 600 28px/1.15 var(--serif); } .number span { display: block; color: var(--ink-2); font-size: 14px; line-height: 1.35; }
-.groups > .answer { gap: var(--s1); } .answer h3 { font: 600 24px/1.3 var(--serif); } .answer p { font-size: 17px; }
+.groups > .answer { gap: var(--s1); } .answer h3 { font: 600 24px/1.3 var(--serif); } .answer > p { font-size: 17px; }
 .links, .actions { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; } .links { gap: 0 var(--s4); } .links button:first-child { margin-left: calc(-1 * var(--s3)); }
-.check { display: flex; gap: var(--s3); align-items: center; min-height: 44px; } .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); } .check svg { color: var(--ink-2); }
-.choose { margin: 0; } .choose legend { float: left; width: 100%; margin-bottom: var(--s2); font-size: 17px; font-weight: 600; } .choose legend + * { clear: both; }
+.check { display: flex; gap: var(--s3); align-items: center; min-height: 44px; padding: var(--s1) 0; line-height: 1.4; } .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); } .check svg { color: var(--ink-2); }
+.choose { margin: 0; } .choose legend { float: left; width: 100%; padding: 0; margin-bottom: var(--s2); font-size: 17px; font-weight: 600; } .choose legend + * { clear: both; }
 
 .groups blockquote { padding: var(--s3) var(--s4); border-radius: 8px; background: var(--accent-soft); font-size: 17px; line-height: 1.55; } .groups > section > q { font-size: 17px; line-height: 1.55; }
 .points { display: grid; gap: var(--s4); margin: 0; padding: 0; list-style: none; } .points li { display: grid; gap: var(--s1); } .points b { display: flex; gap: var(--s2); align-items: center; font-weight: 600; } .points small { color: var(--ink-2); font-size: 14px; }
@@ -44,7 +44,7 @@
   .screen section[aria-label="Result"] { display: none; overflow: auto; } .screen [data-open="true"] > section[aria-label="Result"] { display: block; }
   .screen [role="tablist"] { position: sticky; top: calc(-1 * var(--s1)); z-index: 1; background: var(--bg); } .screen [role="tab"] { flex: 1; gap: var(--s1); justify-content: center; padding: 0 var(--s1); } .screen [role="tabpanel"] { overflow: visible; padding-bottom: var(--s5); }
   .head h2 { font-size: 20px; } .numbers { gap: var(--s2); } .numbers button { padding: var(--s2) var(--s3); } .numbers button > span:first-child { display: none; } .number b { font-size: 24px; } .number span { font-size: 13px; }
-  .groups button { flex-wrap: wrap; } .groups .text { flex-basis: calc(100% - 88px); } .groups .effect, .level { order: 3; margin-left: var(--s7); } .level { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: center; }
+  .groups button { flex-wrap: wrap; } .groups .level { flex: 0 1 calc(100% - 48px); justify-content: flex-start; } .groups .text { flex-basis: calc(100% - 88px); } .groups button .effect, .level { order: 3; margin-left: var(--s7); } .level { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) { .groups button[data-fresh="true"] { animation: none; } }
 /* On paper: one plain sheet with everything, instead of the screen. */

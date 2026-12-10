@@ -15,14 +15,13 @@ import { Tabs } from "../ui/Tabs";
 import ui from "../ui/theme.module.css";
 import css from "./buyer.module.css";
 import { Fits } from "./Fits";
-import { Paper, Report } from "./Report";
+import { Paper, Report, percent } from "./Report";
 import { Rules } from "./Rules";
 
 type Found = ReturnType<typeof findOpenTenders>;
 const TABS = ["rules", "fits", "report"];
 const LOOK_EVERY_MS = 3000;
 const JUST_NOW_MS = 5 * 60_000;
-const percent = (share: number) => `${Math.round(share * 100)}%`;
 const tabInAddress = () => TABS.find((t) => location.hash === `#${t}`);
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
@@ -133,7 +132,8 @@ export default function Buyer() {
     let stopped = false;
     look();
     const id = setInterval(look, LOOK_EVERY_MS);
-    return () => { stopped = true; clearInterval(id); };
+    document.addEventListener("visibilitychange", look); // at once when someone comes back to this window
+    return () => { stopped = true; clearInterval(id); document.removeEventListener("visibilitychange", look); };
   }, [chosen, tab, looking, companies, findFits]);
 
   function checkDraft() {
@@ -194,7 +194,7 @@ export default function Buyer() {
                 {market && market.typicalBids !== null && (
                   <div className={css.numbers}>
                     {market.ownHistory && <NumberBox icon={Landmark} value={percent(market.ownHistory.singleBidShare)} word="Only one bid, your office" onClick={() => setNumbers(true)} />}
-                    {market.singleBidShare !== null && <NumberBox icon={Gavel} value={percent(market.singleBidShare)} word="Only one bid, all offices" onClick={() => setNumbers(true)} />}
+                    {market.singleBidShare !== null && <NumberBox icon={Gavel} value={percent(market.singleBidShare)} word="Only one bid, similar contracts" onClick={() => setNumbers(true)} />}
                     <NumberBox icon={Users} value={String(market.typicalBids)} word="Bids are typical" onClick={() => setNumbers(true)} />
                   </div>
                 )}

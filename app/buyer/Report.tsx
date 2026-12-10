@@ -8,6 +8,8 @@ import ui from "../ui/theme.module.css";
 import css from "./buyer.module.css";
 import { SIGN } from "./Rules";
 
+export const percent = (share: number) => `${Math.round(share * 100)}%`;
+
 export function Report({ check, chosen, fits, waiting, onToggle }: { check: BuyerCheck; chosen: Hurdle[]; fits: BestFits | null; waiting: boolean; onToggle: (quote: string) => void }) {
   function download() {
     const { filename, markdown } = buyerReport(check, chosen, fits, new Date().toLocaleDateString("en-GB", { dateStyle: "long" }));
@@ -17,26 +19,37 @@ export function Report({ check, chosen, fits, waiting, onToggle }: { check: Buye
   }
   return (
     <div className={css.groups}>
+      <div className={css.actions}>
+        <button type="button" className={ui.button} disabled={waiting} onClick={download}><Icon of={FileDown} />Download report</button>
+        <button type="button" className={ui.second} disabled={waiting} onClick={() => window.print()}><Icon of={Printer} />Print</button>
+      </div>
       <fieldset className={`${ui.box} ${css.choose}`}>
         <legend>What goes in?</legend>
         {check.hurdles.map((h) => <label key={h.quote} className={css.check}><input type="checkbox" checked={chosen.includes(h)} onChange={() => onToggle(h.quote)} /><Icon of={SIGN[h.effect]} />{h.requirement}</label>)}
         <p className={ui.note}>{waiting ? "The best fits are still loading." : "The numbers and best fits are always in."}</p>
       </fieldset>
-      <div className={css.actions}>
-        <button type="button" className={ui.button} disabled={waiting} onClick={download}><Icon of={FileDown} />Download report</button>
-        <button type="button" className={ui.second} disabled={waiting} onClick={() => window.print()}><Icon of={Printer} />Print</button>
-      </div>
       <p className={ui.note}>This is a suggestion, not legal advice. You decide.</p>
     </div>
   );
 }
 
 export function Paper({ check, chosen, fits }: { check: BuyerCheck; chosen: Hurdle[]; fits: BestFits | null }) {
+  const { ownHistory, singleBidShare, typicalBids } = check.market;
   return (
     <article className={css.paper}>
       <h1>{check.tender.title}</h1>
       <p>{[check.tender.buyer, check.tender.url].filter(Boolean).join(" · ")}</p>
       <p><b>{check.headline}.</b> {check.summary}</p>
+      {typicalBids !== null && (
+        <section>
+          <h2>Past IT contracts</h2>
+          <ul>
+            {ownHistory && <li>{percent(ownHistory.singleBidShare)} of this office&rsquo;s {ownHistory.lots} past IT contract lots got only one bid.</li>}
+            {singleBidShare !== null && <li>{percent(singleBidShare)} of the lots in similar contracts got only one bid.</li>}
+            <li>{typicalBids} bids is typical for similar contracts.</li>
+          </ul>
+        </section>
+      )}
       <h2>Rules to check</h2>
       {chosen.map((h) => (
         <section key={h.quote}>
