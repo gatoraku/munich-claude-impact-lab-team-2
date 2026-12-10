@@ -189,3 +189,8 @@
   .moment .read li, .moment .check, .bar::after { animation: none; }
   .way { transition: none; } .way:hover { transform: none; }
 }
+
+/* No box around boxes: the questions, the rows and the graph stand on the section itself. */
+.root :global(.act-5) :global(.act5-grid), .root :global(.act-6) :global(.analysis) { padding: 0; border: 0; border-radius: 0; background: none; }
+.root :global(.act5-mrow) { padding: 0.8rem 1rem; border-radius: 12px; box-shadow: var(--c-shadow); background: #fff; }
+.flow small { margin: 0; }
