@@ -28,10 +28,22 @@ Consequences for the product:
 
 Steps 1 + 2 are inputs. Steps 3–7 are the engine.
 
+## Decisions (10 Dec 2026, by our funding expert)
+
+- **Scope:** grants and public tenders are **equal** – one company profile, two result lists.
+- **Geography:** **not only Bavaria.** Germany (federal + all federal states) and the **EU level** from the start; think European, so other EU countries' national programmes can be added later.
+- **The app always asks these four things** (the website cannot answer them reliably):
+  1. **Purpose / project** – what should be funded
+  2. **Already started?** – project begun or contracts signed (*vorzeitiger Maßnahmebeginn*)
+  3. **Size + group** – staff, turnover/balance sheet, linked or partner companies (SME status)
+  4. **De-minimis received** – aid in the last 3 years (cap €300,000, whole group)
+- **Purpose picker – 9 purposes:** Research & development · Investment/equipment · Digitalisation · Energy/environment · Consulting · Hiring/staff · Founding · Market entry/export · Training
+- **Standard check – always shown, for every company:** Forschungszulage · BAFA consulting grant · KfW/LfA (or the state bank of the company's federal state) loans · the state digitalisation grant of the company's federal state (Bavaria: Digitalbonus). On top of that, **all programmes** in the database are matched.
+
 ## What this means for the user flow
 
 1. **Website → profile** (step 1, with confidence). No extra input needed for a first look.
-2. **"What do you want funding for?"** – one short question, ideally pre-filled with 2–3 suggestions derived from the website, plus free text. **This is the one question we must ask**; without it, results are only "programmes this company may apply to", not "programmes that fit your project".
+2. **Four short questions** (see Decisions): purpose (9-item picker, pre-selected from the website, plus free text), already started?, size + group, de-minimis. Without the purpose, results are only "programmes this company may apply to", not "programmes that fit your project".
 3. **Results** per programme: fit on eligibility (step 1), fit on purpose (step 3), *Anspruch*/*Ermessen* label, status (open / paused / upcoming), deadline, and the blocking checks (steps 6–7) as "before you apply".
 
 ## Expert knowledge to add **[open]**
