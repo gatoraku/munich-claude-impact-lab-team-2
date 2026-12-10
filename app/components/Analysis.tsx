@@ -69,9 +69,10 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
       {data && view && (
         <>
           <ClusterGraph
-            nodes={view.nodes} hubs={view.hubLabels} companyName={company || "Your company"} tourIds={tourIds} litId={litId}
+            nodes={view.nodes} hubs={view.hubLabels} companyName={company || "Your company"} tourIds={tourIds} litId={litId} showEdges
+            hubEdges={[...new Set(view.nodes.filter((n) => n.matched).map((n) => n.hub))]}
             onSelect={setSelected}
-            caption={`The whole snapshot as one cluster: ${view.nodes.length} of ${data.items.length.toLocaleString("en-GB")} programme nodes drawn (snapshot built ${data.built}: ${data.counts.grants.toLocaleString("en-GB")} grants, ${data.counts.cascade} cascade calls, ${data.counts.tenders} tenders), grouped around their theme hubs with soft edges. Your company node sits in the middle; edges grow to the ${view.inGraph} of ${rows.length} matched programmes in the snapshot, then to the themes your services match. Dot colour grades keyword closeness to your services, strongest for programmes in your result; it is not the checked fit in the table, and pale dots were still searched. Max lands on the three strongest matches; he is a guide, never a rating. Snapshot, not a live count.`}
+            caption={`The graph opens calm, nodes only; because this analysis is finished, edges have grown from your company to its matches and the colour has graded in. The whole snapshot as one cluster: ${view.nodes.length} of ${data.items.length.toLocaleString("en-GB")} programme nodes drawn (snapshot built ${data.built}: ${data.counts.grants.toLocaleString("en-GB")} grants, ${data.counts.cascade} cascade calls, ${data.counts.tenders} tenders), grouped around their theme hubs. Your company node sits in the middle; edges grow to the ${view.inGraph} of ${rows.length} matched programmes in the snapshot, then to the themes your services match. Dot colour grades keyword closeness to your services, strongest for programmes in your result; it is not the checked fit in the table, and pale dots were still searched. Max lands on the three strongest matches; he is a guide, never a rating. Snapshot, not a live count.`}
           />
           {selected && (
             <aside className="analysis-panel" aria-label="Programme in the graph">
@@ -125,6 +126,7 @@ export function LookingMap({ company, services }: { company?: string; services?:
     } catch { /* storage unavailable: the unmarked field below still shows where we look */ }
   }, []);
   const svc = services ?? stored?.services ?? [];
+  const knownName = company ?? stored?.company;
   const view = useMemo(() => (data ? buildNodes(data, svc, new Map()) : null), [data, svc]);
   const matched = useMemo(() => (data ? matchedThemesForServices(svc, data.hubs) : []), [data, svc]);
   if (failed) return <p className="analysis-note">The database graph data could not be loaded. The check continues without the picture.</p>;
@@ -133,8 +135,8 @@ export function LookingMap({ company, services }: { company?: string; services?:
     <div className="analysis-looking">
       <p className="load-caption">Where we are looking</p>
       <ClusterGraph
-        nodes={view.nodes} hubs={view.hubLabels} mode="searching"
-        caption={`Max is looking through the snapshot cluster (${view.nodes.length} nodes drawn from ${data.items.length.toLocaleString("en-GB")}, built ${data.built}) while the real check runs. This picture shows where we look, not how far the check has got: nothing here is progress. ${matched.length ? "Themes matched by your service words: " + matched.join(", ") + "." : "No theme matched your service words by keyword; the search still covers every theme."}`}
+        nodes={view.nodes} hubs={view.hubLabels} mode="searching" companyName={knownName} showEdges hubEdges={matched}
+        caption={`The graph opens calm, nodes only; because the analysis is running, edges grow from your company node to the themes your services match, then the colour grades in. Max is looking through the snapshot cluster (${view.nodes.length} nodes drawn from ${data.items.length.toLocaleString("en-GB")}, built ${data.built}) while the real check runs. This picture shows where we look, not how far the check has got: nothing here is progress. ${matched.length ? "Themes matched by your service words: " + matched.join(", ") + "." : "No theme matched your service words by keyword; the search still covers every theme."}`}
       />
     </div>
   );

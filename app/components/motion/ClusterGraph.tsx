@@ -15,6 +15,10 @@ export interface ClusterGraphProps {
   /** Strongest matched ids, in landing order, for Max. */
   tourIds?: string[];
   mode?: "result" | "searching";
+  /** Edges are never decoration: they appear only while or after the real analysis runs. */
+  showEdges?: boolean;
+  /** Hub labels the company also links to, after its programme edges (themes matched by its services). */
+  hubEdges?: string[];
   litId?: string | null;
   onSelect?: (node: ClusterNode) => void;
   caption: string;
@@ -25,7 +29,7 @@ const W = 1000, H = 700, CX = W / 2, CY = H / 2;
 function layout(nodes: ClusterNode[], hubs: string[]) {
   const hubPos = new Map(hubs.map((h, i) => {
     const a = (i / Math.max(1, hubs.length)) * Math.PI * 2 - Math.PI / 2;
-    return [h, { x: CX + Math.cos(a) * 350, y: CY + Math.sin(a) * 235 }] as const;
+    return [h, { x: CX + Math.cos(a) * 325, y: CY + Math.sin(a) * 212 }] as const;
   }));
   const perHub = new Map<string, number>();
   const pos = new Map<string, { x: number; y: number }>();
@@ -38,8 +42,18 @@ function layout(nodes: ClusterNode[], hubs: string[]) {
   return { hubPos, pos };
 }
 
-export function ClusterGraph({ nodes, hubs, companyName, tourIds = [], mode = "result", litId = null, onSelect, caption }: ClusterGraphProps) {
+export function ClusterGraph({ nodes, hubs, companyName, tourIds = [], mode = "result", showEdges = false, hubEdges = [], litId = null, onSelect, caption }: ClusterGraphProps) {
   const still = useStill();
+  // Nodes first, calm. Phase 1: company edges grow. Phase 2: the heat grades in. Reduced motion skips straight to the final state.
+  const [phase, setPhase] = useState(0);
+  useEffect(() => {
+    if (!showEdges) { setPhase(0); return; }
+    if (still) { setPhase(2); return; }
+    setPhase(0);
+    const a = setTimeout(() => setPhase(1), 500);
+    const b = setTimeout(() => setPhase(2), 1700);
+    return () => { clearTimeout(a); clearTimeout(b); };
+  }, [showEdges, still]);
   const [query, setQuery] = useState("");
   const [view, setView] = useState({ k: 1, x: 0, y: 0 });
   const [selected, setSelected] = useState<string | null>(null);
@@ -59,7 +73,7 @@ export function ClusterGraph({ nodes, hubs, companyName, tourIds = [], mode = "r
   const stops = mode === "searching" ? driftStops : tourStops.map((t) => t.p);
   const [step, setStep] = useState(0);
   useEffect(() => {
-    if (!stops.length) return;
+    if (!stops.length || (mode === "result" && phase < 1)) return;
     if (still) { setStep(mode === "result" ? stops.length - 1 : 0); return; }
     setStep(0);
     const t = setInterval(() => setStep((s) => {
@@ -67,7 +81,7 @@ export function ClusterGraph({ nodes, hubs, companyName, tourIds = [], mode = "r
       return (s + 1) % stops.length;
     }), mode === "result" ? 1150 : 1900);
     return () => clearInterval(t);
-  }, [stops, still, mode]);
+  }, [stops, still, mode, phase]);
   const maxPos = mode === "result" ? (tourStops.length ? stops[Math.min(step, stops.length - 1)] : { x: CX, y: CY }) : (driftStops.length ? driftStops[step % driftStops.length] : { x: CX, y: CY });
   const toPx = (p: { x: number; y: number }) => ({ x: ((p.x * view.k + view.x) / W) * stageW, y: ((p.y * view.k + view.y) / H) * (stageW * (H / W)) });
   const maxPx = maxPos ? toPx(maxPos) : null;
@@ -103,19 +117,24 @@ export function ClusterGraph({ nodes, hubs, companyName, tourIds = [], mode = "r
         }}>
         <svg className={styles.svg} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
           <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
-            {nodes.map((n) => { const p = pos.get(keyOf(n)); const c = hubPos.get(n.hub); return p && c ? <line key={"e" + keyOf(n)} className={styles.edge} x1={p.x} y1={p.y} x2={c.x} y2={c.y} /> : null; })}
-            {mode === "result" && tourStops.map(({ n, p }, i) => (
+            {phase >= 1 && mode === "result" && tourStops.map(({ n, p }, i) => (
               <line key={"g" + n.id} className={styles.grow} pathLength={1} style={{ animationDelay: `${i * 160}ms`, animationPlayState: still ? "paused" : undefined, strokeDashoffset: still ? 0 : undefined }} x1={CX} y1={CY} x2={p.x} y2={p.y} />
             ))}
-            {mode === "result" && nodes.filter((n) => n.matched).map((n) => { const p = pos.get(keyOf(n)); return p ? <line key={"m" + keyOf(n)} className={styles.companyEdge} x1={CX} y1={CY} x2={p.x} y2={p.y} /> : null; })}
-            {hubs.map((h) => { const c = hubPos.get(h)!; const count = nodes.filter((n) => n.hub === h).length; return (
+            {phase >= 1 && mode === "result" && nodes.filter((n) => n.matched).map((n) => { const p = pos.get(keyOf(n)); return p ? <line key={"m" + keyOf(n)} className={styles.companyEdge} x1={CX} y1={CY} x2={p.x} y2={p.y} /> : null; })}
+            {phase >= 1 && hubEdges.map((h, i) => { const c = hubPos.get(h); return c ? <line key={"h" + h} className={styles.grow} pathLength={1} style={{ animationDelay: `${700 + i * 140}ms`, strokeDashoffset: still ? 0 : undefined }} x1={CX} y1={CY} x2={c.x} y2={c.y} /> : null; })}
+            {hubs.map((h) => { const c = hubPos.get(h)!; const count = nodes.filter((n) => n.hub === h).length;
+              const dx = c.x - CX, dy = c.y - CY, len = Math.hypot(dx, dy) || 1;
+              const lx = Math.min(930, Math.max(70, c.x + (dx / len) * 64)), ly = Math.min(682, Math.max(20, c.y + (dy / len) * 64));
+              const anchor = c.x > W * 0.66 ? "end" : c.x < W * 0.34 ? "start" : "middle";
+              const ax = anchor === "end" ? Math.min(lx, 988) : anchor === "start" ? Math.max(lx, 12) : lx;
+              return (
               <g key={h}>
                 <circle className={styles.hub} cx={c.x} cy={c.y} r={9 + Math.min(9, count / 14)} />
-                <text className={styles.hubLabel} x={c.x} y={c.y - 24} textAnchor="middle">{h}</text>
+                <text className={styles.hubLabel} x={ax} y={ly + 4} textAnchor={anchor}>{h}</text>
               </g> ); })}
             {nodes.map((n) => { const p = pos.get(keyOf(n)); if (!p) return null; const dim = hits && !hits.has(n.id); const hit = hits?.has(n.id);
               return (
-                <circle key={keyOf(n)} className={`${styles.node} ${styles["heat" + n.heat]} ${n.matched ? styles.matched : ""} ${dim ? styles.dim : ""} ${hit ? styles.hit : ""} ${litId === n.id ? styles.lit : ""} ${selected === n.id ? styles.hit : ""}`}
+                <circle key={keyOf(n)} className={`${styles.node} ${phase >= 2 ? styles["heat" + n.heat] : styles.calm} ${phase >= 2 && n.matched ? styles.matched : ""} ${dim ? styles.dim : ""} ${hit ? styles.hit : ""} ${litId === n.id ? styles.lit : ""} ${selected === n.id ? styles.hit : ""}`}
                   cx={p.x} cy={p.y} r={litId === n.id || hit ? 7 : n.matched ? 5.5 : 3.4} tabIndex={-1} role="button" aria-label={n.title}
                   onClick={() => { setSelected(n.id); onSelect?.(n); }}>
                   <title>{n.title}</title>
@@ -123,7 +142,7 @@ export function ClusterGraph({ nodes, hubs, companyName, tourIds = [], mode = "r
             {labelled.size > 0 && tourStops.filter(({ n }) => labelled.has(n.id)).map(({ n, p }, i) => (
               <text key={"l" + n.id} className={styles.nodeLabel} x={p.x > W / 2 ? p.x - 9 : p.x + 9} y={p.y - 8 + ((i % 3) - 1) * 13} textAnchor={p.x > W / 2 ? "end" : "start"}>{n.title.length > 30 ? n.title.slice(0, 29) + "…" : n.title}</text>
             ))}
-            {mode === "result" && companyName && (
+            {companyName && (
               <g>
                 <circle className={styles.companyGlow} cx={CX} cy={CY} r={17} />
                 <circle className={styles.company} cx={CX} cy={CY} r={9} />
