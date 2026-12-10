@@ -703,7 +703,7 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 }
 
 .story { margin: 0 -1.5rem; }
-@media (max-width: 760px) { .story { margin: 0 -1rem; } }
+@media (max-width: 760px) { .story { margin: 0 -1rem; } .pile { display: none; } .hero-pile { padding-top: 3rem; padding-bottom: 3rem; } }
 
 /* Each act is a full-width navy band with a centred column. */
 .act, .ds, .story-close {
