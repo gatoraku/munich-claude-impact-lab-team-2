@@ -657,12 +657,7 @@ export function enrichProfile(profile: Profile, check: CompanyCheck): Profile {
       const reference = { client: item.client, description: item.title, publicSector: true };
       if (item.kind === kind && found.length < max && !found.some((r) => isSameReference(r, reference))) found.push(reference);
     }
-    const fresh = found.filter((r) => !references.some((known) => isSameReference(known, r)));
-    // The date of the award, so a check can tell recent work from old. It does not say that the work is finished.
-    references.push(...fresh.map((r) => {
-      const date = kind === "contract" ? work?.items.find((i) => i.kind === kind && i.client === r.client && i.title === r.description)?.date : undefined;
-      return /^\d{4}-\d{2}/.test(date ?? "") ? { ...r, description: `${r.description} (contract award published ${date!.slice(0, 7)})` } : r;
-    }));
+    references.push(...found.filter((r) => !references.some((known) => isSameReference(known, r))));
   };
   add("contract", MAX_CONTRACT_REFERENCES);
   add("eu-project", MAX_PROJECT_REFERENCES);

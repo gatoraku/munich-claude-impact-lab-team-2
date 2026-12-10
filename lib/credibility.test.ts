@@ -290,7 +290,7 @@ test("contracts and EU projects become references once, and the user's own words
   const after = enrichProfile(before, check);
   expect(after).toMatchObject({ city: "Bonn", references: [
     own,
-    { client: "Stadt Muster", description: "Vertrag p (contract award published 2026-02)", publicSector: true },
+    { client: "Stadt Muster", description: "Vertrag p", publicSector: true },
     { client: "European Union (research funding)", description: "Safe Cloud", publicSector: true },
   ] });
   expect(after.references).toHaveLength(3);
