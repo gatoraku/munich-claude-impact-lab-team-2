@@ -48,6 +48,30 @@ export function matchedThemesForServices(services: string[], hubs: GraphHubLike[
     .map((h) => h.label);
 }
 
+export type Heat = 0 | 1 | 2 | 3;
+
+/**
+ * Graded relevance of one snapshot item to the approved profile, honest signals only:
+ * 3 = the programme is in the result rows; 2 = a service word matches its title word;
+ * 1 = a service word matches its hub word, or it sits at a hub a matched programme uses; 0 = neither.
+ * Colour from this is keyword closeness, never the checked fit from the table.
+ */
+export function relevanceTier(item: GraphItemLike, hubs: GraphHubLike[], services: string[], matchedIds: Set<string>, matchedHubs: Set<string>): Heat {
+  if (matchedIds.has(item.id)) return 3;
+  const serviceWords = services.flatMap(wordsOf);
+  if (serviceWords.some((sw) => wordsOf(item.t).some((iw) => sameWord(sw, iw)))) return 2;
+  const hubWords = item.h.flatMap((i) => { const h = hubs[i]; return h ? [...wordsOf(h.label), ...wordsOf(h.id.replace(/^theme:/, ""))] : []; });
+  if (serviceWords.some((sw) => hubWords.some((iw) => sameWord(sw, iw)))) return 1;
+  if (themeHubsOf(item, hubs).some((h) => matchedHubs.has(h))) return 1;
+  return 0;
+}
+
+const FIT_RANK: Record<string, number> = { likely: 0, possible: 1, unknown: 2, unlikely: 3 };
+/** Strongest first, stable; only these get a drawn label, the rest stay on hover, focus and the list. */
+export function topLabels<T extends { fit: string }>(highlights: T[], count = 3): T[] {
+  return [...highlights].sort((a, b) => (FIT_RANK[a.fit] ?? 4) - (FIT_RANK[b.fit] ?? 4)).slice(0, count);
+}
+
 export interface RowLike { marks: { status: string }[] }
 
 /** Only numbers that exist in the result: total marks, verified (met), still to confirm (ask), not met (missing). */

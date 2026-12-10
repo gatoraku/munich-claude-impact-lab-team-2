@@ -64,6 +64,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
   const funding = fundingTypes.includes(q.get("funding") ?? "") ? q.get("funding")! : "all";
   const set = (k: string, v: string, dflt: string) => setQuery({ [k]: v === dflt ? null : v });
   const [open, setOpen] = useState<string | null>(null);
+  const [litId, setLitId] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [exported, setExported] = useState("");
 
@@ -147,7 +148,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
         <span><strong className="num">{notChecked}</strong> not checked</span>
       </div>
 
-      {rows.length > 0 && <Analysis company={company} profileLines={profileLines} rows={rows} />}
+      {rows.length > 0 && <Analysis company={company} profileLines={profileLines} rows={rows} litId={litId} onLit={setLitId} />}
 
       {notes.length > 0 && (
         <div className="notes" role="status">
@@ -185,7 +186,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
 
       {rows.length === 0 ? <p className="empty-box">No results were returned for this profile.</p> : (
       <>
-      <div className="table-wrap">
+      <div className="table-wrap" id="matrix-table">
         <table className="matrix">
           <thead>
             <tr>
@@ -201,7 +202,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
               const key = r.kind + ":" + r.id, isOpen = open === key, detail = "detail-" + r.kind + "-" + r.id.replace(/[^a-zA-Z0-9-]/g, "");
               return (
                 <Fragment key={key}>
-                  <tr className={"row" + (isOpen ? " is-open" : "") + (r.warning ? " is-paused" : "")} style={{ animationDelay: (ri * 30) + "ms" }}>
+                  <tr className={"row" + (isOpen ? " is-open" : "") + (r.warning ? " is-paused" : "")} style={{ animationDelay: (ri * 30) + "ms" }} onMouseEnter={() => setLitId(r.id)} onMouseLeave={() => setLitId(null)} onFocus={() => setLitId(r.id)} onBlur={() => setLitId(null)}>
                     <th scope="row" className="c-prog">
                       <button type="button" className="row-toggle" aria-expanded={isOpen} aria-controls={detail} onClick={() => setOpen(isOpen ? null : key)}>
                         <span className="chev" aria-hidden="true">›</span>
@@ -239,7 +240,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
         {shown.map((r) => {
           const key = r.kind + ":" + r.id, isOpen = open === key, detail = "card-" + r.kind + "-" + r.id.replace(/[^a-zA-Z0-9-]/g, "");
           return (
-            <article key={key} className="prog-card">
+            <article key={key} className="prog-card" onMouseEnter={() => setLitId(r.id)} onMouseLeave={() => setLitId(null)} onFocus={() => setLitId(r.id)} onBlur={() => setLitId(null)}>
               <button type="button" className="row-toggle" aria-expanded={isOpen} aria-controls={detail} onClick={() => setOpen(isOpen ? null : key)}>
                 <span className="chev" aria-hidden="true">›</span><span className="title">{r.title}</span>
               </button>

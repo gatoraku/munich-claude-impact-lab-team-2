@@ -522,7 +522,13 @@ h1[tabindex="-1"]:focus-visible { box-shadow: none; outline: none; }
 
 /* === Analysis graph (build/analysis) === */
 .analysis { margin: 1.5rem 0; }
-.analysis-grid { display: grid; grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr) minmax(14rem, 20rem); gap: 1rem; align-items: start; }
+.analysis-company { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; align-items: baseline; margin-bottom: 1rem; }
+.analysis-company .analysis-lines { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; list-style: none; padding-left: 0; }
+.analysis-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem); gap: 1rem; align-items: start; }
+.analysis-matched { max-height: 42rem; overflow-y: auto; }
+.analysis-heat { list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin: 0.6rem 0 0; padding: 0; font-size: var(--text-meta); color: var(--muted); }
+.analysis-dot { display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--accent); vertical-align: -0.05rem; margin-right: 0.3rem; }
+.analysis-dot-3 { opacity: 1; } .analysis-dot-2 { opacity: .65; } .analysis-dot-1 { opacity: .38; } .analysis-dot-0 { opacity: .18; }
 .analysis-company, .analysis-matched { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 1rem; }
 .analysis-company h3, .analysis-matched h3 { font-family: var(--font-serif); font-size: var(--text-h3); margin: 0 0 0.25rem; }
 .analysis-sub { color: var(--muted); font-size: var(--text-meta); margin: 0.5rem 0 0.25rem; }
@@ -543,6 +549,7 @@ h1[tabindex="-1"]:focus-visible { box-shadow: none; outline: none; }
 .analysis-looking { margin-top: 1rem; }
 @media (max-width: 900px) {
   .analysis-grid { grid-template-columns: minmax(0, 1fr); }
+  .analysis-matched { max-height: none; overflow-y: visible; }
   .analysis-steps { grid-template-columns: minmax(0, 1fr); }
   .analysis-steps li { border-left: 0; border-top: 1px solid var(--rule); }
   .analysis-steps li:first-child { border-top: 0; }
@@ -550,3 +557,12 @@ h1[tabindex="-1"]:focus-visible { box-shadow: none; outline: none; }
 @media (prefers-reduced-motion: reduce) {
   .analysis * { animation: none; transition: none; }
 }
+
+/* Cluster stage additions */
+.analysis-companyline { font-size: var(--text-table); color: var(--muted); max-width: 90ch; }
+.analysis-companyline strong { color: var(--ink); font-family: var(--font-serif); font-size: var(--text-h3); }
+.analysis-panel { margin-top: 1rem; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); padding: 1rem 1.25rem; }
+.analysis-panel h3 { font-family: var(--font-serif); margin: 0 0 0.4rem; }
+.analysis-textalt { margin-top: 1rem; }
+.analysis-textalt summary { cursor: pointer; font-weight: 600; min-height: 44px; }
+.analysis-textalt .analysis-rows { max-height: 18rem; overflow-y: auto; }
