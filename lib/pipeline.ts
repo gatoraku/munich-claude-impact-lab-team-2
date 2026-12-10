@@ -4,14 +4,17 @@ import { UserError } from "./claude";
 import { chanceFor, competitionFor } from "./competition";
 import { checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
+import { mergeTenders, searchTenders } from "./ted";
 import type { Award, MatchResponse, Profile, Tender, TenderMatch } from "./types";
 
 const tenders = tenderData as Tender[];
 const awards = awardData as Award[];
 
-/** Profile in, best open tenders out: shortlist, check in parallel, score, add competition. */
+/** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
 export async function matchProfile(profile: Profile, limit = 5): Promise<MatchResponse> {
-  const picked = await shortlist(profile, tenders, { limit });
+  // Live results first; the saved copy keeps working when TED is slow or down.
+  const all = mergeTenders(await searchTenders(profile), tenders);
+  const picked = await shortlist(profile, all, { limit });
   const results = await Promise.allSettled(picked.map(async (tender): Promise<TenderMatch> => {
     const { summary, marks, tips } = await checkTender(profile, tender);
     const score = scoreMatch(marks);
