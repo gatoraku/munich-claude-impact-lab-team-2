@@ -186,7 +186,8 @@ export async function findBestFits(
   const close = answer ? [...new Set(answer.similarContracts)].flatMap((n) => contracts[n - 1] ?? []) : tender.cpv.length ? contracts.slice(0, FALLBACK_CONTRACTS) : [];
   return {
     // A neutral order: real companies before our invented examples, then by name. Never by how well Claude thinks they fit.
-    joined: joined.slice(0, MAX_EACH).sort((a, b) => Number(a.example) - Number(b.example) || a.name.localeCompare(b.name, "de")),
+    // When more fit than we show, an invented example never takes the place of a real company.
+    joined: joined.sort((a, b) => Number(a.example) - Number(b.example)).slice(0, MAX_EACH).sort((a, b) => Number(a.example) - Number(b.example) || a.name.localeCompare(b.name, "de")),
     // A past winner stays here even if a profile has its name: we cannot check who wrote that profile, and the award notice is the public record.
     notAsked: winnersOf(close, awards)
       .sort((a, b) => SMALL_FIRST[a.size] - SMALL_FIRST[b.size]).slice(0, MAX_EACH),

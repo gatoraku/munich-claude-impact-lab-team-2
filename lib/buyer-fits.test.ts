@@ -66,6 +66,14 @@ test("with many profiles, only those closest to the tender are sent to Claude", 
   expect(closest(companies, tender)).toEqual(companies);
 });
 
+test("an invented example never takes the place of a real company", async () => {
+  const real = Array.from({ length: 6 }, (_, i) => company(`Echt${i}`, { example: false, interests: "Penetration tests", services: ["Web penetration tests"] }));
+  const all = [companies[0]!, ...real]; // the example has lines 1 to 3, then two lines per real company
+  const found = [fit({}), ...real.map((_, i) => fit({ companyNumber: i + 2, interestLine: 4 + 2 * i, fits: [{ requirement: "Web tests", quote: testQuote, line: 5 + 2 * i }] }))];
+  const { joined } = await findBestFits(tender, { companies: all, awards, ask: (async () => ({ companies: found, similarContracts: [] })) as never });
+  expect(joined.map((j) => j.name)).toEqual(real.map((c) => c.name));
+});
+
 describe("companies with a public record", () => {
   test("lists small ones first, and keeps a past winner even when a profile uses its name", async () => {
     expect((await run([], { similar: [1, 2, 3, 99] })).notAsked.map((c) => c.name)).toEqual(["Wolkenbau GmbH", "Klein GmbH", "Groß AG"]);
