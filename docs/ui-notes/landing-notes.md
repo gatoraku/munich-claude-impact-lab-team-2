@@ -35,3 +35,13 @@ Weak
 - Reduced motion checked only by reading the code path, not with the OS setting on.
 - Dev overlay showed a hydration warning from a browser extension adding attributes to `<body>` in `layout.tsx`; not from this change.
 - The Match card is still mostly "?" marks (real data).
+
+## Round 3: blue Max (10 Dec 2026)
+
+Shots: max-blue-looks-1440/390.jpg, max-blue-beam-1440.jpg, max-blue-landing-1440/390.jpg. Numbers in max-design.md.
+
+- Pip is the production look; the lab still lists Tip and Puff for comparison, with the same colours.
+- Lantern is gone at 32 px (seen in the lab); beam shows in the read pose.
+- The independence line sits under the hero text, beside Max, at 13 px muted ink.
+- Weak: the beam is a flat yellow triangle (1.5:1 on paper, outline carries it). Navy eyes on blue are 3.05:1, fine for decoration only. Max sits two inches under the header's seven-star arc; the rule only names the footer one. The lab's "Three looks" row puts three Maxes side by side, which is a lab view, not a page group.
+- Not checked: reduced motion with the OS setting, a real 390 px device, the beam sweep in motion.

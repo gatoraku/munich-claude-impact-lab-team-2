@@ -521,7 +521,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 h1[tabindex="-1"]:focus-visible { box-shadow: none; outline: none; }
 
 /* ===== landing story (app/components/Landing.tsx) ===== */
-.lp-hero { display: flex; align-items: center; gap: clamp(12px, 2vw, 28px); margin: 0 0 1.25rem; }
+.lp-hero { margin: 0 0 1.25rem; }
 .lp-title { font: 700 clamp(2rem, 4.6vw, 3.4rem)/1.1 var(--font-serif); color: var(--ink); margin: 0; }
 h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 .lp-sentence { font-size: var(--text-body); color: var(--muted); margin: 0.6rem 0 0; max-width: 56ch; }
