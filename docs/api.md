@@ -41,6 +41,7 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 ## What to show for each match
 
 - **Tender:** `tender.title`, `tender.buyer`, `tender.deadline`, `tender.durationMonths` when known, and a link to `tender.url`
+- **Can we apply?** `eligibility.headline` and `eligibility.reason`, first and largest. `eligibility.blocking` lists what stands in the way.
 - **Score:** `score` from 0 to 100. `null` means the notice lists no requirements we can check.
 - **Requirements:** `marks`, each `met`, `missing` or `ask`, with the `quote` from the notice and our `evidence`
 - **Improve your profile:** `tips`, with `impact` high, medium or low
@@ -51,6 +52,7 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 - **Grant:** `grant.title`, `grant.funder`, `grant.deadline` or `grant.deadlineNote`, and a link to `grant.url`
 - **Warning:** `warning` at the top, for example when applications are paused
+- **Can we apply?** `eligibility`, shown the same way as for tenders
 - **Fit:** `score`, `summary`, `marks` and `tips`, as for tenders. There is no competition or chance, because that data doesn't exist for grants.
 - **Credit:** `grant.source`. Show programme texts word for word, separate from Claude's explanations (see [`data/README.md`](../data/README.md)).
 - Hide keywords that start with `Bereich:`, `Branche:` or `Größe:`. They are database labels.
@@ -58,6 +60,7 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 ## Wording that keeps us honest
 
 - Say **"likely competitors"**. They won similar contracts before; we don't know who will bid.
+- Say **"looks eligible"**, never "you are eligible". Only the buyer or funding body decides.
 - Say **"estimated chance"**, and show the reasons next to it.
 - Link to the official notice, because some requirements are only in the tender documents.
 

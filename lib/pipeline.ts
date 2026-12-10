@@ -4,6 +4,7 @@ import nationalData from "../data/tenders-national.json";
 import tenderData from "../data/tenders.json";
 import { UserError } from "./claude";
 import { chanceFor, competitionFor } from "./competition";
+import { eligibilityFor } from "./eligibility";
 import { grantAsTender, grantWarning, shortlistGrants } from "./grants";
 import { checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
@@ -34,7 +35,7 @@ export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 
     const { summary, marks, tips } = await checkTender(profile, tender, { goal });
     const score = scoreMatch(marks);
     const competition = competitionFor(tender, awards, { excludeCompany: profile.companyName });
-    return { tender, score, summary, marks, tips, competition, chance: chanceFor(marks, score, competition) };
+    return { tender, eligibility: eligibilityFor(marks), score, summary, marks, tips, competition, chance: chanceFor(marks, score, competition) };
   }));
   // One failed check should not cost the user the other four.
   const matches = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
@@ -47,7 +48,7 @@ export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5
   const picked = await shortlistGrants(profile, grants, { limit, goal });
   const results = await Promise.allSettled(picked.map(async (grant): Promise<GrantMatch> => {
     const check = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
-    return { grant, score: scoreMatch(check.marks), ...check, warning: grantWarning(grant) };
+    return { grant, eligibility: eligibilityFor(check.marks), score: scoreMatch(check.marks), ...check, warning: grantWarning(grant) };
   }));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");

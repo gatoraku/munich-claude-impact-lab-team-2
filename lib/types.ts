@@ -123,8 +123,20 @@ export interface Chance {
   reasons: string[];
 }
 
+/** The plain answer to "can we apply?", worked out by code from the marks. Never a legal decision. */
+export interface Eligibility {
+  level: "likely" | "possible" | "unlikely" | "unknown";
+  headline: string; // "Looks eligible", "Could be eligible", "Probably not eligible yet", "We can't tell yet"
+  reason: string;
+  blocking: string[]; // required conditions the profile does not meet
+  met: number;
+  toConfirm: number;
+  missing: number;
+}
+
 export interface TenderMatch {
   tender: Tender;
+  eligibility: Eligibility;
   score: number | null; // 0..100, null when the notice lists no requirements we can check
   summary: string; // one or two sentences on the fit
   marks: RequirementMark[];
@@ -136,6 +148,7 @@ export interface TenderMatch {
 /** One funding programme or EU call, checked against the profile. */
 export interface GrantMatch {
   grant: Grant;
+  eligibility: Eligibility;
   score: number | null; // 0..100, null when the programme lists no conditions we can check
   summary: string;
   marks: RequirementMark[];
