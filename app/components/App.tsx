@@ -9,6 +9,8 @@ import { Matrix } from "./Matrix";
 import { Star, Stars } from "./Stars";
 import { Loading } from "./Loading";
 import { Button, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
+import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
+import { HEAD_LINKS } from "./links";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -44,28 +46,8 @@ async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promi
   return data as T;
 }
 
-const WRONG = "The answer looked wrong, please try again";
-const isStr = (v: unknown) => typeof v === "string";
-const isStrOrNull = (v: unknown) => v === null || typeof v === "string";
-const isStrArr = (v: unknown) => Array.isArray(v) && v.every(isStr);
-
-export function validateProfile(p: unknown): asserts p is Profile {
-  const o = p as Record<string, unknown> | null;
-  if (!o || !isStr(o.companyName) || !isStrOrNull(o.website) || !isStr(o.summary) || !isStrArr(o.services) || !isStrArr(o.technologies)
-    || !isStrOrNull(o.city) || !isStrOrNull(o.country) || !["micro", "small", "medium", "large", "unknown"].includes(o.size as string)
-    || !isStrArr(o.certifications) || !isStrArr(o.languages) || !isStrArr(o.openQuestions) || !Array.isArray(o.references)) throw new Error(WRONG);
-}
-
-export function validateMatrix(data: unknown): asserts data is { rows: MatrixRow[]; notes: string[] } {
-  const o = data as { rows?: unknown; notes?: unknown } | null;
-  if (!o || !Array.isArray(o.rows) || !isStrArr(o.notes)) throw new Error(WRONG);
-  const cell = (c: unknown) => { const x = c as Record<string, unknown> | null; return !!x && ["met", "missing", "ask", "info"].includes(x.status as string) && isStr(x.note); };
-  const cells = (v: unknown) => { const x = v as Record<string, unknown> | null; return !!x && Object.values(x).every(cell); };
-  for (const r of o.rows as Record<string, unknown>[]) {
-    if (!r || !["grant", "tender"].includes(r.kind as string) || !isStr(r.id) || !isStr(r.title) || !isStr(r.org) || !isStr(r.original)
-      || !isStr(r.summary) || !isStr(r.headline) || !Array.isArray(r.marks) || !cells(r.expert) || !cells(r.keyword)) throw new Error(WRONG);
-  }
-}
+// Public, non-secret label for the disclosure; empty means we do not name one.
+const PROVIDER = process.env.NEXT_PUBLIC_LLM_PROVIDER_LABEL?.trim() || "an AI model provider";
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const lines = (s: string) => s.split("\n");
@@ -91,10 +73,12 @@ export function App() {
 
   // The profile lives in the browser only (no accounts, no server storage), so a reload keeps the user's work.
   useEffect(() => {
-    try { const raw = sessionStorage.getItem(STORE); if (raw) setS({ ...EMPTY, ...JSON.parse(raw) }); } catch {}
+    // Demo never touches the saved session. Anything not of the current version or shape is cleared.
+    if (!demo) try { const saved = readSaved<Saved>(sessionStorage.getItem(STORE)); if (saved) setS(saved); else sessionStorage.removeItem(STORE); } catch {}
     setReady(true);
-  }, []);
-  useEffect(() => { if (ready) sessionStorage.setItem(STORE, JSON.stringify(s)); }, [s, ready]);
+  }, [demo]);
+  useEffect(() => { if (ready && !demo) try { sessionStorage.setItem(STORE, JSON.stringify({ v: SAVED_VERSION, ...s })); } catch {} }, [s, ready, demo]);
+  const clearData = () => { try { sessionStorage.removeItem(STORE); } catch {} setS(EMPTY); setAskText(false); setSavedLabel(""); go("start"); };
   // Demo links straight to a later screen fill in the fixture.
   useEffect(() => {
     if (!ready || !demo) return;
@@ -132,7 +116,7 @@ export function App() {
     setTimeout(() => { timedOutRef.current = true; ctl.abort(); }, 90_000);
     return ctl.signal;
   }
-  const abortMessage = () => timedOutRef.current ? "This took longer than 90 seconds, so we stopped. Your entries are still here." : "Stopped. Your entries are still here.";
+  const abortMessage = () => timedOutRef.current ? "This took longer than 90 seconds, so we stopped waiting. Your entries are still here." : "Stopped waiting. The check may still finish on the server. Your entries are still here.";
 
   async function readSite(e?: FormEvent) {
     e?.preventDefault();
@@ -140,7 +124,7 @@ export function App() {
     setError(""); setBusy("profile");
     const signal = beginRequest(() => readSite());
     try {
-      const body = { companyName: start.companyName.trim().slice(0, 2000) || undefined, url: askText ? undefined : start.url.trim() || undefined, text: askText ? start.text.trim().slice(0, 2000) : undefined };
+      const body = { companyName: start.companyName.trim().slice(0, 200) || undefined, url: askText ? undefined : start.url.trim().slice(0, 500) || undefined, text: askText ? start.text.trim().slice(0, 20_000) : undefined };
       const profile = demo ? (await wait(params.get("slow") === "1" ? 8000 : 2800), { ...sampleProfile, website: start.url || sampleProfile.website, companyName: start.companyName || sampleProfile.companyName }) : await post<Profile>("/api/profile", body, signal);
       if (signal.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
       validateProfile(profile);
@@ -160,10 +144,9 @@ export function App() {
       if ((err as Error).name === "AbortError") { setError(abortMessage()); return; }
       setError((err as Error).message);
       const status = (err as Error & { status?: number }).status;
-      // Only reader and too-little-text failures switch to the pasted description. 429 and server errors keep the address form.
-      // ponytail: lib/http.ts answers 422 for a missing server key too, so match its wording; a distinct status there is the real fix.
-      const serverSetup = /not set up on this server/i.test((err as Error).message);
-      if (!demo && !askText && !serverSetup && status !== 429 && !(status !== undefined && status >= 500)) setAskText(true);
+      // Only the reader failure switches to the pasted description (too little text does so above). Network, 400 and other 422 errors keep the address form.
+      // ponytail: lib/http.ts answers 422 for every user error, so match lib/profile.ts wording; a distinct status there is the real fix.
+      if (!demo && !askText && status === 422 && /could not read that website/i.test((err as Error).message)) setAskText(true);
     } finally { setBusy(""); abortRef.current = null; }
   }
 
@@ -210,7 +193,7 @@ export function App() {
   if (!ready) return <main className="page" />;
   const screen = step === "matrix" && s.rows && s.profile ? "matrix" : step !== "start" && s.profile ? "review" : "start";
   const progress = busy === "profile" ? "Reading the website and drafting a profile. This can take up to a minute."
-    : busy === "matrix" ? "Checking grants and tenders against the profile. This can take up to two minutes." : "";
+    : busy === "matrix" ? "Checking grants and tenders against the profile. This can take up to 90 seconds." : "";
 
   const stepIndex = screen === "matrix" ? 2 : screen === "review" ? 1 : 0;
   return (
@@ -221,7 +204,7 @@ export function App() {
           <span>Funding and tender matrix<small className="tagline">Where companies and public offices meet.</small></span>
         </a>
         <nav className="head-links" aria-label="More">
-          <a href="/demo">Demo</a><a href="/buyer">For public offices</a><a href="/phone">Phone view</a>
+          {HEAD_LINKS.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           <span className="head-link-disabled" aria-disabled="true">Database map — coming from the data team</span>
         </nav>
         <div className="head-right">
@@ -239,7 +222,8 @@ export function App() {
       <div className="live" aria-live="polite">
         {progress && (
           <p className="progress"><span>{progress} <span className="num">{seconds} s</span></span>
-            <button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}>Cancel</button></p>
+            <span className="progress-actions"><button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}>Cancel</button>
+              <small className="progress-note">Cancel stops waiting; the check may still finish on the server.</small></span></p>
         )}
         {error && (
           <p className="error"><span aria-hidden="true">✕ </span>{error} {retryRef.current && !busy && <button type="button" className="link-btn error-retry" onClick={() => retryRef.current?.()}>Retry</button>}</p>
@@ -259,14 +243,15 @@ export function App() {
             <div className="hero-field">
               <label className="field hero-label">
                 <span>Website address</span>
-                <input type="url" required inputMode="url" autoComplete="url" placeholder="https://example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
+                <input type="url" required maxLength={500} inputMode="url" autoComplete="url" placeholder="https://example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
               </label>
               <Button type="submit" busy={(busy as string) === "profile"} className="hero-btn">Read the website</Button>
             </div>
           ) : (
             <label className="field">
               <span>Short description of the company</span>
-              <textarea required rows={6} value={start.text} onChange={(e) => setStart({ text: e.target.value })} placeholder="What the company does, where it is based, how many people work there." />
+              <textarea required rows={6} minLength={30} maxLength={20_000} value={start.text} onChange={(e) => setStart({ text: e.target.value })} placeholder="What the company does, where it is based, how many people work there." />
+              <small className="counter num">{start.text.length} / 20,000 · at least 30</small>
             </label>
           )}
           {!askText && (
@@ -291,7 +276,7 @@ export function App() {
           <div id="optional-fields" hidden={!optionalOpen}>
           <label className="field">
             <span>Company name <small>optional</small></span>
-            <input autoComplete="organization" value={start.companyName} onChange={(e) => setStart({ companyName: e.target.value })} />
+            <input autoComplete="organization" maxLength={200} value={start.companyName} onChange={(e) => setStart({ companyName: e.target.value })} />
           </label>
           <div className="row2">
             <label className="field">
@@ -316,10 +301,11 @@ export function App() {
             <strong>What leaves this page</strong>
             <ul className="short-list">
               <li>Website address → the reader service Jina (Jina Reader, third party).</li>
-              <li>Site text, profile fields, answers, purpose → the model provider: Anthropic Claude, or OpenRouter and the model provider behind it when that is configured.</li>
+              <li>Site text, profile fields, answers, purpose → {PROVIDER}.</li>
               <li>Public websites only. No confidential details.</li>
-              <li>Nothing stored on our server. The profile stays in this tab.</li>
+              <li>Nothing stored on our server. This tab keeps your address, description, profile, answers and results until you close it or clear them.</li>
             </ul>
+            <button type="button" className="link-btn clear-data" onClick={clearData}>Clear data in this tab</button>
           </div>
           {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
         </form>
@@ -424,7 +410,7 @@ export function App() {
             </aside>
           </div>
           <div className="sticky-bar">
-            <span className="sticky-note">Fields, answers and purpose go to the model provider (Anthropic Claude, or OpenRouter and its model provider). No confidential details.</span>
+            <span className="sticky-note">Fields, answers and purpose go to {PROVIDER}. No confidential details.</span>
             <button type="button" className="btn btn-quiet" onClick={() => go("start")}>Back</button>
             <Button type="submit" busy={(busy as string) === "matrix"}>Approve and match</Button>
           </div>

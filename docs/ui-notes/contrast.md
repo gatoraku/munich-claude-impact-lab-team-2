@@ -35,3 +35,8 @@ Status is never shown by colour alone: every mark also carries a symbol and a wo
 ## Verdict
 
 All text pairs pass 4.5:1. No token had to change.
+
+## Red-team fix, 10 Dec 2026: inactive progress steps
+
+The inactive steps in the header ("Profile", "Matrix" before you reach them) used `#B9BDC9` on paper `#FAF8F3`: **1.77:1, fail**.
+They now use Muted `#5B6475` on paper: **5.61:1, pass** (same pair as the table above). The current step stays Ink, bold and underlined, so the three states still differ by weight and underline, not by colour alone.
