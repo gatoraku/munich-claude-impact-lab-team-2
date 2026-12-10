@@ -5,6 +5,7 @@ import type { Screenshot } from "@/lib/reader";
 import type { Profile } from "@/lib/types";
 import { Stars } from "./Stars";
 import { Scanner, SLOTS } from "./motion/Scanner";
+import { LookingMap } from "./Analysis";
 
 // Timed lists say what we usually do, in the present tense. Nothing here is marked done: only the preview and the profile arriving are real events.
 const PAGES = ["We try the home page", "We try the imprint (Impressum)", "We try an about page", "We try a products or services page", "We try a careers page"];
@@ -91,6 +92,7 @@ export function Loading({ stage, address, seconds, filled, pages, shot }: { stag
           <ul className="load-steps load-steps-b">
             {STEPS_B.map((s) => <li key={s}><span>{s}</span></li>)}
           </ul>
+          <LookingMap />
           <figure className="sample-rows">
             <div className="sample" aria-hidden="true">
               {Array.from({ length: 10 }, (_, i) => (

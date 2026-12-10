@@ -4,6 +4,7 @@ import styles from "./motion.module.css";
 import { starPoints } from "./star";
 
 export interface MapProgramme { id: string; title: string; theme: string; funder?: string; deadline?: string | null }
+export interface MapHighlight { id: string; fit: "likely" | "possible" | "unlikely" | "unknown"; title: string }
 export interface DatabaseMapProps {
   programmes: MapProgramme[];
   /** Theme names; dots are grouped around these hubs in order. */
@@ -14,6 +15,8 @@ export interface DatabaseMapProps {
   /** Requested cap on dots drawn. The effective cap is always clamped to 0-600. Default 600. */
   maxDots?: number;
   caption?: string;
+  /** Matched programmes to draw as ringed dots with a line from the company marker, weighted by fit. */
+  highlights?: MapHighlight[];
   /** Called when a dot is activated (click, Enter or Space), not on focus alone. */
   onSelect?: (programme: MapProgramme) => void;
 }
@@ -44,7 +47,7 @@ function dotPos(hub: { x: number; y: number }, j: number, spread: number) {
 }
 
 /** Dependency-free SVG map. Dots are a sample from the supplied items, not a live or current programme count. */
-export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLabel = "Your company", maxDots = 600, caption, onSelect }: DatabaseMapProps) {
+export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLabel = "Your company", maxDots = 600, caption, highlights = [], onSelect }: DatabaseMapProps) {
   const [selected, setSelected] = useState<string | null>(null);
   // Hard ceiling (owner's map brief: 600): no caller can render more, whatever maxDots says.
   const limit = Math.min(600, Math.max(0, Math.floor(maxDots) || 0));
@@ -81,6 +84,13 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
   const flatDots = hubs.flatMap((hub) =>
     (byTheme.get(hub.theme) ?? []).map((p, j) => ({ p, hub, pos: dotPos(hub, j, spread), matched: matchedThemes.includes(p.theme) })));
   const hubFirst = hubs.map((h) => flatDots.findIndex((d) => d.hub.theme === h.theme)).filter((i) => i >= 0);
+  const starPos = firstMatch ? { x: firstMatch.x, y: firstMatch.y - spread - 30 } : null;
+  const highlightById = new Map(highlights.map((h) => [h.id, h]));
+  // One line per highlighted programme, to its first drawn dot.
+  const lineTargets = highlights.flatMap((h) => {
+    const d = flatDots.find((x) => x.p.id === h.id);
+    return d && starPos ? [{ h, pos: d.pos }] : [];
+  });
   const [focusIdx, setFocusIdx] = useState(0);
   const dotRefs = useRef<(SVGCircleElement | null)[]>([]);
   const activeIdx = Math.min(focusIdx, Math.max(0, flatDots.length - 1));
@@ -98,6 +108,16 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
             <text className={styles.hubLabel} style={{ fontSize: labelSize }} x={hub.x} y={hub.y - spread - 8} textAnchor="middle">{hub.theme}</text>
           </g>
         ))}
+        {starPos && lineTargets.length > 0 && (
+          <g aria-hidden="true">
+            {lineTargets.map(({ h, pos }) => (
+              <line key={"line-" + h.id} className={`${styles.hlLine} ${styles["hl-" + h.fit]}`} x1={starPos.x} y1={starPos.y} x2={pos.x} y2={pos.y} />
+            ))}
+            {lineTargets.map(({ h, pos }, i) => (
+              <text key={"label-" + h.id} className={styles.hlLabel} style={{ fontSize: labelSize - 1 }} x={pos.x > W / 2 ? pos.x - 9 : pos.x + 9} y={pos.y - 7 + ((i % 5) - 2) * 12} textAnchor={pos.x > W / 2 ? "end" : "start"}>{h.title.length > 30 ? h.title.slice(0, 29) + "…" : h.title}</text>
+            ))}
+          </g>
+        )}
         <g>
           {flatDots.map(({ p, pos, matched }, idx) => {
             const show = () => { setFocusIdx(idx); setSelected([p.title, p.theme, p.funder, p.deadline ? `Deadline ${p.deadline}` : null].filter(Boolean).join(" — ")); };
@@ -115,8 +135,8 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
             };
             return (
               <circle key={`${p.id}::${p.theme}::${idx}`} ref={(el) => { dotRefs.current[idx] = el; }}
-                className={`${styles.dot} ${matched ? styles.dotMatched : ""}`}
-                cx={pos.x} cy={pos.y} r="4" tabIndex={idx === activeIdx ? 0 : -1} role="button"
+                className={`${styles.dot} ${matched ? styles.dotMatched : ""} ${highlightById.has(p.id) ? styles.dotHighlight : ""}`}
+                cx={pos.x} cy={pos.y} r={highlightById.has(p.id) ? 6 : 4} tabIndex={idx === activeIdx ? 0 : -1} role="button"
                 aria-label={`${p.title} (${p.theme})`} onFocus={show} onMouseEnter={show} onClick={activate} onKeyDown={onKeyDown}>
                 <title>{p.title}</title>
               </circle>
