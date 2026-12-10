@@ -3,6 +3,8 @@ import { SiteHead } from "../components/SiteHead";
 import { useEffect, useMemo, useState } from "react";
 import { DatabaseMap, type MapProgramme } from "../components/motion/DatabaseMap";
 import { readMatrixCompany, type CompanyMarker } from "../components/motion/companyMarker";
+import { Landmark, Search, Tag } from "lucide-react";
+import { Icon } from "../ui/Icon";
 
 interface GraphItem { id: string; t: string; k: string; f: string; d: string; u: string; ty?: string; h: number[] }
 interface GraphCompany { name: string; city?: string; matches: { id: string }[] }
@@ -134,13 +136,13 @@ export default function MapPage() {
       {data && (
         <>
           <form style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "end", margin: "16px 0" }} onSubmit={(e) => e.preventDefault()}>
-            <label style={{ display: "grid", gap: 4 }}>Theme
+            <label style={{ display: "grid", gap: 4 }}><span><Icon of={Tag} size={16} /> Theme</span>
               <select value={theme} onChange={(e) => setTheme(e.target.value)} style={{ fontSize: 16, padding: "8px" }}>
                 <option value="all">All themes</option>
                 {themeHubs.map((h) => <option key={h.index} value={h.index}>{h.label}</option>)}
               </select>
             </label>
-            <label style={{ display: "grid", gap: 4 }}>Kind
+            <label style={{ display: "grid", gap: 4 }}><span><Icon of={Landmark} size={16} /> Kind</span>
               <select value={kind} onChange={(e) => setKind(e.target.value)} style={{ fontSize: 16, padding: "8px" }}>
                 <option value="all">All kinds</option>
                 <option value="g">Grant</option>
@@ -148,7 +150,7 @@ export default function MapPage() {
                 <option value="c">EU cascade call</option>
               </select>
             </label>
-            <label style={{ display: "grid", gap: 4 }}>Search by title
+            <label style={{ display: "grid", gap: 4 }}><span><Icon of={Search} size={16} /> Search by title</span>
               <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} style={{ fontSize: 16, padding: "8px" }} placeholder="Title words" />
             </label>
           </form>

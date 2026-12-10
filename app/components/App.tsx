@@ -16,7 +16,8 @@ import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./val
 import { LandingHero, LandingStory } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteHead } from "./SiteHead";
-import { Lock, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, ChevronRight, Clock, Eye, FileText, Globe, ListChecks, Lock, MapPin, ScanText, ShieldCheck, Trash2, X } from "lucide-react";
+import { Icon } from "../ui/Icon";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -241,8 +242,8 @@ export function App() {
 
       <div className="live" aria-live="polite">
         {progress && (
-          <p className="progress"><span>{progress} <span className="num">{seconds} s</span></span>
-            <span className="progress-actions"><button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}>Cancel</button>
+          <p className="progress"><span>{progress} <span className="num"><Icon of={Clock} size={16} /> {seconds} s</span></span>
+            <span className="progress-actions"><button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}><Icon of={X} size={16} /> Cancel</button>
               <small className="progress-note">Cancel stops waiting; the check may still finish on the server.</small></span></p>
         )}
         {error && (
@@ -262,10 +263,10 @@ export function App() {
           {!askText ? (
             <div className="hero-field">
               <label className="field hero-label">
-                <span>Website address</span>
+                <span><Icon of={Globe} /> Website address</span>
                 <input type="url" required maxLength={500} inputMode="url" autoComplete="url" placeholder="https://example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
               </label>
-              <Button type="submit" busy={(busy as string) === "profile"} className="hero-btn">Read the website</Button>
+              <Button type="submit" busy={(busy as string) === "profile"} className="hero-btn"><Icon of={ScanText} /> Read the website</Button>
             </div>
           ) : (
             <label className="field">
@@ -281,17 +282,17 @@ export function App() {
                 {SAVED_EXAMPLES.map((ex) => (
                   <li key={ex.id} className="example">
                     <button type="button" className="chip" onClick={() => fillExample(ex)} aria-label={"Fill in " + ex.address.replace("https://", "")}>{ex.address.replace("https://", "")}</button>
-                    <button type="button" className="btn btn-quiet example-saved" onClick={() => showSaved(ex)} aria-label={"See result for " + ex.address.replace("https://", "")}>See result</button>
+                    <button type="button" className="btn btn-quiet example-saved" onClick={() => showSaved(ex)} aria-label={"See result for " + ex.address.replace("https://", "")}><Icon of={Eye} /> See result</button>
                   </li>
                 ))}
               </ul>
             </div>
           )}
           <button type="button" className="link-btn mode-switch" onClick={() => { setAskText(!askText); setError(""); }}>
-            {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
+            <Icon of={FileText} /> {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
           </button>
           <button type="button" className="disclosure-btn" aria-expanded={optionalOpen} aria-controls="optional-fields" onClick={() => setOptionalOpen(!optionalOpen)}>
-            {optionalOpen ? "▾" : "▸"} Optional details
+            <Icon of={ChevronRight} /> Optional details
           </button>
           <div id="optional-fields" hidden={!optionalOpen}>
           <label className="field">
@@ -320,14 +321,14 @@ export function App() {
           {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
         </form>
         <aside className="fineprint start-aside" id="privacy">
-            <strong><Lock size={16} aria-hidden="true" /> What leaves this page</strong>
+            <strong><Icon of={Lock} size={16} /> What leaves this page</strong>
             <ul className="short-list">
               <li>Website address → the reader service Jina (Jina Reader, third party).</li>
               <li>Site text, profile fields, answers, purpose → {PROVIDER}.</li>
               <li>Public websites only. No confidential details.</li>
               <li>Nothing stored on our server. This tab keeps your address, description, profile, answers and results until you close it or clear them.</li>
             </ul>
-            <button type="button" className="link-btn clear-data" onClick={clearData}><Trash2 size={16} aria-hidden="true" /> Clear data in this tab</button>
+            <button type="button" className="link-btn clear-data" onClick={clearData}><Icon of={Trash2} size={16} /> Clear data in this tab</button>
         </aside>
         <LandingStory />
         <section className="sources" aria-label="Sources we read">
@@ -350,22 +351,22 @@ export function App() {
           <p className="profile-count num">{readCount} of 8 fields read · {8 - readCount} empty · Source: {prof.website ? <SafeLink href={prof.website}>the website</SafeLink> : "your description"}</p>
           <div className="review-grid">
             <div className="review-fields">
-              <section aria-labelledby="rv-company"><h2 id="rv-company" className="rule-title"><span>Company</span></h2>
+              <section aria-labelledby="rv-company"><h2 id="rv-company" className="rule-title"><span><Icon of={Building2} /> Company</span></h2>
                 <label className="field"><span>Company name</span><input maxLength={2000} value={prof.companyName} onChange={(e) => setProfile({ companyName: e.target.value })} /></label>
                 <label className="field"><span>Summary</span><textarea rows={4} maxLength={2000} value={prof.summary} onChange={(e) => setProfile({ summary: e.target.value })} /></label>
               </section>
-              <section aria-labelledby="rv-what"><h2 id="rv-what" className="rule-title"><span>What it does</span></h2>
+              <section aria-labelledby="rv-what"><h2 id="rv-what" className="rule-title"><span><Icon of={ListChecks} /> What it does</span></h2>
                 <label className="field"><span>Services <small>one per line, at most 60</small></span><textarea rows={4} value={prof.services.join("\n")} onChange={(e) => setProfile({ services: lines(e.target.value).slice(0, 60) })} /></label>
                 <label className="field"><span>Technologies <small>one per line, at most 60</small></span><textarea rows={3} value={prof.technologies.join("\n")} onChange={(e) => setProfile({ technologies: lines(e.target.value).slice(0, 60) })} /></label>
               </section>
-              <section aria-labelledby="rv-where"><h2 id="rv-where" className="rule-title"><span>Where</span></h2>
+              <section aria-labelledby="rv-where"><h2 id="rv-where" className="rule-title"><span><Icon of={MapPin} /> Where</span></h2>
                 <div className="row2">
                   <label className="field"><span>City</span><input maxLength={2000} autoComplete="address-level2" value={prof.city ?? ""} onChange={(e) => setProfile({ city: e.target.value })} /></label>
                   <label className="field"><span>Country</span><input maxLength={2000} autoComplete="country-name" value={prof.country ?? ""} onChange={(e) => setProfile({ country: e.target.value })} /></label>
                 </div>
                 {!prof.city?.trim() && <p className="hint">No city: region checks show a question mark.</p>}
               </section>
-              <section aria-labelledby="rv-cert"><h2 id="rv-cert" className="rule-title"><span>Certifications</span></h2>
+              <section aria-labelledby="rv-cert"><h2 id="rv-cert" className="rule-title"><span><Icon of={ShieldCheck} /> Certifications</span></h2>
                 <label className="field"><span>Certifications <small>one per line, at most 60</small></span><textarea rows={2} value={prof.certifications.join("\n")} onChange={(e) => setProfile({ certifications: lines(e.target.value).slice(0, 60) })} /></label>
               </section>
             </div>
@@ -406,8 +407,8 @@ export function App() {
           </div>
           <div className="sticky-bar">
             <span className="sticky-note">Fields, answers and purpose go to {PROVIDER}. No confidential details.</span>
-            <button type="button" className="btn btn-quiet" onClick={() => go("start")}>Back</button>
-            <Button type="submit" busy={(busy as string) === "matrix"}>Find fits</Button>
+            <button type="button" className="btn btn-quiet" onClick={() => go("start")}><Icon of={ArrowLeft} /> Back</button>
+            <Button type="submit" busy={(busy as string) === "matrix"}>Find fits <Icon of={ArrowRight} /></Button>
           </div>
         </form>
         );

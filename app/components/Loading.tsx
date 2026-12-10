@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import type { PreviewPage } from "@/lib/preview";
 import type { Profile } from "@/lib/types";
 import { Stars } from "./Stars";
+import { Clock } from "lucide-react";
+import { Icon } from "../ui/Icon";
 import { Scanner, SLOTS } from "./motion/Scanner";
 
 // Timed lists say what we usually do, in the present tense. Nothing here is marked done: only the preview and the profile arriving are real events.
@@ -43,7 +45,7 @@ export function Loading({ stage, address, seconds, filled, pages }: { stage: "A"
       <div className="loading-status">
         <strong>What happens now</strong>
         <span role="status" aria-live="polite">{sentence}</span>
-        <span className="muted">Usually about 15 seconds.</span>
+        <span className="muted"><Icon of={Clock} size={16} /> Usually about 15 seconds.</span>
       </div>
 
       <div className="flow-path" aria-hidden="true">

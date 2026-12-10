@@ -578,6 +578,9 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 /* ===== end intro ===== */
 /* ===== end landing story ===== */
 .head-links a[aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.field > span, .rule-title > span, .disclosure-btn, .mode-switch { display: inline-flex; align-items: center; gap: 0.4rem; }
+.tab, .count, .card-deadline, .flag, .credit { display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.count { display: flex; }
 /* The whole table, deadline included, fits laptops and projectors without scrolling sideways. */
 @media (min-width: 821px) {
   .c-prog { min-width: 14rem; } .c-fit { min-width: 8.5rem; }
