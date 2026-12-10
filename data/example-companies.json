@@ -1,0 +1,135 @@
+[
+ {
+  "id": "example-1",
+  "name": "Muster Pentest GmbH",
+  "website": "",
+  "city": "Essen",
+  "size": "small",
+  "services": [
+   "Penetration tests",
+   "IT security audits",
+   "Security training"
+  ],
+  "about": "We test web apps and networks for weak points.",
+  "interests": "Security tests for banks and public offices",
+  "references": [
+   "Penetration test for a savings bank, 2025",
+   "Network test for a city, 2024"
+  ],
+  "certificates": [
+   "ISO 27001"
+  ],
+  "openToPartners": true,
+  "example": true,
+  "createdAt": "2026-12-10T09:00:00.000Z"
+ },
+ {
+  "id": "example-2",
+  "name": "Beispiel Webwerk GmbH",
+  "website": "",
+  "city": "Leipzig",
+  "size": "micro",
+  "services": [
+   "Websites",
+   "Accessible web design",
+   "Website care"
+  ],
+  "about": "We build simple, accessible websites.",
+  "interests": "Websites for cities and schools",
+  "references": [
+   "Website for a town of 20,000 people, 2025"
+  ],
+  "certificates": [],
+  "openToPartners": true,
+  "example": true,
+  "createdAt": "2026-12-10T09:00:00.000Z"
+ },
+ {
+  "id": "example-3",
+  "name": "Muster Cloud AG",
+  "website": "",
+  "city": "Munich",
+  "size": "medium",
+  "services": [
+   "Cloud hosting",
+   "Data centres",
+   "IT support"
+  ],
+  "about": "We run servers and cloud services in Germany.",
+  "interests": "Cloud and support contracts across Germany",
+  "references": [
+   "Cloud platform for a state agency, 2024"
+  ],
+  "certificates": [
+   "ISO 27001",
+   "ISO 9001"
+  ],
+  "openToPartners": false,
+  "example": true,
+  "createdAt": "2026-12-10T09:00:00.000Z"
+ },
+ {
+  "id": "example-4",
+  "name": "Beispiel KI Labor GmbH",
+  "website": "",
+  "city": "Berlin",
+  "size": "small",
+  "services": [
+   "AI software",
+   "Chatbots",
+   "Data analysis"
+  ],
+  "about": "We build AI tools that answer questions from documents.",
+  "interests": "AI pilots with public offices",
+  "references": [
+   "Chatbot for a public utility, 2025"
+  ],
+  "certificates": [],
+  "openToPartners": true,
+  "example": true,
+  "createdAt": "2026-12-10T09:00:00.000Z"
+ },
+ {
+  "id": "example-5",
+  "name": "Muster Gartenbau GmbH",
+  "website": "",
+  "city": "Augsburg",
+  "size": "small",
+  "services": [
+   "Landscaping",
+   "Tree care",
+   "Winter service"
+  ],
+  "about": "We look after parks and green areas.",
+  "interests": "Green areas in Bavaria",
+  "references": [
+   "Park care for a district, 2023 to 2025"
+  ],
+  "certificates": [],
+  "openToPartners": true,
+  "example": true,
+  "createdAt": "2026-12-10T09:00:00.000Z"
+ },
+ {
+  "id": "example-6",
+  "name": "Beispiel Schulungen GmbH",
+  "website": "",
+  "city": "Cologne",
+  "size": "micro",
+  "services": [
+   "IT training",
+   "E-learning"
+  ],
+  "about": "We teach office teams how to use software safely.",
+  "interests": "Training for public offices",
+  "references": [
+   "Software training for a university, 2025"
+  ],
+  "certificates": [
+   "ISO 9001"
+  ],
+  "openToPartners": true,
+  "example": true,
+  "createdAt": "2026-12-10T09:00:00.000Z"
+ }
+]

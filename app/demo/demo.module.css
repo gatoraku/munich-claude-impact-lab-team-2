@@ -76,3 +76,16 @@
 @media (max-width: 500px) { .sides .phoneLink { display: none; } }
 /* iPhones zoom in on fields with smaller text. */
 @media (max-width: 700px) { .page input, .page textarea { font-size: 16px; } }
+/* An error must be seen even when the button that caused it is far down the page. */
+.inView { position: sticky; top: 8px; z-index: 1; }
+.until { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.until button, .cards button { justify-self: start; margin-top: 6px; padding: 8px 14px; border: 1px solid var(--go); border-radius: 8px; background: #fff; color: var(--go); font-size: 14px; font-weight: 600; }
+.until button { margin-top: 0; }
+.cards > div[data-open="true"] { grid-column: 1 / -1; }
+.cards:has(> [data-open="true"]) { grid-auto-flow: dense; } /* the next companies fill the gap */
+.message { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.message label { display: grid; gap: 4px; font-weight: 600; }
+.message textarea { width: 100%; padding: 12px; border: 1px solid #9fb0a8; border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-weight: 400; resize: vertical; }
+.message > p { margin: 8px 0 0; color: var(--soft); }
+.message > button { background: var(--go); color: #fff; }
+.message details { margin-top: 12px; } .message summary { color: var(--go); font-weight: 600; cursor: pointer; } .message details p { margin-top: 8px; white-space: pre-line; }
