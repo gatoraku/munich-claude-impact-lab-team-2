@@ -34,6 +34,23 @@ describe("matrixToMarkdown", () => {
   test("no marks is never shown as a pass", () => {
     expect(matrixToMarkdown({ ...base, rows: [row({ marks: [] })] })).toContain("No requirements were verified");
   });
+  test("a title cannot add a link or a tag", () => {
+    const out = matrixToMarkdown({ ...base, rows: [row({ title: "Click [here](https://evil.example) <b>now</b>" })] });
+    expect(out).not.toContain("[here](https://evil.example)");
+    expect(out).not.toContain("<b>");
+    expect(out).toContain("\\[here\\]\\(https://evil.example\\)");
+  });
+  test("rows with no marks never read as a pass", () => {
+    const out = matrixToMarkdown({ ...base, rows: [row({ marks: [] }), row({ id: "g2", marks: [] })] });
+    expect(out).toContain("This is not a pass");
+    expect(out).not.toContain("No open points were found");
+  });
+  test("a long original is marked as shortened", () => {
+    expect(matrixToMarkdown({ ...base, rows: [row({ original: "x".repeat(5000) })] })).toContain("shortened after 4,000 characters");
+  });
+  test("a bad date gives a safe file name", () => {
+    expect(exportFileName("A", "../../x")).toBe("funding-fits-a-undated.md");
+  });
   test("file name is safe", () => {
     expect(exportFileName("Lindner Präzision GmbH/../x", "2026-12-10")).toBe("funding-fits-lindner-prazision-gmbh-x-2026-12-10.md");
   });

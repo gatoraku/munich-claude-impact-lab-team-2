@@ -17,10 +17,14 @@ const COLUMN_LABEL: Record<ExpertColumn, string> = { applicant: "Who may apply",
 
 const cell = (c: Cell) => SYMBOL[c.status] + " " + WORD[c.status];
 /** One line, no table-breaking characters. */
-const oneLine = (s: string) => s.replace(/\s+/g, " ").replace(/\|/g, "\\|").trim();
+const oneLine = (s: string) => md(s.replace(/\s+/g, " ").trim());
+/** Escape characters that Markdown or HTML would treat as formatting, links or tags, so a title cannot add a link or a tag to the document. */
+function md(s: string): string {
+  return s.replace(/[\\`*_{}\[\]()#+!|<>~]/g, (c) => "\\" + c);
+}
 /** Only http(s) links are written as links. */
 const link = (url: string) => (/^https?:\/\//i.test(url) ? url : "");
-const quote = (s: string) => s.split(/\r?\n/).map((l) => "> " + l).join("\n");
+const quote = (s: string) => s.split(/\r?\n/).map((l) => "> " + md(l)).join("\n");
 
 export function matrixToMarkdown(input: ExportInput): string {
   const { rows } = input;
@@ -52,7 +56,9 @@ export function matrixToMarkdown(input: ExportInput): string {
 
   out.push("## What to do next", "");
   const todo = rows.filter((r) => r.marks.some((m) => m.status !== "met")).slice(0, 8);
-  if (!todo.length) out.push("No open points were found in these results.", "");
+  const unchecked = rows.filter((r) => r.marks.length === 0).length;
+  if (unchecked === rows.length) out.push("No requirements were verified for any of these programmes, so there are no open points to list. This is not a pass: every row still has to be checked.", "");
+  else if (!todo.length) out.push("No open points were found in the " + (rows.length - unchecked) + " programme(s) that were checked." + (unchecked ? " " + unchecked + " programme(s) were not checked at all." : ""), "");
   for (const r of todo) {
     out.push("**" + oneLine(r.title) + "**");
     for (const m of r.marks.filter((m) => m.status !== "met")) out.push("- [ ] " + (m.status === "missing" ? "Not met: " : "Confirm: ") + oneLine(m.requirement) + (m.mandatory ? " (required)" : ""));
@@ -74,13 +80,17 @@ export function matrixToMarkdown(input: ExportInput): string {
       out.push("");
     } else out.push("No requirements were verified for this programme.", "");
     if (r.summary) out.push("Our summary (written by the model, not the source):", "", quote(r.summary), "");
-    if (r.original) out.push("Original text, word for word (" + oneLine(r.source) + "):", "", quote(r.original.slice(0, 4000)), "");
+    if (r.original) {
+      const cut = r.original.length > 4000;
+      out.push("Original text, word for word" + (cut ? ", shortened after 4,000 characters" : "") + " (" + oneLine(r.source) + "):", "", quote(r.original.slice(0, 4000)) + (cut ? "\n> [shortened here; read the rest at the source]" : ""), "");
+    }
   });
   return out.join("\n").replace(/\n{3,}/g, "\n\n") + "\n";
 }
 
 /** A safe file name such as funding-fits-lindner-2026-12-10.md */
 export function exportFileName(companyName: string, today: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) today = "undated";
   const slug = companyName.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "company";
   return "funding-fits-" + slug + "-" + today + ".md";
 }
