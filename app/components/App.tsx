@@ -15,7 +15,7 @@ import { validPages } from "./motion/scan";
 import SAVED_PREVIEWS from "./saved/previews.json";
 import { Button, SafeLink, setQuery } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
-import { LandingHero, LandingStory } from "./Landing";
+import { Coverage, LandingHero, LandingStory } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteFoot } from "./SiteFoot";
 import { SiteHead } from "./SiteHead";
@@ -319,12 +319,7 @@ export function App() {
             <button type="button" className="link-btn clear-data" onClick={clearData}><Trash2 size={16} aria-hidden="true" /> Clear data in this tab</button>
         </aside>
         <LandingStory />
-        <section className="sources" aria-label="Sources we read">
-          <h2 className="rule-title"><span>Sources we read</span></h2>
-          <p className="sources-line">TED · Förderdatenbank of the federal government · EU Funding &amp; Tenders Portal · State development banks</p>
-          <p className="sources-line num">Data as of 10 Dec 2026 · 1,531 grants · 1,786 tenders</p>
-          <p className="sources-line">Independent service. Sources are not partners or endorsers.</p>
-        </section>
+        <Coverage />
         </div>
         </>
       )}
