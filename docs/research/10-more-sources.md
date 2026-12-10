@@ -16,7 +16,7 @@ Researched and tested 10 Dec 2026. **TESTED** means the request below was run to
 | 8 | **Italy – incentivi.gov.it** | About 1,000 Italian business incentives (MIMIT) | "Open data" section; no API docs found | not tested: **the site's TLS certificate had expired today** | ❌ Not today |
 | 9 | **EuroAccess / keep.eu** | Interreg and macro-region calls (EuroAccess); Interreg *projects* (keep.eu API) | EuroAccess: no API found. keep.eu: API, but projects, not calls | – | ❌ Not a source of open calls |
 
-**Done (10 Dec):** #1 and #2 are in, through `scripts/fetch-eu-portal.ts` → `data/grants-cascade.json` (102 calls) and `data/tenders-eu.json` (101 tenders). Of the 173 cascade calls and 1,430 tenders the portal lists as open or forthcoming, only these still had a deadline from today on; the portal keeps many expired entries "open".
+**Done (10 Dec):** #1 and #2 are in, through `scripts/fetch-eu-portal.ts` → `data/grants-cascade.json` (60 calls; the portal lists some calls once per topic, 102 entries in all) and `data/tenders-eu.json` (101 tenders). Of the 173 cascade calls and 1,430 tenders the portal lists as open or forthcoming, only these still had a deadline from today on; the portal keeps many expired entries "open".
 
 **Recommendation:** add #1 (cascade calls) to grants and #2 (EU institution tenders) to tenders. Both use the API and parsing code we already have, so they fit in an hour. Leave the national sources (#3–#8) for "what's next", unless the demo company is outside Germany.
 

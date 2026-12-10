@@ -165,6 +165,9 @@ for (const [name, list] of [["cascade calls", calls], ["EU tenders", tenders]] a
 
 // One entry per line keeps changes readable in git.
 const lines = (list: object[]) => `[\n${list.map((x) => JSON.stringify(x)).join(",\n")}\n]\n`;
-await writeFile(new URL("../data/grants-cascade.json", import.meta.url), lines(byId(calls)));
-await writeFile(new URL("../data/tenders-eu.json", import.meta.url), lines(byId(tenders)));
-console.log(`${calls.length} open cascade calls (of ${rawCalls.length} listed) and ${tenders.length} open EU tenders (of ${rawTenders.length} listed).`);
+// The portal lists some cascade calls once per topic; byId keeps one of each.
+const uniqueCalls = byId(calls);
+const uniqueTenders = byId(tenders);
+await writeFile(new URL("../data/grants-cascade.json", import.meta.url), lines(uniqueCalls));
+await writeFile(new URL("../data/tenders-eu.json", import.meta.url), lines(uniqueTenders));
+console.log(`${uniqueCalls.length} open cascade calls (of ${rawCalls.length} listed) and ${uniqueTenders.length} open EU tenders (of ${rawTenders.length} listed).`);

@@ -33,7 +33,7 @@ Small and mid-sized companies miss public tenders and grants they could win, bec
 |---|---|---|
 | Grants | 1,309 German programmes and 222 open EU calls | Förderdatenbank, EU Funding & Tenders Portal |
 | Open tenders | 351 saved, plus live search | TED, oeffentlichevergabe.de |
-| More EU funding and tenders | 102 open cascade-funding calls for startups and SMEs; 101 open tenders of EU institutions | EU Funding & Tenders Portal |
+| More EU funding and tenders | 60 open cascade-funding calls for startups and SMEs; 101 open tenders of EU institutions | EU Funding & Tenders Portal |
 | Past winners | 5,000 award notices | TED |
 | Curated grant facts | Status (open / paused / upcoming), funding rate, maximum amount and next deadline for 38 key programmes; a standard check for all 16 German states; the 9 funding purposes | Team research, [`data/README.md`](data/README.md) |
 
