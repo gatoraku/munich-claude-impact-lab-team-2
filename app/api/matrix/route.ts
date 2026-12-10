@@ -3,7 +3,7 @@ import { englishName } from "@/lib/english";
 import { respond } from "@/lib/http";
 import { matchGrants as keywordGrants } from "@/lib/grants";
 import { checkReport, grantRow, keywordRow, sortRows, tenderRow, type MatrixRow } from "@/lib/matrix";
-import { matchGrants, matchProfile } from "@/lib/pipeline";
+import { asSeller, matchGrants, matchProfile } from "@/lib/pipeline";
 import { readMatchRequest } from "@/lib/requests";
 import type { Grant } from "@/lib/types";
 
@@ -15,7 +15,8 @@ export function POST(req: Request) {
   return respond(req, async (body) => {
     const { profile, goal } = readMatchRequest(body);
     const today = new Date().toISOString().slice(0, 10);
-    const [g, t] = await Promise.allSettled([matchGrants(profile, goal, LIMIT), matchProfile(profile, goal, LIMIT)]);
+    // The goal is what should be funded. Tenders are about what the company sells, so they never see it.
+    const [g, t] = await Promise.allSettled([matchGrants(profile, goal, LIMIT), matchProfile(asSeller(profile), undefined, LIMIT)]);
     const rows: MatrixRow[] = [];
     if (g.status === "fulfilled") rows.push(...g.value.grants.map((m) => grantRow(m, profile, today)));
     else {

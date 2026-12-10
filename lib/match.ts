@@ -37,6 +37,7 @@ const SHORTLIST_RULES = `You match companies to open public tenders in Germany.
 The user message gives a company profile and how many tenders to pick. Pick from the list below the tenders this company could most realistically win and deliver, best fit first.
 - Judge the actual work: does it match the company's services, technologies, references and size?
 - Reselling licences or hardware, construction and telecom network jobs fit only companies that do that. A trade fits only its own trade: an electrician does not paint.
+- For a craft or building firm, work near its own city comes first: far-away building sites fit only if nothing nearer does.
 - If there is a search goal, what the user is looking for comes first; the company must still be able to deliver it.
 - A preferred duration is a preference, not a rule. Compare it with "months" when the tender states it, and prefer a close match.
 - Prefer tenders with "checkable: yes" (the notice lists requirements). Pick at most two with "checkable: no".
@@ -61,7 +62,7 @@ function tenderLine(t: Tender): string {
   return [
     t.id,
     oneLine(t.titleEn ?? t.title, 200), // titleEn is "Germany – category – original title"
-    `buyer: ${oneLine(t.buyer, 80)}`,
+    `buyer: ${oneLine(t.buyer, 80)}${t.buyerCity && !t.buyer.includes(t.buyerCity) ? `, ${oneLine(t.buyerCity, 40)}` : ""}`,
     `CPV: ${t.cpv.slice(0, 5).join(" ")}`,
     // A set-aside is listed as a criterion, but it says nothing about the work.
     `checkable: ${t.selectionCriteria.length > (restrictionOf(t) ? 1 : 0) ? "yes" : "no"}`,

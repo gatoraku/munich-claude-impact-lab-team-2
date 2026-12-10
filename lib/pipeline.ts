@@ -114,11 +114,17 @@ const liveTenders = (profile: Profile) => {
   return Promise.race<Tender[] | null>([searchTenders(profile).catch(() => null), new Promise<null>((done) => setTimeout(done, enough ? TED_WAIT_MS : TED_WAIT_OTHER_MS, null))]);
 };
 
+/** What the company wants money for. It decides about grants, never about which tenders the company can win. */
+const FUNDING_TOPICS = /^(purpose|project start|project already started|earlier public funding|de-minimis aid.*)$/i;
+/** The profile for a tender search by what the company sells, without its answers about the project to be funded. */
+export const asSeller = (profile: Profile): Profile => ({ ...profile, ...(profile.details && { details: profile.details.filter((d) => !FUNDING_TOPICS.test(d.topic.trim())) }) });
+
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
 export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5, deps: MatchDeps = {}): Promise<MatchResponse> {
   const { country = "DE", live = liveTenders, today = todayInBerlin() } = deps;
   if (country !== "DE") return matchAbroad(country, profile, goal, limit, { ...deps, today });
-  // What the user is looking for leads the live search, before the company's general services.
+  // `goal` is the tender the user is looking for. Leave it out to search by what the company sells (see `asSeller`).
+  // With a goal, it leads the live search, before the company's general services.
   const wanted = goal?.purpose.trim() ? { ...profile, services: [goal.purpose, ...profile.services] } : profile;
   // Live results first; the saved copy keeps working when TED is slow or down.
   const found = await live(wanted);

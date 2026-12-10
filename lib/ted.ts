@@ -424,6 +424,7 @@ const SUBJECTS: Subject[] = [
   [/\broof(ing|er)|dachdeck|dachabdicht|dachsanierung|zimmerer|carpentry/i, ["Dachdeckerarbeiten", "Dachabdichtung", "Dachabdichtungsarbeiten", "Dachsanierung", "Zimmererarbeiten", "Holzbauarbeiten"], ["45261000"]],
   [/\bpaint(er|ing)\b|maler(arbeit|betrieb|meister|$|\b)|lackierarbeit/i, ["Malerarbeiten", "Maler- und Lackierarbeiten", "Anstricharbeiten"], ["45442000"]],
   [/flooring|bodenbel|bodenleger|parkett|fliesen|\btil(er|ing)\b|trockenbau|drywall|plasterer|estrich/i, ["Bodenbelagsarbeiten", "Parkettarbeiten", "Fliesenarbeiten", "Trockenbauarbeiten", "Putzarbeiten", "Estricharbeiten"], ["45430000", "45410000"]],
+  [/metal ?(work|construct|fabricat|railing|stair)|(stainless )?steel (stair|construct|structure|fabricat|frame)|locksmith|\brailings?\b|handrail|balustrad|\bfences?\b|fencing|canop(y|ies)\b|bollard|metallbau|stahlbau|schlosser|geländer/i, ["Metallbau", "Metallbauarbeiten", "Schlosserarbeiten", "Stahlbauarbeiten", "Schlosser- und Stahlbauarbeiten", "Geländer", "Stahltreppen", "Zaunanlagen"], ["45262670", "45262680", "45223100"]],
   [/window (install|construct|mak|build)|fensterbau|\bfenster\b|tischler|schreiner|joiner/i, ["Tischlerarbeiten", "Schreinerarbeiten", "Fensterarbeiten", "Fenster", "Türen"], ["45420000"]],
   [/scaffold|gerüst/i, ["Gerüstbau", "Gerüstbauarbeiten", "Gerüstarbeiten"], ["45262100"]],
   [/demolition|abbruch(arbeit|unternehmen)|rückbau|asbest/i, ["Abbrucharbeiten", "Abbruch", "Rückbau", "Schadstoffsanierung"], ["45111000"]],

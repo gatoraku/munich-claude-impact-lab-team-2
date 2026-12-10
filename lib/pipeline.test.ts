@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import examples from "../data/examples.json";
 import type { AskJson } from "./claude";
 import { once } from "./http";
-import { checkableFirst, matchProfile, timeLeftFor } from "./pipeline";
+import { asSeller, checkableFirst, matchProfile, timeLeftFor } from "./pipeline";
 import type { Profile, RequirementMark, Tender } from "./types";
 
 const profile = (examples as unknown as { profile: Profile }[])[0]!.profile;
@@ -114,5 +114,26 @@ describe("checkableFirst", () => {
     const row = (id: string, marks: number) => ({ id, marks: Array(marks).fill(0) });
     expect(checkableFirst([row("a", 0), row("b", 2), row("c", 0), row("d", 1)]).map((r) => r.id)).toEqual(["b", "d", "a", "c"]);
     expect(checkableFirst([row("a", 0), row("c", 0)]).map((r) => r.id)).toEqual(["a", "c"]);
+  });
+});
+
+describe("tenders by what the company sells", () => {
+  const metal = { ...profile, services: ["Railings and fall protection", "Steel stairs", "Fences", "Stainless steel fabrication"], technologies: [], city: "Feldkirchen bei München",
+    details: [{ topic: "Purpose", detail: "Investment/equipment: a new CNC laser cutting machine" }, { topic: "Project start", detail: "No" }, { topic: "Year founded", detail: "1990" }] };
+  test("a metalworker who wants a laser cutter is shown metalwork, and Claude never reads about the laser", async () => {
+    const seen: string[] = [];
+    let offered: string[] = [];
+    const ask: AskJson = async ({ system, user, schema }) => {
+      seen.push(user);
+      const list = /<tenders>\n([\s\S]*)\n<\/tenders>/.exec(system)?.[1];
+      if (list) offered = list.split("\n").map((l) => l.split(" | ")[0]!);
+      return schema.parse(list ? { ids: ["857503-2026", "858950-2026"] } : { fit: "strong", summary: "s", marks: [], tips: [] }) as never;
+    };
+    await matchProfile(asSeller(metal), undefined, 5, { ask, live: async () => null, today });
+    expect(offered).toContain("857503-2026");
+    expect(offered).toContain("858950-2026");
+    expect(seen.length).toBe(3);
+    expect(seen.join(" ")).not.toMatch(/laser|Purpose|Project start/);
+    expect(seen.join(" ")).toContain("Year founded");
   });
 });
