@@ -13,6 +13,7 @@ export function Page({ children }: { children: ReactNode }) {
         <footer className={css.foot}>
           <span>Independent project. Not a government or EU service.</span>
           <span>Estimates from public data. Not legal advice. The buyer decides.</span>
+          <a href="/imprint">Imprint and privacy</a>
         </footer>
       </main>
     </div>
