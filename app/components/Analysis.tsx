@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUp, Building2, MapPin, Wrench, CalendarClock, CircleHelp, Coins, Compass, FileText, Landmark } from "lucide-react";
+import { ArrowUp, Building2, MapPin, Wrench, Database, ListChecks, ScanText, UserRoundCheck, CalendarClock, CircleHelp, Coins, Compass, FileText, Landmark } from "lucide-react";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { MatrixRow } from "@/lib/matrix";
 import { FlowGraph } from "./motion/FlowGraph";
@@ -65,8 +65,8 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
                     <p className="mc-top"><span className="mc-no">{i + 1}</span><span className="mc-tag">{r.kind === "grant" ? <Coins size={15} aria-hidden="true" /> : <FileText size={15} aria-hidden="true" />}{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? `, ${r.level}` : ""}</span></p>
                     <h3>{r.title}</h3>
                     <ul className="mc-facts">
-                      <li><Landmark size={16} aria-hidden="true" />{r.org}</li>
-                      <li><CircleHelp size={16} aria-hidden="true" />{r.headline}</li>
+                      <li title={r.org}><Landmark size={16} aria-hidden="true" />{r.org.match(/\(([A-ZÄÖÜ]{3,8})\)/)?.[1] ?? r.org}</li>
+                      <li><CircleHelp size={16} aria-hidden="true" />{r.headline.replace(", some points open", "")}</li>
                       <li><CalendarClock size={16} aria-hidden="true" />{r.deadline ? `Deadline ${r.deadline}` : "No deadline given"}</li>
                     </ul>
                     <a className="mc-go" href="#matrix-table">See it in the table<ArrowUp size={16} aria-hidden="true" /></a>
@@ -92,7 +92,7 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
             </aside>
           )}
           <details className="analysis-textalt">
-            <summary>Matched programmes as a text list ({rows.length})</summary>
+            <summary>Same results as a list ({rows.length})</summary>
             <ol className="analysis-rows">
               {rows.map((r) => (
                 <li key={r.kind + ":" + r.id} onMouseEnter={() => onLit?.(r.id)} onMouseLeave={() => onLit?.(null)} onFocus={() => onLit?.(r.id)} onBlur={() => onLit?.(null)} tabIndex={0}>
@@ -105,12 +105,11 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
         </>
       )}
       <ol className="analysis-steps" aria-label="How the result was built">
-        <li><strong>1. Profile approved</strong><span>{company || "Your company"}{topServices.length ? " — " + topServices.join(", ") : ""}</span></li>
-        <li><strong>2. Database searched</strong><span className="num">{data ? `${data.counts.grants.toLocaleString("en-GB")} grants, ${data.counts.cascade} cascade calls, ${data.counts.tenders} tenders in the snapshot` : "snapshot counts loading"}</span></li>
-        <li><strong>3. Shortlist read</strong><span className="num">{stats.rows} {stats.rows === 1 ? "programme" : "programmes"} in the table</span></li>
-        <li><strong>4. Requirements checked</strong><span className="num">{stats.marks} checked · {stats.verified} verified · {stats.toConfirm} still to confirm · {stats.notMet} not met</span></li>
+        <li><UserRoundCheck size={20} aria-hidden="true" /><strong>You approved the profile</strong></li>
+        <li><Database size={20} aria-hidden="true" /><strong className="num">{data ? (data.counts.grants + data.counts.cascade + data.counts.tenders).toLocaleString("en-GB") : "…"} on the map</strong></li>
+        <li><ListChecks size={20} aria-hidden="true" /><strong className="num">{stats.rows} in the table</strong></li>
+        <li><ScanText size={20} aria-hidden="true" /><strong className="num">{stats.marks} points checked</strong><span className="num">{stats.verified} met, {stats.toConfirm} open, {stats.notMet} not met</span></li>
       </ol>
-      <p className="analysis-note">Independent service. Not affiliated with the European Union or any funding body. Results are a first reading, not advice.</p>
     </section>
   );
 }

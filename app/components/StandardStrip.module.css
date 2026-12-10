@@ -28,3 +28,15 @@
   .cards li { border-left: 0; }
   .cards li:nth-child(n + 2) { border-top: 1px solid var(--line-2); }
 }
+
+/* Four separate cards with air between them, instead of one ruled sheet. */
+.strip { margin: 1.75rem 0; border: 0; background: none; }
+.title { padding: 0 0 0.75rem; gap: 0.5rem; } .title svg, .name svg, .amount svg { color: var(--accent); }
+.cards { gap: 0.9rem; }
+.cards li, .cards li:first-child, .cards li:nth-child(n) { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem 1.1rem; border: 1px solid #DEE5E9; border-radius: 14px; background: #fff; font-size: 0.875rem; box-shadow: 0 1px 2px rgb(31 43 56 / .04); }
+.cards p { margin: 0; } .name { font-size: 0.9375rem; }
+.status { align-self: flex-start; padding: 0.15rem 0.6rem; border-radius: 999px; background: #F6F1E6; font-size: 0.8125rem; } .status.fits { background: #E6F1EA; } .status.no { background: #F8EAE7; }
+.amount { margin-top: auto !important; padding-top: 0.55rem; border-top: 1px solid var(--line-2); }
+.watch { margin-top: 0.9rem; padding: 0.75rem 1.1rem; gap: 0.35rem 1.25rem; border: 1px solid #DEE5E9; border-radius: 14px; background: #fff; font-size: 0.875rem; }
+.checked { padding: 0.6rem 0 0; border: 0; }
+.facts { padding-top: 0.3rem; gap: 0.2rem 0.9rem; }
