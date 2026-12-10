@@ -1,4 +1,5 @@
-// Says in plain words how eligible the company looks. Only code decides, from the checked requirements.
+// Says in plain words how well the company fits the conditions. We never say "eligible": only the buyer or funding body decides.
+// Only code decides, from the checked requirements.
 import type { Eligibility, RequirementMark } from "./types";
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -14,8 +15,8 @@ export function eligibilityFor(marks: RequirementMark[]): Eligibility {
   if (!marks.length)
     return { ...numbers, level: "unknown", headline: "We can't tell yet", reason: "The notice lists no requirements we can check. Please read the official documents.", blocking };
   if (blocking.length)
-    return { ...numbers, level: "unlikely", headline: "Probably not eligible yet", reason: `${count(blocking.length, "required condition is", "required conditions are")} missing from your profile.`, blocking };
+    return { ...numbers, level: "unlikely", headline: "Probably not a fit yet", reason: `${count(blocking.length, "required condition is", "required conditions are")} missing from your profile.`, blocking };
   if (must.some((m) => m.status === "ask") || met === 0)
-    return { ...numbers, level: "possible", headline: "Could be eligible", reason: `${count(met, "requirement", "requirements")} met, ${toConfirm} still to confirm${missing ? `, ${missing} optional missing` : ""}.`, blocking };
-  return { ...numbers, level: "likely", headline: "Looks eligible", reason: `You meet ${must.length ? "every required condition" : `${met} of ${marks.length} requirements`} we could check. The official documents may ask for more.`, blocking };
+    return { ...numbers, level: "possible", headline: "Possible fit, some points open", reason: `${count(met, "requirement", "requirements")} met, ${toConfirm} still to confirm${missing ? `, ${missing} optional missing` : ""}.`, blocking };
+  return { ...numbers, level: "likely", headline: "Good possible fit", reason: `You meet ${must.length ? "every required condition" : `${met} of ${marks.length} requirements`} we could check. The official documents may ask for more.`, blocking };
 }

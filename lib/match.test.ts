@@ -184,7 +184,7 @@ test("the search goal reaches Claude as data, and is left out when empty", () =>
   expect(goalBlock(undefined)).toBe("");
 });
 
-test("a missing must-have whose quote can't be proven never ends as 'looks eligible'", async () => {
+test("a missing must-have whose quote can't be proven never ends as a good fit", async () => {
   const notice = tenders.find((t) => (t.selectionCriteria[0]?.split(/\s+/).length ?? 0) > 10)!;
   const good = { requirement: "A", quote: notice.selectionCriteria[0].split(/\s+/).slice(0, 8).join(" "), mandatory: true, evidence: "stated", status: "met" as const };
   const bad = { requirement: "B", quote: "this sentence is nowhere in the notice at all", mandatory: true, evidence: "none", status: "missing" as const };

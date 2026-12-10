@@ -24,7 +24,8 @@ Small and mid-sized companies miss public tenders and grants they could win, bec
 1. **Tell us about you:** company name, what you are looking for, website, city, and for how long.
 2. **First look, in seconds:** public facts about the company, open tenders and grants that may fit, and who won similar contracts before. It uses public data only.
 3. **A few questions** the website can't answer, such as what the money should pay for and whether the project has started.
-4. **How eligible are you?** Claude compares each requirement with your profile and quotes the official text. Code checks that every quote is real, then works out the score and one answer: looks eligible, could be, probably not yet, or we can't tell.
+4. **How well do you fit?** Claude compares each requirement with your profile and quotes the official text. Code checks that every quote is real, then works out the score and one answer: good possible fit, some points open, probably not yet, or we can't tell.
+5. **Application pack:** export the requirements, a to-do list and open questions as a Markdown file.
 
 | Data | Amount | Source |
 |---|---|---|

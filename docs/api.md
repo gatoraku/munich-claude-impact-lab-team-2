@@ -59,10 +59,14 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 - **Credit:** `grant.source`. Show programme texts word for word, separate from Claude's explanations (see [`data/README.md`](../data/README.md)).
 - Hide keywords that start with `Bereich:`, `Branche:` or `Größe:`. They are database labels.
 
+## Application pack
+
+`POST /api/pack` with `{ "profile": { ... }, "goal": { ... }, "match": { ... } }`, where `match` is one unchanged item from `/api/match` or `/api/grants`. You get `{ "filename", "markdown" }`: requirements, a to-do list, documents usually needed and open questions. Build the file download in the browser.
+
 ## Wording that keeps us honest
 
 - Say **"likely competitors"**. They won similar contracts before; we don't know who will bid.
-- Say **"looks eligible"**, never "you are eligible". Only the buyer or funding body decides.
+- Say **"possible fit"**, never "eligible". Only the buyer or funding body decides, and our legal notes ask for this wording.
 - Say **"estimated chance"**, and show the reasons next to it.
 - Link to the official notice, because some requirements are only in the tender documents.
 

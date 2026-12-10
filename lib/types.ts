@@ -126,7 +126,7 @@ export interface Chance {
 /** The plain answer to "can we apply?", worked out by code from the marks. Never a legal decision. */
 export interface Eligibility {
   level: "likely" | "possible" | "unlikely" | "unknown";
-  headline: string; // "Looks eligible", "Could be eligible", "Probably not eligible yet", "We can't tell yet"
+  headline: string; // "Good possible fit", "Possible fit, some points open", "Probably not a fit yet", "We can't tell yet"
   reason: string;
   blocking: string[]; // required conditions the profile does not meet
   met: number;
