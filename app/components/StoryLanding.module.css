@@ -194,3 +194,4 @@
 .root :global(.act-5) :global(.act5-grid), .root :global(.act-6) :global(.analysis) { padding: 0; border: 0; border-radius: 0; background: none; }
 .root :global(.act5-mrow) { padding: 0.8rem 1rem; border-radius: 12px; box-shadow: var(--c-shadow); background: #fff; }
 .flow small { margin: 0; }
+.root :global(.mc-go) { display: none; } /* the example on this page has no table to jump to */

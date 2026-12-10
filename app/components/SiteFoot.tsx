@@ -1,6 +1,6 @@
 import { Database, Gauge, Globe, Landmark, Lock, Map, MapPin, Plug, Scale, Search, UserPlus } from "lucide-react";
 import { HEAD_LINKS } from "./links";
-import { Logo } from "./Logo";
+import { Stars } from "./Stars";
 import css from "./SiteFoot.module.css";
 
 const ICONS = { "/": Search, "/score": Gauge, "/map": Map, "/join": UserPlus, "/buyer": Landmark };
@@ -18,7 +18,7 @@ const GitHubMark = () => (
 export function SiteFoot({ slim = false }: { slim?: boolean }) {
   if (slim) return (
     <footer className={css.slim}>
-      <p><b><Logo size={24} />GrantMax</b><span>Independent service, not linked to any public body. A first reading, not advice.</span></p>
+      <p><b><Stars size={24} />GrantMax</b><span>Independent service, not linked to any public body. A first reading, not advice.</span></p>
       <nav aria-label="Legal"><a href="/imprint"><Scale size={16} aria-hidden="true" />Imprint</a><a href="/imprint#privacy"><Lock size={16} aria-hidden="true" />Privacy</a><a href={REPO}><GitHubMark />Source code</a></nav>
     </footer>
   );
@@ -26,7 +26,7 @@ export function SiteFoot({ slim = false }: { slim?: boolean }) {
     <footer className={css.foot}>
       <div className={css.columns}>
         <div className={css.about}>
-          <p className={css.name}><Logo size={44} />GrantMax</p>
+          <p className={css.name}><Stars size={36} />GrantMax</p>
           <p className={css.claim}>Public money, easier to find.</p>
           <ul className={css.facts}>
             <li><Globe size={16} aria-hidden="true" />Germany, EU, UK, US and Canada</li>
