@@ -144,11 +144,12 @@ summary: one sentence, or two if there is a search goal, under 35 words in total
 marks: the requirements that decide whether this company can bid, most decisive first, at most ${MAX_MARKS}.
 - Pick concrete, checkable ones: references (number, size, age), turnover, staff and qualifications, certificates, insurance, languages, security clearance, technical experience.
 - The company's own wishes in search_goal, such as a preferred duration, are never a requirement. Every mark comes from the notice.
-- Leave out formal declarations every bidder signs (no exclusion grounds, taxes and social security paid, no insolvency, sanctions, minimum wage, register extracts), unless the notice asks for nothing else; then list at most two.
+- Leave out formal declarations every bidder signs (no exclusion grounds, taxes and social security paid, no insolvency, sanctions, minimum wage, register extracts, membership of the Berufsgenossenschaft), unless the notice asks for nothing else; then list at most two.
 - Use the selection criteria. Only if there are none, use requirements for the bidder stated in the descriptions. If there are none either, return empty marks and tips. Never invent requirements.
 - requirement: under 15 words, with the numbers from the notice.
 - quote: copied word for word from one place in the notice, about 6 to 15 words, just enough to prove this requirement. No "...", no joining of separate passages, no translation, no corrections, even of typos. Code rejects any quote that is not found.
-- When one criterion joins several conditions and the profile proves only some, split it into two marks, each with its own quote: the proven part as "met" (such as the kind of work and the kind of client), the rest (number, size, dates, language, completion) as "ask". Never write an unproven condition into a "met" mark.
+- Split a criterion that joins several conditions when the profile proves only some of them. Give the proven part its own mark with status "met", and put the rest (number, size, dates, language, completion) into a second mark with status "ask", each with its own quote. Never write an unproven condition into a "met" mark.
+  Example: the notice wants "three completed references for school cleaning for public clients, each over 5,000 m²", and the profile shows a cleaning contract with a city. Mark 1, "met": "Has won cleaning work for a public client", evidence: the city's contract. Mark 2, "ask": "Three completed references, each over 5,000 m²".
 - mandatory: true if a bidder without it is excluded (minimum requirement, "Mindestanforderung", "muss", "mindestens", "zwingend" or a required proof); false if it is optional or only earns points.
 - evidence: one sentence under 10 words naming the fact in the profile behind the status; if the profile is silent, say what is not stated.
 - status:

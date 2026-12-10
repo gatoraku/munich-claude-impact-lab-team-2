@@ -28,6 +28,10 @@ export const profileSchema = z.object({
   certifications: z.array(z.string()).describe("Certificates the company itself is stated to hold."),
   languages: z.array(z.string()).describe("Working languages the text states, in English. The language of the website alone is not evidence."),
   openQuestions: z.array(z.string()),
+  details: z.array(z.object({
+    topic: z.enum(["Staff", "Year founded", "Trade register", "Liability insurance", "Prequalification", "Research and development"]),
+    detail: z.string().describe("The fact as the text states it, under 15 words."),
+  })).optional().describe("Only facts the text states outright, one per topic. Leave out every topic the text is silent on."),
 });
 
 const SYSTEM = `You draft a company's profile so it can be matched against German public tenders. The company will check and correct your draft.
@@ -39,6 +43,7 @@ Rules:
 - List a certificate only if the text says this company holds it. Working with a standard, advising clients on it, "based on ISO 27001" or a data centre partner's certificate does not count.
 - List a reference only if the text presents it as a client or project. Technology partners, suppliers and memberships are not references.
 - size follows the EU bands by headcount: micro under 10, small under 50, medium under 250, large 250 or more. Use "unknown" if the text gives no number of people; never guess from clients or tone.
+- details: facts a buyer or funder asks for, only if the text states them outright. "Staff": the current number. "Trade register": number and court. "Liability insurance": that it exists, and the amount only if stated. "Research and development": starts with "Yes" and names the company's own research projects or a confirmed research allowance; publishing articles is not enough.
 - openQuestions: the 3 or 4 most useful questions about things German tenders usually require and this text does not answer, most important first. Typical topics: ISO 27001 or other certificates, public-sector references from the last three years with contract size, headcount, yearly turnover, German-speaking staff, liability insurance, security clearance. Skip anything already answered. Address the company as "you" and keep each to one short sentence.
 - Write in plain English, but keep proper names (companies, products, authorities, places) as they are.
 - Do not include names, email addresses or phone numbers of people anywhere.`;
