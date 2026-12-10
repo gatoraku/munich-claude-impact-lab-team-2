@@ -1,5 +1,5 @@
 "use client";
-import { Landmark, Search, Smartphone, UserPlus } from "lucide-react";
+import { Landmark, Megaphone, Search, Smartphone, UserPlus } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon } from "./Icon";
@@ -8,6 +8,7 @@ import css from "./theme.module.css";
 
 const PAGES = [
   { href: "/demo", word: "Find", icon: Search },
+  { href: "/calls", word: "Open calls", icon: Megaphone },
   { href: "/join", word: "Join", icon: UserPlus },
   { href: "/buyer", word: "Public offices", icon: Landmark },
   { href: "/phone", word: "Phone", icon: Smartphone },
