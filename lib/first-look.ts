@@ -10,8 +10,9 @@ import { competitionAbroad } from "./awards-en";
 import { dataFor, infoFor, tenderNote, type Country, type CountryAbroad, type CountryInfo } from "./countries";
 import { matchGrantsAbroad } from "./grants-abroad";
 import { searchEnglish } from "./search-en";
-import { competitionFor, withoutLegalForm } from "./competition";
+import { bidsReason, competitionFor, withoutLegalForm } from "./competition";
 import { checkCompany, type CompanyCheck } from "./credibility";
+import { statusWarning } from "./facts";
 import { grantWarning, matchGrants } from "./grants";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
 import type { AbroadInfo, Award, Competition, Grant, Profile, SearchGoal, Tender } from "./types";
@@ -144,7 +145,7 @@ function view(tender: Tender, matched: string[], companyName: string, goal: Sear
   const fits = durationFits(tender, goal.durationMonths);
   if (fits !== null) reasons.push(`It runs for ${tender.durationMonths} months${fits ? ", close to what you want." : `, but you asked for about ${goal.durationMonths}.`}`);
   else if (goal.durationMonths) reasons.push("The notice does not state how long it runs.");
-  if (competition.typicalBids !== null) reasons.push(`Similar contracts usually get ${competition.typicalBids} ${competition.typicalBids === 1 ? "bid" : "bids"}.`);
+  if (competition.typicalBids !== null) reasons.push(bidsReason(competition)); // "3 to 4 bids", never "3.5 bids"
   return { tender, view: past ? "strong" : "possible", reasons, competition };
 }
 
@@ -174,7 +175,7 @@ export async function firstLook(
     ? { city: input.city }
     : { city: company.imprint?.town, postcode: company.imprint?.postcode, registerCity: company.imprint?.registerCourt };
   const funding = matchGrants(input.purpose, grants, place, { today, limit: limit * 2 })
-    .map((hit) => ({ ...hit, warning: grantWarning(hit.grant) }))
+    .map((hit) => ({ ...hit, warning: grantWarning(hit.grant) ?? statusWarning(hit.grant.id) }))
     .sort((a, b) => Number(!!a.warning) - Number(!!b.warning)).slice(0, limit);
   return { company, tenders, grants: funding, detailsNeeded: detailsNeeded(tenders.map((t) => t.tender), funding.map((f) => f.grant)), note: NOTE };
 }

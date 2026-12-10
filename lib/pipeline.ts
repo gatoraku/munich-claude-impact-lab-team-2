@@ -9,7 +9,7 @@ import { competitionAbroad } from "./awards-en";
 import { chanceFor, competitionFor } from "./competition";
 import { dataFor, grantNote, infoFor, tenderNote, type Country, type CountryAbroad } from "./countries";
 import { eligibilityFor } from "./eligibility";
-import { moneyFor } from "./facts";
+import { moneyFor, statusWarning } from "./facts";
 import { recommendations, standardCheck, watchList } from "./funding";
 import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
 import { shortlistGrantsAbroad } from "./grants-abroad";
@@ -115,7 +115,7 @@ export async function matchGrants(profile: Profile, goal?: SearchGoal, { limit =
   const results = await Promise.allSettled(picked.map(async (grant): Promise<GrantMatch> => {
     const { fit, summary, marks, tips, unproven } = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
     const { score, eligibility } = judge(marks, unproven);
-    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant), money: moneyFor(grant.id) };
+    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant) ?? statusWarning(grant.id), money: moneyFor(grant.id) };
   }));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");

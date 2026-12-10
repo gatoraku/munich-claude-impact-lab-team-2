@@ -7,7 +7,7 @@ const hurdle = (requirement: string, over: Partial<Hurdle> = {}): Hurdle =>
   ({ requirement, quote: `Zitat ${requirement}`, kind: "references", effect: "high", why: "Why.", suggestion: "Accept more.", wordingDe: "Es genügt [..].", law: null, turnoverTimesValue: null, ...over });
 const check: BuyerCheck = {
   tender: { id: "1", title: "Prüfung der Webseite", buyer: "Stadt Beispiel", deadline: "", estimatedValueEur: null, url: "https://example.org/1" },
-  summary: "Fairly open. <img src=x>", alreadyGood: [],
+  headline: "Fairly open", summary: "Short. <img src=x>", alreadyGood: [],
   hurdles: [hurdle("Old references", { law: { name: "§ 46 (3) no. 1 VgV", says: "Three years at most.", url: "https://example.org/law" } }), hurdle("Only public clients")],
   market: { typicalBids: 4, singleBidShare: 0.2, winners: { small: 1, medium: 1, large: 1 }, ownHistory: { lots: 81, singleBidShare: 0.395 } },
   note: "A suggestion, not legal advice.",
@@ -25,7 +25,6 @@ test("puts the chosen points, the numbers and the note into the report", () => {
   expect(filename).toBe("tender-check-prufung-der-webseite.md");
   for (const part of ["### 1. Old references", '"Zitat Old references"', "> Es genügt \\[..\\].", "[§ 46 (3) no. 1 VgV](https://example.org/law)", "40% of this office's 81", "left 1 of 2 points out", check.note, "Testfuchs GmbH (example, not a real company)", "Please ask: Insurance", "Treat all companies equally"]) expect(markdown).toContain(part);
   expect(markdown).not.toContain("Only public clients");
-  expect(markdown).not.toContain("of 3 past winners"); // too few to say anything
 });
 
 test("keeps outside text harmless", () => {

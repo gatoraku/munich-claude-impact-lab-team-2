@@ -3,7 +3,7 @@
 import type { BuyerCheck, Hurdle } from "./buyer";
 import type { BestFits, JoinedFit } from "./buyer-fits";
 
-export const EFFECT = { high: "Strong effect", medium: "Some effect", low: "Small effect" } as const;
+export const EFFECT = { high: "Strong effect", medium: "Medium effect", low: "Small effect" } as const;
 export const SIZE = { micro: "Very small", small: "Small", medium: "Medium", large: "Large", unknown: "Size not stated" } as const;
 export const LEVEL = { "good possible fit": "Good possible fit", "some points open": "Some points open" } as const;
 
@@ -49,17 +49,15 @@ function joinedCompany(c: JoinedFit): string {
 /** `chosen` are the rules the office wants in its report. */
 export function buyerReport(check: BuyerCheck, chosen: Hurdle[], fits: BestFits | null, date: string): { filename: string; markdown: string } {
   const { tender, market } = check;
-  const winners = market.winners.small + market.winners.medium + market.winners.large;
   const leftOut = check.hurdles.length - chosen.length;
   const numbers = [
-    market.ownHistory && `${percent(market.ownHistory.singleBidShare)} of this office's ${market.ownHistory.lots} past lots in our data got one bid.`,
-    market.typicalBids !== null && `${market.typicalBids} bids are typical for similar contracts.`,
-    winners >= 10 && `${market.winners.small} of ${winners} past winners with a known size were small companies.`,
+    market.ownHistory && `${percent(market.ownHistory.singleBidShare)} of this office's ${market.ownHistory.lots} past IT contract lots in our data got only one bid.`,
+    market.typicalBids !== null && `${market.typicalBids} bids is typical for similar contracts.`,
   ].filter(Boolean);
   const parts = [
     `# Tender check: ${text(tender.title)}`,
     [tender.buyer && text(tender.buyer), tender.url && link("Official page", tender.url), `Report from ${date}`].filter(Boolean).join(" · "),
-    `## Summary\n\n${text(check.summary)}`,
+    `## Summary\n\n**${text(check.headline)}.** ${text(check.summary)}`,
     numbers.length > 0 && `## Numbers from past contracts\n\n${numbers.map((n) => `- ${n}`).join("\n")}`,
     `## Rules to check`,
     ...chosen.map(hurdle),
