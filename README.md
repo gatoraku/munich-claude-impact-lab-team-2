@@ -38,7 +38,10 @@
 2. 🔎 **See what may fit:** grants and tenders in one table, usually in 10 to 20 seconds.
 3. ✅ **See why:** each point is met, missing or still open. An open point never counts as a pass.
 4. 📜 **See the proof:** the official sentence, in the original language, one click away.
-5. 📥 **Take it with you:** copy or download the result with the next steps.
+5. 🙋 **Ask the office:** a rule is in your way? Bidders may ask the office before the deadline. Pick the rule, and GrantMax writes the question in German, with a fairer version where we have checked the tender. You send it yourself.
+6. 📥 **Take it with you:** copy or download the result with the next steps.
+
+![A rule is in the way: GrantMax writes the question to the office](docs/images/ask-office.png)
 
 🗺️ The [map](https://grantmax.vercel.app/map) shows programmes and tenders by theme and place.
 
@@ -119,10 +122,11 @@ Claude suggests, checks and edits the texts for your application, one field at a
 
 Open <https://grantmax.vercel.app>.
 
-1. 🖱️ Click **Saved result** under one of the example companies.
-2. ✅ Open a row and see each point we checked, then **Show the German original**.
-3. 🌐 Enter your own website for a live check.
-4. 🏛️ Open the page for public offices, and see a tender from the other side.
+1. 🖱️ Click **Saved result** under aware7.de, a small IT security company.
+2. ✅ Open the Bundesbank tender and see each point we checked, then **Show the German original**.
+3. 🙋 Scroll to **Ask the office** and pick "One reference in English".
+4. 🏛️ Click **See the office's side**: the same tender, and which of its rules keep small companies away.
+5. 🌐 Enter your own website for a live check, in about 20 seconds.
 
 ## 🤖 How we built it with Claude
 

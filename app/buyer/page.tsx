@@ -105,9 +105,10 @@ export default function Buyer() {
     findFits(next.body, signal);
   }
 
-  // A link to a tab, such as /buyer#fits, opens it with the first saved example.
+  // A link to a tab, such as /buyer#fits, opens it with the first saved example, or with the one named in ?tender=.
   useEffect(() => {
-    const wanted = tabInAddress(), example = saved?.checks[0];
+    const named = new URLSearchParams(location.search).get("tender");
+    const wanted = tabInAddress(), example = saved?.checks.find((c) => c.tender.id === named) ?? saved?.checks[0];
     if (wanted && example && !chosen) check(choice(example.tender, true), example, wanted);
   });
 

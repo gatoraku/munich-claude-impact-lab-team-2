@@ -3,6 +3,7 @@ import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react
 import { useSearchParams } from "next/navigation";
 import type { Overview } from "@/lib/standard-cards";
 import { RowFacts, StandardStrip } from "./StandardStrip";
+import { AskOffice } from "./AskOffice";
 import type { Cell, MatrixRow } from "@/lib/matrix";
 import { KEYWORD_HIT, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { langOf, licenceOf } from "./validate";
@@ -111,7 +112,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
   };
   const reset = () => { setQuery({ view: null, type: null, level: null, fit: null, funding: null }); };
 
-  const renderDetail = (r: MatrixRow, detailId: string) => <Detail r={r} cells={cellsOf(r)} keyword={kw} detailId={detailId} />;
+  const renderDetail = (r: MatrixRow, detailId: string) => <Detail r={r} company={company} cells={cellsOf(r)} keyword={kw} detailId={detailId} />;
 
   return (
     <div className="matrix-screen">
@@ -281,7 +282,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
   );
 }
 
-function Detail({ r, cells, keyword, detailId }: { r: MatrixRow; cells: readonly (readonly [string, Cell, string])[]; keyword: boolean; detailId: string }) {
+function Detail({ r, company, cells, keyword, detailId }: { r: MatrixRow; company: string; cells: readonly (readonly [string, Cell, string])[]; keyword: boolean; detailId: string }) {
   const [active, setActive] = useState(0);
   // English first: a German original opens on a click, as the proof behind our points.
   const german = langOf(r) === "de";
@@ -357,6 +358,7 @@ function Detail({ r, cells, keyword, detailId }: { r: MatrixRow; cells: readonly
           <div><dt>Source</dt><dd>{r.source}</dd></div>
         </dl>
       </section>
+      <AskOffice row={r} company={company} />
     </div>
   );
 }

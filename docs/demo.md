@@ -1,53 +1,63 @@
-# Demo script: one story in two minutes
+# 🎬 Demo script: one tender, both sides
 
-_For issue #17, 10 Dec 2026. Updated for Hugo's design, which is the main site now: https://grantmax.vercel.app. Every result below is in the saved kiutra example (saved 10 Dec). If a live run shows something else, say what it shows._
+_For issue #89, 10 Dec 2026. Based on Christoph's draft. Live site: https://grantmax.vercel.app. Everything below is in the saved AWARE7 result. If a live run shows something else, say what it shows._
 
-**The story:** a quantum technology company in Munich wants to develop a new product. It enters its website, and sees which public money may fit and what is still open. Then we look from the other side: a public office checks its tender.
+**The story:** a small IT security company finds a Bundesbank contract. One rule is in its way, so it asks the office to open it up. Then we look at the same tender from the Bundesbank's side.
 
-## Before you go on stage
+## ✅ Before you go on stage
 
-- [ ] Tab 1: https://grantmax.vercel.app, start page
-- [ ] Tab 2: the same page with **Saved result** for kiutra.com already open, as a backup
-- [ ] Tab 3: **For public offices**, start page
-- [ ] The same pages on localhost, in case the wifi fails
-- [ ] Backup recording on the desktop
+- [ ] Tab 1: https://grantmax.vercel.app, start page (load it once, so the intro has already played)
+- [ ] Tab 2: **Saved result** for aware7.de, with the Bundesbank row already open
+- [ ] Tab 3: https://grantmax.vercel.app/buyer?tender=826634-2026#rules
+- [ ] Tab 4: Claude, with the answer to "Help me apply for tender 826634-2026" already on screen
+- [ ] The same pages on localhost and a recording, in case the wifi fails
 - [ ] Browser zoom at 125 %, laptop on power, notifications off
 
-## The script
+## 🎤 The script (2 minutes)
 
 | Time | On screen | Say |
 |---|---|---|
-| **0:00–0:15** | Start page | "Small companies miss public money, because finding it takes too long. More than 1,500 funding programmes, long German rules. GrantMax checks them for you." |
-| **0:15–0:35** | Type **kiutra.com**, click **Read the website** | "kiutra in Munich builds cooling systems for quantum computers. We only enter the website. Claude reads it and drafts the profile. The company corrects it." |
-| **0:35–0:50** | Tab 2: the saved result | "Here is the result from earlier today: grants and tenders in one table. A question mark means: please confirm. We never show an open point as a pass." |
-| **0:50–1:20** | Open the first row, the research tax credit. Click **Show the German original** | "First comes the research tax credit. It is a legal entitlement, not a competition. Here is every point we checked, and here is the official sentence behind it. Our code checks that each quote is really in the text." |
-| **1:20–1:45** | Tab 3: open the Bundesbank example | "Now the other side. A public office checks its tender before it publishes: which rules keep small companies away, and which companies may fit." |
-| **1:45–2:00** | Back to tab 1 | "You can also ask GrantMax inside Claude. Built today with Claude Code, on public data, open source. An estimate, not a verdict. Thank you." |
+| **0:00** | Tab 1 | "In our data, 35% of IT contracts got only one bid. Small companies stay away, because the rules are long, and one missing proof is enough to lose. GrantMax changes that." |
+| **0:15** | Type **aware7.de**, click **Read the website** | "AWARE7 is a small IT security company. We enter only the website. Claude reads it and drafts the profile." |
+| **0:30** | Tab 2, the table | "Grants and tenders in one table. A question mark is never a pass. At the top is the research tax credit. It's a legal entitlement, and claims for 2022 end in three weeks." |
+| **0:45** | The open Bundesbank row, the tick | "And here: the Bundesbank needs penetration tests. One point is proven, because AWARE7 has won such contracts before. The rest is still to confirm. Behind every point is the official sentence, and our code drops any quote that isn't really there." |
+| **1:05** | **Ask the office**, click **One reference in English** | "One rule asks for a project done in English. Most small companies give up here. But bidders may ask the office. One click, and GrantMax writes the question in German, with a fairer rule." |
+| **1:25** | **See the office's side** (or tab 3) | "And this is the same tender from the Bundesbank's side. Before an office publishes, it sees which rules keep small companies away. Fairer rules can mean more bids." |
+| **1:40** | Tab 4 | "It also works inside Claude. Claude helps with the application, never invents a fact and never sends anything." |
+| **1:50** | Tab 1 or the poster | "Built today with Claude Code. Free, public and open source. Scan the code and try your own company. Thank you." |
 
-## Lines to keep exact
+**Too long?** Leave out the sentence about the tax credit first, then tab 4.
 
-- Say **"may fit"** and **"estimate"**, never "you are eligible". Only the buyer or the funding body decides.
-- Say **"we found no other"**, never "there is no other" (see #21).
-- kiutra is an example from public data. The company did not ask for this check.
+## 🎯 Keep exact
 
-## If something breaks
+- Say **"may fit"** and **"estimate"**, never "you are eligible" or "you qualify". Only the office or the funding body decides.
+- Say **"we found no other"**, never "first" or "only".
+- "35%" means IT lots in our sample where the number of bids is known.
+- AWARE7 and the Bundesbank are examples from public data. Nobody there asked for this check, and we sent them nothing.
+- We suggest fairer rules. We don't say that a rule is unlawful.
+
+## 🆘 If something breaks
 
 | Problem | Do this, and keep talking |
 |---|---|
 | The live check is slow | Go to tab 2: "Here is the result from earlier today." |
-| The page doesn't load | Use localhost, or play the recording. |
-| A judge names their own company | "Let's try it." A full live check takes about 20 seconds. |
+| The page doesn't load | Use localhost, or play the recording |
+| A judge names their own company | "Let's try it." It takes about 20 seconds |
 
-## Likely questions
+## ❓ Likely questions
 
 | Question | Answer |
 |---|---|
-| "How do you know Claude isn't making things up?" | "Claude has to quote the official text for every point, and our code drops each quote that is not really there." |
-| "Why is the original in German?" | "It is the proof. Our names and summaries are English, and the official text stays word for word." |
-| "Is this legal advice?" | "No. It is an estimate with sources." |
-| "What's next?" | "Accounts and a database, feedback on who won and why, and more countries." |
+| "How do you know Claude isn't making things up?" | "Claude has to quote the official text for every point. Our code drops each quote that isn't really there." |
+| "Who pays for it?" | "It's free for everyone and the code is open. We see it as a public service." |
+| "Others do this for €39 a month. Why you?" | "They cover more. We found no German federal or state grants in their sources. That is where we start, with the official text behind every point, and with both sides." |
+| "Is a question to the office really allowed?" | "Yes, it's a normal step in German procurement. The company sends it itself, before the deadline." |
+| "How do you stop fake offices?" | "New sign-ups are closed today. Next are verified office accounts." |
+| "Does the list of fitting companies treat bidders equally?" | "The tender stays open to everyone. The list only shows an office whether its rules are too narrow. A lawyer should check it before real use." |
+| "Is this legal advice?" | "No. It's an estimate with sources." |
+| "Have real companies used it?" | Say only what is true: "Our funding expert tested it and found mistakes, and we fixed them today. Company tests are next." |
 
-## Still to decide
+## 🕒 Still to do
 
-- [ ] **Who presents?** One person speaks, another one clicks.
-- [ ] Rehearse once on the public link.
+- [ ] **Who speaks, who clicks?**
+- [ ] Two rehearsals with a timer, and one recording
