@@ -78,6 +78,44 @@ function CountUp({ value, run }: { value: string; run: boolean }) {
   return <>{shown}</>;
 }
 
+/** A cheap flat SVG arc "globe" motif: the five source regions as points on a stylised meridian
+ *  grid, each joined by a gold arc to the central search hub. No 3D library, pure SVG; decorative
+ *  only (aria-hidden) — the country facts live in the grid below. Draws in on scroll (.ds.in-view). */
+function ArcGlobe() {
+  const hub = { x: 160, y: 150 };
+  // Hand-placed points on a 320x180 field, roughly west->east: US, CA, UK, EU, DE. BETA dims the dot.
+  const pts: { x: number; y: number; code: string; beta?: boolean }[] = [
+    { x: 54, y: 70, code: "US", beta: true },
+    { x: 92, y: 44, code: "CA", beta: true },
+    { x: 188, y: 40, code: "UK", beta: true },
+    { x: 226, y: 58, code: "EU" },
+    { x: 262, y: 78, code: "DE" },
+  ];
+  const arc = (p: { x: number; y: number }) => {
+    const mx = (hub.x + p.x) / 2, my = (hub.y + p.y) / 2 - 46; // lift the control point for a globe-like curve
+    return `M${hub.x} ${hub.y} Q${mx} ${my} ${p.x} ${p.y}`;
+  };
+  return (
+    <svg className="ds-globe" viewBox="0 0 320 180" aria-hidden="true" role="presentation">
+      <g className="ds-globe-grid">
+        <ellipse cx="160" cy="92" rx="138" ry="78" />
+        <ellipse cx="160" cy="92" rx="92" ry="78" />
+        <ellipse cx="160" cy="92" rx="46" ry="78" />
+        <line x1="22" y1="92" x2="298" y2="92" />
+        <path d="M22 92 Q160 20 298 92" />
+        <path d="M22 92 Q160 164 298 92" />
+      </g>
+      {pts.map((p, i) => (
+        <path key={"a" + p.code} className="ds-globe-arc" pathLength={1} style={{ ["--i" as string]: i }} d={arc(p)} />
+      ))}
+      {pts.map((p) => (
+        <circle key={"p" + p.code} className={"ds-globe-pt" + (p.beta ? " ds-globe-beta" : "")} cx={p.x} cy={p.y} r={p.beta ? 3 : 4} />
+      ))}
+      <circle className="ds-globe-hub" cx={hub.x} cy={hub.y} r="5.5" />
+    </svg>
+  );
+}
+
 export function DataSources() {
   const [ref, inView] = useInView<HTMLElement>();
   return (
@@ -86,6 +124,7 @@ export function DataSources() {
       <h2 id="ds-head" className="ds-head">Grants and public tenders, across borders.</h2>
       <p className="ds-sub">We cover Germany, the EU, the United Kingdom, the United States and Canada, from official sources.</p>
 
+      <ArcGlobe />
       <ul className="ds-stats" aria-label="What is in the snapshot">
         {STATS.map((s, i) => (
           <li key={s.label} style={{ ["--i" as string]: i }}>

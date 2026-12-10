@@ -82,11 +82,32 @@ const STEPS = [
   { icon: ListChecks, title: "We check every point", text: "Each requirement sits next to your profile, with the official sentence and a link. Open points stay open." },
 ];
 
+// A subtle paper pile that sits behind the headline region only (never over the form). Three
+// sheets fan from a tucked stack to a gentle spread on scroll-in. Decorative, aria-hidden.
+const HEAD_SHEETS: { cls: string; r: number; dx: string; b: string }[] = [
+  { cls: "gi-pdf", r: -7, dx: "-15rem", b: "Förderprogramm" },
+  { cls: "gi-clip", r: 5, dx: "15rem", b: "Public tender" },
+  { cls: "", r: -2, dx: "0rem", b: "Grant call" },
+];
+function HeadlinePile() {
+  const [ref, inView] = useInView<HTMLDivElement>();
+  return (
+    <div ref={ref} className={"story-head-pile" + (inView ? " in-view" : "")} aria-hidden="true">
+      {HEAD_SHEETS.map((s, i) => (
+        <div key={i} className={"gi-sheet " + s.cls} style={{ ["--i" as string]: i, ["--r" as string]: s.r + "deg", ["--dx" as string]: s.dx }}>
+          <b>{s.b}</b><i /><i /><i /><i />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
   return (
     <div className={"story " + css.root}>
       <section className={css.hero} aria-label="Start">
         <span className={css.grid} aria-hidden="true" />
+        <HeadlinePile />
         <div className={css.heroGrid}>
           <div className={css.heroForm + " hero-pile"}>
             {heroForm}

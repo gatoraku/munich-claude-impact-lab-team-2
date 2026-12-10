@@ -102,9 +102,12 @@ export function Scanner({ address, pages, shot, filled, reduced }: { address: st
             {/* The real picture of the page; the lamp band sweeps down it in step with the text. */}
             <img className="scan-shot-img" src={shot.image} alt={`Screenshot of ${shortUrl(address)}`} />
             {!reduced && (
-              <div className="shot-lamp" aria-hidden="true" style={{ top: `calc(${(sweep * 100).toFixed(2)}% - 1.25rem)` }}>
-                <span className="shot-lamp-stars"><Stars size={26} /></span>
-              </div>
+              <>
+                <div className="shot-shimmer" aria-hidden="true" />
+                <div className="shot-lamp" aria-hidden="true" style={{ top: `calc(${(sweep * 100).toFixed(2)}% - 1.25rem)` }}>
+                  <span className="shot-lamp-stars"><Stars size={26} /></span>
+                </div>
+              </>
             )}
           </div>
         ) : (

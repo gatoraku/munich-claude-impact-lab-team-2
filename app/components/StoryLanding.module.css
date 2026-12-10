@@ -178,7 +178,7 @@
 .root :global(.mc-go) { display: none; } /* the example on this page has no table to jump to */
 
 /* First screen: one centred column, everything below each other. */
-.heroGrid { display: flex; flex-direction: column; align-items: center; gap: 0; max-width: 52rem; margin: 0 auto; text-align: center; }
+.heroGrid { display: flex; flex-direction: column; align-items: center; gap: 0; max-width: 52rem; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
 .heroForm { display: contents; }
 .heroForm > :global(.lp-hero), .heroForm > form, .heroForm > aside, .intro { width: 100%; }
 .heroForm > :global(.lp-hero) { margin-bottom: 1rem; }

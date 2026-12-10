@@ -853,6 +853,84 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 .handoff-bar { position: sticky; top: 0; z-index: 40; margin: 0 0 1rem; background: var(--story-navy); color: var(--story-ink); border: 1px solid var(--story-line); border-radius: var(--r-lg); box-shadow: 0 6px 20px rgb(14 26 51 / 0.25); }
 .handoff-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 0.75rem 1.1rem; }
 
+/* ===== Motion polish, ported onto main's calm centred hero (Built-by: motion-port) =====
+   All navy+gold (main's tokens only), all transform+opacity, each with a still end-state under
+   prefers-reduced-motion (overrides grouped in the block below). Additive: nothing here changes
+   main's hero copy, layout flow, or the honesty labels. */
+
+/* 1. Drifting navy grid wash behind the hero. Sits under the centred column (the hero band is
+   position:relative in StoryLanding.module.css; this is an aria-hidden decorative layer). */
+.story-grid {
+  position: absolute; inset: -2px; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--story-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--story-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(130% 90% at 50% 0%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(130% 90% at 50% 0%, #000 35%, transparent 78%);
+  animation: grid-drift 32s linear infinite;
+}
+@keyframes grid-drift { from { background-position: 0 0, 0 0; } to { background-position: 48px 48px, 48px 48px; } }
+
+/* 2. A subtle paper pile behind the headline region ONLY. Anchored to the top of the hero band
+   and kept clear of the form/CTA below (a prior build overlapped the form; this never does). It
+   morphs from a tucked stack to a gentle fan on scroll-in, tied to the hero's in-view class. */
+.story-head-pile { position: absolute; left: 50%; top: 0; width: min(46rem, 92%); height: 13rem; transform: translateX(-50%); z-index: 0; pointer-events: none; }
+.gi-sheet {
+  position: absolute; top: 2.2rem; left: 50%; width: clamp(110px, 15vw, 170px); aspect-ratio: 3 / 4;
+  background: var(--story-panel); border: 1px solid var(--story-line); border-radius: var(--r-md);
+  box-shadow: 0 10px 28px -14px rgb(20 33 61 / 0.3); padding: 0.6rem; display: grid; align-content: start; gap: 0.4rem;
+  transform: translateX(-50%) rotate(var(--r)); opacity: 0.5;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 900ms ease-out;
+  transition-delay: calc(var(--i) * 70ms);
+}
+.gi-sheet b { font: 650 0.74rem/1.2 var(--font-serif); color: var(--story-ink); }
+.gi-sheet i { display: block; height: 0.36rem; border-radius: 2px; background: var(--story-line); }
+.gi-sheet i:nth-child(odd) { width: 82%; }
+.gi-pdf::before { content: "PDF"; justify-self: start; font: 700 0.58rem var(--font-sans); background: var(--story-gold-soft); color: var(--story-gold); padding: 0.1rem 0.4rem; border-radius: 2px; }
+.gi-clip i:first-of-type { height: 0.7rem; background: var(--story-blue); opacity: 0.8; }
+/* At rest: tucked toward centre, dim. In view: fan out to each sheet's --dx and settle. */
+.story-head-pile:not(.in-view) .gi-sheet,
+.story .hero:not(.in-view) .gi-sheet { transform: translateX(-50%) scale(0.9) rotate(calc(var(--r) * 0.3)); opacity: 0.3; }
+.story-head-pile.in-view .gi-sheet,
+.story .hero.in-view .gi-sheet { transform: translate(calc(-50% + var(--dx)), 0) rotate(var(--r)); opacity: 0.55; }
+@media (max-width: 760px) { .story-head-pile { display: none; } }
+
+/* 3. Scanner "working" shimmer over the page shot, on main's saved Scanner (.shot-lamp) and hero
+   sample (.hero-sample-lamp). A faint navy->blue band slides across while the lamp sweeps. */
+.hero-sample-shimmer, .shot-shimmer {
+  position: absolute; left: 0; right: 0; bottom: 0; top: 0; pointer-events: none;
+  background-image: linear-gradient(100deg, transparent 30%, rgba(47, 85, 110, 0.10) 48%, rgba(95, 138, 162, 0.12) 52%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shot-shimmer 1.6s linear infinite;
+}
+@keyframes shot-shimmer { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+
+/* 4. Flat SVG "globe" arc motif for the data-sources section (#countries): five regions joined by
+   gold arcs to the central search hub. Decorative (aria-hidden); the facts live in the grid below. */
+.ds-globe { display: block; width: min(30rem, 100%); height: auto; margin: 0 auto 1.75rem; opacity: 0; transform: translateY(14px); transition: opacity 700ms ease-out 180ms, transform 700ms cubic-bezier(0.2,0.7,0.2,1) 180ms; }
+.ds.in-view .ds-globe { opacity: 1; transform: none; }
+.ds-globe-grid ellipse, .ds-globe-grid line, .ds-globe-grid path { fill: none; stroke: var(--story-line); stroke-width: 1; opacity: 0.55; }
+.ds-globe-arc { fill: none; stroke: var(--story-gold); stroke-width: 1.4; opacity: 0.85; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ds.in-view .ds-globe-arc { animation: ds-arc-grow 900ms cubic-bezier(0.23,1,0.32,1) forwards; animation-delay: calc(360ms + var(--i) * 110ms); }
+@keyframes ds-arc-grow { to { stroke-dashoffset: 0; } }
+.ds-globe-pt { fill: var(--story-gold); }
+.ds-globe-beta { fill: var(--story-ink-2); }
+.ds-globe-hub { fill: var(--story-blue); stroke: var(--story-gold); stroke-width: 1.5; }
+
+/* 5. Max "mood orb" soft glow aura near the close. A radial navy+blue halo that breathes behind
+   Max. Decoration only — never a ring of stars, never a rating. */
+.max-orb { position: relative; }
+.max-orb::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, var(--story-gold-soft) 0%, rgba(95, 138, 162, 0.16) 45%, transparent 70%);
+}
+.max-orb > * { position: relative; z-index: 1; }
+.max-orb-happy::before { animation: orb-breathe 3.2s ease-in-out infinite; }
+@keyframes orb-breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; } 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; } }
+
 /* ===== Reduced motion: static stacked final state for the whole story ===== */
 @media (prefers-reduced-motion: reduce) {
   .act .act-label, .act .act-heading, .act .act-body,
@@ -860,6 +938,13 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
   .act5-mrow { opacity: 1; transform: none; transition: none; }
   .pile-sheet { transition: none; opacity: 0.85; }
   .pile-bracket { opacity: 0.55; transition: none; }
+  /* Ported motion: hold a readable still end-state. */
+  .story-grid { animation: none; }
+  .gi-sheet, .story-head-pile.in-view .gi-sheet, .story .hero.in-view .gi-sheet { transition: none; transform: translate(calc(-50% + var(--dx)), 0) rotate(var(--r)); opacity: 0.5; }
+  .hero-sample-shimmer, .shot-shimmer { animation: none; display: none; }
+  .ds-globe { opacity: 1; transform: none; transition: none; }
+  .ds-globe-arc, .ds.in-view .ds-globe-arc { stroke-dashoffset: 0; animation: none; }
+  .max-orb-happy::before { animation: none; }
   }
 /* ===== end landing story ===== */
 
