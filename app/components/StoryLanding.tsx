@@ -7,7 +7,7 @@ import { Analysis } from "./Analysis";
 import { StatusMark } from "./ui";
 import { DataSources } from "./DataSources";
 import { WaysToUse } from "./WaysToUse";
-import { ArrowRight, BadgeCheck, ExternalLink, FileSearch, Info, ListOrdered, Workflow, Globe, ListChecks, MapPin, PencilLine, Plug, Quote, ScanText } from "lucide-react";
+import { ArrowRight, BadgeCheck, Database, ExternalLink, FileSearch, Info, ListOrdered, Workflow, Globe, ListChecks, MapPin, PencilLine, Plug, ScanText } from "lucide-react";
 import css from "./StoryLanding.module.css";
 
 // The 7-act scroll: one continuous page that tells HOW THE PRODUCT WORKS and shows the real app
@@ -86,10 +86,18 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
         <div className={css.heroGrid}>
           <div className={css.heroForm + " hero-pile"}>
             {heroForm}
+            <div className={css.intro}>
+              <p className={css.what}>GrantMax finds public grants and tenders for small companies. You see the official sentence behind every point.</p>
+              <ol className={css.flow} aria-label="How it works, in short">
+                <li><span><Globe size={20} aria-hidden="true" /></span><b>Your website</b></li>
+                <li><span><PencilLine size={20} aria-hidden="true" /></span><b>A profile you correct</b></li>
+                <li><span><ListChecks size={20} aria-hidden="true" /></span><b>Grants and tenders that fit</b><small>each with the official source</small></li>
+              </ol>
+            </div>
             <ul className={css.facts} aria-label="At a glance">
-              <li><a href="#countries"><MapPin size={16} aria-hidden="true" /> Germany, the EU, the UK, the US and Canada</a></li>
-              <li><a href="#ways"><Plug size={16} aria-hidden="true" /> Here, or inside Claude (MCP connector)</a></li>
-              <li><Quote size={16} aria-hidden="true" /> Every point has a quote and a link</li>
+              <li><Database size={16} aria-hidden="true" /> 1,531 grants and 1,786 tenders from Germany and the EU</li>
+              <li><a href="#countries"><MapPin size={16} aria-hidden="true" /> UK, US and Canada in Claude (beta)</a></li>
+              <li><a href="#ways"><Plug size={16} aria-hidden="true" /> Also inside Claude</a></li>
               <li><BadgeCheck size={16} aria-hidden="true" /> No login needed</li>
             </ul>
           </div>

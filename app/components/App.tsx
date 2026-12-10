@@ -23,7 +23,7 @@ import { SiteFoot } from "./SiteFoot";
 import { SiteHead } from "./SiteHead";
 import { ClaudeHandoffBar } from "./ClaudeHandoff";
 import { StoryLanding } from "./StoryLanding";
-import { ArrowLeft, ArrowRight, Building2, ChevronRight, CircleHelp, Eye, FileText, Globe, Lightbulb, ListChecks, Lock, MapPin, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Building2, ChevronRight, Hammer, Snowflake, Volume2, CircleHelp, Eye, FileText, Globe, Lightbulb, ListChecks, Lock, MapPin, ShieldCheck, Trash2 } from "lucide-react";
 import { Icon } from "../ui/Icon";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
@@ -279,12 +279,22 @@ export function App() {
           )}
           {!askText && (
             <div className="examples">
-              <p className="examples-label" id="examples-label">Or try an example</p>
+              <p className="examples-label" id="examples-label"><Icon of={Lightbulb} size={16} /> Or try an example</p>
               <ul aria-labelledby="examples-label">
-                {SAVED_EXAMPLES.map((ex) => (
-                  <li key={ex.id} className="example">
-                    <button type="button" className="chip" onClick={() => fillExample(ex)} aria-label={"Fill in " + ex.address.replace("https://", "")}>{ex.address.replace("https://", "")}</button>
-                    <button type="button" className="btn btn-quiet example-saved" onClick={() => showSaved(ex)} aria-label={"See result. Saved result for " + ex.address.replace("https://", "")}><Icon of={Eye} size={16} /> See result</button>
+                {([
+                  { domain: "kiutra.com", does: "Cooling for quantum labs", icon: Snowflake, saved: SAVED_EXAMPLES[0] },
+                  { domain: "wilhelm-bauschlosserei.de", does: "Steel stairs and railings", icon: Hammer, saved: SAVED_EXAMPLES[1] },
+                  { domain: "aware7.de", does: "IT security testing", icon: ShieldCheck, saved: SAVED_EXAMPLES[2] },
+                  { domain: "hallowelt.com", does: "Wiki software", icon: BookOpen, name: "Hallo Welt! GmbH" },
+                  { domain: "datakustik.com", does: "Noise mapping software", icon: Volume2, name: "DataKustik GmbH" },
+                ] as { domain: string; does: string; icon: typeof Eye; saved?: SavedExample; name?: string }[]).map((x) => (
+                  <li key={x.domain} className="example ex-card">
+                    <span className="ex-icon"><Icon of={x.icon} size={20} /></span>
+                    <span className="ex-text">
+                      <button type="button" className="chip" onClick={() => fillExample(x.saved ?? ({ address: "https://" + x.domain, profile: { companyName: x.name } } as SavedExample))} aria-label={"Fill in " + x.domain}>{x.domain}</button>
+                      <span className="ex-does">{x.does}</span>
+                    </span>
+                    {x.saved && <button type="button" className="btn btn-quiet example-saved" onClick={() => showSaved(x.saved!)} aria-label={"See result. Saved result for " + x.domain}><Icon of={Eye} size={16} /> See result</button>}
                   </li>
                 ))}
               </ul>
