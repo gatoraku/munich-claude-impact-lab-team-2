@@ -38,7 +38,7 @@
 2. 🔎 **See what may fit:** grants and tenders in one table, usually in 10 to 20 seconds.
 3. ✅ **See why:** each point is met, missing or still open. An open point never counts as a pass.
 4. 📜 **See the proof:** the official sentence, in the original language, one click away.
-5. 🙋 **Ask the office:** a rule is in your way? Bidders may ask the office before the deadline. Pick the rule, and GrantMax writes the question in German, with a fairer version where we have checked the tender. You send it yourself.
+5. 🙋 **Ask the office:** a rule is in your way? Bidders may ask the office before the deadline. Pick the rule, and GrantMax writes the question in German, with a fairer version where we have checked the tender. You can also read it in English, French, Italian or Spanish. You send it yourself.
 6. 📥 **Take it with you:** copy or download the result with the next steps.
 
 ![A rule is in the way: GrantMax writes the question to the office](docs/images/ask-office.png)

@@ -2,8 +2,9 @@
 // Every point carries the tender's own words. Where an office check is saved, it also proposes the fairer wording from that check.
 import type { BuyerCheck } from "./buyer";
 import type { MatrixRow } from "./matrix";
+import { SUGGESTIONS, WORDS, type MoreLanguage } from "./ask-office-words";
 
-export type AskLanguage = "de" | "en";
+export type AskLanguage = "de" | "en" | MoreLanguage;
 export interface AskPoint {
   label: string; // the rule in a few English words
   quote: string; // the tender's own words
@@ -29,6 +30,14 @@ export function officeQuestion(tender: { id: string; buyer: string }, points: As
   if (!points.length) return "";
   const one = points.length === 1;
   const notice = /^\d+-\d{4}$/.test(tender.id);
+  if (language !== "de" && language !== "en") {
+    const w = WORDS[language];
+    const asked = points.map((p, i) => {
+      const fairer = p.suggestion && SUGGESTIONS[p.suggestion]?.[language];
+      return `${one ? "" : `${i + 1}. `}${w.says} ${w.open}${cited(p.quote)}${w.close}.\n${fairer ? `${w.could} ${fairer}${language === "fr" ? " ?" : "?"}` : p.suggestion ? w.lower : w.proof}`;
+    });
+    return [w.subject(notice ? tender.id : null), w.hello, w.intro(one), ...asked, w.thanks, `${w.bye}\n${company || w.name}`].join("\n\n");
+  }
   const items = points.map((p, i) => {
     const n = one ? "" : `${i + 1}. `;
     if (language === "de") {
