@@ -11,7 +11,7 @@ import css from "./find.module.css";
 import { day } from "./shared";
 
 /** Everything about one possible partner: the message to copy, and why we name it. */
-export function PartnerWindow({ partner, draft, start, onClose }: { partner: Partner; draft: PartnerMessage | null; start: "message" | "why"; onClose: () => void }) {
+export function PartnerWindow({ partner, draft, note, start, onClose }: { partner: Partner; note: string; draft: PartnerMessage | null; start: "message" | "why"; onClose: () => void }) {
   const [tab, setTab] = useState<string>(start);
   const why = (
     <div className={css.stack}>
@@ -19,6 +19,7 @@ export function PartnerWindow({ partner, draft, start, onClose }: { partner: Par
       <ul className={css.plain}>{partner.mayHelpWith.map((h) => <li key={h.requirement}><b>{h.requirement}</b><p>{h.why}</p></li>)}</ul>
       <h3><Icon of={BadgeCheck} />Public record</h3>
       <ul className={css.plain}>{partner.proof.map((p) => <li key={p.url}><q lang="de">{p.title}</q><p>{p.buyer}</p><a href={p.url} target="_blank" rel="noreferrer" className={css.link}><Icon of={ExternalLink} size={16} />Official notice, {day(p.publishedAt)}</a></li>)}</ul>
+      <p className={ui.note}>{note}</p>
     </div>
   );
   return (

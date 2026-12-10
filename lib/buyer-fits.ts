@@ -146,7 +146,7 @@ export async function findBestFits(
   let answer: z.infer<typeof Schema> | null = null;
   let problem: string | null = null;
   try {
-    answer = await ask({
+    const question = {
       schema: Schema,
       system: RULES,
       user: [
@@ -155,7 +155,13 @@ export async function findBestFits(
         `<past_contracts>\n${contracts.map((a, i) => `${i + 1}. ${asData(oneLine(a.title, 200))}`).join("\n") || "(none)"}\n</past_contracts>`,
       ].join("\n\n"),
       maxTokens: 16000,
-    });
+    };
+    answer = await ask(question);
+    // Now and then an answer is cut short: no past contracts, and open points left out too. So when that list is empty, ask once more.
+    if (contracts.length && !answer.similarContracts.length) {
+      const second = await ask(question).catch(() => null);
+      if (second?.similarContracts.length) answer = second;
+    }
   } catch (e) {
     if (!(e instanceof UserError)) console.error(e);
     problem = e instanceof UserError ? e.message : "We could not check the companies that joined. Please try again.";

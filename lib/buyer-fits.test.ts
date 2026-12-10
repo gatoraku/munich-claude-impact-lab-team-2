@@ -79,6 +79,13 @@ describe("companies with a public record", () => {
     expect((await run([], { similar: [1, 2, 3, 99] })).notAsked.map((c) => c.name)).toEqual(["Wolkenbau GmbH", "Klein GmbH", "Groß AG"]);
   });
 
+  test("asks once more when Claude names no past contract, and takes the fuller answer", async () => {
+    let asked = 0;
+    const ask = (async () => ({ companies: [fit({ open: asked ? [{ requirement: "References", quote: refQuote }] : [] })], similarContracts: asked++ ? [2] : [] })) as never;
+    const { joined, notAsked } = await findBestFits(tender, { companies, awards, ask });
+    expect([asked, joined[0]!.open.length, notAsked.map((c) => c.name)]).toEqual([2, 1, ["Klein GmbH"]]);
+  });
+
   test("still works for a published tender when Claude does not answer", async () => {
     const down = await run([], { fail: true });
     expect([down.joined, down.notAsked.length, down.problem !== null]).toEqual([[], 3, true]);

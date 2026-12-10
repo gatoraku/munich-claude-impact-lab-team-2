@@ -14,7 +14,7 @@
    "summary": "The reference rules on clients and language are narrow.",
    "hurdles": [
     {
-     "requirement": "References only from public or financial clients",
+     "requirement": "Public or financial clients only",
      "quote": "für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde",
      "kind": "references",
      "effect": "high",
@@ -25,7 +25,7 @@
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Reference 2 in English within the EU",
+     "requirement": "One reference in English",
      "quote": "innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde",
      "kind": "references",
      "effect": "medium",
@@ -36,7 +36,7 @@
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Three references from the last 3 years",
+     "requirement": "Three references in 3 years",
      "quote": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht.",
      "kind": "references",
      "effect": "medium",
@@ -51,7 +51,7 @@
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Yearly turnover of 250,000 euros",
+     "requirement": "EUR 250,000 yearly turnover",
      "quote": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen.",
      "kind": "turnover",
      "effect": "medium",
@@ -66,7 +66,7 @@
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Reference 1 in Germany and German",
+     "requirement": "One reference from Germany",
      "quote": "sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde",
      "kind": "references",
      "effect": "low",
@@ -77,7 +77,7 @@
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Insurance of 500,000 euros per risk",
+     "requirement": "Insurance of EUR 500,000",
      "quote": "i.H.v. mind. 500.000,00 Euro für Personenschäden, 500.000,00 Euro für Sachschäden",
      "kind": "insurance",
      "effect": "low",
@@ -137,7 +137,7 @@
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Insurance of EUR 3 million per risk",
+     "requirement": "Insurance of EUR 3 million",
      "quote": "3.000.000,00 € für Personenschäden, • 3.000.000,00 € für Sachschäden sowie",
      "kind": "insurance",
      "effect": "medium",
