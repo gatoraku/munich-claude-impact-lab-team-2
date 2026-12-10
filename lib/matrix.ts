@@ -1,7 +1,7 @@
 // Turns Vahid's grant and tender matches into rows of one comparison table. Pure functions, no network, no model.
 // Two views of the same rows: "expert" (Christoph's criteria, docs/funding-logic.md) and "keyword" (works from the data alone).
-import type { CompanySize, GrantMatch, Profile, RequirementMark, TenderMatch } from "./types";
-import { homeState } from "./grants";
+import type { CompanySize, Grant, GrantMatch, Profile, RequirementMark, TenderMatch } from "./types";
+import { grantWarning, homeState } from "./grants";
 import { entitlementKind } from "./facts";
 
 export type CellStatus = "met" | "missing" | "ask" | "info";
@@ -111,6 +111,34 @@ export function grantRow(m: GrantMatch, profile: Profile, today: string): Matrix
       type: { status: "info", note: g.fundingTypes.join(", ") || "other" },
     },
   };
+}
+
+/** A grant found by keywords alone, when the model is not available. Nothing in it counts as checked. */
+export function keywordRow(m: { grant: Grant }, profile: Profile, today: string): MatrixRow {
+  const eligibility = { level: "unknown", headline: "Keyword match only", reason: "", blocking: [], met: 0, toConfirm: 0, missing: 0 } as const;
+  return grantRow({ grant: m.grant, fit: "partial", eligibility: { ...eligibility, blocking: [] }, marks: [], tips: [], score: null, summary: "", warning: grantWarning(m.grant) }, profile, today);
+}
+
+/** What one side of the check did: the counts of the pipeline, how many rows it gave, or null when it failed. */
+export type SideResult = { checked?: number; weak?: number; notChecked?: number; partial?: boolean; rows: number } | null;
+
+const n = (count: number, one: string) => `${count} ${one}${count === 1 ? "" : "s"}`;
+/** `checked` says what was looked at, `notes` only names real gaps, and `partial` keeps an incomplete answer from being reused. */
+export function checkReport(grants: SideResult, tenders: SideResult): { checked: string; notes: string[]; partial: boolean } {
+  const sides = [grants, tenders].filter((s) => s !== null);
+  const sum = (key: "weak" | "notChecked") => sides.reduce((total, s) => total + (s[key] ?? 0), 0);
+  const looked = [grants && n(grants.checked ?? 0, "grant"), tenders && n(tenders.checked ?? 0, "tender")].filter(Boolean).join(" and ");
+  const weak = sum("weak"), open = sum("notChecked");
+  const rest = [weak && `${weak} ${weak === 1 ? "was a weak fit" : "were weak fits"}`, open && `${open} could not be checked`].filter(Boolean).join(", ");
+  const partial = sides.length < 2 || sides.some((s) => s.partial || !!s.notChecked);
+  const notes: string[] = [];
+  if (!grants) notes.push("The model could not check the grants, so these come from keywords only.");
+  else if (!grants.rows) notes.push("No grant fits this project well enough. See the standard programmes.");
+  if (!tenders) notes.push("Tenders could not be checked just now. Please try again.");
+  else if (!tenders.rows) notes.push("No open tender fits what the company sells right now.");
+  if (open) notes.push(`${n(open, "check")} took too long. Run it again for the full list.`);
+  else if (sides.some((s) => s.partial)) notes.push("The first selection took too long, so keywords made it. Run it again for a better list.");
+  return { checked: looked ? `Checked ${looked}.${rest ? ` ${rest[0]!.toUpperCase()}${rest.slice(1)}.` : ""}` : "", notes, partial };
 }
 
 export function tenderRow(m: TenderMatch, profile: Profile, today: string): MatrixRow {

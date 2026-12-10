@@ -148,7 +148,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
 
       {notes.length > 0 && (
         <div className="notes" role="status">
-          <p><strong>Some checks may be missing.</strong></p>
+          <p><strong>Please note</strong></p>
           <ul>{notes.map((n) => <li key={n}>{n}</li>)}</ul>
         </div>
       )}

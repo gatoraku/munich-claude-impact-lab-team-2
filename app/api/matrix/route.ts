@@ -2,7 +2,7 @@ import grantData from "@/data/grants.json";
 import { englishName } from "@/lib/english";
 import { respond } from "@/lib/http";
 import { matchGrants as keywordGrants } from "@/lib/grants";
-import { grantRow, sortRows, tenderRow, type MatrixRow } from "@/lib/matrix";
+import { checkReport, grantRow, keywordRow, sortRows, tenderRow, type MatrixRow } from "@/lib/matrix";
 import { matchGrants, matchProfile } from "@/lib/pipeline";
 import { readMatchRequest } from "@/lib/requests";
 import type { Grant } from "@/lib/types";
@@ -16,18 +16,15 @@ export function POST(req: Request) {
     const { profile, goal } = readMatchRequest(body);
     const today = new Date().toISOString().slice(0, 10);
     const [g, t] = await Promise.allSettled([matchGrants(profile, goal, LIMIT), matchProfile(profile, goal, LIMIT)]);
-    const notes: string[] = [];
     const rows: MatrixRow[] = [];
     if (g.status === "fulfilled") rows.push(...g.value.grants.map((m) => grantRow(m, profile, today)));
     else {
       console.error(g.reason);
-      notes.push("The model could not check the grants, so these come from keywords only.");
-      // The keyword matcher has its own, thinner match type: no marks, no tips. Rows show the keyword view fully and the expert view as "not checked".
-      const found = keywordGrants(goal?.purpose || profile.services.join(", "), grantData as Grant[], profile, { limit: LIMIT });
-      rows.push(...found.map((m) => grantRow({ ...m, eligibility: { level: "unknown", headline: "Keyword match only", reason: "", blocking: [], met: 0, toConfirm: 0, missing: 0 }, marks: [], tips: [], score: null, summary: "" } as never, profile, today)));
+      rows.push(...keywordGrants(goal?.purpose || profile.services.join(", "), grantData as Grant[], profile, { limit: LIMIT }).map((m) => keywordRow(m, profile, today)));
     }
     if (t.status === "fulfilled") rows.push(...t.value.matches.map((m) => tenderRow(m, profile, today)));
-    else { console.error(t.reason); notes.push("Tenders could not be checked just now."); }
-    return { rows: sortRows(rows).map((r) => ({ ...r, title: englishName(r) })), notes };
+    else console.error(t.reason);
+    const report = checkReport(g.status === "fulfilled" ? { ...g.value, rows: g.value.grants.length } : null, t.status === "fulfilled" ? { ...t.value, rows: t.value.matches.length } : null);
+    return { rows: sortRows(rows).map((r) => ({ ...r, title: englishName(r) })), ...report };
   });
 }

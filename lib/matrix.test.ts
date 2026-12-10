@@ -1,6 +1,8 @@
 import { expect, test } from "bun:test";
-import { cellFromMarks, expertCells, sortRows, statusCell, tenderRow, type MatrixRow } from "./matrix";
-import type { RequirementMark } from "./types";
+import { isRow } from "../app/components/validate";
+import grantData from "../data/grants.json";
+import { cellFromMarks, checkReport, expertCells, keywordRow, sortRows, statusCell, tenderRow, type MatrixRow } from "./matrix";
+import type { Grant, RequirementMark } from "./types";
 
 const mark = (requirement: string, status: RequirementMark["status"]): RequirementMark => ({ requirement, status, quote: "q", evidence: "e", mandatory: true });
 
@@ -56,4 +58,22 @@ test("a paused programme is 'ask' (prepare now), a closed one is 'missing'", () 
 test("paused programmes sort last", () => {
   const row = (id: string, score: number | null, warning: string | null) => ({ id, score, warning }) as MatrixRow;
   expect(sortRows([row("zim", 90, "paused"), row("a", 40, null), row("b", 70, null)]).map((r) => r.id)).toEqual(["b", "a", "zim"]);
+});
+
+test("a keyword-only grant row passes the check of the screen", () => {
+  const profile = { companyName: "X", website: null, summary: "", services: [], technologies: [], city: "Munich", country: null, size: "small", references: [], certifications: [], languages: [], openQuestions: [] } as never;
+  const row = keywordRow({ grant: (grantData as Grant[])[0]! }, profile, "2026-12-10");
+  expect(isRow(JSON.parse(JSON.stringify(row)))).toBe(true);
+  expect(row.warning).toBeNull();
+});
+
+test("the report says what was checked, and only real gaps become notes", () => {
+  const side = { checked: 7, weak: 2, notChecked: 0, partial: false, rows: 5 };
+  expect(checkReport(side, side)).toEqual({ checked: "Checked 7 grants and 7 tenders. 4 were weak fits.", notes: [], partial: false });
+  const slow = checkReport(side, { ...side, weak: 6, notChecked: 1, rows: 0 });
+  expect(slow.checked).toBe("Checked 7 grants and 7 tenders. 8 were weak fits, 1 could not be checked.");
+  expect(slow.notes).toEqual(["No open tender fits what the company sells right now.", "1 check took too long. Run it again for the full list."]);
+  expect(slow.partial).toBe(true);
+  expect(checkReport(null, side)).toMatchObject({ checked: "Checked 7 tenders. 2 were weak fits.", partial: true });
+  expect(checkReport(null, null)).toMatchObject({ checked: "", partial: true });
 });
