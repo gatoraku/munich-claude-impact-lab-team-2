@@ -7,7 +7,7 @@ import { Scanner, SLOTS } from "./motion/Scanner";
 
 // Timed lists say what we usually do, in the present tense. Nothing here is marked done: only the preview and the profile arriving are real events.
 const PAGES = ["We try the home page", "We try the imprint (Impressum)", "We try an about page", "We try a products or services page", "We try a careers page"];
-const STEPS_B = ["We use the profile you approved", "We search the funding database (1,531 grants and 351 tenders)", "We pre-filter by region, size and topic", "We read each programme's requirements", "We check each requirement against your profile", "We build the table"];
+const STEPS_B = ["We use the profile you approved", "We search the funding database (1,531 grants and 1,786 tenders)", "We pre-filter by region, size and topic", "We read each programme's requirements", "We check each requirement against your profile", "We build the table"];
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
