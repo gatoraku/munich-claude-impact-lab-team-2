@@ -10,12 +10,15 @@ const tender = (id: string, extra: Partial<Tender> = {}): Tender => ({
 });
 const check = async () => ({ facts: [], manualChecks: [], note: "" });
 
-test("asks only for details the tenders mention, most common first", () => {
+test("always asks the expert's questions first, then only what the tenders mention, most common first", () => {
   const needed = detailsNeeded([
-    tender("1", { selectionCriteria: ["Mindestens zwei Referenzen", "ISO 27001 Zertifikat"] }),
+    tender("1", { selectionCriteria: ["Mindestens zwei Referenzen", "ISO 27001 Zertifikat", "Umsatz der letzten drei Jahre"] }),
     tender("2", { selectionCriteria: ["Drei Referenzprojekte der letzten drei Jahre"] }),
   ]);
-  expect(needed.map((n) => [n.topic, n.askedBy])).toEqual([["References", 2], ["Certificates", 1]]);
+  expect(needed.map((n) => [n.topic, n.askedBy])).toEqual([
+    ["Purpose", 0], ["Project start", 0], ["Staff", 0], ["Yearly turnover", 1], ["Linked companies", 0], ["Earlier public funding", 0],
+    ["References", 2], ["Certificates", 1],
+  ]);
 });
 
 test("contract length: fits, does not fit, unknown", () => {
@@ -38,11 +41,10 @@ test("says 'strong' only with a past win, and puts the wrong length last", async
   expect(winner.tenders[0].competition.competitors.map((c) => c.name)).not.toContain("Muster Cloud GmbH");
 });
 
-test("the form asks for company size and project facts once grants are shown", () => {
-  const topics = detailsNeeded([], [{ id: "fdb-1" } as Grant]).map((n) => n.topic);
-  expect(topics).toContain("Staff");
-  expect(topics).toContain("Project start");
-  expect(detailsNeeded([], [])).toEqual([]);
+test("project facts for grants are asked only when grants are shown", () => {
+  const topics = (grants: Grant[]) => detailsNeeded([], grants).map((n) => n.topic);
+  expect(topics([{ id: "fdb-1" } as Grant])).toContain("Research and development");
+  expect(topics([])).not.toContain("Research and development");
 });
 
 test("a paused programme carries a warning", () => {

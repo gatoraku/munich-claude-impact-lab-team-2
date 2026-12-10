@@ -27,7 +27,7 @@ export interface DetailRequest {
   input: "text" | "number" | "choice" | "multi-choice";
   options?: string[]; // for the two choice inputs; always let the user skip
   unit?: string; // for number inputs
-  askedBy: number; // how many of the shown tenders mention it; 0 for questions the grants need
+  askedBy: number; // how many of the shown tenders mention it; 0 when only grants need it
 }
 
 export interface FirstLook {
@@ -46,30 +46,38 @@ const CERTIFICATES = ["ISO 27001", "ISO 9001", "BSI IT-Grundschutz", "ISO 20000"
 /** Asked only when the shown tenders mention it. */
 const TENDER_QUESTIONS: (Omit<DetailRequest, "askedBy"> & { pattern: RegExp })[] = [
   { topic: "References", question: "Which similar projects did you finish in the last three years, for whom, and how large were they?", why: "Buyers often want two or three comparable projects.", input: "text", pattern: /referenz|vergleichbare (?:leistung|projekt|auftr)/i },
-  { topic: "Yearly turnover", question: "What was your average yearly turnover over the last three years?", why: "Some tenders set a minimum.", input: "number", unit: "EUR", pattern: /umsatz|turnover/i },
-  { topic: "Staff", question: "How many people do you employ?", why: "It decides whether you count as a small company, and some tenders need a minimum team.", input: "number", unit: "people", pattern: /mitarbeite|beschäftigte|personal(?!ausweis|datenschutz)|fachkräfte/i },
   { topic: "Certificates", question: "Which certificates do you hold?", why: "A required certificate you don't have can rule you out.", input: "multi-choice", options: CERTIFICATES, pattern: /zertifi|\biso(?:\/iec)?[ -]?\d{4}/i },
   { topic: "Insurance", question: "What amount does your business liability insurance cover?", why: "Many tenders ask for proof of cover.", input: "number", unit: "EUR", pattern: /haftpflicht/i },
   { topic: "Security clearance", question: "Do your staff have a German security clearance?", why: "Some public IT work needs it.", input: "choice", options: ["Yes", "No, but we could apply", "No"], pattern: /sicherheitsüberprüfung|\bsüg\b|geheimschutz/i },
 ];
 
-/** Asked when grants are shown, because most programmes depend on them. */
-const GRANT_QUESTIONS: Omit<DetailRequest, "askedBy">[] = [
-  { topic: "Year founded", question: "In which year was the company founded?", why: "Start-up programmes often have an age limit.", input: "number", unit: "year" },
-  { topic: "Project start", question: "Has the project you want funding for already started?", why: "Many programmes reject projects that started before the application.", input: "choice", options: ["Not started", "Starts within 3 months", "Already started"] },
-  { topic: "Research and development", question: "Does the project develop something new, with a technical risk that it might not work?", why: "Research funding needs this; normal software work usually does not count.", input: "choice", options: ["Yes", "Partly", "No", "Not sure"] },
-  { topic: "Earlier public funding", question: "How much de-minimis aid did you receive in the last three years?", why: "De-minimis aid is small state aid with a ceiling over three years.", input: "number", unit: "EUR" },
+/** Always asked, decided by our funding expert: a website can't answer these reliably. See docs/funding-logic.md. */
+const ALWAYS: Omit<DetailRequest, "askedBy">[] = [
+  { topic: "Purpose", question: "What should the money pay for?", why: "Every grant is tied to a purpose, so this decides which ones fit.", input: "multi-choice",
+    options: ["Research and development", "Investment or equipment", "Digitalisation", "Energy or environment", "Consulting", "Hiring or staff", "Founding", "Market entry or export", "Training"] },
+  { topic: "Project start", question: "Has the project already started, or have you signed contracts for it?", why: "Most grants reject projects that started before the application.", input: "choice", options: ["Not started", "Contracts signed", "Already started"] },
+  { topic: "Staff", question: "How many people do you employ?", why: "It decides whether you count as a small company, and some tenders need a minimum team.", input: "number", unit: "people" },
+  { topic: "Yearly turnover", question: "What was your average yearly turnover over the last three years?", why: "It counts towards company size, and some tenders set a minimum.", input: "number", unit: "EUR" },
+  { topic: "Linked companies", question: "Is your company part of a group, or does it own or share ownership with other companies?", why: "Staff and turnover of linked companies can count towards your size.", input: "choice", options: ["No", "Yes", "Not sure"] },
+  { topic: "Earlier public funding", question: "How much de-minimis aid did your whole group receive in the last three years?", why: "De-minimis aid is small state aid, capped at EUR 300,000 over three years.", input: "number", unit: "EUR" },
 ];
 
+/** Asked when grants are shown. */
+const GRANT_QUESTIONS: Omit<DetailRequest, "askedBy">[] = [
+  { topic: "Research and development", question: "Does the project develop something new, with a technical risk that it might not work?", why: "Research funding needs this; normal software work usually does not count.", input: "choice", options: ["Yes", "Partly", "No", "Not sure"] },
+  { topic: "Year founded", question: "In which year was the company founded?", why: "Start-up programmes often have an age limit.", input: "number", unit: "year" },
+];
+
+const TURNOVER = /umsatz|turnover/i;
+const STAFF = /mitarbeite|beschäftigte|personal(?!ausweis|datenschutz)|fachkräfte/i;
+
 export function detailsNeeded(tenders: Tender[], grants: Grant[] = []): DetailRequest[] {
-  const forTenders = TENDER_QUESTIONS.map(({ pattern, ...question }) => ({
-    ...question,
-    askedBy: tenders.filter((t) => t.selectionCriteria.some((c) => pattern.test(c))).length,
-  }))
-    // Company size decides most grants too, so "Staff" is always asked when there are any.
-    .filter((q) => q.askedBy > 0 || (grants.length > 0 && q.topic === "Staff"))
+  const asking = (pattern: RegExp) => tenders.filter((t) => t.selectionCriteria.some((c) => pattern.test(c))).length;
+  const always = ALWAYS.map((q) => ({ ...q, askedBy: q.topic === "Staff" ? asking(STAFF) : q.topic === "Yearly turnover" ? asking(TURNOVER) : 0 }));
+  const forTenders = TENDER_QUESTIONS.map(({ pattern, ...q }) => ({ ...q, askedBy: asking(pattern) }))
+    .filter((q) => q.askedBy > 0)
     .sort((a, b) => b.askedBy - a.askedBy);
-  return [...forTenders, ...(grants.length ? GRANT_QUESTIONS.map((q) => ({ ...q, askedBy: 0 })) : [])];
+  return [...always, ...forTenders, ...(grants.length ? GRANT_QUESTIONS.map((q) => ({ ...q, askedBy: 0 })) : [])];
 }
 
 /** null when either side is unknown. Within a third of the wanted length counts as a fit. */
