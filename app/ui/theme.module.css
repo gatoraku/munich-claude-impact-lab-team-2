@@ -9,6 +9,12 @@
 .main { display: flex; flex: 1; flex-direction: column; width: 100%; min-width: 0; max-width: 1320px; min-height: 0; margin: 0 auto; }
 .content { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: var(--s5) var(--s6) 0; overflow: auto; }
 
+/* The page fills the window; the foot comes below it when you scroll. */
+.scroll { flex: 1; width: 100%; min-height: 0; overflow: hidden auto; }
+.scroll > .main { height: 100%; }
+.footWrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 var(--s6) 0; } .footWrap > footer { margin: var(--s5) 0 0; }
+.scroll[data-flow] > .main { height: auto; } .scroll[data-flow] .content { overflow: visible; }
+
 /* :where keeps these weak, so any class on a page can change them. */
 :where(.theme) h1 { margin: 0; font: 700 34px/1.08 var(--serif); letter-spacing: -0.025em; text-wrap: balance; }
 :where(.theme) h2 { margin: 0; font: 700 22px/1.22 var(--serif); letter-spacing: -0.015em; overflow-wrap: anywhere; }
@@ -95,7 +101,8 @@
   .theme { display: block; overflow: auto; }
   .head { padding: 1rem var(--s4) 0; }
   :where(.theme) h1 { font-size: 28px; }
-  .main { overflow: auto; }
+  .scroll { overflow: visible; } .scroll > .main { height: auto; min-height: 70vh; overflow: visible; } .footWrap { padding: 0 var(--s4); overflow: hidden; }
+  .head { position: sticky; top: 0; z-index: 5; background: var(--bg); }
   .content { flex: 1 0 auto; padding: var(--s4) var(--s4) 0; overflow: visible; }
   .panel { overflow: visible; }
   .error { position: sticky; top: 8px; z-index: 3; }
@@ -113,6 +120,6 @@
   .split { display: block; } .list { overflow: visible; } .detail .panel { overflow: auto; }
 }
 @media print {
-  .theme, .main, .content, .panel, .detail, .split { display: block; position: static; overflow: visible; }
+  .theme, .scroll, .main, .content, .panel, .detail, .split { display: block; position: static; overflow: visible; }
   .head, .tabs, .detail > .back { display: none; }
 }

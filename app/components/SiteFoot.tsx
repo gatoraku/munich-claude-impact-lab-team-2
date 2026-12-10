@@ -14,14 +14,8 @@ const GitHubMark = () => (
   </svg>
 );
 
-/** The foot of every page. `slim` is one line, for pages that fit the window like an app. */
-export function SiteFoot({ slim = false }: { slim?: boolean }) {
-  if (slim) return (
-    <footer className={css.slim}>
-      <p><b><Stars size={24} />GrantMax</b><span>Independent service, not linked to any public body. A first reading, not advice.</span></p>
-      <nav aria-label="Legal"><a href="/imprint"><Scale size={16} aria-hidden="true" />Imprint</a><a href="/imprint#privacy"><Lock size={16} aria-hidden="true" />Privacy</a><a href={REPO}><GitHubMark />Source code</a></nav>
-    </footer>
-  );
+/** The foot of every page. */
+export function SiteFoot() {
   return (
     <footer className={css.foot}>
       <div className={css.columns}>

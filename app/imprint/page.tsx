@@ -10,7 +10,7 @@ const Fill = ({ children }: { children: ReactNode }) => <mark>[{children}]</mark
 
 export default function Imprint() {
   return (
-    <Page>
+    <Page flow>
       <div className={css.text}>
       <h1>Imprint</h1>
 

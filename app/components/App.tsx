@@ -24,7 +24,7 @@ import { SiteHead } from "./SiteHead";
 import { ClaudeHandoffBar } from "./ClaudeHandoff";
 import { AskMax } from "./AskMax";
 import { StoryLanding } from "./StoryLanding";
-import { ArrowLeft, ArrowRight, BookOpen, Building2, ChevronRight, Hammer, Snowflake, Volume2, CircleHelp, Eye, FileText, Globe, Lightbulb, ListChecks, Lock, MapPin, ShieldCheck, Trash2, BadgeCheck, ChevronDown, Database, Plug } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Building2, ChevronRight, Hammer, Snowflake, Volume2, CircleHelp, Eye, FileText, Globe, Lightbulb, ListChecks, Lock, MapPin, ShieldCheck, Trash2, BadgeCheck, ChevronDown, Database, Plug, PencilLine } from "lucide-react";
 import { Icon } from "../ui/Icon";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
@@ -235,6 +235,7 @@ export function App() {
   return (
     <main className="page">
       <SiteHead home={demo ? "/?demo=1" : "/"}>
+        {(screen !== "start" || busy || filledProfile) && <>
         <div className="head-right">
           <ol className="steps" aria-label="Progress">
             {["Website", "Profile", "Results"].map((label, i) => (
@@ -244,6 +245,7 @@ export function App() {
             ))}
           </ol>
         </div>
+        </>}
       </SiteHead>
 
       <div className="live" aria-live="polite">
@@ -295,19 +297,26 @@ export function App() {
                       <button type="button" className="chip" onClick={() => fillExample(x.saved ?? ({ address: "https://" + x.domain, profile: { companyName: x.name } } as SavedExample))} aria-label={"Fill in " + x.domain}>{x.domain}</button>
                       <span className="ex-does">{x.does}</span>
                     </span>
-                    {x.saved && <button type="button" className="btn btn-quiet example-saved" onClick={() => showSaved(x.saved!)} aria-label={"See result. Saved result for " + x.domain}><Icon of={Eye} size={16} /> See result</button>}
+                    {x.saved
+                      ? <button type="button" className="btn btn-quiet example-saved" onClick={() => showSaved(x.saved!)} aria-label={"See result. Saved result for " + x.domain}><Icon of={Eye} size={16} /> See result</button>
+                      : <button type="button" className="btn btn-quiet example-saved" onClick={() => fillExample({ address: "https://" + x.domain, profile: { companyName: x.name } } as SavedExample)} aria-label={"Fill in the address " + x.domain}><Icon of={PencilLine} size={16} /> Fill it in</button>}
                   </li>
                 ))}
               </ul>
             </div>
           )}
-          <div className="start-more">
-          <button type="button" className="link-btn mode-switch" onClick={() => { setAskText(!askText); setError(""); }}>
-            <Icon of={askText ? Globe : FileText} /> {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
-          </button>
-          <button type="button" className="disclosure-btn" aria-expanded={optionalOpen} aria-controls="optional-fields" onClick={() => setOptionalOpen(!optionalOpen)}>
-            <Icon of={ChevronRight} /> Optional details
-          </button>
+          {askText && (
+            <div className="start-more">
+              <button type="button" className="link-btn mode-switch" onClick={() => { setAskText(false); setError(""); }}><Icon of={Globe} /> Use the website address instead</button>
+            </div>
+          )}
+          {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
+        </form>
+        <details className="more-info" id="privacy">
+          <summary><Lock size={18} aria-hidden="true" /><span><b>Good to know, and more options</b><small>Your text goes to Jina and {PROVIDER}. Nothing is stored on our server.</small></span><ChevronDown className="more-chev" size={20} aria-hidden="true" /></summary>
+          <div className="more-actions">
+            {!askText && <button type="button" className="link-btn" onClick={() => { setAskText(true); setError(""); setTimeout(() => document.querySelector<HTMLTextAreaElement>("#start-field textarea")?.focus(), 0); }}><Icon of={FileText} /> No public website? Paste a description instead</button>}
+            <button type="button" className="disclosure-btn" aria-expanded={optionalOpen} aria-controls="optional-fields" onClick={() => setOptionalOpen(!optionalOpen)}><Icon of={ChevronRight} /> Optional details</button>
           </div>
           <div id="optional-fields" hidden={!optionalOpen}>
           <label className="field">
@@ -333,10 +342,6 @@ export function App() {
             <small className="counter num">{start.purposeText.length} / 500</small>
           </label>
           </div>
-          {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
-        </form>
-        <details className="more-info" id="privacy">
-          <summary><Lock size={18} aria-hidden="true" /><span><b>Good to know</b><small>Your text goes to Jina and {PROVIDER}. Nothing is stored on our server.</small></span><ChevronDown className="more-chev" size={20} aria-hidden="true" /></summary>
           <div className="more-grid">
             <div>
               <strong>What we search</strong>

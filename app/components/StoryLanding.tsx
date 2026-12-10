@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { useInView } from "./motion/useInView";
 import { FlowLine } from "./motion/FlowLine";
 import { ReaderSweep } from "./motion/ReaderSweep";
+import { PreviewSample } from "./saved/PreviewSample";
 import { SAVED_EXAMPLES } from "./saved/examples";
 import { Analysis } from "./Analysis";
 import { StatusMark } from "./ui";
 import { DataSources } from "./DataSources";
 import { WaysToUse } from "./WaysToUse";
-import { ArrowRight, ExternalLink, FileSearch, Info, ListOrdered, Workflow, Globe, ListChecks, PencilLine, Rocket } from "lucide-react";
+import { ArrowRight, ExternalLink, FileSearch, ListOrdered, Workflow, Globe, ListChecks, PencilLine, Rocket, UserRoundCheck } from "lucide-react";
 import Max from "./max/Max";
 import css from "./StoryLanding.module.css";
 
@@ -54,7 +55,9 @@ const TINTS = [{ text: "innovativen Produkts" }, { text: "zivilen Zwecken" }, { 
 function HeroMoment() {
   return (
     <figure className={css.moment} aria-label="Example: one requirement, checked against a company profile">
-      <div className={css.bar}><Globe size={16} aria-hidden="true" />{host}<span>Read by Claude</span></div>
+      <div className={css.bar}><Globe size={16} aria-hidden="true" />{host}<span>Max reads the website</span></div>
+      <div className={css.reading}><PreviewSample /></div>
+      <p className={css.stage}><UserRoundCheck size={16} aria-hidden="true" /> Claude fills in the profile</p>
       <ul className={css.read} aria-label="What we read">
         <li style={{ ["--i" as string]: 0 }}>{ex.profile.companyName}</li>
         {ex.profile.city && <li style={{ ["--i" as string]: 1 }}>{ex.profile.city}</li>}
@@ -130,13 +133,11 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
             ))}
           </div>
         </div>
-        <p className="act-honesty"><Info size={16} aria-hidden="true" /><span>Saved example, 10 December 2026. An open point never counts as a pass.</span></p>
       </Act>
 
       <Act n={6} label={<><ListOrdered size={14} aria-hidden="true" /> YOUR RESULT</>} heading={<>The few that may fit, first.</>} wide>
         <p className="act-lede">Max, our guide, puts the closest grants and tenders at the top, so you know where to look first.</p>
         <Analysis company={ex.profile.companyName} profileLines={profileLines} rows={ex.rows} />
-        <p className="act-honesty"><Info size={16} aria-hidden="true" /><span>Saved example, 10 December 2026. The colour shows similar words, not a rating.</span></p>
       </Act>
 
       <DataSources />
