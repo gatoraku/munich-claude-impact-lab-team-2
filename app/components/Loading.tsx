@@ -1,13 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
+import type { PreviewPage } from "@/lib/preview";
 import type { Profile } from "@/lib/types";
 import { Stars } from "./Stars";
+import { Scanner, SLOTS } from "./motion/Scanner";
 
 const PAGES = ["Home page", "Imprint (Impressum)", "About", "Products or services", "Careers"];
-const SLOTS: [string, (p: Profile) => string][] = [
-  ["Company", (p) => p.companyName], ["City", (p) => p.city ?? ""], ["Services", (p) => p.services.join(", ")],
-  ["Size", (p) => p.size], ["Certifications", (p) => p.certifications.join(", ")], ["Open questions", (p) => p.openQuestions.length ? p.openQuestions.length + " open" : ""],
-];
 const STEPS_B = ["Profile approved", "Funding database (1,531 grants and 351 tenders)", "Pre-filter by region, size and topic", "Read each programme's requirements", "Check each requirement against your profile", "Build the table"];
 
 function useReducedMotion() {
@@ -22,8 +20,10 @@ function useReducedMotion() {
   return reduced;
 }
 
+const SLOW_PREVIEW_S = 15; // no pages by then: the plain list below, without an error
+
 /** Show the work, honestly: real elapsed time, steps that always happen, real data only when it arrives. */
-export function Loading({ stage, address, seconds, filled }: { stage: "A" | "B"; address?: string; seconds: number; filled?: Profile | null }) {
+export function Loading({ stage, address, seconds, filled, pages }: { stage: "A" | "B"; address?: string; seconds: number; filled?: Profile | null; pages?: PreviewPage[] | null }) {
   const reduced = useReducedMotion();
   const [step, setStep] = useState(0);
   const steps = stage === "A" ? PAGES : STEPS_B;
@@ -35,8 +35,13 @@ export function Loading({ stage, address, seconds, filled }: { stage: "A" | "B";
   }, [reduced, filled, stage, steps.length]);
 
   const clock = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+  // pages: undefined = still coming, null = failed or nothing usable. The scanner shows only text that really arrived.
+  const scan = stage === "A" && (pages ? pages.length > 0 : pages === undefined && !filled && seconds < SLOW_PREVIEW_S);
   const sentence = stage === "A"
-    ? filled ? "The profile has arrived. Filling in what the site gave us." : "Reading the website. Trying the pages a company site usually has."
+    ? filled ? "The profile has arrived. Filling in what the site gave us."
+      : scan && pages ? `Read ${pages.length} ${pages.length === 1 ? "page" : "pages"} of the website. The model is drafting the profile.`
+      : scan ? "Fetching the pages of the website."
+      : "Reading the website. Trying the pages a company site usually has."
     : "Checking the profile against the funding database.";
   const verb = stage === "A" ? "reading the pages" : "comparing requirements";
   const ends: [string, string] = stage === "A" ? ["Website", "Profile"] : ["Profile", "Funding database"];
@@ -44,9 +49,9 @@ export function Loading({ stage, address, seconds, filled }: { stage: "A" | "B";
 
   return (
     <section className="loading" aria-label="What happens now">
-      <div className="loading-status" role="status" aria-live="polite">
+      <div className="loading-status">
         <strong>What happens now</strong>
-        <span>{sentence}</span>
+        <span role="status" aria-live="polite">{sentence}</span>
         <span className="num">Working for {clock}</span>
       </div>
 
@@ -57,7 +62,7 @@ export function Loading({ stage, address, seconds, filled }: { stage: "A" | "B";
         <span className="verb-chip">{verb}</span>
       </div>
 
-      {stage === "A" ? (
+      {scan ? <Scanner address={address ?? ""} pages={pages ?? undefined} filled={filled ?? null} reduced={reduced} /> : stage === "A" ? (
         <div className="pair">
           <div className="load-panel">
             <p className="browser-bar num">{address || "https://example.com"}</p>
