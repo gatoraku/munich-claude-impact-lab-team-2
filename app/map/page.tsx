@@ -1,4 +1,5 @@
 "use client";
+import { SiteFoot } from "../components/SiteFoot";
 import { SiteHead } from "../components/SiteHead";
 import { useEffect, useMemo, useState } from "react";
 import { DatabaseMap, type MapProgramme } from "../components/motion/DatabaseMap";
@@ -213,11 +214,7 @@ export default function MapPage() {
         </>
       )}
 
-      <footer style={{ borderTop: "1px solid var(--line)", marginTop: 40, paddingTop: 16, color: "var(--ink-2)" }}>
-        <p>Independent service. Not affiliated with the European Union or any funding body. Results are a first reading, not advice.</p>
-        <p>Map data and idea: Karolina (issue 31, branch data-graph), snapshot built 2026-12-10. The marker just appears; nothing moves under reduced motion.</p>
-        <p><a href="/imprint">Imprint</a> · <a href="/imprint#privacy">Privacy note</a></p>
-      </footer>
+      <SiteFoot />
     </main>
   );
 }

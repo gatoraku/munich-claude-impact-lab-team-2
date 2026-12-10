@@ -1,3 +1,4 @@
+import { Globe } from "lucide-react";
 import type { Ref } from "react";
 import { SAVED_EXAMPLES } from "./saved/examples";
 import { StatusMark } from "./ui";
@@ -16,7 +17,8 @@ export function LandingHero({ headingRef }: { headingRef: Ref<HTMLHeadingElement
       <Max look="pip" pose="wave" size="clamp(72px, 9vw, 120px)" />
       <div>
         <h1 className="lp-title" ref={headingRef} tabIndex={-1}>Give us your website. Find the best grants.</h1>
-        <p className="lp-sentence">We read it, draft a profile you correct, and check it against 1,531 grants and 1,786 tenders.</p>
+        <p className="lp-sentence">We read it, draft a profile you correct, and check it against 1,531 grants and 1,786 tenders from Germany and the EU.</p>
+        <p className="lp-where"><Globe size={16} aria-hidden="true" /><span>United Kingdom, United States and Canada: 3,247 more tenders, in Claude with <a href="https://github.com/gatoraku/munich-claude-impact-lab-team-2#readme">our connector</a> (beta).</span></p>
       </div>
     </section>
   );

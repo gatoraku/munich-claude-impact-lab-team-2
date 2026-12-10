@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SiteFoot } from "../components/SiteFoot";
 import { SiteHead } from "../components/SiteHead";
 import css from "./theme.module.css";
 
@@ -9,10 +10,7 @@ export function Page({ children }: { children: ReactNode }) {
       <div className={css.head}><SiteHead /></div>
       <main className={css.main}>
         <div className={css.content}>{children}</div>
-        <footer className={css.foot}>
-          <span>Independent service. Not affiliated with the European Union or any public body. Results are a first reading, not advice.</span>
-          <span><a href="/imprint">Imprint</a> · <a href="/imprint#privacy">Privacy note</a></span>
-        </footer>
+        <SiteFoot slim />
       </main>
     </div>
   );
