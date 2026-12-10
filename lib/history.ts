@@ -1,6 +1,7 @@
 // Earlier rounds of an open tender: past award notices where the same buyer bought the same service.
 // Award notices name the winner, hardly ever the companies that lost, so this is never a list of applicants.
 import awardData from "../data/awards.json";
+import { abroadOf } from "./countries";
 import { parseTender } from "./ted";
 import type { Award, Tender } from "./types";
 
@@ -342,6 +343,8 @@ export async function previousRounds(
   deps: { fetchImpl?: typeof fetch; timeoutMs?: number; awards?: Award[] } = {},
 ): Promise<TenderHistory> {
   const { fetchImpl = fetch, timeoutMs = 5000, awards = awardData as Award[] } = deps;
+  const abroad = abroadOf(tender.id);
+  if (abroad) return { rounds: [], note: `We cannot look up earlier rounds in ${abroad.name} yet: our saved award notices only cover recent weeks.` };
   const stop = new AbortController();
   const timer = setTimeout(() => stop.abort(), timeoutMs);
   try {

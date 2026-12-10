@@ -49,6 +49,8 @@ export interface Tender {
   selectionCriteria: string[]; // what bidders must prove; may be empty
   awardCriteria: string[];
   estimatedValueEur: number | null;
+  /** Only for countries that do not use the euro. Never convert it or show it as euros. */
+  estimatedValue?: { amount: number; currency: string } | null;
   durationMonths?: number | null; // contract length without extensions; null or absent when not stated
   url: string;
 }
@@ -58,7 +60,7 @@ export interface Grant {
   id: string; // "fdb-..." (German programmes) or "eu-..." (EU calls)
   title: string;
   funder: string;
-  level: "eu" | "federal" | "state";
+  level: "eu" | "federal" | "state" | "national"; // "national": outside Germany
   regions: string[]; // German states it applies to; empty means everywhere the level covers
   fundingTypes: string[]; // "grant", "loan", "guarantee", "equity", "other"
   summary: string;
@@ -178,8 +180,15 @@ export interface GrantMoney {
 // API: POST /api/match   {profile: Profile, goal?: SearchGoal}                -> {matches: TenderMatch[]}
 // API: POST /api/grants  {profile: Profile, goal?: SearchGoal}                -> {grants: GrantMatch[]}
 // Errors: any non-2xx returns {error: string}, safe to show to the user.
-export interface MatchResponse { matches: TenderMatch[] }
-export interface GrantsResponse {
+// first-look, match and grants also take an optional `country` ("DE" by default), see lib/countries.ts.
+/** Sent only for countries other than Germany. Show `note` and `credit`. */
+export interface AbroadInfo {
+  country?: string;
+  note?: string; // beta, and a hint on rules for foreign companies
+  credit?: string; // the licence asks for it
+}
+export interface MatchResponse extends AbroadInfo { matches: TenderMatch[] }
+export interface GrantsResponse extends AbroadInfo {
   grants: GrantMatch[];
   /** Four programmes our funding expert checks for every company, whatever the match says. */
   standard: StandardCheck[];

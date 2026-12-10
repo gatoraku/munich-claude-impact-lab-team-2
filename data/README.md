@@ -9,7 +9,11 @@ The repo's MIT licence covers our code, **not** the files in this folder. Fetche
 | `grants-cascade.json` (cascade-funding calls run by EU-funded projects) and `tenders-eu.json` (tenders of EU institutions), from `scripts/fetch-eu-portal.ts` | EU Funding & Tenders Portal, © European Union | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) by default under the Commission's reuse policy |
 | `tenders.json`, `awards.json` | [TED](https://ted.europa.eu), © European Union | [Reuse allowed with credit](https://ted.europa.eu/en/legal-notice) |
 | `tenders-national.json` | [oeffentlichevergabe.de](https://oeffentlichevergabe.de/ui/de/publicationPolicy) | CC0 |
+| `tenders-uk.json`, `awards-uk.json`, from `scripts/fetch-uk.ts` | [Find a Tender](https://www.find-tender.service.gov.uk) and [Contracts Finder](https://www.contractsfinder.service.gov.uk). Contains public sector information licensed under the Open Government Licence v3.0. | [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
+| `grants-uk.json`, from `scripts/fetch-grants-uk.ts` | [GOV.UK](https://www.gov.uk/business-finance-support), Find a Grant and Innovate UK. Contains public sector information licensed under the Open Government Licence v3.0. | [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) |
 | Town and postcode table in `lib/places.ts` | [GeoNames](https://www.geonames.org) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+**The UK files are a beta.** They are a snapshot, not a live search. Open tenders come from about the last 60 days of notices. Past awards mostly cover October to December 2026, with the most complete picture for IT, so they cannot show who won a contract years ago. We removed contact details and people's names. Names of sole traders are left out too.
 
 `example-companies.json` holds companies we invented. `examples.json` and `buyer-examples.json` are results we saved with our own app for the demo. They quote the sources above.
 
