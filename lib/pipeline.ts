@@ -1,6 +1,8 @@
 import awardData from "../data/awards.json";
+import cascadeData from "../data/grants-cascade.json";
 import grantData from "../data/grants.json";
 import nationalData from "../data/tenders-national.json";
+import euTenderData from "../data/tenders-eu.json";
 import tenderData from "../data/tenders.json";
 import { UserError } from "./claude";
 import { chanceFor, competitionFor } from "./competition";
@@ -12,8 +14,8 @@ import { scoreMatch } from "./score";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
 import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TopicFit } from "./types";
 
-const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[])];
-const grants = grantData as Grant[];
+const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[]), ...(euTenderData as Tender[])];
+const grants = [...(grantData as Grant[]), ...(cascadeData as Grant[])];
 const awards = awardData as Award[];
 
 const MAX_CANDIDATES = 80;

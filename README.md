@@ -34,7 +34,9 @@ Small and mid-sized companies miss public tenders and grants they could win, bec
 |---|---|---|
 | Grants | 1,309 German programmes and 222 open EU calls | Förderdatenbank, EU Funding & Tenders Portal |
 | Open tenders | 351 saved, plus live search | TED, oeffentlichevergabe.de |
+| More EU funding and tenders | 102 open cascade-funding calls for startups and SMEs; 101 open tenders of EU institutions | EU Funding & Tenders Portal |
 | Past winners | 5,000 award notices | TED |
+| Curated grant facts | Status (open / paused / upcoming), funding rate, maximum amount and next deadline for 38 key programmes; a standard check for all 16 German states; the 9 funding purposes | Team research, [`data/README.md`](data/README.md) |
 
 Numbers are from 10 December 2026. Sources and terms are in [`data/README.md`](data/README.md).
 
@@ -87,7 +89,7 @@ curl -X POST localhost:3000/api/first-look -H 'content-type: application/json' \
 |---|---|
 | `bun test` | Runs the tests |
 | `bun run data` | Refreshes tenders and past winners |
-| `bun run data:grants` | Refreshes the grants |
+| `bun run data:grants` | Refreshes the grants, plus the EU cascade calls and EU-institution tenders |
 | `bun run data:examples` | Saves the example companies for the demo |
 
 The API is described in [`docs/api.md`](docs/api.md).

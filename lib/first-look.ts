@@ -1,8 +1,10 @@
 // Step 1: a quick first view from public data only. No Claude call, no company documents.
 // Step 2 is lib/pipeline.ts, once the user has told us more.
 import nationalData from "../data/tenders-national.json";
+import euTenderData from "../data/tenders-eu.json";
 import tenderData from "../data/tenders.json";
 import awardData from "../data/awards.json";
+import cascadeData from "../data/grants-cascade.json";
 import grantData from "../data/grants.json";
 import { competitionFor, withoutLegalForm } from "./competition";
 import { checkCompany, type CompanyCheck } from "./credibility";
@@ -41,7 +43,8 @@ export interface FirstLook {
   note: string;
 }
 
-const savedTenders = [...(tenderData as Tender[]), ...(nationalData as Tender[])];
+const savedTenders = [...(tenderData as Tender[]), ...(nationalData as Tender[]), ...(euTenderData as Tender[])];
+const savedGrants = [...(grantData as Grant[]), ...(cascadeData as Grant[])];
 
 const NOTE =
   "This is a first look from public data only. Whether you meet the requirements is still open. Add the details below for a proper check.";
@@ -111,7 +114,7 @@ export async function firstLook(
   input: { companyName: string; website?: string | null; city?: string | null; vatId?: string | null } & SearchGoal,
   deps: { check?: typeof checkCompany; search?: typeof searchTenders; awards?: Award[]; grants?: Grant[]; saved?: Tender[]; limit?: number; today?: string } = {},
 ): Promise<FirstLook> {
-  const { check = checkCompany, search = searchTenders, awards = awardData as Award[], grants = grantData as Grant[], saved = savedTenders, limit = 5 } = deps;
+  const { check = checkCompany, search = searchTenders, awards = awardData as Award[], grants = savedGrants, saved = savedTenders, limit = 5 } = deps;
   const today = deps.today ?? new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
   // Only the purpose steers the search, because we know nothing else about the company yet.
   const wanted: Profile = {
