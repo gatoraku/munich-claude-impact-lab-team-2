@@ -46,13 +46,15 @@ const answers = new Map<string, { until: number; answer: Promise<unknown> }>();
 const ANSWER_MS = 30 * 60_000;
 const MAX_ANSWERS = 100;
 
-function once(key: string, run: () => Promise<unknown>): Promise<unknown> {
+export function once(key: string, run: () => Promise<unknown>): Promise<unknown> {
   const known = answers.get(key);
   if (known && known.until > Date.now()) return known.answer;
   const answer = run();
   if (answers.size >= MAX_ANSWERS) answers.delete(answers.keys().next().value!);
   answers.set(key, { until: Date.now() + ANSWER_MS, answer });
-  answer.catch(() => { if (answers.get(key)?.answer === answer) answers.delete(key); }); // a failure may be retried
+  const forget = () => { if (answers.get(key)?.answer === answer) answers.delete(key); };
+  // A failure may be retried. So may an answer that says it is incomplete: keeping it would repeat the gap for half an hour.
+  answer.then((value) => { if ((value as { partial?: boolean } | null)?.partial) forget(); }, forget);
   return answer;
 }
 

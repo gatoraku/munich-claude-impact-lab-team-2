@@ -120,6 +120,7 @@ export async function findPartners(
     ].join("\n\n"),
     effort: "low",
     maxTokens: 6000,
+    timeoutMs: 9_000,
   });
 
   const rivals = new Set(match.competition.competitors.filter((c) => c.wins > 1).map((c) => companyKey(c.name)));

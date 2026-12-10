@@ -14,6 +14,8 @@ export type AskJson = <S extends z.ZodType>(args: {
   user: string;
   effort?: "low" | "medium" | "high";
   maxTokens?: number;
+  /** Limit for this call including its retries. A step the user waits for passes a short one. */
+  timeoutMs?: number;
 }) => Promise<z.infer<S>>;
 
 let client: Anthropic | undefined;
@@ -34,12 +36,12 @@ function countCall() {
 
 const status = (error: unknown) => (error instanceof Anthropic.APIError ? error.status : undefined);
 
-// One limit for a call including its retries. Matching makes two calls in a row and has 120 seconds in total.
+// The longest any call may take, including its retries. Steps the user waits for pass a shorter `timeoutMs`.
 const CALL_MS = 50_000;
 
-export const askJson: AskJson = async ({ schema, system, user, effort = "low", maxTokens = 16000 }) => {
+export const askJson: AskJson = async ({ schema, system, user, effort = "low", maxTokens = 16000, timeoutMs = CALL_MS }) => {
   const format = zodOutputFormat(schema);
-  const signal = AbortSignal.timeout(CALL_MS);
+  const signal = AbortSignal.timeout(timeoutMs);
   // Not messages.parse(): it throws on a cut-off answer before we can see why it stopped.
   const anthropic = getClient();
   countCall();
