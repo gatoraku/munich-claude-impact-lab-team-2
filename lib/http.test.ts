@@ -12,7 +12,7 @@ test("refuses a huge upload before reading all of it", async () => {
 });
 
 test("counts visitors by the address the host reports, not by one they can make up", async () => {
-  const ask = (n: number) => respond(post("{}", { "cf-connecting-ip": "1.2.3.4", "x-forwarded-for": `9.9.9.${n}` }), echo, { max: 2 });
+  const ask = (n: number) => respond(post("{}", { "x-vercel-forwarded-for": "1.2.3.4", "cf-connecting-ip": `8.8.8.${n}`, "x-forwarded-for": `9.9.9.${n}` }), echo, { max: 2 });
   expect([(await ask(1)).status, (await ask(2)).status, (await ask(3)).status]).toEqual([200, 200, 429]);
 });
 

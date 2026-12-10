@@ -4,6 +4,10 @@
 
 Team 2 at the Claude Impact Lab Munich, 10 December 2026.
 
+<a href="https://grantmax.vercel.app"><img src="docs/images/poster.png" alt="GrantMax, Team 2 at the Claude Impact Lab. The QR code opens grantmax.vercel.app" width="300"></a>
+
+**Try it:** scan the code or open [grantmax.vercel.app](https://grantmax.vercel.app).
+
 ![Grants and tenders that may fit a company, with every point we checked](docs/images/matrix.png)
 
 ## Problem
@@ -52,6 +56,16 @@ Connect Claude, ChatGPT or another AI app to our data, then ask in your own word
 - **Claude Code:** `claude mcp add --transport http grantmax https://grantmax.vercel.app/api/mcp`
 
 It can find and read tenders, grants, past winners and companies on the platform. It only reads, so it can't publish or send anything. The code is in `lib/mcp.ts`.
+
+### Help with the application form
+
+With the connector and our skill, Claude helps to fill in the form: it suggests texts, checks them, edits them or enters them. With Claude in Chrome it reads the form in the open tab.
+
+- **Proof first:** Claude reads the official requirements, asks for missing facts and drafts one field at a time.
+- **Checked by code:** `check_application` finds numbers and certificates the company never confirmed, open gaps and texts that are too long (`lib/application.ts`).
+- **The person decides:** Claude never sends, signs or ticks a legal declaration.
+
+**Set up:** add the connector, then the skill. In Claude, upload [grantmax-application.zip](https://grantmax.vercel.app/grantmax-application.zip) under Settings, Capabilities, Skills. In Claude Code, copy `skills/grantmax-application` to `~/.claude/skills/`. Try it on our [practice form](https://grantmax.vercel.app/practice-form.html), which sends nothing.
 
 ### What it can't do
 

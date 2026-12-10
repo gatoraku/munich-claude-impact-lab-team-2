@@ -25,7 +25,7 @@ const AMOUNTS: Partial<Record<StandardCheck["id"], string>> = {
 };
 const WATCH_NAMES: Record<string, string> = {
   zim: "ZIM, R&D grants for smaller firms", "bremen-digital": "Bremen digital grant", "sachsen-anhalt-digital": "Digital Innovation, Saxony-Anhalt",
-  bik: "BIK, climate projects in industry", "bayvfp-digital": "BayVFP, joint digital research in Bavaria", life: "LIFE, EU environment projects",
+  bik: "BIK, climate projects in industry", "bayvfp-digital": "BayVFP, joint digital research in Bavaria", life: "LIFE, EU environment projects", "ipcei-cic": "IPCEI-CIC, for cloud and edge infrastructure",
 };
 
 const word = (c: StandardCheck) =>

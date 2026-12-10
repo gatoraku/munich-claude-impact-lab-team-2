@@ -105,6 +105,7 @@ test("the watch list starts with ZIM and never asks anyone to apply now", () => 
     expect(item.headline).toBe("Prepare now, expected to reopen");
     expect(item.source).toStartWith("https://");
   }
+  expect(list.find((w) => w.id === "ipcei-cic")).toMatchObject({ certainty: "no date published", regions: [] });
 });
 
 describe("recommendations", () => {
@@ -115,6 +116,12 @@ describe("recommendations", () => {
     const researcher = company({}, { summary: "We develop laser sensors. Our researchers hold two patents and work in a joint project with the University of Stuttgart and a European partner." });
     for (const id of ["visible-research", "think-european", "research-partner", "protect-inventions"] as const) expect(cards(researcher)).not.toContain(id);
     expect(cards(company())).toEqual(expect.arrayContaining(["think-european", "research-partner", "protect-inventions"]));
+  });
+
+  test("the Cyberagentur card only for research in cyber security", () => {
+    expect(cards(company())).not.toContain("cyber-research");
+    expect(cards(company({}, { summary: "We develop intrusion detection software for industrial networks." }))).toContain("cyber-research");
+    expect(cards(company({ "Research and development": "" }, { summary: "We sell firewalls and IT security services." }))).not.toContain("cyber-research");
   });
 
   test("a university as a client is not a research partner", () =>

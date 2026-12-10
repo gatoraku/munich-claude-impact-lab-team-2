@@ -18,13 +18,13 @@ export default function Imprint() {
       <p>Information under § 5 DDG and § 18(1) MStV.</p>
       <p>
         HUELSENBECK creative solutions GmbH<br />
-        <Fill>street and number</Fill><br />
-        <Fill>postcode</Fill> Berlin, Germany
+        Humboldtinsel 21<br />
+        13507 Berlin, Germany
       </p>
-      <p>Represented by the managing director: <Fill>name</Fill></p>
-      <p>Email: <Fill>email address</Fill></p>
+      <p>Represented by the managing director: Christoph Hempel</p>
+      <p>Email: <a href="mailto:christoph@huelsenbeck.io">christoph@huelsenbeck.io</a></p>
       <p>Register: Amtsgericht Braunschweig, HRB 209350</p>
-      <p>Responsible for content under § 18(2) MStV: the managing director, address as above.</p>
+      <p>Responsible for content under § 18(2) MStV: Christoph Hempel, address as above.</p>
       <p>GrantMax was built by Team 2 at the Claude Impact Lab Munich on 10 December 2026. The source code is open under the MIT licence.</p>
       <p>Independent service. Not affiliated with the European Union, any government or any funding body. Results are a first reading, not legal or tax advice. Only the funding body or the buyer decides whether a company can apply or win.</p>
 
@@ -42,7 +42,7 @@ export default function Imprint() {
 
       <p><strong>What we process, and who receives it.</strong></p>
       <ul>
-        <li><strong>Company check.</strong> The website address you enter goes to the reader service Jina Reader (r.jina.ai, run by Elastic). It fetches the home page and a few more pages of that site, including the Impressum. If it is not available, our server fetches them. The page text, the profile, your answers and what you are looking for go to our AI model provider, Anthropic Ireland, Limited (Claude API), under Anthropic&apos;s commercial terms and data processing addendum. Anthropic does not use this data to train its models.</li>
+        <li><strong>Company check.</strong> The website address you enter goes to the reader service Jina Reader (r.jina.ai, run by Jina AI GmbH, Prinzessinnenstraße 19–20, 10969 Berlin, part of Elastic). It fetches the home page and a few more pages of that site, including the Impressum. If it is not available, our server fetches them. The page text, the profile, your answers and what you are looking for go to our AI model provider, Anthropic Ireland, Limited (Claude API), under Anthropic&apos;s commercial terms and data processing addendum. Anthropic does not use this data to train its models.</li>
         <li><strong>Public company data.</strong> The company name goes to GLEIF (company register data), TED and CORDIS (EU tender and project data) to show public facts.</li>
         <li><strong>Published profiles and calls.</strong> If a company publishes its profile, or a public office publishes a call, we store what was entered on our server until it is removed with its key. The key stays in your browser (local storage).</li>
         <li><strong>Hosting.</strong> Our host, Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, receives your IP address and request data. Vercel keeps runtime logs for one hour to 30 days, depending on the plan.</li>

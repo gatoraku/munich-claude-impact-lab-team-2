@@ -13,14 +13,16 @@ import { Loading } from "./Loading";
 import type { PreviewPage } from "@/lib/preview";
 import { validPages } from "./motion/scan";
 import SAVED_PREVIEWS from "./saved/previews.json";
-import { Button, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
+import { Button, SafeLink, setQuery } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
+import { LandingHero, LandingStory } from "./Landing";
+import { Intro } from "./Intro";
 import { SiteHead } from "./SiteHead";
+import { Lock, Trash2 } from "lucide-react";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
 const SIZES: [CompanySize, string][] = [["unknown", "Not sure yet"], ["micro", "Micro: fewer than 10 people"], ["small", "Small: fewer than 50 people"], ["medium", "Medium: fewer than 250 people"], ["large", "Large: 250 people or more"]];
-const PREVIEW_COLS: [keyof MatrixRow["expert"], string][] = [["applicant", "Who"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"]];
 const YES_NO = [["no", "No"], ["yes", "Yes"], ["unsure", "Not sure"]] as const;
 
 interface Start { url: string; companyName: string; purpose: string; purposeText: string; duration: string; text: string }
@@ -70,7 +72,7 @@ export function App() {
   const [error, setError] = useState("");
   const [askText, setAskText] = useState(false);
   const [savedLabel, setSavedLabel] = useState("");
-  const [optionalOpen, setOptionalOpen] = useState(true);
+  const [optionalOpen, setOptionalOpen] = useState(false);
   const [filledProfile, setFilledProfile] = useState<Profile | null>(null);
   const [pages, setPages] = useState<PreviewPage[] | null | undefined>(undefined);
   const abortRef = useRef<AbortController | null>(null);
@@ -235,11 +237,11 @@ export function App() {
       {(busy as string) === "matrix" && <Loading stage="B" seconds={seconds} />}
 
       {screen === "start" && !busy && !filledProfile && (
+        <>
+        <Intro />
+        <LandingHero headingRef={headingRef} />
         <div className="start-grid">
         <form className="start-form" onSubmit={readSite}>
-          <div className="start-arc-mobile"><Stars size={160} /></div>
-          <h1 className="page-title" ref={headingRef} tabIndex={-1}>Which grants and tenders could fit your company?</h1>
-          <p className="lede">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 1,786 tenders.</p>
           {!askText ? (
             <div className="hero-field">
               <label className="field hero-label">
@@ -298,45 +300,19 @@ export function App() {
             <small className="counter num">{start.purposeText.length} / 500</small>
           </label>
           </div>
-          <div className="fineprint" id="privacy">
-            <strong>What leaves this page</strong>
+          {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
+        </form>
+        <aside className="fineprint start-aside" id="privacy">
+            <strong><Lock size={16} aria-hidden="true" /> What leaves this page</strong>
             <ul className="short-list">
               <li>Website address → the reader service Jina (Jina Reader, third party).</li>
               <li>Site text, profile fields, answers, purpose → {PROVIDER}.</li>
               <li>Public websites only. No confidential details.</li>
               <li>Nothing stored on our server. This tab keeps your address, description, profile, answers and results until you close it or clear them.</li>
             </ul>
-            <button type="button" className="link-btn clear-data" onClick={clearData}>Clear data in this tab</button>
-          </div>
-          {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
-        </form>
-        <aside className="showpiece" aria-label="Example result">
-          <div className="showpiece-stars"><Stars size={360} /></div>
-          <div className="preview">
-            <p className="preview-label">Result preview <span>(example)</span></p>
-            <div className="preview-row preview-head" aria-hidden="true">
-              <span>Programme</span>
-              {PREVIEW_COLS.map(([, label]) => <span key={label} className="preview-col">{label}</span>)}
-            </div>
-            {sampleRows.slice(0, 3).map((r) => (
-              <div key={r.id} className="preview-row">
-                <span>
-                  <span className="preview-title">{r.title}</span>
-                  <span className={"preview-fit fit-" + r.fit}>{r.headline}</span>
-                  <span className="preview-score num">{r.score != null ? "Score " + r.score + " / 100" : "No score yet"}</span>
-                </span>
-                {PREVIEW_COLS.map(([k, label]) => (
-                  <span key={k} className="preview-col"><StatusMark cell={r.expert[k]} /><span className="sr-only">{label}: {statusLabel(r.expert[k])}</span></span>
-                ))}
-              </div>
-            ))}
-          </div>
+            <button type="button" className="link-btn clear-data" onClick={clearData}><Trash2 size={16} aria-hidden="true" /> Clear data in this tab</button>
         </aside>
-        <section className="three-steps" aria-label="How it works">
-          {[["Read the site", "The home page and a few pages such as the imprint, as plain text."], ["Check the profile", "You correct the drafted profile before anything is compared."], ["See the matrix", "Each programme's requirements next to your profile, with a link to the original."]].map(([t, d], i) => (
-            <div key={t} className="three-step"><Star size={14} /><p><strong>{i + 1}. {t}</strong><span>{d}</span></p></div>
-          ))}
-        </section>
+        <LandingStory />
         <section className="sources" aria-label="Sources we read">
           <h2 className="rule-title"><span>Sources we read</span></h2>
           <p className="sources-line">TED · Förderdatenbank of the federal government · EU Funding &amp; Tenders Portal · State development banks</p>
@@ -344,6 +320,7 @@ export function App() {
           <p className="sources-line">Independent service. Sources are not partners or endorsers.</p>
         </section>
         </div>
+        </>
       )}
 
       {screen === "review" && (busy as string) !== "matrix" && s.profile && (() => {

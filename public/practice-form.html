@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Practice form · GrantMax</title>
+<style>
+:root{--paper:#FAF8F3;--panel:#fff;--ink:#14213D;--muted:#5B6475;--rule:#D9D5C9;--accent:#1F3F8F;--soft:#E9EDF6;--amber:#8A5A00;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:2rem 1.25rem 4rem}h1,h2{font-family:var(--serif);line-height:1.25}h1{font-size:2.25rem;margin:0 0 .5rem}h2{font-size:1.375rem;margin:0 0 1rem}
+a{color:var(--accent)}.note{background:#fbf0d9;color:var(--amber);border-radius:8px;padding:.75rem 1rem;margin:1rem 0 1.5rem}
+section{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:1.25rem;margin-bottom:1rem}
+label{display:block;font-weight:600;margin-top:1rem}section>label:first-of-type{margin-top:0}.hint{display:block;font-weight:400;color:var(--muted);font-size:.875rem}
+input[type=text],textarea{display:block;width:100%;margin-top:.375rem;padding:.6rem .7rem;border:1px solid #8C93A3;border-radius:4px;font:inherit;color:inherit;background:#fff}textarea{min-height:8rem;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.count{display:block;text-align:right;color:var(--muted);font-size:.8125rem}
+.tick{display:flex;gap:.6rem;align-items:flex-start;font-weight:400}.tick input{margin-top:.3rem;width:1.1rem;height:1.1rem}
+button{font:inherit;font-weight:600;padding:.7rem 1.2rem;border-radius:8px;border:0;background:var(--accent);color:#fff;opacity:.5;cursor:not-allowed}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">GrantMax</a></p>
+<h1>Practice form</h1>
+<p>Bid for: <strong>Framework contract for IT security penetration testing</strong>, Deutsche Bundesbank (notice 826634-2026, <a href="https://ted.europa.eu/en/notice/-/detail/826634-2026">official page</a>).</p>
+<p class="note">For practice only. This is not the Bundesbank's form. Nothing is saved or sent.</p>
+<form onsubmit="return false">
+<section><h2>1. Company</h2>
+<label for="company">Company name</label><input type="text" id="company" autocomplete="off">
+<label for="register">Register entry <span class="hint">Register court and number</span></label><input type="text" id="register" autocomplete="off">
+<label for="turnover">Yearly turnover with comparable services <span class="hint">Net, in euros. The notice asks for at least 250,000.</span></label><input type="text" id="turnover" autocomplete="off">
+<label for="insurance">Liability insurance <span class="hint">Cover per claim. The notice asks for at least 500,000 euros.</span></label><input type="text" id="insurance" autocomplete="off">
+</section>
+<section><h2>2. Suitability</h2>
+<label for="profile">Describe your experience with technical IT security tests <span class="hint">In German, up to 900 characters</span></label><textarea id="profile" maxlength="900" data-max="900"></textarea><span class="count"></span>
+<label for="reference">Reference project 1 <span class="hint">Finished contract for a public or financial client, done in Germany and in German. Client, period, what you tested. Up to 900 characters</span></label><textarea id="reference" maxlength="900" data-max="900"></textarea><span class="count"></span>
+<label for="approach">How would you carry out a penetration test? <span class="hint">In German, up to 1,200 characters</span></label><textarea id="approach" maxlength="1200" data-max="1200"></textarea><span class="count"></span>
+</section>
+<section><h2>3. Declaration</h2>
+<label class="tick"><input type="checkbox" id="declaration"><span>We confirm that no reason for exclusion applies to us. <span class="hint">Only a person from the company may tick this.</span></span></label>
+</section>
+<button type="button" disabled>Send (switched off)</button>
+</form>
+</main>
+<script>
+for (const t of document.querySelectorAll("textarea")) { const c = t.nextElementSibling, show = () => c.textContent = [...t.value].length + " of " + t.dataset.max; t.addEventListener("input", show); show(); }
+</script>
+</body>
+</html>

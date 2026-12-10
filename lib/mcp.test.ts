@@ -21,7 +21,7 @@ const call = async (name: string, args: Record<string, unknown> = {}) => {
 
 test("an AI app sees our tools, and all of them only read", async () => {
   const { tools } = await (await connect()).listTools();
-  expect(tools.map((t) => t.name).sort()).toEqual(["find_companies", "find_grants", "find_tenders", "get_grant", "get_tender", "list_open_calls"]);
+  expect(tools.map((t) => t.name).sort()).toEqual(["check_application", "find_companies", "find_grants", "find_tenders", "get_grant", "get_tender", "list_open_calls"]);
   for (const t of tools) expect(t.annotations).toMatchObject({ readOnlyHint: true, destructiveHint: false });
 });
 
@@ -48,4 +48,13 @@ test("invented companies are marked, and no key is shown", async () => {
 test("an unknown id gives a helpful error", async () => {
   expect(await call("get_tender", { id: "nope" })).toEqual({ error: true, text: expect.stringContaining("find_tenders") });
   expect((await GET()).status).toBe(405);
+});
+
+test("checks an application against the confirmed facts and shows the official requirements", async () => {
+  const tender = savedTenders.find((t) => t.selectionCriteria.length)!;
+  const { text } = await call("check_application", { id: tender.id, facts: "25 staff", fields: [{ label: "Team", text: "We are 40 people. Client: [name]" }] });
+  const got = JSON.parse(text);
+  expect(got.fields[0].problems).toEqual(["Still open: [name]", "Number not confirmed by the company: 40"]);
+  expect(got.officialRequirements.length).toBeGreaterThan(0);
+  expect(got.officialNotice).toStartWith("https://");
 });
