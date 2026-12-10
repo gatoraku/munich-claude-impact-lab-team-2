@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { SAVED_EXAMPLES } from "./saved/examples";
 import { StatusMark } from "./ui";
 import Max from "./max/Max";
@@ -9,13 +10,13 @@ const ex = SAVED_EXAMPLES[0];
 const COLS: [keyof (typeof ex.rows)[number]["expert"], string][] = [["applicant", "Who"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"]];
 const met = (r: (typeof ex.rows)[number]) => COLS.filter(([k]) => r.expert[k].status === "met").length;
 
-export function LandingHero() {
+export function LandingHero({ headingRef }: { headingRef: Ref<HTMLHeadingElement> }) {
   return (
     <section className="lp-hero" aria-label={BRAND}>
-      <Max pose="wave" size="clamp(72px, 9vw, 112px)" />
+      <Max look="pip" pose="wave" size="clamp(72px, 9vw, 120px)" />
       <div>
-        <p className="lp-name">{BRAND}</p>
-        <p className="lp-sentence">Paste your website. Max reads it and shows which grants and tenders fit.</p>
+        <h1 className="lp-title" ref={headingRef} tabIndex={-1}>Find your website. Find the best grants.</h1>
+        <p className="lp-sentence">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 351 tenders.</p>
       </div>
     </section>
   );

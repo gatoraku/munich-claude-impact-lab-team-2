@@ -18,3 +18,20 @@ Weak
 Not done
 - Kiro's scanner sample under the address field is not on this branch, so no overlap checked.
 - Header links raised to 44 px height; other small targets in the form (existing) not audited.
+
+## Round 2: opening intro and one hero (10 Dec 2026)
+
+Seen in a real browser. Frames (animation frozen at 0.1 s, 1.0 s, 1.7 s): intro-1440-1/2/3.jpg, intro-390-1/2/3.jpg.
+
+Built
+- `app/components/Intro.tsx`: 19 plain CSS "papers" (call, PDF, news clipping, form; placeholder titles only, no logos) fill the screen, then slide off left and right in a stagger while the paper background fades and the landing shows. Transform and opacity only, 2.2 s, `aria-hidden`, `pointer-events: none`.
+- Skip: visible "Skip intro" button, or any click or key press (so Tab or typing into the field also ends it). 3 s safety timeout.
+- Once per tab (`sessionStorage`), none on `?demo=1` unless `?intro=1`, none under reduced motion (final state at once). Checked in the browser: first load plays, second load in the same tab does not, `?demo=1` does not, `?demo=1&intro=1` does. The address field is the element under the pointer during the intro.
+- One hero: Max (Pip) beside one h1 "Find your website. Find the best grants." plus one line. The old h1, the GrantMax wordmark block, the fixture result preview and the stars arc are gone. One h1 on the page. The only matrix preview is the Match card from the saved real run.
+
+Weak
+- Max is not "in the cleared middle": he stays in the hero at top left, next to the headline and field; the pile hides him, then reveals him. A centred Max would need a different hero layout.
+- The Skip button sits over the "Matrix" step tab for 2 s.
+- Reduced motion checked only by reading the code path, not with the OS setting on.
+- Dev overlay showed a hydration warning from a browser extension adding attributes to `<body>` in `layout.tsx`; not from this change.
+- The Match card is still mostly "?" marks (real data).

@@ -11,16 +11,16 @@ import { Loading } from "./Loading";
 import type { PreviewPage } from "@/lib/preview";
 import { validPages } from "./motion/scan";
 import SAVED_PREVIEWS from "./saved/previews.json";
-import { Button, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
+import { Button, SafeLink, setQuery } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
 import { HEAD_LINKS } from "./links";
 import { LandingHero, LandingStory } from "./Landing";
+import { Intro } from "./Intro";
 import { BRAND, TAGLINE } from "./max/brand";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
 const SIZES: [CompanySize, string][] = [["unknown", "Not sure yet"], ["micro", "Micro: fewer than 10 people"], ["small", "Small: fewer than 50 people"], ["medium", "Medium: fewer than 250 people"], ["large", "Large: 250 people or more"]];
-const PREVIEW_COLS: [keyof MatrixRow["expert"], string][] = [["applicant", "Who"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"]];
 const YES_NO = [["no", "No"], ["yes", "Yes"], ["unsure", "Not sure"]] as const;
 type YesNo = "" | (typeof YES_NO)[number][0];
 
@@ -254,12 +254,10 @@ export function App() {
 
       {screen === "start" && !busy && !filledProfile && (
         <>
-        <LandingHero />
+        <Intro />
+        <LandingHero headingRef={headingRef} />
         <div className="start-grid">
         <form className="start-form" onSubmit={readSite}>
-          <div className="start-arc-mobile"><Stars size={160} /></div>
-          <h1 className="page-title" ref={headingRef} tabIndex={-1}>Which grants and tenders could fit your company?</h1>
-          <p className="lede">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 351 tenders.</p>
           {!askText ? (
             <div className="hero-field">
               <label className="field hero-label">
@@ -330,28 +328,6 @@ export function App() {
           </div>
           {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
         </form>
-        <aside className="showpiece" aria-label="Example result">
-          <div className="showpiece-stars"><Stars size={360} /></div>
-          <div className="preview">
-            <p className="preview-label">Result preview <span>(example)</span></p>
-            <div className="preview-row preview-head" aria-hidden="true">
-              <span>Programme</span>
-              {PREVIEW_COLS.map(([, label]) => <span key={label} className="preview-col">{label}</span>)}
-            </div>
-            {sampleRows.slice(0, 3).map((r) => (
-              <div key={r.id} className="preview-row">
-                <span>
-                  <span className="preview-title">{r.title}</span>
-                  <span className={"preview-fit fit-" + r.fit}>{r.headline}</span>
-                  <span className="preview-score num">{r.score != null ? "Score " + r.score + " / 100" : "No score yet"}</span>
-                </span>
-                {PREVIEW_COLS.map(([k, label]) => (
-                  <span key={k} className="preview-col"><StatusMark cell={r.expert[k]} /><span className="sr-only">{label}: {statusLabel(r.expert[k])}</span></span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </aside>
         <LandingStory />
         <section className="sources" aria-label="Sources we read">
           <h2 className="rule-title"><span>Sources we read</span></h2>
