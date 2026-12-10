@@ -1,9 +1,9 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./motion.module.css";
 import { starPoints } from "./star";
 
-export interface MapProgramme { id: string; title: string; theme: string }
+export interface MapProgramme { id: string; title: string; theme: string; funder?: string; deadline?: string | null }
 export interface DatabaseMapProps {
   programmes: MapProgramme[];
   /** Theme names; dots are grouped around these hubs in order. */
@@ -11,15 +11,29 @@ export interface DatabaseMapProps {
   /** Themes the company profile matches; their dots are marked and the company marker lands by the first. */
   matchedThemes?: string[];
   companyLabel?: string;
-  /** Requested cap on dots drawn. The effective cap is always clamped to 0-400. Default 400. */
+  /** Requested cap on dots drawn. The effective cap is always clamped to 0-600. Default 600. */
   maxDots?: number;
   caption?: string;
+  /** Called when a dot is activated (click, Enter or Space), not on focus alone. */
+  onSelect?: (programme: MapProgramme) => void;
 }
 
-const W = 800, H = 460, TOP = 48;
-function hubPos(i: number, n: number) {
-  const cols = Math.ceil(Math.sqrt(n * (W / H)));
-  const rows = Math.ceil(n / cols);
+const TOP = 48;
+/**
+ * Layout for a container width. Narrow containers reflow to two columns in a 400-unit
+ * viewBox, so hub labels render near their drawn size instead of scaling down to ~4px.
+ */
+function layoutFor(containerWidth: number, hubCount: number) {
+  const narrow = containerWidth > 0 && containerWidth < 560;
+  const W = narrow ? 400 : 800;
+  // At most 5 columns on desktop, so long hub labels have a full cell and never collide.
+  const cols = narrow ? 2 : Math.min(5, Math.max(1, Math.ceil(Math.sqrt(hubCount * (W / 460)))));
+  const rows = Math.max(1, Math.ceil(hubCount / cols));
+  const H = narrow ? TOP + rows * 150 : Math.max(460, TOP + rows * 130);
+  return { narrow, W, H, cols, rows };
+}
+function hubPos(i: number, layout: ReturnType<typeof layoutFor>) {
+  const { W, H, cols, rows } = layout;
   const col = i % cols, row = Math.floor(i / cols);
   return { x: ((col + 0.5) / cols) * W, y: TOP + ((row + 0.5) / rows) * (H - TOP), cols, rows };
 }
@@ -30,10 +44,10 @@ function dotPos(hub: { x: number; y: number }, j: number, spread: number) {
 }
 
 /** Dependency-free SVG map. Dots are a sample from the supplied items, not a live or current programme count. */
-export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLabel = "Your company", maxDots = 400, caption }: DatabaseMapProps) {
+export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLabel = "Your company", maxDots = 600, caption, onSelect }: DatabaseMapProps) {
   const [selected, setSelected] = useState<string | null>(null);
-  // Hard ceiling: no caller can render more than 400 dots, whatever maxDots says.
-  const limit = Math.min(400, Math.max(0, Math.floor(maxDots) || 0));
+  // Hard ceiling (owner's map brief: 600): no caller can render more, whatever maxDots says.
+  const limit = Math.min(600, Math.max(0, Math.floor(maxDots) || 0));
   const dots = useMemo(() => {
     if (programmes.length <= limit) return programmes;
     if (limit === 0) return [];
@@ -45,28 +59,43 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
     for (const p of dots) (m.get(p.theme) ?? m.set(p.theme, []).get(p.theme)!).push(p);
     return m;
   }, [dots]);
-  const hubs = themes.map((t, i) => ({ theme: t, ...hubPos(i, themes.length) }));
-  const spread = Math.min(W / (hubs[0]?.cols ?? 5), H / (hubs[0]?.rows ?? 2)) * 0.4;
+  const wrapRef = useRef<HTMLElement | null>(null);
+  const [containerWidth, setContainerWidth] = useState(0);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const update = () => setContainerWidth(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const layout = layoutFor(containerWidth, themes.length);
+  const { W, H } = layout;
+  const hubs = themes.map((t, i) => ({ theme: t, ...hubPos(i, layout) }));
+  const spread = Math.min(W / (hubs[0]?.cols ?? 5), (H - TOP) / (hubs[0]?.rows ?? 2)) * 0.4;
   const firstMatch = hubs.find((h) => matchedThemes.includes(h.theme));
+  const labelSize = layout.narrow ? 13 : 11;
   return (
-    <figure className={styles.mapWrap} style={{ margin: 0 }}>
+    <figure ref={wrapRef} className={styles.mapWrap} style={{ margin: 0 }}>
       <svg className={styles.mapSvg} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Funding database map: ${dots.length} programme dots grouped by ${themes.length} themes`}>
         {hubs.map((hub) => (
           <g key={hub.theme}>
             <circle className={styles.hub} cx={hub.x} cy={hub.y} r="4" aria-hidden="true" />
-            <text className={styles.hubLabel} x={hub.x} y={hub.y - spread - 8} textAnchor="middle">{hub.theme}</text>
+            <text className={styles.hubLabel} style={{ fontSize: labelSize }} x={hub.x} y={hub.y - spread - 8} textAnchor="middle">{hub.theme}</text>
             {(byTheme.get(hub.theme) ?? []).map((p, j) => {
               const pos = dotPos(hub, j, spread);
               const matched = matchedThemes.includes(p.theme);
-              const show = () => setSelected(`${p.title} — ${p.theme}`);
+              const show = () => setSelected([p.title, p.theme, p.funder, p.deadline ? `Deadline ${p.deadline}` : null].filter(Boolean).join(" — "));
+              const activate = () => { show(); onSelect?.(p); };
               // role="button" must behave like one: Tab reaches each dot, Enter or Space activates it.
               const onKeyDown = (e: React.KeyboardEvent) => {
-                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); }
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
               };
               return (
                 <circle key={p.id} className={`${styles.dot} ${matched ? styles.dotMatched : ""}`}
                   cx={pos.x} cy={pos.y} r="4" tabIndex={0} role="button"
-                  aria-label={p.title} onFocus={show} onMouseEnter={show} onClick={show} onKeyDown={onKeyDown}>
+                  aria-label={p.title} onFocus={show} onMouseEnter={show} onClick={activate} onKeyDown={onKeyDown}>
                   <title>{p.title}</title>
                 </circle>
               );
@@ -79,7 +108,7 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
           return (
             <g aria-label={companyLabel}>
               <polygon className={styles.company} points={starPoints(firstMatch.x, starY, 10)} />
-              <text className={styles.hubLabel} x={firstMatch.x} y={starY - 16} textAnchor="middle">{companyLabel}</text>
+              <text className={styles.hubLabel} style={{ fontSize: labelSize }} x={firstMatch.x} y={starY - 16} textAnchor="middle">{companyLabel}</text>
             </g>
           );
         })() : null}
