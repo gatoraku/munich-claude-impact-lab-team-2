@@ -26,7 +26,8 @@ Small and mid-sized companies miss public tenders and grants they could win, bec
 3. **A few questions** the website can't answer, such as what the money should pay for and whether the project has started.
 4. **How well do you fit?** Claude compares each requirement with your profile and quotes the official text. Code checks that every quote is real, then works out the score and one answer: good possible fit, some points open, probably not yet, or we can't tell.
 5. **Who won last time?** For tenders bought before, see the earlier winner and how many bids there were.
-6. **Application pack:** export the requirements, a to-do list and open questions as a Markdown file.
+6. **Application coach:** Claude suggests what to put first, what to improve and how you compare with past winners, and drafts the opening paragraph in German and English.
+7. **Application pack:** export the requirements, a to-do list and open questions as a Markdown file.
 
 | Data | Amount | Source |
 |---|---|---|

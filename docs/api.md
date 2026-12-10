@@ -67,6 +67,19 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 `POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts for the same service by the same buyer, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
 
+## Application coach
+
+`POST /api/coach` with `{ "profile", "goal", "match", "question" }`. `match` is one unchanged tender or grant result. `goal` and `question` (up to 500 characters) are optional. It takes 10 to 15 seconds, so call it on a button click.
+
+| Field | What to show |
+|---|---|
+| `strengths` | `point`: what to put first. `fact`: the profile line behind it |
+| `improvements` | Most useful first: `action`, `why`, `effort` (`today`, `this week`, `longer`), `requirement` and `quote`. When `quote` is `null`, show "not stated in the notice" |
+| `comparison` | `summary`, `winners` (past winners only, not who will bid now) and `unknowns`. `winners` is empty for grants |
+| `draft` | First paragraph in `german` and `english`, with `[placeholders]` to fill in. `null` for the Forschungszulage |
+| `answer` | Reply to the question, or `null` |
+| `note` | Always show it |
+
 ## Application pack
 
 `POST /api/pack` with `{ "profile": { ... }, "goal": { ... }, "match": { ... } }`, where `match` is one unchanged item from `/api/match` or `/api/grants`. You get `{ "filename", "markdown" }`: requirements, a to-do list, documents usually needed and open questions. Build the file download in the browser.
