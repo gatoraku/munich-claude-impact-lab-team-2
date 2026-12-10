@@ -106,7 +106,7 @@ bun run dev
 
 | Folder | What is in it |
 |---|---|
-| [`app/`](app) | The pages (`/demo`, `/join`, `/buyer`, `/phone`) and the API |
+| [`app/`](app) | The pages (`/demo`, `/calls`, `/join`, `/buyer`, `/phone`) and the API |
 | [`lib/`](lib/README.md) | The logic, one file per job, with tests next to it |
 | [`data/`](data/README.md) | All data as JSON, with sources and terms |
 | [`docs/`](docs/README.md) | API guide, funding logic and our research |

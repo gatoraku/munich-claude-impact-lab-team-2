@@ -6,8 +6,6 @@
 .form > button { justify-self: start; min-width: 180px; }
 .wide { grid-column: 1 / -1; }
 .aside { margin: -12px -4px -12px auto; min-height: 44px !important; }
-.options { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin: 0; padding: 0; border: 0; } .options legend { display: flex; gap: var(--s2); padding: 0; font-size: 14px; font-weight: 600; }
-.options label { display: flex; gap: var(--s2); align-items: center; min-height: 44px; } .options input { width: 20px; height: 20px; accent-color: var(--accent); }
 .examples h2 { margin-bottom: var(--s2); font-size: 18px; }
 .examples > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s2); }
 .example { flex-direction: column; gap: 0; padding: var(--s3); } .example b { font-size: 15px; font-weight: 600; } .example span { color: var(--ink-2); font-size: 14px; }
@@ -34,20 +32,23 @@
 .tools { position: sticky; top: 0; z-index: 1; background: var(--bg); }
 .tools > div:last-child { display: flex; gap: var(--s2); align-items: center; justify-content: space-between; min-height: 44px; color: var(--ink-2); font-size: 14px; } .tools span { display: inline-flex; gap: var(--s1); align-items: center; font-variant-numeric: tabular-nums; }
 .switch { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; background: var(--line); }
-.switch button { display: flex; gap: var(--s2); align-items: center; justify-content: center; min-height: 40px; border: 0; border-radius: 8px; background: none; color: var(--ink-2); font-weight: 500; }
-.switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 700; } .switch i { font-size: 14px; font-style: normal; }
+.switch button { display: flex; gap: var(--s2); align-items: center; justify-content: center; min-height: 40px; padding: 0 var(--s2); border: 0; border-radius: 8px; background: none; white-space: nowrap; color: var(--ink-2); font-weight: 500; }
+.switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 700; } .switch.wide { grid-template-columns: 2fr 3fr; } .switch i { font-size: 14px; font-style: normal; }
 .list { padding-bottom: var(--s4); }
 .result { flex-direction: column; gap: var(--s1); } .result[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
 .result b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .meta { overflow: hidden; width: 100%; color: var(--ink-2); font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
 .small { display: flex; gap: var(--s3); align-items: center; width: 100%; margin-top: var(--s2); font-size: 14px; font-weight: 600; white-space: nowrap; --fit: 10px; } .small > div { flex: 1; } .small > div > div { width: 100% !important; } .small > div i { height: 10px !important; }
 .small > i { font-style: normal; } .small > i[data-status="met"] { color: var(--met); } .small > i[data-status="ask"] { color: var(--ask); } .small > i[data-status="missing"] { color: var(--miss); }
+.gapNote { margin-bottom: var(--s2); }
+.credit { padding-bottom: var(--s4); color: var(--ink-2); font-size: 13px; }
 .urgent { display: flex; gap: var(--s2); align-items: center; width: 100%; min-height: 44px; margin-bottom: var(--s3); padding: 0 var(--s4); border: 0; border-radius: 8px; background: var(--ask-bg); color: var(--ask); font-size: 14px; font-weight: 600; text-align: left; } .urgent svg { flex: none; } .urgent span, .oneLine { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
 .empty { display: flex; gap: var(--s2); color: var(--ink-2); }
 
 /* One result: the bar is the one big thing. */
 .head { flex: none; } .head h2 { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; text-wrap: balance; }
 .head p { display: flex; gap: var(--s4); align-items: center; margin-top: var(--s2); color: var(--ink-2); font-size: 14px; white-space: nowrap; } .head p > span { overflow: hidden; text-overflow: ellipsis; } .head b, .head a { display: inline-flex; flex: none; gap: var(--s1); align-items: center; } .head b { color: var(--ink); font-weight: 600; }
+.head .callLink { margin-top: var(--s3); min-height: 40px; color: var(--accent); }
 .cover { flex: none; margin: var(--s3) 0; --fit: 28px; } .cover > div:first-child > div { max-width: none; }
 .cover > div:nth-child(2) { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; justify-content: space-between; min-height: 44px; }
 .count { display: flex; gap: var(--s1) var(--s4); align-items: baseline; font-weight: 600; } .count span:first-child { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }

@@ -1,6 +1,7 @@
 "use client";
 // For companies: publish a profile in three short steps, so that public offices can find you.
-import { ArrowLeft, ArrowRight, Building2, CalendarClock, Check, ChevronRight, CircleCheck, FileText, Globe, Handshake, IdCard, Info, ListChecks, LoaderCircle, MapPin, Search, ShieldCheck, Trash2, TriangleAlert, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, CalendarClock, Check, ChevronRight, CircleCheck, FileText, Globe, Handshake, IdCard, Info, ListChecks, LoaderCircle, MapPin, Megaphone, Search, ShieldCheck, Trash2, TriangleAlert, UserPlus, Users, type LucideIcon } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Company } from "@/lib/registry";
 import type { Profile } from "@/lib/types";
@@ -153,7 +154,7 @@ export default function Join() {
       <div className={css.top}><Band title="Let offices find you." bar={tab === "add" && step === 0} /></div>
       {error && <p role="alert" className={ui.error}><Icon of={TriangleAlert} />{error}</p>}
       {busy && <p role="status" className={ui.busy}><Icon of={LoaderCircle} />{busy}</p>}
-      {joined && tab === "all" && <p role="status" className={ui.done}><Icon of={CircleCheck} />Your profile is public.</p>}
+      {joined && tab === "all" && <p role="status" className={ui.done}><Icon of={CircleCheck} />Your profile is public.<Link href="/calls" className={css.next}><Icon of={Megaphone} />See open calls</Link></p>}
       <Tabs label="Join" value={tab} onChange={setTab} tabs={[{ id: "add", word: "Your profile", icon: UserPlus, panel: add }, { id: "all", word: "Companies", icon: Users, count: all.length, panel: companies }]} />
       {shown && (
         <Dialog title={shown.name} icon={Building2} onClose={() => setShown(null)}>
