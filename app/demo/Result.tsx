@@ -55,7 +55,7 @@ export function Result({ tab, setTab, match, profile, extra, mine, working, find
         </p>
         {!isTender(match) && match.warning && <p className={css.warning}><Icon of={TriangleAlert} />{match.warning}</p>}
       </header>
-      <Cover marks={match.marks} partner={partner} open={setQuote} action={isTender(match) && missing.size > 0 && tab !== "partners" && (
+      <Cover marks={match.marks} partner={partner} open={setQuote} action={isTender(match) && missing.size > 0 && !partner && tab !== "partners" && (
         <button type="button" className={ui.button} disabled={working("partners")} onClick={() => { setTab("partners"); if (!extra.partners) find("partners"); }}>
           <Icon of={Handshake} />{extra.partners ? count(possible.length, "possible partner") : "Find partners"}
         </button>
