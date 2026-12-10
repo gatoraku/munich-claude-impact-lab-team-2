@@ -1,32 +1,31 @@
-.top { flex: none; padding-bottom: var(--s3); } .top p { margin-top: var(--s2); color: var(--ink-2); font-size: 18px; }
+.top { flex: none; padding-bottom: var(--s3); } .oneLine { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .both { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s5); align-items: start; padding-bottom: var(--s4); }
-.form { display: grid; gap: var(--s4); }
+.form { display: grid; gap: var(--s3); }
 .steps { display: flex; gap: var(--s5); margin: 0; padding: 0; list-style: none; }
 .steps li { display: flex; gap: var(--s2); align-items: center; color: var(--ink-2); font-size: 14px; font-weight: 500; } .steps li + li::before { content: ""; width: 24px; height: 2px; margin-right: var(--s4); background: var(--line); }
 .steps i { display: grid; flex: none; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); font-size: 13px; font-style: normal; font-weight: 600; }
 .steps li[aria-current] { color: var(--accent); font-weight: 600; } .steps li[aria-current] i { background: var(--accent); color: #fff; } .steps li[data-done="true"] { color: var(--met); } .steps li[data-done="true"] i { background: var(--met); color: #fff; }
-.fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-content: start; padding: var(--s5); }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-content: start; padding: var(--s4); }
 .wide { grid-column: 1 / -1; }
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3); }
 .with { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); }
-.hint { min-height: 20px; color: var(--ask); font-size: 14px; font-weight: 600; }
+.hint { color: var(--ask); font-size: 14px; font-weight: 600; }
 .consent { display: flex; flex-wrap: wrap; gap: 0 var(--s4); align-items: center; justify-content: space-between; } .bar { display: flex; gap: var(--s3); align-items: center; } .bar > :last-child { margin-left: auto; }
 .check { display: flex; gap: var(--s3); align-items: center; min-height: 44px; } .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
 .mine { display: inline-flex; align-items: center; min-width: 0; padding-left: 12px; border-radius: 4px; background: var(--accent-soft); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; }
 .mine button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--accent); }
-.side { position: sticky; top: 0; display: grid; gap: var(--s4); } .how { display: grid; gap: var(--s3); padding: var(--s5); } .side h2 { font-size: 20px; } .preview { display: grid; gap: var(--s3); }
+.side { position: sticky; top: 0; display: grid; gap: var(--s3); } .side h2 { font-size: 18px; }
 .info { display: flex; gap: var(--s2); align-items: center; margin-bottom: var(--s3); color: var(--ink-2); font-size: 14px; }
 .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); padding-bottom: var(--s4); }
 .card { display: flex; gap: var(--s3); height: 100%; } .card > svg { flex: none; align-self: center; color: var(--accent); }
 .card[data-new="true"] { border-color: var(--accent); animation: new 2s ease-out; } @keyframes new { from { background: var(--accent-soft); } }
-.text { display: grid; flex: 1; gap: var(--s2); align-content: start; min-width: 0; overflow-wrap: anywhere; } .text b { font: 600 19px/1.3 var(--serif); }
+.text { display: grid; flex: 1; gap: var(--s1); align-content: start; min-width: 0; overflow-wrap: anywhere; } .text b { font-weight: 600; font-size: 18px; }
 .new { color: var(--accent); font-weight: 600; }
 .gap { display: inline-flex; justify-self: start; align-items: center; min-height: 28px; padding: 0 var(--s3); border: 1px dashed var(--field); border-radius: 4px; color: var(--ink-2); font-size: 14px; }
 .full { display: grid; gap: var(--s4); justify-items: start; } .full h3 { display: flex; gap: var(--s2); align-items: center; margin: 0 0 var(--s2); }
 @media (prefers-reduced-motion: reduce) { .card { animation: none !important; } }
 @media (max-width: 1000px) { .both { grid-template-columns: minmax(0, 1fr); } .side { position: static; } }
 @media (max-width: 640px) {
-  .top p { font-size: 16px; }
   .fields { grid-template-columns: minmax(0, 1fr); padding: var(--s4); } .first .with { grid-template-columns: minmax(0, 1fr); }
   .steps { gap: var(--s3); } .steps li { gap: var(--s1); font-size: 13px; line-height: 1.3; } .steps li + li::before { display: none; }
   .bar > button { flex: 1; }

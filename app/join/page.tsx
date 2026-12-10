@@ -4,8 +4,8 @@ import { ArrowLeft, ArrowRight, Building2, CalendarClock, Check, ChevronRight, C
 import { useEffect, useRef, useState } from "react";
 import type { Company } from "@/lib/registry";
 import type { Profile } from "@/lib/types";
+import { Band } from "../ui/Band";
 import { Dialog } from "../ui/Dialog";
-import { How } from "../ui/How";
 import { Icon } from "../ui/Icon";
 import { Page } from "../ui/Page";
 import { Tabs } from "../ui/Tabs";
@@ -87,7 +87,7 @@ export default function Join() {
       <div className={`${ui.box} ${css.fields}`} key={step}>
         {step === 0 && (
           <div className={`${ui.field} ${css.wide} ${css.first}`}>
-            <span><Icon of={Globe} /><label htmlFor="website">Website</label><small>We read it for you</small></span>
+            <span><Icon of={Globe} /><label htmlFor="website">Website</label></span>
             <div className={css.with}>
               <input ref={website} id="website" aria-describedby="hint" inputMode="url" autoCapitalize="none" value={form.website} maxLength={200} onChange={(e) => { set({ website: e.target.value }); setHint(false); }} placeholder="example.de" />
               <button type="button" className={ui.button} disabled={!!busy} onClick={fill}><Icon of={ListChecks} />Fill from website</button>
@@ -129,8 +129,7 @@ export default function Join() {
       </div>
     </form>
     <aside className={css.side}>
-      {step === 0 && <div className={`${ui.box} ${css.how}`}><h2>How it works</h2><How /></div>}
-      <div className={css.preview}><h2>Your public profile</h2><div className={`${ui.box} ${css.card}`}><Card of={{ ...form, interests: form.interests.join(", ") }} /></div></div>
+      <h2>Your public profile</h2><div className={`${ui.box} ${css.card}`}><Card of={{ ...form, interests: form.interests.join(", ") }} /></div>
     </aside>
     </div>
   );
@@ -151,7 +150,7 @@ export default function Join() {
 
   return (
     <Page>
-      <header className={css.top}><h1>Add your company.</h1><p>Public offices can find you for fitting tenders.</p></header>
+      <div className={css.top}><Band title="Let offices find you." bar={tab === "add" && step === 0} /></div>
       {error && <p role="alert" className={ui.error}><Icon of={TriangleAlert} />{error}</p>}
       {busy && <p role="status" className={ui.busy}><Icon of={LoaderCircle} />{busy}</p>}
       {joined && tab === "all" && <p role="status" className={ui.done}><Icon of={CircleCheck} />Your profile is public.</p>}
@@ -177,15 +176,12 @@ export default function Join() {
 /** The same card in the list and, while you type, as a preview. An empty part shows a dashed field. */
 function Card({ of: c, isNew }: { of: Pick<Company, "name" | "city" | "size" | "services" | "interests" | "openToPartners"> & Partial<Company>; isNew?: boolean }) {
   return (
-    <>
-      <span className={ui.square}><Icon of={Building2} /></span>
       <span className={css.text}>
         {c.name ? <b>{c.name}</b> : <span className={css.gap}>Name</span>}
+        {c.services.length ? <span className={css.oneLine}>{c.services.join(", ")}</span> : <span className={css.gap}>Services</span>}
         <span className={ui.line}>{c.city ? <span><Icon of={MapPin} size={16} />{c.city}</span> : <span className={css.gap}>City</span>}{c.openToPartners && <span><Icon of={Handshake} size={16} />Open to partners</span>}</span>
-        {c.services.length ? <span className={ui.tags}>{c.services.slice(0, 2).map((x) => <span key={x} className={ui.tag}>{x}</span>)}</span> : <span className={css.gap}>Services</span>}
         <span className={ui.line}>{isNew && <span className={css.new}><Icon of={UserPlus} size={16} />Joined just now</span>}<span>{c.example ? "Invented example" : "Not checked by us"}</span></span>
       </span>
-    </>
   );
 }
 
