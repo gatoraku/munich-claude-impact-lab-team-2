@@ -1,7 +1,7 @@
 // Turns Vahid's grant and tender matches into rows of one comparison table. Pure functions, no network, no model.
 // Two views of the same rows: "expert" (Christoph's criteria, docs/funding-logic.md) and "keyword" (works from the data alone).
-import type { CompanySize, Grant, GrantMatch, Profile, RequirementMark, TenderMatch } from "./types";
-import { grantWarning, homeState } from "./grants";
+import type { CompanySize, Grant, GrantAccess, GrantMatch, GrantMoney, Profile, RequirementMark, TenderMatch, TopicFit } from "./types";
+import { grantWarning, homeState, noDirectWay } from "./grants";
 import { entitlementKind } from "./facts";
 
 export type CellStatus = "met" | "missing" | "ask" | "info";
@@ -29,6 +29,11 @@ export interface MatrixRow {
   summary: string; // written by the model, shown apart from the original
   warning: string | null;
   marks: RequirementMark[];
+  // Below: missing in rows saved before 10 Dec 2026, 14:00.
+  work?: TopicFit; // how well the work itself suits the company, as Claude read it
+  money?: GrantMoney | null; // what it pays, for programmes our team has researched
+  right?: string; // "Tax credit · legal entitlement"
+  access?: GrantAccess; // "needs a call" and "partner only" cannot be applied for directly
   expert: Record<ExpertColumn, Cell>;
   keyword: Record<KeywordColumn, Cell>;
 }
@@ -103,6 +108,7 @@ export function grantRow(m: GrantMatch, profile: Profile, today: string): Matrix
     kind: "grant", id: g.id, title: g.title, org: g.funder, level: g.level === "national" ? "federal" : g.level, fundingTypes: g.fundingTypes, deadline: g.deadline,
     url: g.url, source: g.source, original: [g.summary, g.description, g.requirements].filter(Boolean).join("\n\n"),
     score: m.score, fit: m.eligibility.level, headline: m.eligibility.headline, summary: m.summary, warning: m.warning, marks: m.marks,
+    work: m.fit, money: m.money ?? null, ...(m.kind && { right: m.kind }), ...(m.access && { access: m.access }),
     expert: expertCells(m.marks, statusCell(g.deadline, m.warning, today)),
     keyword: {
       topic: topicCell(m.score, m.marks),
@@ -149,7 +155,7 @@ export function tenderRow(m: TenderMatch, profile: Profile, today: string): Matr
     url: t.url, source: "TED, Tenders Electronic Daily",
     // The notice text plus what bidders must prove and how bids are judged, so the quotes on the marks can be found in it.
     original: [...t.descriptions, ...(t.selectionCriteria.length ? ["Selection criteria:", ...t.selectionCriteria] : []), ...(t.awardCriteria.length ? ["Award criteria:", ...t.awardCriteria] : [])].join("\n\n"),
-    score: m.score, fit: m.eligibility.level, headline: m.eligibility.headline, summary: m.summary, warning: null, marks: m.marks,
+    score: m.score, fit: m.eligibility.level, headline: m.eligibility.headline, summary: m.summary, warning: null, marks: m.marks, work: m.fit,
     expert: expertCells(m.marks, statusCell(t.deadline, null, today)),
     keyword: {
       topic: topicCell(m.score, m.marks),
@@ -161,13 +167,28 @@ export function tenderRow(m: TenderMatch, profile: Profile, today: string): Matr
   };
 }
 
-const FIT_RANK: Record<MatrixRow["fit"], number> = { likely: 0, possible: 1, unknown: 2, unlikely: 3 };
+const WORK_RANK: Record<TopicFit, number> = { strong: 0, partial: 1, weak: 2 };
+/** "Possible" has at least one point met, so it comes before rows where everything is still open. */
+const LEVEL_RANK: Record<MatrixRow["fit"], number> = { likely: 0, possible: 1, unknown: 2, unlikely: 3 };
+
+/** A required condition is missing, or something is missing while nothing at all is met. */
+export const hasGap = (r: Pick<MatrixRow, "fit" | "marks">) =>
+  r.fit === "unlikely" || ((r.marks ?? []).some((m) => m.status === "missing") && !r.marks.some((m) => m.status === "met"));
 
 /**
- * A legal entitlement (Forschungszulage) first, then the best fit, then the score. Paused programmes last, as in the
- * pipeline (they are worth preparing for, never on top). Grants with mostly open points have no score, so the fit decides first.
+ * A legal entitlement (Forschungszulage) first, then rows without a known gap, then what only works through a call or as a
+ * partner, then rows with a known gap. Paused programmes last: worth preparing for, never on top. Inside each group the work
+ * itself decides, then how many points are settled, then the score. Equal rows keep the order the pipeline gave them.
  */
 export function sortRows(rows: MatrixRow[]): MatrixRow[] {
-  const rank = (r: MatrixRow) => (r.warning ? 9 : r.kind === "grant" && entitlementKind(r.id) ? -1 : FIT_RANK[r.fit] ?? FIT_RANK.unknown);
-  return [...rows].sort((a, b) => rank(a) - rank(b) || (b.score ?? -1) - (a.score ?? -1));
+  const group = (r: MatrixRow) => (r.warning ? 9 : r.kind === "grant" && entitlementKind(r.id) ? 0 : hasGap(r) ? 3 : r.access && noDirectWay(r.access) ? 2 : 1);
+  const work = (r: MatrixRow) => WORK_RANK[r.work ?? "partial"];
+  const level = (r: MatrixRow) => LEVEL_RANK[r.fit] ?? LEVEL_RANK.unknown;
+  return [...rows].sort((a, b) => group(a) - group(b) || work(a) - work(b) || level(a) - level(b) || (b.score ?? -1) - (a.score ?? -1));
+}
+
+/** The amount in a few words: the rate, or else the maximum, up to the first comma. Null when we know neither. */
+export function shortMoney(money: GrantMoney | null | undefined): string | null {
+  const text = money?.rate ?? money?.max;
+  return text ? text.split(/;|, (?!\d)|\. |\(/)[0]!.replace(/EUR ?/g, "€").trim() : null;
 }

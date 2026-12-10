@@ -1,7 +1,7 @@
-import { expect, test } from "bun:test";
+import { describe, expect, test } from "bun:test";
 import { isRow } from "../app/components/validate";
 import grantData from "../data/grants.json";
-import { cellFromMarks, checkReport, expertCells, keywordRow, sortRows, statusCell, tenderRow, type MatrixRow } from "./matrix";
+import { cellFromMarks, checkReport, expertCells, keywordRow, shortMoney, sortRows, statusCell, tenderRow, type MatrixRow } from "./matrix";
 import type { Grant, RequirementMark } from "./types";
 
 const mark = (requirement: string, status: RequirementMark["status"]): RequirementMark => ({ requirement, status, quote: "q", evidence: "e", mandatory: true });
@@ -76,4 +76,31 @@ test("the report says what was checked, and only real gaps become notes", () => 
   expect(slow.partial).toBe(true);
   expect(checkReport(null, side)).toMatchObject({ checked: "Checked 7 tenders. 2 were weak fits.", partial: true });
   expect(checkReport(null, null)).toMatchObject({ checked: "", partial: true });
+});
+
+describe("order of the rows", () => {
+  const row = (id: string, more: Partial<MatrixRow> = {}) => ({ kind: "tender", id, fit: "unknown", score: null, warning: null, marks: [mark("a", "ask")], work: "strong", ...more }) as MatrixRow;
+  const order = (...rows: MatrixRow[]) => sortRows(rows).map((r) => r.id);
+  test("entitlement, good work without a gap, call only, known gap, paused", () => {
+    const paused = row("zim", { kind: "grant", warning: "paused", fit: "likely", score: 90 });
+    const gap = row("gap", { marks: [mark("a", "ask"), mark("b", "missing")], fit: "possible", score: 45 });
+    const call = row("call", { kind: "grant", access: "needs a call", fit: "possible" });
+    const credit = row("fdb-bund-bmbf-zulage-forschung-entwicklung", { kind: "grant", work: "partial" });
+    expect(order(paused, gap, call, row("partial", { work: "partial", fit: "possible", score: 80 }), row("strong"), credit)).toEqual([credit.id, "strong", "partial", "call", "gap", "zim"]);
+  });
+  test("one optional gap next to a met point is not a known gap", () => {
+    expect(order(row("open", { work: "partial" }), row("mixed", { marks: [mark("a", "met"), mark("b", "missing")], fit: "possible" }))).toEqual(["mixed", "open"]);
+  });
+  test("the training tender no longer leads for the penetration-testing company", () => {
+    const training = row("809141-2026", { work: "partial", fit: "possible", score: 45, marks: [mark("a", "ask"), mark("b", "missing")] });
+    expect(order(training, row("826634-2026"), row("799995-2026", { work: "partial" }))).toEqual(["826634-2026", "799995-2026", "809141-2026"]);
+  });
+});
+
+test("the amount is short, and says nothing when we do not know it", () => {
+  const money = (rate: string | null, max: string | null) => ({ rate, max, confirmed: true, checkedOn: "2026-12-10", sourceUrl: "" });
+  expect(shortMoney(money("25% of eligible R&D costs; 35% for SMEs on application", null))).toBe("25% of eligible R&D costs");
+  expect(shortMoney(money(null, "EUR 25M per project"))).toBe("€25M per project");
+  expect(shortMoney(money(null, "EUR 36,000 (one year)"))).toBe("€36,000");
+  expect(shortMoney(null)).toBeNull();
 });
