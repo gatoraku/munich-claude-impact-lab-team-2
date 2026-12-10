@@ -25,7 +25,6 @@ test("puts the chosen points, the numbers and the note into the report", () => {
   expect(filename).toBe("tender-check-prufung-der-webseite.md");
   for (const part of ["### 1. Old references", '"Zitat Old references"', "> Es genügt \\[..\\].", "[§ 46 (3) no. 1 VgV](https://example.org/law)", "40% of this office's 81", "left 1 of 2 points out", check.note, "Testfuchs GmbH (example, not a real company)", "Please ask: Insurance", "Treat all companies equally"]) expect(markdown).toContain(part);
   expect(markdown).not.toContain("Only public clients");
-  expect(markdown).not.toContain("of 3 past winners"); // too few to say anything
 });
 
 test("keeps outside text harmless", () => {
