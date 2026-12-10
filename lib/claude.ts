@@ -23,7 +23,7 @@ export function getClient(): Anthropic {
 }
 
 /** Stops a script or a forgotten tab from spending the whole credit. Counted per server process, so also set a spend limit in the Claude Console. */
-const CALLS_PER_DAY = Number(process.env.CLAUDE_CALLS_PER_DAY) || 1500; // one full check is about 15 calls
+const CALLS_PER_DAY = process.env.CLAUDE_CALLS_PER_DAY ? Number(process.env.CLAUDE_CALLS_PER_DAY) || 0 : 1500; // one full check is about 15 calls
 let day = "";
 let callsToday = 0;
 function countCall() {
@@ -53,12 +53,12 @@ export const askJson: AskJson = async ({ schema, system, user, effort = "low", m
   }, { signal, maxRetries: speed === "fast" ? 0 : 2 });
   // Fast mode is the same model with quicker output, at double the price. It has its own rate limit, so fall back to normal speed.
   const res = await send("fast").catch((error) => {
-    if (signal.aborted || status(error) === 401 || /credit balance/i.test(String(error))) throw error;
+    if (signal.aborted || status(error) === 401 || /credit balance|usage limits/i.test(String(error))) throw error;
     return send("standard");
   }).catch((error) => {
     if (signal.aborted) throw new UserError("Claude took too long to answer. Please try again.");
     if (status(error) === 429 || status(error) === 529) throw new UserError("Claude is very busy right now. Please try again in a minute.");
-    if (status(error) === 401 || /credit balance/i.test(String(error))) {
+    if (status(error) === 401 || /credit balance|usage limits/i.test(String(error))) {
       console.error(error);
       throw new UserError("New checks are not available right now. Please look at the saved examples.");
     }
