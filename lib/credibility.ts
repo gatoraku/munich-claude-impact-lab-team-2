@@ -481,10 +481,10 @@ function contractsFact(name: string, city: string | null, live: Loaded<TedAnswer
     return { kind: result.kind, work, fact: fact(value, "ok", { sourceUrl: contracts[0].url, examples }) };
   };
 
-  const saved = judge(sampleWins(awards), false, "TED, the EU tender journal (our saved sample of German IT awards)", "in our saved sample of German IT awards");
+  const saved = judge(sampleWins(awards), false, "TED, the EU tender journal (our saved sample of German awards)", "in our saved sample of German awards");
   if (!live || saved.kind === "found") return saved;
   if (live.value) return judge(live.value.wins, live.value.more, "TED, the EU tender journal", "published in the EU since late 2023, across all sectors");
-  return { work: [], fact: { ...saved.fact, value: `${failed(live)} Our saved sample of German IT awards does not list this company.`, source: "TED, the EU tender journal" } };
+  return { work: [], fact: { ...saved.fact, value: `${failed(live)} Our saved sample of German awards does not list this company.`, source: "TED, the EU tender journal" } };
 }
 
 // ---------- EU research projects ----------

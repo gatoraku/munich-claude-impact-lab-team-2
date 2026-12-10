@@ -7,6 +7,7 @@ import tenderData from "../data/tenders.json";
 import { UserError, type AskJson } from "./claude";
 import { competitionAbroad } from "./awards-en";
 import { chanceFor, competitionFor } from "./competition";
+import { inSameFields } from "./fields";
 import { dataFor, grantNote, infoFor, tenderNote, type Country, type CountryAbroad } from "./countries";
 import { eligibilityFor } from "./eligibility";
 import { moneyFor, statusWarning } from "./facts";
@@ -29,7 +30,7 @@ const MAX_CANDIDATES = 80;
 function candidates(profile: Profile, all: Tender[]): Tender[] {
   const hits = [...profile.services, ...profile.technologies].slice(0, 15).map((s) => searchSaved(s, all, { limit: 20 }).map((h) => h.tender));
   const inTurn = Array.from({ length: 20 }, (_, i) => hits.flatMap((h) => h[i] ?? [])).flat();
-  const newest = [...all].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const newest = inSameFields(all, hits.flat()).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return [...new Set([...inTurn, ...newest])].slice(0, MAX_CANDIDATES);
 }
 
@@ -93,7 +94,7 @@ const SPARE = 2; // checked on top, because weak fits are dropped afterwards
 
 /** The first look has just asked TED, so its answer is usually cached. Otherwise our saved tenders are enough. */
 const TED_WAIT_MS = 1000;
-/** Our saved tenders are mostly IT. For other trades the live search is the main source, so it gets more time. */
+/** For rare kinds of work we have saved few tenders. Then the live search is the main source, so it gets more time. */
 const TED_WAIT_OTHER_MS = 3500;
 const ENOUGH_SAVED = 5;
 const liveTenders = (profile: Profile) => {

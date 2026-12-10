@@ -43,7 +43,8 @@ const CASES: [purpose: string, tenderId: string][] = [
   ["data analytics dashboards", "849914-2026"],
   ["noise mapping software", "821297-2026"],
   ["Schulungen für Mitarbeiter", "809141-2026"],
-  ["Gebäudereinigung", "eu-tender-883859db-a528-4e24-bc71-994acb121a91-cn"],
+  ["Gebäudereinigung", "857866-2026"],
+  ["Elektroinstallation in Schulen", "857383-2026"],
   ["translation services", "eu-tender-4877a794-e713-4398-bf16-0a959b50e888-cn"],
 ];
 

@@ -44,7 +44,9 @@ describe("verifyQuotes", () => {
         const mangled = original.normalize("NFC").toLowerCase().replace(/ /g, " \n ").replace(/["„“”]/g, "«").replace(/[-–]/g, "—");
         const found = verified(mangled, t)!;
         expect(found).toBeDefined();
-        expect(found.toLowerCase().replace(/["„“”]/g, '"')).toBe(original.toLowerCase().replace(/["„“”]/g, '"'));
+        // The same words can stand twice in a notice with another dash or quotation mark.
+        const plain = (s: string) => s.toLowerCase().replace(/["„“”]/g, '"').replace(/[-–—]/g, "-");
+        expect(plain(found)).toBe(plain(original));
         expect([...t.selectionCriteria, ...t.descriptions].some((x) => x.includes(found))).toBe(true);
         checked++;
       }

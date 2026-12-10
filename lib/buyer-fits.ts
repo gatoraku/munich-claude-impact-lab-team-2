@@ -4,6 +4,7 @@ import { z } from "zod";
 import awardData from "../data/awards.json";
 import { askJson, UserError, type AskJson } from "./claude";
 import { companyKey } from "./competition";
+import { awardsLike } from "./fields";
 import { isPrivatePerson } from "./history";
 import { verifyQuotes } from "./match";
 import { pastContracts } from "./partners";
@@ -195,7 +196,7 @@ export async function findBestFits(
     // When more fit than we show, an invented example never takes the place of a real company.
     joined: joined.sort((a, b) => Number(a.example) - Number(b.example)).slice(0, MAX_EACH).sort((a, b) => Number(a.example) - Number(b.example) || a.name.localeCompare(b.name, "de")),
     // A past winner stays here even if a profile has its name: we cannot check who wrote that profile, and the award notice is the public record.
-    notAsked: winnersOf(close, awards)
+    notAsked: winnersOf(close, awardsLike(tender, awards))
       .sort((a, b) => SMALL_FIRST[a.size] - SMALL_FIRST[b.size]).slice(0, MAX_EACH),
     problem,
   };

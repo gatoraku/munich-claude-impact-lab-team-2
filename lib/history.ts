@@ -1,6 +1,7 @@
 // Earlier rounds of an open tender: past award notices where the same buyer bought the same service.
 // Award notices name the winner, hardly ever the companies that lost, so this is never a list of applicants.
 import awardData from "../data/awards.json";
+import { awardsLike, fieldOf, otherTrade } from "./fields";
 import { abroadOf } from "./countries";
 import { parseTender, pauseTed, tedPaused } from "./ted";
 import type { Award, Tender } from "./types";
@@ -360,8 +361,11 @@ export async function previousRounds(
   }
 }
 
+/** In one field the same words are in every title, so a small or uniform field is weighed against everything we have. */
+const weighingAwards = (tender: Tender, awards: Award[]) => (fieldOf(tender.cpv) === "it" ? awardsLike(tender, awards) : awards);
+
 async function findRounds(tender: Tender, awards: Award[], fetchImpl: typeof fetch, signal: AbortSignal): Promise<TenderHistory> {
-  const weights = weightsFrom(awards);
+  const weights = weightsFrom(weighingAwards(tender, awards));
   const buyer = readBuyer(tender.buyer);
   const ignore = new Set(wordsOf(`${tender.buyer} ${tender.buyerCity ?? ""}`)); // the buyer's own name is not a subject
   const subject = (title: string) => uniq(wordsOf(title)).filter((w) => !ignore.has(w));
@@ -383,7 +387,7 @@ async function findRounds(tender: Tender, awards: Award[], fetchImpl: typeof fet
 
   // Older notices are in the second answer, where their real title can be read.
   const isBuyer = (name: string) => isSameBuyer(buyer, readBuyer(name));
-  const newNotices = (recent ?? []).filter((raw) => raw["title-proc"]).map(fromSearch).filter((n) => isBuyer(n.buyer));
+  const newNotices = (recent ?? []).filter((raw) => raw["title-proc"] && !otherTrade(tender.cpv, list(raw["classification-cpv"]))).map(fromSearch).filter((n) => isBuyer(n.buyer));
   const oldNotices = (older ?? []).filter((raw) => !raw["title-proc"]).map((raw) => ({ base: parseTender(raw), lines: linesOf(raw) })).filter((n) => isBuyer(n.base.buyer));
 
   const titles = [...newNotices.map((n) => n.title), ...oldNotices.map((n) => bestLine(n.lines, (l) => compare(subject(tender.title), subject(l), weights).share).title)];
@@ -434,8 +438,8 @@ async function findRounds(tender: Tender, awards: Award[], fetchImpl: typeof fet
   }));
 
   // The saved awards start in 2025 and stand in when TED does not answer.
-  for (const a of awards) {
-    if (!a.winners.length || rounds.some((r) => r.found.id === a.id)) continue;
+  for (const a of awardsLike(tender, awards)) {
+    if (!a.winners.length || otherTrade(tender.cpv, a.cpv) || rounds.some((r) => r.found.id === a.id)) continue;
     const { shown, hidden } = companies(a.winners.map((w) => w.name));
     if (!match(a.title)) continue;
     keep({ id: a.id, publishedAt: a.publishedAt, title: a.title, buyer: a.buyer, url: a.url, winners: shown, winnersNotShown: hidden, otherBidders: [], bids: a.bidCounts.filter(plausibleBids), valueEur: null, durationMonths: null, procedure: null, awarded: true });

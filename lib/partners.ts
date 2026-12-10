@@ -5,6 +5,7 @@ import awardData from "../data/awards.json";
 import { askJson, type AskJson } from "./claude";
 import { similarAwards } from "./awards-en";
 import { competitionFor, companyKey, isSameCompany } from "./competition";
+import { awardsLike } from "./fields";
 import { abroadOf, countryOf, dataFor } from "./countries";
 import { isPrivatePerson } from "./history";
 import { verifyQuotes } from "./match";
@@ -88,9 +89,11 @@ const searchable = new WeakMap<Award[], Tender[]>();
 const asTenders = (awards: Award[]) => searchable.get(awards) ?? (searchable.set(awards, awards.map(asTender)), searchable.get(awards)!);
 
 /** Past contracts worth showing to Claude: close to the tender, to what the user wants, and to each open point. */
-export function pastContracts(tender: Tender, points: RequirementMark[], purpose: string, awards: Award[]): Award[] {
+export function pastContracts(tender: Tender, points: RequirementMark[], purpose: string, allAwards: Award[]): Award[] {
+  const abroad = abroadOf(tender.id);
+  const awards = abroad ? allAwards : awardsLike(tender, allAwards);
   const byId = new Map(awards.map((a) => [a.id, a]));
-  const abroad = abroadOf(tender.id), find = abroad ? searchEnglish : searchSaved;
+  const find = abroad ? searchEnglish : searchSaved;
   const similar = abroad ? similarAwards(tender, awards).map((s) => s.award.id) : competitionFor(tender, awards).competitors.flatMap((c) => c.examples.map((e) => e.awardId));
   const search = (text: string) => (text.trim() ? find(text, asTenders(awards), { limit: 30 }).map((h) => h.tender.id) : []);
   const lists = [similar, search(tender.title), search(purpose), ...points.map((p) => search(p.requirement))];
