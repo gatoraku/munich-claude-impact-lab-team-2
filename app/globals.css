@@ -615,3 +615,11 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 .cover-where { display: flex; align-items: center; gap: 0.4rem; color: var(--accent); font-size: var(--text-table); font-weight: 600; }
 @media (max-width: 960px) { .cover ul { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .cover ul { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; } }
+/* In the table, a dash is enough for a point we have not checked. Its full name stays in the tooltip and for screen readers. */
+.matrix .c-cell .mark-none + * { display: none; }
+.summary-bar > span { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+@media (max-width: 820px) {
+  .head-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .head-actions .btn { justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
+  .head-actions .btn:last-child { grid-column: 1 / -1; }
+}

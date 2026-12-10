@@ -80,7 +80,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       document.body.appendChild(ta); ta.select();
       const ok = document.execCommand("copy");
       ta.remove();
-      if (!ok) { say("Copying was blocked by the browser. Use Download .md instead.", false); return; }
+      if (!ok) { say("Copying was blocked by the browser. Use Download instead.", false); return; }
     }
     say("Copied as Markdown. All " + rows.length + " rows, not only the filtered ones.");
   }
@@ -124,10 +124,10 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
         </div>
         <div className="head-actions">
           <button type="button" className="btn btn-quiet" onClick={copyMarkdown}>
-            <Icon of={Copy} /> Copy as Markdown
+            <Icon of={Copy} /> Copy
           </button>
           <button type="button" className="btn btn-quiet" onClick={downloadMarkdown}>
-            <Icon of={Download} /> Download .md
+            <Icon of={Download} /> Download
           </button>
           <button type="button" className="btn btn-quiet" onClick={onEdit}><Icon of={Pencil} /> Edit the profile</button>
         </div>
