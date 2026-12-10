@@ -24,22 +24,32 @@ function byDeadline(a: GraphItem, b: GraphItem) {
   return a.t.localeCompare(b.t);
 }
 
-/** Sample up to `cap` dots, round-robin per hub so every hub keeps dots, deadline-soon first. Matched items go first. */
-function samplePerHub(items: GraphItem[], hubLabel: (it: GraphItem) => string, matched: Set<string>, cap = 600): GraphItem[] {
-  const picked: GraphItem[] = [];
+/** One rendered dot per programme-to-hub membership: an item linked to three hubs can appear at all three. */
+export interface Membership { item: GraphItem; hub: string }
+const membershipKey = (m: Membership) => `${m.item.id}::${m.hub}`;
+
+/**
+ * Sample up to `cap` rendered dots from actual hub memberships, round-robin per hub so
+ * every hub keeps dots, deadline-soon first. Memberships of matched items go first.
+ * The cap counts rendered dots; a programme may account for several of them.
+ */
+function samplePerHub(items: GraphItem[], hubsOf: (it: GraphItem) => string[], matched: Set<string>, cap = 600): Membership[] {
+  const memberships = items.flatMap((item) => hubsOf(item).map((hub) => ({ item, hub })));
+  const picked: Membership[] = [];
   const seen = new Set<string>();
-  for (const it of items.filter((i) => matched.has(i.id)).sort(byDeadline)) {
-    if (picked.length < cap && !seen.has(it.id)) { picked.push(it); seen.add(it.id); }
-  }
-  const groups = new Map<string, GraphItem[]>();
-  for (const it of items) (groups.get(hubLabel(it)) ?? groups.set(hubLabel(it), []).get(hubLabel(it))!).push(it);
-  for (const g of groups.values()) g.sort(byDeadline);
+  const take = (m: Membership) => {
+    if (picked.length < cap && !seen.has(membershipKey(m))) { picked.push(m); seen.add(membershipKey(m)); }
+  };
+  for (const m of memberships.filter((x) => matched.has(x.item.id)).sort((a, b) => byDeadline(a.item, b.item))) take(m);
+  const groups = new Map<string, Membership[]>();
+  for (const m of memberships) (groups.get(m.hub) ?? groups.set(m.hub, []).get(m.hub)!).push(m);
+  for (const g of groups.values()) g.sort((a, b) => byDeadline(a.item, b.item));
   let added = true;
   while (picked.length < cap && added) {
     added = false;
     for (const g of groups.values()) {
-      const next = g.find((i) => !seen.has(i.id));
-      if (next && picked.length < cap) { picked.push(next); seen.add(next.id); added = true; }
+      const next = g.find((m) => !seen.has(membershipKey(m)));
+      if (next && picked.length < cap) { take(next); added = true; }
     }
   }
   return picked;
@@ -63,9 +73,10 @@ export default function MapPage() {
   }, []);
 
   const themeHubs = useMemo(() => (data ? data.hubs.map((h, i) => ({ ...h, index: i })).filter((h) => h.kind === "theme") : []), [data]);
-  const primaryLabel = useMemo(() => {
-    if (!data) return () => "Other";
-    return (it: GraphItem) => data.hubs[it.h[0]]?.label ?? "Other";
+  /** Every hub an item is linked to, in graph order: theme hubs and place hubs alike. Nothing is dropped. */
+  const hubsOf = useMemo(() => {
+    if (!data) return (_it: GraphItem): string[] => [];
+    return (it: GraphItem) => it.h.map((idx) => data.hubs[idx]?.label).filter((l): l is string => Boolean(l));
   }, [data]);
 
   const filtered = useMemo(() => {
@@ -78,19 +89,25 @@ export default function MapPage() {
   }, [data, kind, theme, query]);
 
   const matchedIds = useMemo(() => new Set(company?.ids ?? []), [company]);
-  const sampled = useMemo(() => samplePerHub(filtered, primaryLabel, matchedIds), [filtered, primaryLabel, matchedIds]);
+  const sampled = useMemo(() => samplePerHub(filtered, hubsOf, matchedIds), [filtered, hubsOf, matchedIds]);
+  /** Defined counts: rendered dots are memberships; unique programmes are distinct item ids behind them. */
+  const uniqueSampled = useMemo(() => new Set(sampled.map((m) => m.item.id)).size, [sampled]);
+  const totalMemberships = useMemo(
+    () => filtered.reduce((n, it) => n + hubsOf(it).length, 0),
+    [filtered, hubsOf],
+  );
   const programmes: MapProgramme[] = useMemo(
-    () => sampled.map((it) => ({ id: it.id, title: it.t, theme: primaryLabel(it), funder: it.f, deadline: it.d || null })),
-    [sampled, primaryLabel],
+    () => sampled.map((m) => ({ id: m.item.id, title: m.item.t, theme: m.hub, funder: m.item.f, deadline: m.item.d || null })),
+    [sampled],
   );
   const mapThemes = useMemo(() => {
     if (!data) return [];
-    const present = new Set(sampled.map(primaryLabel));
+    const present = new Set(sampled.map((m) => m.hub));
     return data.hubs.map((h) => h.label).filter((l) => present.has(l));
-  }, [data, sampled, primaryLabel]);
+  }, [data, sampled]);
   const matchedThemes = useMemo(
-    () => [...new Set(sampled.filter((i) => matchedIds.has(i.id)).map(primaryLabel))],
-    [sampled, matchedIds, primaryLabel],
+    () => [...new Set(sampled.filter((m) => matchedIds.has(m.item.id)).map((m) => m.hub))],
+    [sampled, matchedIds],
   );
   const topTen = useMemo(() => [...filtered].sort(byDeadline).slice(0, 10), [filtered]);
 
@@ -105,7 +122,7 @@ export default function MapPage() {
 
       <h1 style={{ fontFamily: "var(--font-serif)" }}>Database map</h1>
       <p style={{ color: "var(--ink-2)", maxWidth: "65ch" }}>
-        Programmes and tenders in Karolina&apos;s snapshot of 10 Dec 2026, grouped by theme and place. Dots are programmes in that snapshot, not a live count.
+        Programmes and tenders in Karolina&apos;s snapshot of 10 Dec 2026, grouped by theme and place. One dot stands for one programme at one hub it is linked to, so a programme can appear at several hubs. Not a live count.
       </p>
       {data && (
         <p style={{ fontVariantNumeric: "tabular-nums" }}>
@@ -162,7 +179,7 @@ export default function MapPage() {
               themes={mapThemes}
               matchedThemes={matchedThemes}
               companyLabel={company ? company.name : "No company selected"}
-              caption={`Showing ${sampled.length} of ${filtered.length} programmes. Dots are programmes in Karolina's snapshot of 10 Dec 2026, sampled per theme and place (soonest deadline first), at most 600 dots. Not a live or current count.`}
+              caption={`Showing ${sampled.length} dots for ${uniqueSampled} unique programmes, sampled from ${totalMemberships} programme-to-hub links across ${filtered.length} unique programmes matching the filters. One dot stands for one programme at one hub it is linked to, so a programme can appear at several hubs. Snapshot of 10 Dec 2026, at most 600 dots, not a live or current count.`}
               onSelect={(p) => setSelected(data.items.find((i) => i.id === p.id) ?? null)}
             />
           </div>
@@ -173,7 +190,7 @@ export default function MapPage() {
               <p>Funder: {selected.f}</p>
               <p>Kind: {KIND_LABEL[selected.k] ?? selected.k}{selected.ty ? ` (${selected.ty})` : ""}</p>
               <p>Deadline: {selected.d || "No fixed date in the snapshot"}</p>
-              <p>Hub: {primaryLabel(selected)}</p>
+              <p>Hubs: {hubsOf(selected).join(", ") || "None in the snapshot"}</p>
               {safeUrl(selected.u)
                 ? <p><a href={safeUrl(selected.u)!} target="_blank" rel="noreferrer noopener">Open the programme page</a></p>
                 : <p>Link not available as a web address.</p>}
@@ -201,6 +218,7 @@ export default function MapPage() {
       <footer style={{ borderTop: "1px solid var(--line)", marginTop: 40, paddingTop: 16, color: "var(--ink-2)" }}>
         <p>Independent service. Not affiliated with the European Union or any funding body. Results are a first reading, not advice.</p>
         <p>Map data and idea: Karolina (issue 31, branch data-graph), snapshot built 2026-12-10. The marker just appears; nothing moves under reduced motion.</p>
+        <p><a href="/imprint">Imprint</a> · <a href="/imprint#privacy">Privacy note</a></p>
       </footer>
     </main>
   );

@@ -76,6 +76,19 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
   const spread = Math.min(W / (hubs[0]?.cols ?? 5), (H - TOP) / (hubs[0]?.rows ?? 2)) * 0.4;
   const firstMatch = hubs.find((h) => matchedThemes.includes(h.theme));
   const labelSize = layout.narrow ? 13 : 11;
+  // Roving tabindex: the whole map is one Tab stop. Arrows move dot to dot in hub order,
+  // Shift+Arrow jumps to the first dot of the next or previous hub, Home and End go to the ends.
+  const flatDots = hubs.flatMap((hub) =>
+    (byTheme.get(hub.theme) ?? []).map((p, j) => ({ p, hub, pos: dotPos(hub, j, spread), matched: matchedThemes.includes(p.theme) })));
+  const hubFirst = hubs.map((h) => flatDots.findIndex((d) => d.hub.theme === h.theme)).filter((i) => i >= 0);
+  const [focusIdx, setFocusIdx] = useState(0);
+  const dotRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const activeIdx = Math.min(focusIdx, Math.max(0, flatDots.length - 1));
+  const moveTo = (next: number) => {
+    const clamped = Math.min(Math.max(next, 0), flatDots.length - 1);
+    setFocusIdx(clamped);
+    dotRefs.current[clamped]?.focus();
+  };
   return (
     <figure ref={wrapRef} className={styles.mapWrap} style={{ margin: 0 }}>
       <svg className={styles.mapSvg} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Funding database map: ${dots.length} programme dots grouped by ${themes.length} themes`}>
@@ -83,25 +96,33 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
           <g key={hub.theme}>
             <circle className={styles.hub} cx={hub.x} cy={hub.y} r="4" aria-hidden="true" />
             <text className={styles.hubLabel} style={{ fontSize: labelSize }} x={hub.x} y={hub.y - spread - 8} textAnchor="middle">{hub.theme}</text>
-            {(byTheme.get(hub.theme) ?? []).map((p, j) => {
-              const pos = dotPos(hub, j, spread);
-              const matched = matchedThemes.includes(p.theme);
-              const show = () => setSelected([p.title, p.theme, p.funder, p.deadline ? `Deadline ${p.deadline}` : null].filter(Boolean).join(" — "));
-              const activate = () => { show(); onSelect?.(p); };
-              // role="button" must behave like one: Tab reaches each dot, Enter or Space activates it.
-              const onKeyDown = (e: React.KeyboardEvent) => {
-                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
-              };
-              return (
-                <circle key={p.id} className={`${styles.dot} ${matched ? styles.dotMatched : ""}`}
-                  cx={pos.x} cy={pos.y} r="4" tabIndex={0} role="button"
-                  aria-label={p.title} onFocus={show} onMouseEnter={show} onClick={activate} onKeyDown={onKeyDown}>
-                  <title>{p.title}</title>
-                </circle>
-              );
-            })}
           </g>
         ))}
+        <g>
+          {flatDots.map(({ p, pos, matched }, idx) => {
+            const show = () => { setFocusIdx(idx); setSelected([p.title, p.theme, p.funder, p.deadline ? `Deadline ${p.deadline}` : null].filter(Boolean).join(" — ")); };
+            const activate = () => { show(); onSelect?.(p); };
+            const onKeyDown = (e: React.KeyboardEvent) => {
+              if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); }
+              else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                e.preventDefault();
+                moveTo(e.shiftKey ? (hubFirst.find((i) => i > idx) ?? flatDots.length - 1) : idx + 1);
+              } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                e.preventDefault();
+                moveTo(e.shiftKey ? ([...hubFirst].reverse().find((i) => i < idx) ?? 0) : idx - 1);
+              } else if (e.key === "Home") { e.preventDefault(); moveTo(0); }
+              else if (e.key === "End") { e.preventDefault(); moveTo(flatDots.length - 1); }
+            };
+            return (
+              <circle key={`${p.id}::${p.theme}::${idx}`} ref={(el) => { dotRefs.current[idx] = el; }}
+                className={`${styles.dot} ${matched ? styles.dotMatched : ""}`}
+                cx={pos.x} cy={pos.y} r="4" tabIndex={idx === activeIdx ? 0 : -1} role="button"
+                aria-label={`${p.title} (${p.theme})`} onFocus={show} onMouseEnter={show} onClick={activate} onKeyDown={onKeyDown}>
+                <title>{p.title}</title>
+              </circle>
+            );
+          })}
+        </g>
         {firstMatch ? (() => {
           // Clear band above the hub label: company text, then the navy star, then the theme label, no overlap.
           const starY = firstMatch.y - spread - 30;
@@ -113,7 +134,7 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
           );
         })() : null}
       </svg>
-      <p className={styles.mapSelected} role="status" aria-live="polite">{selected ?? "Hover or focus a dot to see the programme title."}</p>
+      <p className={styles.mapSelected} role="status" aria-live="polite">{selected ?? "Hover or focus a dot to see the programme title. Keyboard: Tab reaches the map once, arrow keys move between dots, Shift plus an arrow key jumps a hub, Enter opens a dot."}</p>
       <figcaption className={styles.mapCaption}>
         {caption ?? `Sample only: ${dots.length} dots sampled from the ${programmes.length} items supplied to this map, grouped by theme. Not a live or current programme count.`}
       </figcaption>
