@@ -1,0 +1,46 @@
+[
+ {
+  "id": "example-call-1",
+  "title": "Penetrationstests für Webanwendungen und Verwaltungsnetz",
+  "office": "Stadt Musterstadt, IT-Amt",
+  "stage": "market consultation",
+  "excerpt": "Die Stadt Musterstadt plant, Penetrationstests ihrer Webanwendungen und ihres Verwaltungsnetzes für 24 Monate zu vergeben: jährlich zwei externe Tests und ein interner Test, jeweils mit Bericht und Maßnahmenplan. Vor der Ausschreibung möchten wir wissen, welche Unternehmen solche Tests anbieten und welche Nachweise für kleine Unternehmen gut zu erbringen sind.",
+  "deadline": "2027-01-29",
+  "noticeUrl": null,
+  "official": false,
+  "tenderId": null,
+  "example": true,
+  "messages": [
+   { "text": "Referenzen aus der Privatwirtschaft zählen gleich wie Referenzen öffentlicher Auftraggeber.", "at": "2026-12-10T09:30:00.000Z" }
+  ],
+  "createdAt": "2026-12-10T09:00:00.000Z"
+ },
+ {
+  "id": "example-call-2",
+  "title": "Barrierefreie Website für die Stadtbibliothek",
+  "office": "Stadt Beispielhausen, Kulturamt",
+  "stage": "published tender",
+  "excerpt": "Die Stadtbibliothek Beispielhausen erhält eine neue, barrierefreie Website mit Veranstaltungskalender und Online-Katalog. Der Auftrag umfasst Konzept, Gestaltung, Umsetzung und zwei Jahre Pflege. Die Leistung ist in zwei Lose geteilt: Los 1 Gestaltung und Umsetzung, Los 2 Pflege und Hosting. Bietergemeinschaften sind zugelassen.",
+  "deadline": "2027-02-15",
+  "noticeUrl": null,
+  "official": false,
+  "tenderId": null,
+  "example": true,
+  "messages": [],
+  "createdAt": "2026-12-10T09:00:00.000Z"
+ },
+ {
+  "id": "example-call-3",
+  "title": "Schulungen zu künstlicher Intelligenz für die Verwaltung",
+  "office": "Landkreis Musterland, Personalamt",
+  "stage": "market consultation",
+  "excerpt": "Der Landkreis Musterland möchte rund 300 Beschäftigte im sicheren Umgang mit künstlicher Intelligenz schulen, vor Ort und online, in Gruppen von höchstens 20 Personen. Wir fragen den Markt: Welche Formate haben sich bewährt, und welcher Zeitraum ist für kleine Anbieter machbar?",
+  "deadline": "2027-01-20",
+  "noticeUrl": null,
+  "official": false,
+  "tenderId": null,
+  "example": true,
+  "messages": [],
+  "createdAt": "2026-12-10T09:00:00.000Z"
+ }
+]

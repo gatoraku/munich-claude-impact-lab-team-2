@@ -91,7 +91,7 @@ hurdles: at most ${MAX_HURDLES} rules that may keep capable small companies from
 - Only list a rule that really narrows the field. A normal legal duty or declaration every company can give is not a hurdle. Return fewer or none if the tender is already open.
 - A criterion that only ranks or scores applicants (for example "Abschichtungskriterium" or points) is not a minimum requirement. List it only if it matters, say "ranking" in requirement, and rate it "low".
 - List a deadline only if the tender's own words give a short period. The start and end dates may be those of a corrected notice.
-- requirement: a clear title of 2 to 8 words, with the number from the tender if there is one. Good: "Three references from the last 3 years".
+- requirement: a clear title of 2 to 5 words and at most 32 characters, with the number from the tender if there is one. Good: "Three references in 3 years".
 - quote: copied word for word from one place in the tender, about 6 to 15 words. No "...", no translation, no corrections. Code rejects any quote that is not found.
 - kind: "size" is a large contract or the way it is split into lots; "time" is a deadline.
 - effect: "high" if it alone would exclude most small companies that could do the work, "medium" if some, "low" if few. Compare a turnover only with the total contract value, never with the value per year or per lot. A turnover up to twice the total value is never "high".

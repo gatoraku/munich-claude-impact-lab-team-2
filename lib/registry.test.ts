@@ -31,6 +31,18 @@ test("refuses contact details, bad links and missing consent", async () => {
   expect(await joined()).toHaveLength(1);
 });
 
+test("a name can be used once only, also with another legal form or spelling", async () => {
+  await joinPlatform(entry);
+  for (const name of ["Test GmbH", "TEST gmbh", "Test"]) await expect(joinPlatform({ ...entry, name })).rejects.toThrow("already joined");
+  await expect(joinPlatform({ ...entry, name: "Muster Pentest GmbH" })).rejects.toThrow("already joined");
+});
+
+test("accepts time spans in references, and refuses a hidden email address", async () => {
+  await joinPlatform({ ...entry, references: ["Pentest 01/2023 - 12/2024", "Network test 09/2022-03/2024"] });
+  await expect(joinPlatform({ ...entry, name: "Other GmbH", about: "Write to info (at) other dot de" })).rejects.toThrow("email");
+  await expect(joinPlatform({ ...entry, name: "Other GmbH", about: "Tel 089 1234567" })).rejects.toThrow("email");
+});
+
 test("only the owner's key removes a profile", async () => {
   const { company, key } = await joinPlatform(entry);
   await expect(leavePlatform({ id: company.id, key: "wrong" })).rejects.toThrow();

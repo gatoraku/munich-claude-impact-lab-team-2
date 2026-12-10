@@ -1,13 +1,12 @@
 "use client";
 // For public offices: check the rules of a tender before it goes out, and see which companies may fit it.
-import { CalendarClock, ClipboardPaste, ExternalLink, FileDown, FileText, Gavel, Landmark, LoaderCircle, RotateCw, Scale, Search, TriangleAlert, UserPlus, Users, type LucideIcon } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { CalendarClock, ChevronRight, ClipboardPaste, ExternalLink, FileDown, LoaderCircle, RotateCw, Scale, Search, TriangleAlert, UserPlus, Users } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { BuyerCheck, findOpenTenders } from "@/lib/buyer";
 import type { BestFits } from "@/lib/buyer-fits";
 import { parseEuros } from "@/lib/buyer-value";
 import type { Company } from "@/lib/registry";
 import { Dialog } from "../ui/Dialog";
-import { How } from "../ui/How";
 import { Icon } from "../ui/Icon";
 import { Page } from "../ui/Page";
 import { Split } from "../ui/Split";
@@ -15,7 +14,7 @@ import { Tabs } from "../ui/Tabs";
 import ui from "../ui/theme.module.css";
 import css from "./buyer.module.css";
 import { Fits } from "./Fits";
-import { Paper, Report, percent } from "./Report";
+import { Paper, Report } from "./Report";
 import { Rules } from "./Rules";
 
 type Found = ReturnType<typeof findOpenTenders>;
@@ -46,7 +45,7 @@ export default function Buyer() {
   const [searchError, setSearchError] = useState<string | null>(null);
 
   const [chosen, setChosen] = useState<{ body: object; id: string; title: string; buyer: string; saved: boolean } | null>(null);
-  const [open, setOpen] = useState(false); // on a phone: the result covers the list
+  const [open, setOpen] = useState(false); // a result is shown, not the start screen
   const [tab, setTab] = useState("rules");
   const [rules, setRules] = useState<BuyerCheck | null>(null);
   const [rulesError, setRulesError] = useState<string | null>(null);
@@ -56,7 +55,6 @@ export default function Buyer() {
   const [companies, setCompanies] = useState<Company[]>([]); // who had joined when the best fits were made
   const [news, setNews] = useState<string | null>(null);
   const [leftOut, setLeftOut] = useState<string[]>([]); // quotes of the rules the office does not want in its report
-  const [numbers, setNumbers] = useState(false);
   const current = useRef<AbortController | null>(null);
 
   /** The address keeps the tab, so "back" works and a link can open a tab. */
@@ -92,8 +90,8 @@ export default function Buyer() {
       if (signal.aborted) return;
       setFits(next);
       const added = before ? all.filter((c) => !before.some((b) => b.id === c.id)) : [];
-      const fitting = added.filter((c) => next.joined.some((j) => j.id === c.id));
-      if (added.length) setNews(fitting.length ? `${fitting.map((c) => c.name).join(", ")} just joined.` : "New company checked. No clear fit.");
+      // A company that fits shows up in the list as "Joined just now".
+      if (added.length) setNews(added.some((c) => next.joined.some((j) => j.id === c.id)) ? null : "New company, no clear fit.");
     } catch (e) {
       if (!signal.aborted) setFitsError((e as Error).message);
     } finally {
@@ -118,7 +116,7 @@ export default function Buyer() {
 
   // While "Best fits" is open, look for new companies. Looking is free; Claude is asked again only when the list changed.
   useEffect(() => {
-    if (!chosen || tab !== "fits" || looking) return;
+    if (!chosen || !open || tab !== "fits" || looking) return;
     const { signal } = current.current!;
     let busy = false;
     const look = async () => {
@@ -134,7 +132,7 @@ export default function Buyer() {
     const id = setInterval(look, LOOK_EVERY_MS);
     document.addEventListener("visibilitychange", look); // at once when someone comes back to this window
     return () => { stopped = true; clearInterval(id); document.removeEventListener("visibilitychange", look); };
-  }, [chosen, tab, looking, companies, findFits]);
+  }, [chosen, open, tab, looking, companies, findFits]);
 
   function checkDraft() {
     const estimatedValueEur = parseEuros(draft.value);
@@ -146,58 +144,47 @@ export default function Buyer() {
   const toggle = (quote: string) => setLeftOut((all) => (all.includes(quote) ? all.filter((q) => q !== quote) : [...all, quote]));
   const inReport = rules?.hurdles.filter((h) => !leftOut.includes(h.quote)) ?? [];
   const fresh = new Set(companies.filter((c) => !c.example && Date.now() - Date.parse(c.createdAt) < JUST_NOW_MS).map((c) => c.id));
-  const market = rules?.market;
 
-  const box = (t: Listed, ready: BuyerCheck | null) => (
+  const row = (t: Listed, ready: BuyerCheck | null) => (
     <li key={t.id}>
-      <button type="button" className={`${ui.box} ${ui.pick}`} aria-pressed={chosen?.id === t.id && chosen.saved === !!ready} onClick={() => check(choice(t, !!ready), ready)}>
-        <span className={ui.square}><Icon of={ready ? Landmark : FileText} /></span>
-        <span className={css.text}>{ready ? <><b>{t.buyer}</b><span lang="de">{t.title}</span></> : <><b lang="de">{t.title}</b><span>{t.buyer}</span></>}</span>
+      <button type="button" aria-pressed={open && chosen?.id === t.id && chosen.saved === !!ready} onClick={() => check(choice(t, !!ready), ready)}>
+        <span className={css.text}><b lang="de">{t.title}</b><span>{t.buyer}</span></span><Icon of={ChevronRight} />
       </button>
     </li>
   );
-
   const list = (
     <div className={css.side}>
-      <label className={ui.field}><span><Icon of={Search} />Search open tenders</span><input type="search" value={words} onChange={(e) => setWords(e.target.value)} placeholder="cloud, website, training" /></label>
-      <button type="button" className={ui.second} onClick={() => setPasting(true)}><Icon of={ClipboardPaste} />Paste your draft</button>
+      <div className={css.ask}>
+        <label className={ui.field}><span><Icon of={Search} />Search open tenders</span><input type="search" value={words} onChange={(e) => setWords(e.target.value)} placeholder="cloud, website, training" /></label>
+        <button type="button" className={ui.second} onClick={() => setPasting(true)}><Icon of={ClipboardPaste} />Paste your draft</button>
+      </div>
       {searchError && <p role="alert" className={ui.error}><Icon of={TriangleAlert} />{searchError}</p>}
-      {saved && !words.trim() && <section><h3>Saved examples</h3><ul className={ui.boxes}>{saved.checks.map((c) => box(c.tender, c))}</ul></section>}
-      <section>
-        <h3>Open tenders</h3>
-        {found?.length === 0 && <p className={ui.note}>We found no open tender.</p>}
-        <ul className={ui.boxes}>{found?.map((t) => box(t, null))}</ul>
-      </section>
+      {saved && !words.trim() && <section><h2>Try an example</h2><ul className={css.rows}>{saved.checks.map((c) => row(c.tender, c))}</ul></section>}
+      {found && <section><h2>Open tenders</h2>{found.length ? <ul className={css.rows}>{found.map((t) => row(t, null))}</ul> : <p className={ui.note}>We found no open tender.</p>}</section>}
     </div>
   );
 
   return (
     <Page>
       <div className={css.screen}>
-        <h1 className={css.top}>Check your tender. Find companies that fit.</h1>
-        <Split label="Result" list={list} open={open && !!chosen} onBack={() => show(null)} back="All tenders">
-          {!chosen ? (
-            <div className={css.empty}>
-              <section className={ui.box}><h2>Choose a tender to start</h2><How side="office" /></section>
-            </div>
-          ) : (
-            <>
+        {!open || !chosen ? (
+          <div className={css.start}>
+            <header className={css.hero}>
+              <h1>Find companies that fit.</h1>
+              <p>Check your tender first.</p>
+              <div aria-hidden="true"><i data-on="met" /><i data-on="met" /><i data-on="met" /><i data-on="partner" /><i /></div>
+            </header>
+            {list}
+          </div>
+        ) : (
+          <Split label="Result" list={list} open onBack={() => show(null)} back="All tenders">
               <header className={css.head}>
-                <section className={ui.box}>
-                  <h2 lang="de">{chosen.title}</h2>
-                  <p className={ui.line}>
-                    <span><Icon of={Landmark} />{chosen.buyer}</span>
-                    {rules?.tender.deadline && <span><Icon of={CalendarClock} />Until {day(rules.tender.deadline)}</span>}
-                    {rules?.tender.url && <a href={rules.tender.url} target="_blank" rel="noreferrer"><Icon of={ExternalLink} />Official page</a>}
-                  </p>
-                </section>
-                {market && market.typicalBids !== null && (
-                  <div className={css.numbers}>
-                    {market.ownHistory && <NumberBox icon={Landmark} value={percent(market.ownHistory.singleBidShare)} word="Only one bid, your office" onClick={() => setNumbers(true)} />}
-                    {market.singleBidShare !== null && <NumberBox icon={Gavel} value={percent(market.singleBidShare)} word="Only one bid, similar lots" onClick={() => setNumbers(true)} />}
-                    <NumberBox icon={Users} value={String(market.typicalBids)} word="Bids are typical" onClick={() => setNumbers(true)} />
-                  </div>
-                )}
+                <p>{chosen.buyer}</p>
+                <h1 lang="de">{chosen.title}</h1>
+                <div>
+                  {rules?.tender.deadline && <span><Icon of={CalendarClock} />Until {day(rules.tender.deadline)}</span>}
+                  {rules?.tender.url && <a href={rules.tender.url} target="_blank" rel="noreferrer"><Icon of={ExternalLink} />Official page</a>}
+                </div>
               </header>
               <Tabs key={JSON.stringify(chosen.body)} label="Result" value={tab} onChange={show} tabs={[
                 { id: "rules", word: "Rules", icon: Scale, count: rules?.hurdles.length, panel: rulesError ? <Failed text={rulesError} again={() => check(chosen)} /> : rules ? <Rules check={rules} leftOut={leftOut} onToggle={toggle} /> : <Waiting steps={["Read the tender", "Check every quote", "Add the law"]} /> },
@@ -205,26 +192,15 @@ export default function Buyer() {
                   <div aria-live="polite">
                     {news && <p className={ui.done}><Icon of={UserPlus} />{news}</p>}
                     {(fitsError ?? fits?.problem) && <Failed text={(fitsError ?? fits?.problem)!} again={() => findFits(chosen.body, current.current!.signal)} />}
-                    {looking && (fits ? <p className={ui.busy}><Icon of={LoaderCircle} />The list changed. We look again. <Clock /></p> : <Waiting steps={["Read the profiles", "Compare with your tender", "Check past contracts"]} />)}
+                    {looking && (fits ? <p className={ui.busy}><Icon of={LoaderCircle} />Someone joined. We look again. <Clock /></p> : <Waiting steps={["Read the profiles", "Compare with your tender", "Check past contracts"]} />)}
                     {fits && <Fits fits={fits} fresh={fresh} />}
                   </div>
                 ) },
                 { id: "report", word: "Report", icon: FileDown, count: rules ? inReport.length : undefined, panel: rules ? <Report check={rules} chosen={inReport} fits={fits} waiting={looking} onToggle={toggle} /> : <p className={ui.note}>The rules come first.</p> },
               ]} />
-            </>
-          )}
-        </Split>
+          </Split>
+        )}
       </div>
-      {numbers && market && (
-        <Dialog title="What the numbers mean" icon={Gavel} onClose={() => setNumbers(false)}>
-          <ul className={css.notes}>
-            {market.ownHistory && <li><b>{percent(market.ownHistory.singleBidShare)}</b> of this office&rsquo;s {market.ownHistory.lots} past IT contract lots got only one bid.</li>}
-            {market.singleBidShare !== null && <li><b>{percent(market.singleBidShare)}</b> of the lots in similar contracts got only one bid.</li>}
-            <li><b>{market.typicalBids}</b> bids is typical for similar contracts.</li>
-            <li>We count past IT contracts in our sample only.</li>
-          </ul>
-        </Dialog>
-      )}
       {rules && <Paper check={rules} chosen={inReport} fits={fits} />}
 
       {pasting && (
@@ -241,10 +217,6 @@ export default function Buyer() {
       )}
     </Page>
   );
-}
-
-function NumberBox({ icon, value, word, onClick }: { icon: LucideIcon; value: string; word: string; onClick: () => void }): ReactNode {
-  return <button type="button" className={`${ui.box} ${ui.pick}`} onClick={onClick}><span className={ui.square}><Icon of={icon} /></span><span className={css.number}><b>{value}</b><span>{word}</span></span></button>;
 }
 
 /** Real time since it appeared. We do not know how long it takes, so no percentage. */

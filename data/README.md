@@ -15,7 +15,7 @@ The repo's MIT licence covers our code, **not** the files in this folder. Fetche
 
 **The UK files are a beta.** They are a snapshot, not a live search. Open tenders come from about the last 60 days of notices. Past awards mostly cover October to December 2026, with the most complete picture for IT, so they cannot show who won a contract years ago. We removed contact details and people's names. Names of sole traders are left out too.
 
-`example-companies.json` holds companies we invented. `examples.json` and `buyer-examples.json` are results we saved with our own app for the demo. They quote the sources above.
+`example-companies.json` holds companies we invented, and `example-calls.json` calls from offices we invented. `examples.json` and `buyer-examples.json` are results we saved with our own app for the demo. They quote the sources above.
 
 ## Curated files (written by the team, read through `lib/facts.ts`)
 
