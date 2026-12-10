@@ -48,8 +48,8 @@ export interface FirstLook extends AbroadInfo {
   note: string;
 }
 
-const savedTenders = [...(tenderData as Tender[]), ...(nationalData as Tender[]), ...(euTenderData as Tender[])];
-const savedGrants = [...(grantData as Grant[]), ...(cascadeData as Grant[])];
+export const savedTenders = [...(tenderData as Tender[]), ...(nationalData as Tender[]), ...(euTenderData as Tender[])];
+export const savedGrants = [...(grantData as Grant[]), ...(cascadeData as Grant[])];
 
 const NOTE =
   "This is a first look from public data only. Whether you meet the requirements is still open. Add the details below for a proper check.";
