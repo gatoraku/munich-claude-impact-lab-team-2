@@ -20,6 +20,7 @@ import { LandingHero } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteHead } from "./SiteHead";
 import { ClaudeHandoffBar } from "./ClaudeHandoff";
+import { AskMax } from "./AskMax";
 import { StoryLanding } from "./StoryLanding";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
@@ -421,6 +422,7 @@ export function App() {
 
       {screen === "matrix" && s.rows && s.profile && (
         <>
+          <AskMax profile={s.profile} rows={s.rows} demo={demo} />
           <ClaudeHandoffBar profile={s.profile} rows={s.rows} />
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
           <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
