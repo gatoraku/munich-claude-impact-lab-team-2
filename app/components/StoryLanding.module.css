@@ -78,7 +78,7 @@
 .root :global(.ds-where) { color: var(--muted); }
 .root :global(.ds-where) svg { color: var(--accent); }
 .root :global(.ds-beta) { background: var(--accent-soft); color: var(--accent); }
-.ways { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.ways { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
 .way { grid-column: span 2; display: flex; gap: 1rem; align-items: flex-start; padding: 1.4rem; background: #fff; border: 1px solid var(--c-line); border-radius: 14px; box-shadow: var(--c-shadow); transition: border-color 150ms, transform 150ms; }
 .way:nth-child(-n+2) { grid-column: span 3; }
 .way:hover { border-color: var(--accent); transform: translateY(-2px); }
