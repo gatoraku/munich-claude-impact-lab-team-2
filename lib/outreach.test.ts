@@ -1,5 +1,7 @@
 /// <reference types="bun" />
 import { describe, expect, test } from "bun:test";
+import saved from "../data/examples.json";
+import type { SavedExample } from "./examples";
 import { partnerMessage } from "./outreach";
 import type { Profile, RequirementMark, Tender } from "./types";
 
@@ -32,17 +34,17 @@ describe("partnerMessage", () => {
     expect(german).toContain("Angebotsfrist: 29. Dezember 2026");
     expect(german).toContain("„… in englischer Sprache erbracht“");
     expect(german).toContain("[Ihre Telefonnummer]");
-    expect(english).toContain("- A test in English");
+    expect(english).toContain("We lack this reference:\nA test in English");
     expect(english).toContain("[your name]");
   });
 
   test("names the past contract that fits the missing point, not just the newest one", () => {
-    expect(draft()!.german).toContain("Vergabe veröffentlicht am 13. März 2025: https://ted.europa.eu/en/notice/-/detail/3-2025");
+    expect(draft()!.german).toContain("„Penetrationstests“, 2025\nhttps://ted.europa.eu/en/notice/-/detail/3-2025");
     expect(draft()!.german).not.toContain("Stadtwerke Köln");
   });
 
   test("puts the services closest to the tender first", () => {
-    expect(draft()!.german).toContain("- Leistungen: Penetration testing, Hosting, Training, Security advice\n");
+    expect(draft()!.german).toContain("- Leistungen: Penetration testing, Hosting\n");
   });
 
   test("speaks only of points that are missing and that this partner may help with", () => {
@@ -51,11 +53,20 @@ describe("partnerMessage", () => {
     expect(draft({ match: { tender, marks: marks.slice(1) } })).toBeNull();
   });
 
+  test("stays under 110 German words for every saved partner, whatever is missing", () => {
+    const lengths = (saved as unknown as SavedExample[]).flatMap((x) => (x.matches ?? []).flatMap((m) => (x.partners[m.tender.id]?.partners ?? []).map((p) => {
+      const match = { tender: m.tender, marks: m.marks.map((k) => ({ ...k, status: "missing" as const })) };
+      return partnerMessage({ profile: x.profile!, match, partner: p })!.german.split(/\s+/).filter((word) => /[\p{L}\d]/u.test(word)).length;
+    })));
+    expect(lengths.length).toBeGreaterThan(5);
+    expect(Math.max(...lengths)).toBeLessThan(110);
+  });
+
   test("claims nothing the profile does not show", () => {
     const { german, english } = draft({ profile: { ...profile, city: null, services: [], references: [], certifications: [] } })!;
-    expect(german).toContain("für Müller IT GmbH.");
+    expect(german).toContain("Müller IT GmbH sucht Partner");
     expect(german).toContain("- Leistungen: [Ihre Leistungen]");
-    expect(german).not.toMatch(/Referenzen:|Zertifikate:|null|undefined/);
-    expect(english).not.toMatch(/References:|Certificates:|null|undefined/);
+    expect(german).not.toMatch(/Referenzen:|Zertifikat:|null|undefined/);
+    expect(english).not.toMatch(/References:|Certificate:|null|undefined/);
   });
 });

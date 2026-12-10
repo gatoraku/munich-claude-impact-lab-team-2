@@ -6,6 +6,8 @@ import type { Profile, TenderMatch } from "./types";
 export interface PartnerMessage { german: string; english: string }
 
 const flat = (text: string) => text.replace(/\s+/g, " ").trim();
+/** At most this many words, so that the whole message stays short. */
+const clip = (text: string, max: number) => { const words = flat(text).split(" "); return words.length > max ? `${words.slice(0, max).join(" ")} …` : words.join(" "); };
 const date = (iso: string, locale: string) => new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 /** How many longer words of `a` also appear in `b`. */
 const shared = (a: string, b: string) => new Set(a.toLowerCase().match(/\p{L}{4,}/gu)?.filter((word) => b.toLowerCase().includes(word))).size;
@@ -20,49 +22,45 @@ export function partnerMessage({ profile, match, partner }: {
 }): PartnerMessage | null {
   const { tender } = match;
   const helps = new Map(partner.mayHelpWith.map((h) => [h.requirement, h.why]));
-  const missing = match.marks.filter((m) => m.status === "missing" && helps.has(m.requirement)).slice(0, 3);
-  const proof = closest(partner.proof, missing.map((m) => helps.get(m.requirement)).join(" "), (p) => `${p.title} ${p.buyer}`)[0];
-  if (!missing.length || !proof) return null;
+  // One point is enough for a first message.
+  const missing = match.marks.find((m) => m.status === "missing" && helps.has(m.requirement));
+  const proof = missing && closest(partner.proof, helps.get(missing.requirement)!, (p) => `${p.title} ${p.buyer}`)[0];
+  if (!missing || !proof) return null;
 
-  const title = flat(tender.title);
+  const title = clip(tender.title, 10);
   const us = flat(profile.companyName);
   const city = profile.city && flat(profile.city);
-  const services = closest(profile.services.map((s) => flat(s.replace(/\([^)]*\)/g, ""))).filter(Boolean), title, (s) => s).slice(0, 4).join(", ");
-  const clients = [...profile.references].sort((a, b) => Number(b.publicSector) - Number(a.publicSector)).slice(0, 3).map((r) => flat(r.client)).join(", ");
-  const certificates = profile.certifications.slice(0, 3).map(flat).join(", ");
-  const bring = (service: string, reference: string, certificate: string, empty: string) => [
+  const services = closest(profile.services.map((s) => clip(s.replace(/\([^)]*\)/g, ""), 4)).filter(Boolean), tender.title, (s) => s).slice(0, 2).join(", ");
+  const clients = [...profile.references].sort((a, b) => Number(b.publicSector) - Number(a.publicSector)).slice(0, 2).map((r) => clip(r.client, 3)).join(", ");
+  const certificate = profile.certifications[0] && clip(profile.certifications[0], 5);
+  const bring = (service: string, reference: string, proven: string, empty: string) => [
     `- ${service}: ${services || empty}`,
     ...(clients ? [`- ${reference}: ${clients}`] : []),
-    ...(certificates ? [`- ${certificate}: ${certificates}`] : []),
+    ...(certificate ? [`- ${proven}: ${certificate}`] : []),
   ];
-  const one = missing.length === 1;
 
   return {
     german: [
-      `Betreff: Anfrage für ein gemeinsames Angebot: ${title}`,
+      "Betreff: Gemeinsames Angebot",
       "Guten Tag,",
-      `mein Name ist [Ihr Name], und ich schreibe Ihnen für ${us}${city ? ` aus ${city}` : ""}. Wir interessieren uns für diese öffentliche Ausschreibung und suchen dafür ein Partnerunternehmen:`,
-      [`Titel: ${title}`, `Auftraggeber: ${flat(tender.buyer)}`, `Angebotsfrist: ${date(tender.deadline, "de-DE")}`, `Bekanntmachung: ${tender.url}`].join("\n"),
-      `Auf ${flat(partner.name)} sind wir durch diesen öffentlichen Auftrag aufmerksam geworden:`,
-      [`„${flat(proof.title)}“`, `Auftraggeber: ${flat(proof.buyer)}`, `Vergabe veröffentlicht am ${date(proof.publishedAt, "de-DE")}: ${proof.url}`].join("\n"),
-      ["Das bringen wir mit:", ...bring("Leistungen", "Referenzen", "Zertifikate", "[Ihre Leistungen]")].join("\n"),
-      [`Uns fehlt noch ${one ? "eine passende Referenz" : "der Nachweis zu einigen Punkten"}. In der Bekanntmachung steht dazu:`, ...missing.map((m) => `- „${flat(m.quote).replace(/^(?=\p{Ll})/u, "… ")}“`)].join("\n"),
-      "Haben Sie eine solche Referenz, und können Sie sich ein gemeinsames Angebot vorstellen? Ob Bietergemeinschaft oder Unterauftrag: Was erlaubt ist, müssten wir vorher in den Vergabeunterlagen prüfen.",
-      "Wegen der Frist freue ich mich über eine baldige Antwort. Für ein kurzes, unverbindliches Gespräch erreichen Sie mich unter [Ihre Telefonnummer].",
-      `Mit freundlichen Grüßen\n[Ihr Name]\n${us}`,
+      `${us}${city ? ` aus ${city}` : ""} sucht Partner für diese Ausschreibung:`,
+      [title, `Auftraggeber: ${clip(tender.buyer.split(",")[0]!, 8)}`, `Angebotsfrist: ${date(tender.deadline, "de-DE")}`, tender.url].join("\n"),
+      `Uns fehlt diese Referenz:\n„${clip(missing.quote, 14).replace(/^(?=\p{Ll})/u, "… ")}“`,
+      [`Auf ${flat(partner.name)} kamen wir durch diesen Auftrag:`, `„${clip(proof.title, 12)}“, ${proof.publishedAt.slice(0, 4)}`, proof.url].join("\n"),
+      ["Wir bringen mit:", ...bring("Leistungen", "Referenzen", "Zertifikat", "[Ihre Leistungen]")].join("\n"),
+      "Können Sie sich ein gemeinsames Angebot vorstellen? Die erlaubte Form prüfen wir vorher.",
+      `Freundliche Grüße\n[Ihr Name], ${us}\n[Ihre Telefonnummer]`,
     ].join("\n\n"),
     english: [
-      `Subject: Question about a joint bid: ${title}`,
+      "Subject: Joint bid",
       "Hello,",
-      `my name is [your name], and I am writing for ${us}${city ? ` from ${city}` : ""}. We are interested in this public tender and are looking for a partner company:`,
-      [`Title: ${title}`, `Buyer: ${flat(tender.buyer)}`, `Deadline: ${date(tender.deadline, "en-GB")}`, `Notice: ${tender.url}`].join("\n"),
-      `We noticed ${flat(partner.name)} because of this public contract:`,
-      [`"${flat(proof.title)}"`, `Buyer: ${flat(proof.buyer)}`, `Award published on ${date(proof.publishedAt, "en-GB")}: ${proof.url}`].join("\n"),
-      ["This is what we bring:", ...bring("Services", "References", "Certificates", "[your services]")].join("\n"),
-      [`We still lack ${one ? "a matching reference" : "proof for some points"}. In short, the notice asks for:`, ...missing.map((m) => `- ${flat(m.requirement)}`)].join("\n"),
-      "Do you have such a reference, and could you imagine a joint bid? As a bidding group or with a subcontract: we would first have to check in the tender documents what is allowed.",
-      "Because of the deadline, I would be glad about a quick answer. For a short talk without obligation, you can reach me at [your phone number].",
-      `Kind regards\n[your name]\n${us}`,
+      `${us}${city ? ` from ${city}` : ""} is looking for partners for this tender:`,
+      [title, `Buyer: ${clip(tender.buyer.split(",")[0]!, 8)}`, `Deadline: ${date(tender.deadline, "en-GB")}`, tender.url].join("\n"),
+      `We lack this reference:\n${flat(missing.requirement)}`,
+      [`We found ${flat(partner.name)} through this contract:`, `"${clip(proof.title, 12)}", ${proof.publishedAt.slice(0, 4)}`, proof.url].join("\n"),
+      ["We bring:", ...bring("Services", "References", "Certificate", "[your services]")].join("\n"),
+      "Could you imagine a joint bid? We check the allowed form first.",
+      `Kind regards\n[your name], ${us}\n[your phone number]`,
     ].join("\n\n"),
   };
 }

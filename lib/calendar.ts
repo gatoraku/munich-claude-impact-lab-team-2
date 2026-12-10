@@ -40,7 +40,7 @@ export function deadlineFile(
     `DTSTART;VALUE=DATE:${compact(start)}`,
     `DTEND;VALUE=DATE:${compact(start + DAY)}`,
     `SUMMARY:${escaped(`Deadline: ${title}`)}`,
-    `DESCRIPTION:${escaped([from, link && `Official page: ${link}`, "Check the exact date and time on the official page. Some parts may close earlier."].filter(Boolean).join("\n"))}`,
+    `DESCRIPTION:${escaped([from, link && `Official page: ${link}`, "Check the exact time on the official page. Some parts may close earlier."].filter(Boolean).join("\n"))}`,
     ...(link ? [`URL:${link}`] : []),
     "TRANSP:TRANSPARENT",
     "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${escaped(`Deadline soon: ${title}`)}`, `TRIGGER:${reminder}`, "END:VALARM",

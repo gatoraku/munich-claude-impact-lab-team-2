@@ -1,5 +1,5 @@
 "use client";
-// The demo in one page: who you are, what fits, what is missing, and who you could win it with.
+// The demo in one page: who you are, what fits, what is missing, and which companies could be partners.
 // Saved results show at once and work without wifi. "Check live" runs the real thing.
 import { useEffect, useRef, useState } from "react";
 import { deadlineFile } from "@/lib/calendar";
@@ -25,6 +25,7 @@ async function call<T>(path: string, body: unknown): Promise<T> {
 
 const message = (e: unknown) => (e instanceof TypeError ? "We can't reach the server. Please check the connection." : e instanceof Error ? e.message : "Something went wrong.");
 const day = (iso: string | null | undefined) => (iso ? new Date(iso.slice(0, 10)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "not stated");
+const bids = (n: number) => (n === 1 ? "1 bid" : Number.isInteger(n) ? `${n} bids` : `${Math.floor(n)} to ${Math.ceil(n)} bids`);
 const MARK = { met: ["✓", "You show this"], ask: ["?", "Still open"], missing: ["✗", "Missing"] } as const;
 const isTender = (m: TenderMatch | GrantMatch): m is TenderMatch => "tender" in m;
 /** The user's own "yes" or "no" per result and requirement. It replaces "still open", and the result is worked out again. */
@@ -127,13 +128,21 @@ export default function Demo() {
   const shownTenders = matches?.map((m) => answered(m, answers));
   const shownGrants = grants?.grants.map((g) => answered(g, answers));
   const all: (TenderMatch | GrantMatch)[] = [...(shownTenders ?? []), ...(shownGrants ?? [])];
-  const answer = (requirement: string, status: MarkStatus) => open && setAnswers((a) => ({ ...a, [open]: { ...a[open], [requirement]: status } }));
+  function answer(requirement: string, status: MarkStatus) {
+    if (!open) return;
+    setAnswers((a) => ({ ...a, [open]: { ...a[open], [requirement]: status } }));
+    // We did not look for partners for a point that was a "yes" at that time, so offer the search again.
+    if (status === "missing") setPartners((all) => {
+      const { [open]: found, ...rest } = all;
+      return found?.gaps.some((g) => g.requirement === requirement) === false ? rest : all;
+    });
+  }
   const current = all.find((m) => idOf(m) === open) ?? null;
   const reminder = current && reminderFor(current);
   const urgent = grants?.recommendations.find((r) => r.kind === "urgent");
 
   function pick(id: string) {
-    setOpen(id);
+    setOpen(id); setError(null);
     // On a phone the result is below the list, so a tap would seem to do nothing.
     if (matchMedia("(max-width: 760px)").matches) detail.current?.scrollIntoView();
   }
@@ -146,8 +155,8 @@ export default function Demo() {
     <main className={css.page}>
       <header className={css.top}>
         <nav className={css.sides}><a aria-current="page">For companies</a><a href="/buyer">For public offices</a><a className={css.phoneLink} href="/phone">On your phone</a></nav>
-        <h1>Win public contracts you can&rsquo;t win alone.</h1>
-        <p>See which tenders and grants may fit your company, what is missing, and who has a public record of it.</p>
+        <h1>Find public tenders and grants that may fit.</h1>
+        <p>See what may fit and what is missing.</p>
         <form onSubmit={checkLive} className={css.form}>
           <label>Company<input required minLength={2} value={form.companyName} onChange={(e) => setForm({ ...form, companyName: e.target.value })} placeholder="Example GmbH" /></label>
           <label>Website<input value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} placeholder="example.de" /></label>
@@ -199,7 +208,7 @@ export default function Demo() {
                 <p className={css.meta}>{isTender(current) ? current.tender.buyer : current.grant.funder} · <a href={isTender(current) ? current.tender.url : current.grant.url} target="_blank" rel="noreferrer">Official page</a></p>
                 {reminder && (
                   <p className={css.until}><b>Apply by {day(isTender(current) ? current.tender.deadline : current.grant.deadline)}</b>
-                    <button type="button" onClick={() => saveFile(reminder.filename, reminder.text, "text/calendar")}>Add to my calendar</button></p>
+                    <button type="button" onClick={() => saveFile(reminder.filename, reminder.text, "text/calendar")}>Add to calendar</button></p>
                 )}
                 {!isTender(current) && current.money && (
                   <p className={css.money}>
@@ -263,6 +272,8 @@ function Tender({ match, profile, history, partners, working, findHistory, findP
 }) {
   const id = match.tender.id;
   const { competition } = match;
+  // Without a website the services are only a guess from the search words, so the user fills them in.
+  const shown = profile && { ...profile, services: profile.website ? profile.services : [] };
   const [writeTo, setWriteTo] = useState<string | null>(null);
   // Only for what is really missing: an open question is no reason to look for a partner yet.
   const missing = new Set(match.marks.filter((m) => m.status === "missing").map((m) => m.requirement));
@@ -277,25 +288,25 @@ function Tender({ match, profile, history, partners, working, findHistory, findP
       ))}
       {history && <p className={css.note}>{history.note}</p>}
       {!history && <button type="button" className={css.ask} disabled={working[`history ${id}`]} onClick={findHistory}>{working[`history ${id}`] ? "Searching past contracts…" : "Find earlier rounds of this tender"}</button>}
-      {competition.typicalBids !== null && !history?.rounds.length && <p className={css.note}>Similar contracts usually get {competition.typicalBids} bids. {competition.singleBidShare !== null && `${Math.round(competition.singleBidShare * 100)}% got only one.`}</p>}
+      {competition.typicalBids !== null && !history?.rounds.length && <p className={css.note}>Similar contracts usually get {bids(competition.typicalBids)}. {!!competition.singleBidShare && `${Math.round(competition.singleBidShare * 100)}% got only one.`}</p>}
 
       {missing.size === 0 && match.marks.some((m) => m.status === "ask") && <p className={css.hint}>Is something missing? Answer &ldquo;No&rdquo; above, and we look for companies with a public record of it.</p>}
       {missing.size > 0 && (
         <section className={css.partners}>
-          <h3>Who could you win it with?</h3>
+          <h3>Possible partners</h3>
           {!partners && <button type="button" className={css.ask} disabled={working[`partners ${id}`]} onClick={findPartners}>{working[`partners ${id}`] ? "Reading past contracts…" : "Find companies with a matching record"}</button>}
           {partners && (
             <>
               {useful!.length > 0 ? <p>These companies won public contracts like the ones you are missing.</p> : <p>We found no company with a matching public record for this point.</p>}
               <div className={css.cards}>
-                {useful!.map((p) => { const draft = profile && partnerMessage({ profile, match, partner: p }); return (
+                {useful!.map((p) => { const draft = shown && partnerMessage({ profile: shown, match, partner: p }); return (
                   <div key={p.name} data-open={writeTo === p.name}>
                     <b>{p.name}</b>
                     <small>{[p.size !== "unknown" && `${p.size} company`, p.city].filter(Boolean).join(", ")}{p.mayCompete && <em>may bid itself</em>}</small>
                     <strong>May help with {p.mayHelpWith.length} missing {p.mayHelpWith.length === 1 ? "point" : "points"}</strong>
                     <p>{p.mayHelpWith[0]?.why}</p>
                     {p.proof.map((x) => <a key={x.url} href={x.url} target="_blank" rel="noreferrer">{x.buyer}, {x.publishedAt.slice(0, 4)}</a>)}
-                    {draft && <button type="button" aria-expanded={writeTo === p.name} onClick={() => setWriteTo(writeTo === p.name ? null : p.name)}>{writeTo === p.name ? "Close the message" : "Write a message"}</button>}
+                    {draft && <button type="button" aria-expanded={writeTo === p.name} onClick={() => setWriteTo(writeTo === p.name ? null : p.name)}>{writeTo === p.name ? "Close message" : "Write a message"}</button>}
                     {draft && writeTo === p.name && <Message key={draft.german} draft={draft} />}
                   </div>
                 ); })}
@@ -317,15 +328,16 @@ function Message({ draft }: { draft: PartnerMessage }) {
   const [copied, setCopied] = useState<string | null>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   async function copy() {
-    try { await navigator.clipboard.writeText(text); setCopied("Copied. Now paste it into your email."); }
-    catch { box.current?.select(); setCopied("Please copy the marked text yourself."); } // without https there is no clipboard
+    try { await navigator.clipboard.writeText(text); setCopied("Copied."); }
+    catch { box.current?.select(); setCopied("Please copy it yourself."); } // without https there is no clipboard
   }
   return (
     <div className={css.message}>
-      <label>Your message in German<textarea ref={box} lang="de" rows={16} value={text} onChange={(e) => { setText(e.target.value); setCopied(null); }} /></label>
-      <p>Fill in the words in [ ]. Check the facts about your company, and change English words to German. The message says what you are missing. We send nothing: you find the contact and send it yourself.</p>
-      <button type="button" onClick={copy}>Copy the message</button> <span role="status">{copied}</span>
-      <details><summary>What it says, in English</summary><p>{draft.english}</p></details>
+      <label>German message<textarea ref={box} lang="de" rows={16} value={text} onChange={(e) => { setText(e.target.value); setCopied(null); }} /></label>
+      <p>Fill in the [ ]. Then send it yourself.</p>
+      <button type="button" onClick={copy}>Copy message</button> <span role="status">{copied}</span>
+      <details><summary>English version</summary><p>{draft.english}</p></details>
+      <details><summary>Before you send</summary><p>Change English words to German.<br />Check the facts about your company.<br />It says what you are missing.<br />Find the contact on their website.</p></details>
     </div>
   );
 }
