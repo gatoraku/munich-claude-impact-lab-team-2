@@ -34,3 +34,6 @@ Thumbs.db
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Built from the official grants export, see scripts/fetch-grants.ts
+data/grants.json

@@ -42,6 +42,25 @@ export interface Tender {
   url: string;
 }
 
+/** A funding programme or an open EU grant call. Text is in the source's original language. */
+export interface Grant {
+  id: string; // "fdb-..." (German programmes) or "eu-..." (EU calls)
+  title: string;
+  funder: string;
+  level: "eu" | "federal" | "state";
+  regions: string[]; // German states it applies to; empty means everywhere the level covers
+  fundingTypes: string[]; // "grant", "loan", "guarantee", "equity", "other"
+  summary: string;
+  description: string;
+  requirements: string; // who may apply and under which conditions; may be ""
+  deadline: string | null; // YYYY-MM-DD when there is one clear future date
+  deadlineNote: string; // the source's own words about timing; may be ""
+  keywords: string[];
+  applyBeforeStart: boolean; // true only when the text says to apply before the project starts
+  url: string;
+  source: string; // credit line shown to the user
+}
+
 /** A past award notice from TED. */
 export interface Award {
   id: string;
