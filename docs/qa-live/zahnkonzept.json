@@ -1,0 +1,417 @@
+{
+  "slug": "zahnkonzept",
+  "ranAt": "2026-12-10T11:43:20.189Z",
+  "base": "http://localhost:3200",
+  "profileInput": {
+    "companyName": "Zahnkonzept München",
+    "url": "https://www.zahnkonzept-muenchen.de/"
+  },
+  "goal": {
+    "purpose": "investment in digital dental equipment",
+    "durationMonths": null
+  },
+  "profile": {
+    "status": 200,
+    "seconds": 26.744,
+    "body": {
+      "companyName": "Zahnkonzept München",
+      "summary": "Zahnkonzept München is a dental practice in Munich Schwabing offering routine, restorative and cosmetic dental treatments. It serves private patients; the text shows no IT services.",
+      "services": [
+        "Routine and preventive dental check-ups",
+        "Professional teeth cleaning",
+        "Root canal treatment",
+        "Periodontitis treatment",
+        "Dental implants and dentures",
+        "Invisalign and cosmetic dentistry",
+        "Pain treatment",
+        "Children's prophylaxis"
+      ],
+      "technologies": [
+        "Digital volume tomography",
+        "3D implant planning",
+        "Digital X-ray",
+        "Piezosurgery",
+        "Air-Flow powder jet device",
+        "Invisalign"
+      ],
+      "city": "Munich",
+      "country": "Germany",
+      "size": "unknown",
+      "references": [],
+      "certifications": [],
+      "languages": [
+        "German",
+        "English"
+      ],
+      "openQuestions": [
+        "Do you actually offer IT services or software to public bodies, as this website only shows a dental practice?",
+        "Can you name public-sector IT references from the last three years with contract size?",
+        "Do you hold ISO 27001 or other relevant certificates?",
+        "How many staff do you employ and what is your yearly turnover?"
+      ],
+      "website": "https://www.zahnkonzept-muenchen.de/"
+    }
+  },
+  "matrix": {
+    "status": 200,
+    "seconds": 11.064,
+    "body": {
+      "rows": [
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmas-inqa-coaching-2",
+          "title": "Beratungsleistungen für kleine und mittlere Unternehmen zur Gestaltung einer mitarbeiterorientierten und zukunftsgerechten Personalpolitik und zur Förderung von Innovationsfähigkeit unter Einbeziehung der Beschäftigten ( INQA -Coaching)",
+          "org": "Bundesministerium für Arbeit und Soziales (BMAS)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMAS/inqa-coaching-2.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als kleines oder mittleres Unternehmen vor aktuellen Herausforderungen wie fehlenden Fachkräften, veralteten Prozessen oder einer verzögerten Digitalisierung stehen, können Sie einen Zuschuss für ein begleitendes Coaching erhalten. Dieses Coaching unterstützt Ihr Unternehmen dabei, sich zukunftssicher aufzustellen.\n\nDas Bundesministerium für Arbeit und Soziales (BMAS) unterstützt Sie als kleines oder mittleres Unternehmen (KMU) bei der Gestaltung der digitalen Transformation und arbeitsorganisatorischen Veränderungsprozessen. Ein zertifizierter INQA -Coach begleitet Sie und Ihre Beschäftigten dabei, Digitalisierung aktiv und strategisch zu gestalten, Arbeitsprozesse effizienter und innovativer zu organisieren, Fachkräfte zu sichern und langfristig zu binden, eine moderne, resiliente und zukunftsfähige Unternehmenskultur zu entwickeln. Beschäftigte werden von Anfang an in die Prozesse einbezogen und erarbeiten eigenständig langfristige Lösungen. Es werden maximal 12 Coaching-Tage in einem Zeitraum von maximal 7 Monaten zu 80 % gefördert. Der Höchstsatz für einen Beratertag beträgt 1.200 EUR (netto).\n\nWenn auch Sie den Wandel aktiv angehen möchten, melden Sie sich bei Ihrer regionalen INQA -Beratungsstelle (IBS). Nach einem kostenlosen Erstgespräch über den Programmablauf sowie Details zu Fördervoraussetzungen wird Ihnen ein Scheck für den Beginn des INQA -Coachings ausgestellt. Sie haben 7 Monate Zeit, das INQA -Coaching abzuschließen.\n\nAntragsberechtigt sind: Kleine und mittlere Unternehmen (KMU) mit weniger als 250 Mitarbeitenden, einem Firmensitz und Arbeitsstätte in Deutschland, einem Jahresumsatz von höchstens 50 Millionen EUR (50.000.000 EUR) beziehungsweise einer Jahresbilanzsumme von höchstens 43 Millionen EUR (43.000.000 EUR ).",
+          "score": 65,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "A dental practice could apply for this coaching subsidy as an SME, but it funds consulting, not dental equipment. It does not serve the search goal of investing in digital dental equipment.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Fewer than 250 employees",
+              "quote": "Kleine und mittlere Unternehmen (KMU) mit weniger als 250 Mitarbeitenden",
+              "mandatory": true,
+              "evidence": "Staff size is unknown, but a single dental practice is likely small; not confirmed.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Company seat and workplace in Germany",
+              "quote": "einem Firmensitz und Arbeitsstätte in Deutschland",
+              "mandatory": true,
+              "evidence": "The practice is located in Munich, Germany.",
+              "status": "met"
+            },
+            {
+              "requirement": "Annual turnover up to 50 million EUR or balance sheet up to 43 million EUR",
+              "quote": "einem Jahresumsatz von höchstens 50 Millionen EUR (50.000.000 EUR)",
+              "mandatory": true,
+              "evidence": "Turnover and balance sheet total are not stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project: coaching on digital change and workforce topics, max. 12 days in 7 months",
+              "quote": "Es werden maximal 12 Coaching-Tage in einem Zeitraum von maximal 7 Monaten zu 80 % gefördert.",
+              "mandatory": false,
+              "evidence": "No coaching project described; the search goal is equipment, which is not funded.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project: coaching on digital change and workforce topics, max. 12 days in 7 months — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Fewer than 250 employees — to confirm"
+            },
+            "region": {
+              "status": "met",
+              "note": "Company seat and workplace in Germany"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 65"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-land-bayern-innovationskredit-4-0",
+          "title": "Innovationskredit 4.0",
+          "org": "Land Bayern, LfA Förderbank Bayern",
+          "level": "state",
+          "fundingTypes": [
+            "loan"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/innovationskredit-4-0.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als kleines oder mittleres Unternehmen der gewerblichen Wirtschaft ein Innovations- oder Digitalisierungsprojekt planen oder als innovatives Unternehmen investieren möchten oder Betriebsmittelbedarf haben, können Sie unter bestimmten Voraussetzungen ein zinsgünstiges Darlehen erhalten.\n\nDie LfA Förderbank Bayern unterstützt Sie als Unternehmen mit dem „Innovationskredit 4.0“, wenn Sie die Digitalisierung in Ihrem Unternehmen beschleunigen und Innovationen umsetzen möchten. Dazu gehört auch die Entwicklung und Einführung neuer, innovativer Geschäftsmodelle. Außerdem unterstützt die LfA Ihr innovatives Unternehmen bei der Finanzierung von Investitionen und Betriebsmitteln. Gefördert werden bei innovativen Vorhaben: Investitionen und mit der Innovation zusammenhängende Betriebsmittel, bei innovativen Unternehmen: darüber hinaus auch der allgemeine Betriebsmittelbedarf. Die Kredithöhe beträgt zwischen EUR 25.000 und EUR 7,5 Millionen je Vorhaben. Damit können Sie 100 Prozent der förderfähigen Kosten finanzieren. Darüber hinaus bekommen Sie einen Tilgungszuschuss von 2 Prozent des Zusagebetrags bei innovativen Vorhaben/Geschäftsmodellen und von 1 Prozent bei innovativen Unternehmen. Bei fehlenden Sicherheiten können Sie für das Darlehen eine Bürgschaft der LfA Förderbank Bayern oder der Bürgschaftsbank Bayern bekommen. Sie beantragen den „Innovationskredit 4.0“ bei Ihrer Hausbank oder einem anderen Kreditinstitut Ihrer Wahl. Der Förderantrag wird von dort an die LfA Förderbank Bayern weitergeleitet.\n\nAntragsberechtigt sind kleine und mittlere Unternehmen ( KMU ) der gewerblichen Wirtschaft gemäß KMU -Definition der EU (einschließlich neu gegründeter Unternehmen) und Angehörige der freien Berufe mit Betriebsstätte oder Niederlassung in Bayern. Die Förderung ist an folgende Bedingungen geknüpft: Sie müssen mindestens eines der im Merkblatt genannten Kriterien für innovative Vorhaben, zu entwickelnde/geänderte Geschäftsmodelle oder innovative Unternehmen erfüllen, Ihr Vorhaben in wesentlichen Teilen in Bayern durchführen, Ihr Vorhaben so weit vorbereiten, dass Sie mit ihm nach der Zusage der beantragten Mittel innerhalb eines Jahres beginnen können. Betriebsübernahmen, Umschuldungen und Prolongationen sind von der Förderung ausgeschlossen. Sie erhalten keine Förderung für Vorhaben, die der Ausschlussliste der LfA Förderbank Bayern für Programmkredite und Bürgschaften entsprechen.",
+          "score": 60,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "A Munich dental practice could apply if its digital equipment project counts as innovative under the LfA leaflet. This is a loan programme without a fixed duration, so length is not an issue.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Be an SME or freelance professional with a site in Bavaria",
+              "quote": "Angehörige der freien Berufe mit Betriebsstätte oder Niederlassung in Bayern",
+              "mandatory": true,
+              "evidence": "Dental practice in Munich suggests a freelance profession in Bavaria; staff and turnover are not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Meet at least one innovation criterion from the leaflet",
+              "quote": "mindestens eines der im Merkblatt genannten Kriterien für innovative Vorhaben",
+              "mandatory": true,
+              "evidence": "Profile lists digital equipment but does not show the project meets a leaflet criterion.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Carry out the project mainly in Bavaria",
+              "quote": "Ihr Vorhaben in wesentlichen Teilen in Bayern durchführen",
+              "mandatory": true,
+              "evidence": "Practice is in Munich, so a project there would likely be in Bavaria.",
+              "status": "met"
+            },
+            {
+              "requirement": "Project ready to start within one year of approval",
+              "quote": "nach der Zusage der beantragten Mittel innerhalb eines Jahres beginnen können",
+              "mandatory": true,
+              "evidence": "No project plan or timing is described in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Not a takeover, refinancing or prolongation",
+              "quote": "Betriebsübernahmen, Umschuldungen und Prolongationen sind von der Förderung ausgeschlossen",
+              "mandatory": true,
+              "evidence": "Profile does not say whether the planned investment is a takeover or refinancing.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Not a takeover, refinancing or prolongation — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Meet at least one innovation criterion from the leaflet — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Be an SME or freelance professional with a site in Bavaria — to confirm"
+            },
+            "region": {
+              "status": "met",
+              "note": "Carry out the project mainly in Bavaria"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Project ready to start within one year of approval — to confirm"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 60"
+            },
+            "region": {
+              "status": "met",
+              "note": "Bayern"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "loan"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-land-bayern-digitalbonus",
+          "title": "Digitalbonus Bayern",
+          "org": "Land Bayern, zuständige Bezirksregierung Bayern",
+          "level": "state",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/digitalbonus.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Richtlinien zum Förderprogramm „Digitalbonus“ vom: 27.06.2024 zuletzt geändert am: 07.10.2025 Bekanntmachung des Bayerischen Staatsministeriums für Wirtschaft, Landesentwicklung und Energie Az. 24-7305/224 ( BayMBl. Nr. 315) Um im Interesse aller Antragsteller einen kontinuierlichen Programmverlauf zu gewährleisten, wird pro Monat ein festes Kontingent an Anträgen festgelegt.\n\nRichtlinien zum Förderprogramm „Digitalbonus“ vom: 27.06.2024 zuletzt geändert am: 07.10.2025 Bekanntmachung des Bayerischen Staatsministeriums für Wirtschaft, Landesentwicklung und Energie Az. 24-7305/224 ( BayMBl. Nr. 315) Um im Interesse aller Antragsteller einen kontinuierlichen Programmverlauf zu gewährleisten, wird pro Monat ein festes Kontingent an Anträgen festgelegt. Ist es ausgeschöpft, können Anträge wieder im Folgemonat gestellt werden. Der Start erfolgt jeweils um 10:00 Uhr am ersten Werktag des Monats, wobei ein Samstag nicht als Werktag gilt. Weblink zur Richtlinie",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "Digitalbonus Bayern funds digitalisation and IT security projects of small Bavarian firms, so digital dental equipment might qualify, but the notice gives no fit rules. Duration is not relevant for a funding programme.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant must be a possible fit under the programme guidelines (size, sector, legal form)",
+              "quote": "Richtlinien zum Förderprogramm „Digitalbonus“ vom: 27.06.2024 zuletzt geändert am: 07.10.2025",
+              "mandatory": true,
+              "evidence": "Company size, legal form and sector fit are not stated; the practice is in Munich, Bavaria.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Application within the monthly quota, starting first working day 10:00",
+              "quote": "Der Start erfolgt jeweils um 10:00 Uhr am ersten Werktag des Monats",
+              "mandatory": true,
+              "evidence": "Profile says nothing about application timing; this depends on the applicant's planning.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Applicant must be a possible fit under the programme guidelines (size, sector, legal form) — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Bayern"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmwi-erp-foerderkredit-digitalisierung-865244",
+          "title": "ERP -Förderkredit Digitalisierung",
+          "org": "Bundesministerium für Wirtschaft und Energie (BMWE)",
+          "level": "federal",
+          "fundingTypes": [
+            "loan",
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/erp-foerderkredit-digitalisierung-865244.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "KfW -Merkblatt – ERP -Förderkredit Digitalisierung? (511) Weblink zum KfW-Merkblatt (PDF, barrierefrei) KfW -Merkblatt – ERP -Förderkredit Digitalisierung mit Haftungsfreistellung? (512) Weblink zum KfW-Merkblatt (PDF, barrierefrei)\n\nKfW -Merkblatt – ERP -Förderkredit Digitalisierung? (511) Weblink zum KfW-Merkblatt (PDF, barrierefrei) KfW -Merkblatt – ERP -Förderkredit Digitalisierung mit Haftungsfreistellung? (512) Weblink zum KfW-Merkblatt (PDF, barrierefrei)",
+          "score": null,
+          "fit": "unknown",
+          "headline": "We can't tell yet",
+          "summary": "This is a KfW loan programme for digitalisation, so a dental practice investing in digital equipment could possibly apply. The notice gives no fit details, so the practice's fit and project fit are unclear. The notice lists no requirements we can check, so please read the official documents.",
+          "warning": null,
+          "marks": [],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "loan, grant"
+            }
+          }
+        }
+      ],
+      "notes": []
+    }
+  }
+}

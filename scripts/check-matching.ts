@@ -41,7 +41,7 @@ let calls: Call[] = [];
 
 function kindOf(system: string): CallKind {
   if (system.startsWith("You draft a company's profile")) return "profile";
-  if (system.startsWith("You match IT companies")) return "tender shortlist";
+  if (system.startsWith("You match companies")) return "tender shortlist";
   if (system.startsWith("You match companies to public funding")) return "grant shortlist";
   if (system.startsWith("You check whether")) return system.includes("This notice is a funding programme") ? "grant check" : "tender check";
   return "other";

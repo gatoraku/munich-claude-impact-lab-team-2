@@ -36,6 +36,11 @@ describe("findPartners", () => {
     expect(result.partners[0]!.mayHelpWith).toEqual([{ requirement: quote, why: "Same work." }]);
   });
 
+  test("looks for help only with what is missing, when something is", async () => {
+    const { result } = await run([award("1", ["Partner AG"])], [mark(quote, "missing"), mark(insurance, "ask")], all);
+    expect(result.gaps.map((g) => g.requirement)).toEqual([quote]);
+  });
+
   test("insurance and other own duties are never a partner's job", async () => {
     const { result } = await run([award("1", ["Partner AG"])], [mark(quote), mark(insurance)], all);
     expect(result.gaps.map((g) => [g.requirement, g.partnerCanHelp])).toEqual([[quote, true], [insurance, false]]);

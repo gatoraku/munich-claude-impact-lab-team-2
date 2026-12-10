@@ -42,7 +42,7 @@ export interface UnlockedProgramme { name: string; note: string; url: string }
 export interface Recommendation {
   id:
     | "retroactive-research-allowance" | "apply-first" | "visible-research" | "think-european" | "research-partner" | "combine-funding"
-    | "de-minimis-budget" | "protect-inventions" | "crisis-first" | "rejection" | "document-everything";
+    | "de-minimis-budget" | "protect-inventions" | "cyber-research" | "crisis-first" | "rejection" | "document-everything";
   kind: "urgent" | "tip" | "question";
   title: string;
   trigger: string; // why this card is shown
@@ -79,6 +79,8 @@ const URLS = {
   gber: "https://eur-lex.europa.eu/eli/reg/2014/651/oj",
   stateLaw264: "https://www.gesetze-im-internet.de/stgb/__264.html",
   zim: "https://www.bundestag.de/presse/hib/kurzmeldungen-1233464",
+  cyber: "https://www.cyberagentur.de/",
+  cyberNeTrust: "https://www.cyberagentur.de/presse/ne-trust-ausschreibung-fuer-neue-cybersicherheitsarchitekturen-gestartet/",
   zimStop: "https://www.ihk.de/regensburg/fachthemen/innovation/aktuelles-innovation/antragsstopp-fuer-zentrales-innovationsprogramm-mittelstand-7110608",
   eic: "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
   eurostars: "https://www.eureka.dlr.de/en/calls/eurostars-calls/",
@@ -203,6 +205,8 @@ function researchAllowance(f: Facts): StandardCheck {
     right: "legal entitlement",
     terms: [
       "Law: 25% of the eligible costs; small and medium-sized companies can ask for 10 points more.",
+      "For projects started after 31 Dec 2025, a 20% overhead flat rate is added to the eligible costs.",
+      "A tax credit: anything above the tax due is paid out, so it works even without profit.",
       "Two steps: a certificate from the BSFZ, then the claim at the tax office after the financial year ends.",
       "A project that has already started can still count.",
     ],
@@ -539,6 +543,16 @@ export function watchList(): WatchItem[] {
       links: [{ label: "Bayern Innovativ", url: "https://www.bayern-innovativ.de/emagazin/detail/bekanntmachungen-der-bayvfp-foerderlinie-digitalisierung" }, ...inDatabase("fdb-land-bayern-verbundforschungsprogramm-bayvfp-digitalisierung")],
     }),
     item({
+      id: "ipcei-cic", name: "European project for cloud and edge computing infrastructure (IPCEI-CIC)", regions: [],
+      expected: "Next round not announced", certainty: "no date published",
+      note: "The German call for project outlines closed on 16 October 2026. Selection and EU approval follow. It pays for building and running data centres, cloud and edge nodes, not for research projects.",
+      prepare: "Only for companies that build and run computing infrastructure and give others open access to it. Others can follow the ministry page for partner roles in selected projects.",
+      links: [
+        { label: "Federal economics ministry: IPCEI-CIC", url: "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Dossier/ipcei-cic.html" },
+        { label: "Federal economics ministry: call of 11 September 2026", url: "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/09/20260911-ki-rechenknoten-ipcei-cic.html" },
+      ],
+    }),
+    item({
       id: "life", name: "EU programme for environment and climate (LIFE)", regions: [],
       expected: "2027 call dates not announced", certainty: "no date published", note: "The 2026 calls for standard projects closed on 22 September 2026.",
       prepare: "Define the environmental effect and look for European partners.", links: [{ label: "EU agency CINEA", url: "https://cinea.ec.europa.eu/programmes/life_en" }],
@@ -554,6 +568,7 @@ const INSTITUTE = "(?:universit|hochschul|fraunhofer|max planck|helmholtz|leibni
 const RESEARCH_PARTNER = new RegExp(`research partner|(?:cooperat|collaborat|partner|joint|together with|spin-?off|consortium)[^.]{0,80}${INSTITUTE}|${INSTITUTE}[^.]{0,60}(?:cooperat|collaborat|partner|joint|spin-?off|consortium)`, "i");
 const INTERNATIONAL = /horizon (?:europe|2020)|eurostars|eureka|\beu[- ](?:funded|project)|(?:international|european|foreign)[^.]{0,30}(?:partner|consortium|cooperation)|partners? (?:in|from) (?:france|austria|switzerland|italy|spain|poland|denmark|sweden|norway|finland|belgium|the netherlands|czechia|europe)/i;
 const PATENT = /patent|utility model|gebrauchsmuster/i;
+const CYBER = /cyber|it[- ]security|information security|security research|encrypt|cryptograph|penetration test|malware|intrusion detection|zero[- ]trust|threat detection|vulnerabilit/i;
 
 const VOUCHERS: Record<string, [id: string, name: string]> = {
   Bayern: ["fdb-land-bayern-innovationsgutscheine-ku-handwerk", "Bavarian innovation voucher (Innovationsgutschein)"],
@@ -663,6 +678,15 @@ export function recommendations(profile: Profile, goal?: SearchGoal, today = new
       action: "Talk to a patent attorney about a patent or utility model, before you publish details. A patent also helps to show that you do research.",
       unlocks: [{ name: "WIPANO patent support", note: "For small and medium-sized companies that file for the first time or whose last filing is more than three years ago. Applications until 31 October 2027.", url: URLS.wipano }],
       sources: [{ label: "WIPANO (Projektträger Jülich)", url: URLS.wipano }, ...inDatabase("fdb-bund-bmwi-wipano-foerderung")],
+    });
+
+  if (hasResearch && CYBER.test(own))
+    add({
+      id: "cyber-research", title: "Research contracts from the Cyberagentur",
+      trigger: `${why}, and the company works on cyber security.`,
+      action: "The federal Cyberagentur pays for high-risk research in cyber security through tenders, not grants: it orders the research and pays for it as a contract. Companies, universities and start-ups can take part. Watch its calls and apply through the competition for participation (Teilnahmewettbewerb).",
+      unlocks: [{ name: "Cyberagentur research calls", note: "One call open at the time of checking: Negative-Trust architectures against insider threats (Ne-Trust), until 4 February 2027.", url: URLS.cyberNeTrust }],
+      sources: [{ label: "Cyberagentur", url: URLS.cyber }, { label: "Cyberagentur: Ne-Trust call, November 2026", url: URLS.cyberNeTrust }],
     });
 
   const checks = standardCheck(profile, goal);

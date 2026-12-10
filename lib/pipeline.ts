@@ -4,16 +4,22 @@ import grantData from "../data/grants.json";
 import nationalData from "../data/tenders-national.json";
 import euTenderData from "../data/tenders-eu.json";
 import tenderData from "../data/tenders.json";
-import { UserError } from "./claude";
+import { UserError, type AskJson } from "./claude";
+import { goesLast, restrictionMark, restrictionOf } from "./access";
+import { competitionAbroad } from "./awards-en";
 import { chanceFor, competitionFor } from "./competition";
+import { dataFor, grantNote, NO_GRANTS, infoFor, tenderNote, type Country, type CountryAbroad } from "./countries";
+import { inSameFields } from "./fields";
 import { eligibilityFor } from "./eligibility";
-import { moneyFor } from "./facts";
+import { entitlementKind, isProcessStep, moneyFor, statusWarning } from "./facts";
 import { recommendations, standardCheck, watchList } from "./funding";
 import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
-import { checkTender, shortlist } from "./match";
+import { shortlistGrantsAbroad } from "./grants-abroad";
+import { CHECK_MS, NO_REQUIREMENTS, SHORTLIST_MS, checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
+import { sameField, searchEnglish } from "./search-en";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
-import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TopicFit } from "./types";
+import type { Award, Competition, Eligibility, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TimeLeft, TopicFit } from "./types";
 
 const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[]), ...(euTenderData as Tender[])];
 const grants = [...(grantData as Grant[]), ...(cascadeData as Grant[])];
@@ -25,20 +31,69 @@ const MAX_CANDIDATES = 80;
 function candidates(profile: Profile, all: Tender[]): Tender[] {
   const hits = [...profile.services, ...profile.technologies].slice(0, 15).map((s) => searchSaved(s, all, { limit: 20 }).map((h) => h.tender));
   const inTurn = Array.from({ length: 20 }, (_, i) => hits.flatMap((h) => h[i] ?? [])).flat();
-  const newest = [...all].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const newest = inSameFields(all, hits.flat()).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return [...new Set([...inTurn, ...newest])].slice(0, MAX_CANDIDATES);
 }
 
-const FIT_RANK: Record<TopicFit, number> = { strong: 0, partial: 1, weak: 2 };
-/** Better topic first, then the higher score. A score that is still open ranks between a good one and a bad one. */
-const bestFirst = (a: { fit: TopicFit; score: number | null }, b: { fit: TopicFit; score: number | null }) =>
-  FIT_RANK[a.fit] - FIT_RANK[b.fit] || (b.score ?? 50) - (a.score ?? 50);
+const ENOUGH_ABROAD = 15;
+/** The same for saved English notices. Other trades never fill the list up: no result is better than a wrong one. */
+export function candidatesAbroad(profile: Profile, goal: SearchGoal | undefined, all: Tender[], today: string): Tender[] {
+  const purpose = goal?.purpose.trim() ?? "";
+  const asked = purpose ? searchEnglish(purpose, all, { limit: 40, today, wide: true }).map((h) => h.tender) : [];
+  const hits = profile.services.slice(0, 10).map((s) => searchEnglish(s, all, { limit: 8, today }).map((h) => h.tender));
+  const inTurn = Array.from({ length: 8 }, (_, i) => hits.flatMap((h) => h[i] ?? [])).flat();
+  // For a company from elsewhere, tenders kept for certain companies come last.
+  const closed = (t: Tender) => Number(goesLast(t, profile.country));
+  const found = [...new Set([...asked, ...inTurn])].sort((a, b) => closed(a) - closed(b)).slice(0, 50);
+  return found.length >= ENOUGH_ABROAD ? found : [...new Set([...found, ...sameField(purpose || profile.services.join(". "), all, today)])].slice(0, MAX_CANDIDATES);
+}
 
-/** The marks that count, shown or not, and what follows from them. */
-function judge(marks: RequirementMark[], unproven: RequirementMark[]) {
+const FIT_RANK: Record<TopicFit, number> = { strong: 0, partial: 1, weak: 2 };
+/** Nothing checked yet comes after "possible"; a missing required condition comes last. */
+const LEVEL_RANK: Record<Eligibility["level"], number> = { likely: 0, possible: 0, unknown: 1, unlikely: 2 };
+type Ranked = { fit: TopicFit; eligibility: { level: Eligibility["level"] } };
+/**
+ * Better topic first, then rows with nothing checked yet, then anything with a missing required condition last. Within that, the order of the
+ * shortlist stays (the sort is stable): Claude picked best first, and a score built on open points is too rough to overrule it.
+ */
+export const bestFirst = (a: Ranked, b: Ranked) =>
+  FIT_RANK[a.fit] - FIT_RANK[b.fit] || LEVEL_RANK[a.eligibility.level] - LEVEL_RANK[b.eligibility.level];
+
+/** Stops waiting after `ms`. The work itself has its own limit in lib/claude.ts; this one also holds if that fails. */
+const inTime = <T>(work: Promise<T>, ms: number): Promise<T> => {
+  let timer: ReturnType<typeof setTimeout>;
+  return Promise.race([work, new Promise<never>((_, fail) => { timer = setTimeout(() => fail(new Error("took too long")), ms); })]).finally(() => clearTimeout(timer));
+};
+const SLACK_MS = 500;
+
+const todayInBerlin = () => new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
+
+/** How long is left, and how much is still open. Null without a usable deadline. Only code works this out. */
+export function timeLeftFor(deadline: string, marks: RequirementMark[], today = todayInBerlin()): TimeLeft | null {
+  const days = Math.round((Date.parse(deadline.slice(0, 10)) - Date.parse(today)) / 86_400_000);
+  if (!Number.isFinite(days) || days < 0) return null;
+  const open = marks.filter((m) => m.mandatory && m.status !== "met").length;
+  const left = `${days} ${days === 1 ? "day" : "days"} left`;
+  return { days, note: open ? `${left}, ${open} required ${open === 1 ? "point" : "points"} open` : left };
+}
+
+/** Results without a single checked requirement only fill the places that checkable ones leave free. */
+export const checkableFirst = <M extends { marks: unknown[] }>(list: M[]): M[] => [...list.filter((m) => m.marks.length), ...list.filter((m) => !m.marks.length)];
+
+/** What tests replace: Claude, the live search and the time limits. */
+export interface MatchDeps { ask?: AskJson; live?: (profile: Profile) => Promise<Tender[] | null>; shortlistMs?: number; checkMs?: number; today?: string; country?: Country }
+
+/**
+ * The marks that count, shown or not, and what follows from them. For a grant, a score with as many open
+ * required points as met ones would look like a fit that nobody has checked, so there is none yet.
+ */
+export function judge(marks: RequirementMark[], unproven: RequirementMark[], kind: "tender" | "grant" = "tender") {
   const counted = marks.length ? [...marks, ...unproven] : [];
+  const must = counted.filter((m) => m.mandatory);
+  const points = must.length ? must : counted;
+  const mostlyOpen = kind === "grant" && !points.some((m) => m.status === "missing") && points.filter((m) => m.status === "ask").length >= points.filter((m) => m.status === "met").length;
   // With only open questions there is nothing to score yet.
-  const score = counted.some((m) => m.status !== "ask") ? scoreMatch(counted) : null;
+  const score = counted.some((m) => m.status !== "ask") && !mostlyOpen ? scoreMatch(counted) : null;
   return { counted, score, eligibility: eligibilityFor(counted) };
 }
 
@@ -50,47 +105,127 @@ const SPARE = 2; // checked on top, because weak fits are dropped afterwards
 
 /** The first look has just asked TED, so its answer is usually cached. Otherwise our saved tenders are enough. */
 const TED_WAIT_MS = 1000;
-/** Our saved tenders are mostly IT. For other trades the live search is the main source, so it gets more time. */
-const TED_WAIT_OTHER_MS = 4500;
+/** For rare kinds of work we have saved few tenders. Then the live search is the main source, so it gets more time. */
+const TED_WAIT_OTHER_MS = 3500;
 const ENOUGH_SAVED = 5;
 const liveTenders = (profile: Profile) => {
   const enough = searchSaved(profile.services.slice(0, 1).join(" "), tenders, { limit: ENOUGH_SAVED }).length >= ENOUGH_SAVED;
-  return Promise.race([searchTenders(profile).catch(() => []), new Promise<Tender[]>((done) => setTimeout(done, enough ? TED_WAIT_MS : TED_WAIT_OTHER_MS, []))]);
+  // Null means the live search failed or was too slow, so the answer can say that it rests on saved tenders only.
+  return Promise.race<Tender[] | null>([searchTenders(profile).catch(() => null), new Promise<null>((done) => setTimeout(done, enough ? TED_WAIT_MS : TED_WAIT_OTHER_MS, null))]);
 };
 
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
-export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5): Promise<MatchResponse> {
+export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5, deps: MatchDeps = {}): Promise<MatchResponse> {
+  const { country = "DE", live = liveTenders, today = todayInBerlin() } = deps;
+  if (country !== "DE") return matchAbroad(country, profile, goal, limit, { ...deps, today });
   // What the user is looking for leads the live search, before the company's general services.
   const wanted = goal?.purpose.trim() ? { ...profile, services: [goal.purpose, ...profile.services] } : profile;
   // Live results first; the saved copy keeps working when TED is slow or down.
-  const all = oncePerTitle(mergeTenders(await liveTenders(wanted), tenders));
-  const picked = await shortlist(profile, candidates(wanted, all), { limit: limit + SPARE, goal });
-  const results = await Promise.allSettled(picked.map(async (tender): Promise<TenderMatch> => {
-    const { fit, summary, marks, tips, unproven } = await checkTender(profile, tender, { goal });
-    const { counted, score, eligibility } = judge(marks, unproven);
-    const competition = competitionFor(tender, awards, { excludeCompany: profile.companyName });
-    return { tender, fit, eligibility, score, summary, marks, tips, competition, chance: chanceFor(counted, score, competition) };
-  }));
-  // One failed check should not cost the user the others.
-  const matches = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
-  if (picked.length && !matches.length) throw new UserError("We could not check the tenders just now. Please try again.");
-  return { matches: matches.filter((m) => m.fit !== "weak").sort(bestFirst).slice(0, limit) };
+  const found = await live(wanted);
+  const all = oncePerTitle(mergeTenders(found ?? [], tenders));
+  const result = await pickAndCheck(candidates(wanted, all), profile, goal, limit, { ...deps, today }, (tender) => competitionFor(tender, awards, { excludeCompany: profile.companyName }));
+  return { ...result, live: !!found?.length };
 }
 
+/** Outside Germany: saved notices only, searched with English words. The same limits and status fields apply. */
+async function matchAbroad(country: CountryAbroad, profile: Profile, goal: SearchGoal | undefined, limit: number, deps: MatchDeps & { today: string }): Promise<MatchResponse> {
+  const info = infoFor(country), data = await dataFor(country);
+  const result = await pickAndCheck(candidatesAbroad(profile, goal, data.tenders, deps.today), profile, goal, limit, deps,
+    (tender) => competitionAbroad(tender, data.awards, { excludeCompany: profile.companyName }), info.name);
+  return { ...result, live: false, country, note: tenderNote(info), credit: info.credit };
+}
+
+/** Shortlist, check in parallel, score, add competition. `abroad` is the country's name outside Germany. */
+async function pickAndCheck(
+  pool: Tender[], profile: Profile, goal: SearchGoal | undefined, limit: number, deps: MatchDeps & { today: string }, compete: (tender: Tender) => Competition, abroad?: string,
+): Promise<MatchResponse> {
+  const { ask, shortlistMs = SHORTLIST_MS + SLACK_MS, checkMs = CHECK_MS + SLACK_MS, today } = deps;
+  // If Claude is too slow to pick, the search order decides: the best hits for the goal and each service come first.
+  let pickedByCode = false;
+  const inOrder = () => pool.filter((t) => t.deadline > today).slice(0, limit + SPARE);
+  let picked = await inTime(shortlist(profile, pool, { limit: limit + SPARE, goal, today, ...(abroad && { abroad }), ...(ask && { ask }) }), shortlistMs).catch((error) => {
+    console.error(error);
+    pickedByCode = true;
+    return inOrder();
+  });
+  // Abroad Claude may return fewer. It once returned none for a list full of fitting notices, so an empty pick is
+  // replaced by the search order as well. Each notice is still checked, and weak fits are dropped.
+  if (abroad && !picked.length) picked = inOrder();
+  const results = await Promise.allSettled(picked.map((tender) => inTime((async (): Promise<TenderMatch> => {
+    const restriction = restrictionOf(tender);
+    // Claude checks the rest of the notice. Who may bid at all is read by code and comes first.
+    const rest = restriction ? { ...tender, selectionCriteria: tender.selectionCriteria.filter((c) => c.trim() !== restriction.quote) } : tender;
+    const checked = await checkTender(profile, rest, { goal, today, ...(ask && { ask }) });
+    const { fit, tips, unproven } = checked;
+    const marks = restriction
+      ? [restrictionMark(restriction, tender.id, profile.country), ...checked.marks.filter((m) => !restriction.quote.includes(m.quote) && !/set[- ]aside|selective tendering/i.test(`${m.requirement} ${m.quote}`))]
+      : checked.marks;
+    const summary = restriction ? checked.summary.replace(NO_REQUIREMENTS, "Apart from who may bid, we found no requirement we can check, so please read the official documents.") : checked.summary;
+    const { counted, score, eligibility } = judge(marks, unproven);
+    const competition = compete(tender);
+    const timeLeft = timeLeftFor(tender.deadline, counted, today);
+    return { tender, fit, eligibility, score, summary, marks, tips, competition, chance: chanceFor(counted, score, competition), ...(timeLeft && { timeLeft }), ...(restriction && { warning: restriction.warning }) };
+  })(), checkMs)));
+  // One failed check should not cost the user the others.
+  const matches = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
+  if (picked.length && !matches.length) {
+    // Keep a message meant for the user, such as a missing API key.
+    const reason = results.flatMap((r) => (r.status === "rejected" && r.reason instanceof UserError ? [r.reason] : []))[0];
+    throw reason ?? new UserError("We could not check the tenders just now. Please try again.");
+  }
+  const notChecked = picked.length - matches.length;
+  const fitting = matches.filter((m) => m.fit !== "weak");
+  const kept = (m: TenderMatch) => Number(goesLast(m.tender, profile.country));
+  return {
+    // Tenders kept for certain companies stay last, whatever else speaks for them.
+    matches: checkableFirst(fitting.sort(bestFirst)).sort((a, b) => kept(a) - kept(b)).slice(0, limit),
+    checked: picked.length,
+    weak: matches.length - fitting.length,
+    notChecked,
+    // The server does not keep a partial answer, so asking again really tries again.
+    partial: notChecked > 0 || pickedByCode,
+  };
+}
+
+/** Legal entitlements first, the rest in their order. */
+export const entitlementFirst = <M extends { kind?: string }>(list: M[]): M[] => [...list.filter((m) => m.kind), ...list.filter((m) => !m.kind)];
+
 /** Profile in, best grants out. A separate call, so the screen can load tenders and grants side by side. */
-export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5): Promise<GrantsResponse> {
+export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5, { checkMs = CHECK_MS + SLACK_MS, country = "DE" }: Pick<MatchDeps, "checkMs" | "country"> = {}): Promise<GrantsResponse> {
+  if (country !== "DE" && !(await dataFor(country)).grants.length) {
+    const info = infoFor(country);
+    return { grants: [], checked: 0, weak: 0, notChecked: 0, partial: false, standard: [], watchList: [], recommendations: [], country, note: NO_GRANTS(info), credit: info.credit };
+  }
   // Paused programmes belong on the watch list, not among the things to apply for now.
-  const picked = await shortlistGrants(profile, openGrants, { limit: limit + SPARE, goal });
-  const results = await Promise.allSettled(picked.map(async (grant): Promise<GrantMatch> => {
-    const { fit, summary, marks, tips, unproven } = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
-    const { score, eligibility } = judge(marks, unproven);
-    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant), money: moneyFor(grant.id) };
-  }));
+  const picked = country === "DE"
+    ? await shortlistGrants(profile, openGrants, { limit: limit + SPARE, goal })
+    : await shortlistGrantsAbroad(country, infoFor(country).name, profile, (await dataFor(country)).grants, { limit: limit + SPARE, goal });
+  const results = await Promise.allSettled(picked.map((grant) => inTime((async (): Promise<GrantMatch> => {
+    const checked = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
+    const kind = entitlementKind(grant.id);
+    // A legal entitlement has no process steps or profit among its conditions; Claude sometimes reads them as such.
+    const marks = kind ? checked.marks.filter((m) => !isProcessStep(m)) : checked.marks;
+    const unproven = kind ? checked.unproven.filter((m) => !isProcessStep(m)) : checked.unproven;
+    const { fit, summary, tips } = checked;
+    const { score, eligibility } = judge(marks, unproven, "grant");
+    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant) ?? statusWarning(grant.id), money: moneyFor(grant.id), ...(kind && { kind }) };
+  })(), checkMs)));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");
+  const fitting = found.filter((g) => g.fit !== "weak");
+  const result = {
+    // A legal entitlement such as the Forschungszulage is the one plannable income, so it comes first (docs/funding-logic.md, standard check).
+    grants: entitlementFirst(checkableFirst(fitting.sort(bestFirst))).slice(0, limit),
+    checked: picked.length,
+    weak: found.length - fitting.length,
+    notChecked: picked.length - found.length,
+    partial: picked.length > found.length,
+  };
+  // The standard check, the watch list and the recommendations follow German rules.
+  if (country !== "DE") return { ...result, standard: [], watchList: [], recommendations: [], country, note: grantNote(infoFor(country)), credit: infoFor(country).credit };
   const state = homeState(profile);
   return {
-    grants: found.filter((g) => g.fit !== "weak").sort(bestFirst).slice(0, limit),
+    ...result,
     standard: standardCheck(profile, goal),
     watchList: watchList().filter((w) => !w.regions.length || (state !== null && w.regions.includes(state))),
     recommendations: recommendations(profile, goal),

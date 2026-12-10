@@ -1,6 +1,8 @@
 // Saves complete results for a few real companies, so the demo still works if the wifi or a source fails.
-// Run: bun run data:examples. The first look needs no key; profile, tenders and grants are added once ANTHROPIC_API_KEY is set.
-import { writeFile } from "node:fs/promises";
+// Run: bun run data:examples re-creates all of them. To add or refresh only some and leave the others untouched,
+// name their websites: bun scripts/save-examples.ts kiutra.com
+// The first look needs no key; profile, tenders and grants are added once ANTHROPIC_API_KEY is set.
+import { readFile, writeFile } from "node:fs/promises";
 import { enrichProfile } from "../lib/credibility";
 import { firstLook } from "../lib/first-look";
 import { coach } from "../lib/coach";
@@ -14,10 +16,18 @@ const INPUTS: SavedExample["input"][] = [
   { companyName: "AWARE7 GmbH", website: "aware7.com", city: "Gelsenkirchen", purpose: "penetration testing and IT security", durationMonths: 24 },
   { companyName: "Hallo Welt! GmbH", website: "hallowelt.com", city: "Regensburg", purpose: "Intranet", durationMonths: 36 },
   { companyName: "DataKustik GmbH", website: "datakustik.com", city: "Gilching", purpose: "software for noise mapping and environmental data", durationMonths: null },
+  { companyName: "kiutra GmbH", website: "kiutra.com", city: "Munich", purpose: "funding for a research project on helium-free cooling for quantum technologies", durationMonths: 36 },
+  { companyName: "planqc GmbH", website: "planqc.eu", city: "Garching", purpose: "funding for a research project on neutral-atom quantum computers", durationMonths: 36 },
 ];
 
-const examples: SavedExample[] = [];
-for (const input of INPUTS) {
+const FILE = "data/examples.json";
+const chosen = process.argv.slice(2);
+const unknown = chosen.filter((site) => !INPUTS.some((i) => i.website === site));
+if (unknown.length) throw new Error(`Not in the list above: ${unknown.join(", ")}`);
+
+// With chosen companies we start from the saved file and only replace or add those.
+const examples: SavedExample[] = chosen.length ? JSON.parse(await readFile(FILE, "utf8")) : [];
+for (const input of INPUTS.filter((i) => !chosen.length || chosen.includes(i.website))) {
   let look = await firstLook(input);
   // TED sometimes turns requests away. Wait and try again rather than saving a gap.
   for (let i = 0; i < 3 && (!look.tenders.length || look.company.facts.some((f) => /could not be reached|did not answer/.test(f.value))); i++) {
@@ -44,7 +54,9 @@ for (const input of INPUTS) {
     const request = { profile, goal: { purpose: input.purpose, durationMonths: input.durationMonths }, match };
     [example.partners[match.tender.id], example.coach[match.tender.id]] = await Promise.all([findPartners(request), coach(request)]);
   }
-  examples.push(example);
+  const at = examples.findIndex((e) => e.input.website === input.website);
+  if (at >= 0) examples[at] = example;
+  else examples.push(example);
   console.log(`${input.companyName}: ${look.company.facts.length} facts, ${look.tenders.length} tenders, ${look.grants.length} grants, full check: ${example.profile ? "yes" : "no key"}`);
 }
-await writeFile("data/examples.json", JSON.stringify(examples, null, 1));
+await writeFile(FILE, JSON.stringify(examples, null, 1));

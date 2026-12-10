@@ -1,5 +1,6 @@
 import awardData from "../data/awards.json";
 import { companyKey } from "./competition";
+import { pauseTed } from "./ted";
 import type { Award, Profile, Reference } from "./types";
 import { fetchSite } from "./website";
 
@@ -321,7 +322,7 @@ interface Imprint {
 
 const LEGAL_FORM_WORD = "(?:gGmbH|GmbH|AG|SE|KGaA|KG|OHG|UG|eG|e\\.\\s?V\\.|Aktiengesellschaft)(?:\\s*&\\s*Co\\.?\\s*(?:KGaA|KG|OHG))?";
 /** From here on an Impressum names insurers, agencies and the like, with towns of their own. */
-const OTHER_PARTIES = /haftpflicht|versicherer|streitbeilegung|streitschlichtung|umsetzung|konzeption|webdesign|webagentur|realisierung|hosting|aufsichtsbehörde|datenschutzbeauftragt/i;
+const OTHER_PARTIES = /haftpflicht|versicherer|streitbeilegung|streitschlichtung|umsetzung|konzeption|webdesign|webagentur|realisierung|hosting|aufsichtsbehörde|datenschutzbeauftragt|data protection officer|supervisory authority|liability insurance|dispute resolution/i;
 const segmentsOf = (line: string) => line.split(/[|·•,;:–—]|\s-\s/).map((s) => s.replace(/^\s*(?:©|\(c\)|copyright|\d{4}|die|der)\s+/gi, "").trim()).filter(Boolean);
 /** The value when a page states exactly one, so that we never pick between two. */
 const only = (values: string[]) => (new Set(values).size === 1 ? values[0] : null);
@@ -346,7 +347,7 @@ function statedName(line: string, asked: string): string | null {
 function readImprint(site: string, asked: string, city: string | null): Imprint | string {
   const pages = site.split(/\n\n(?=\[)/);
   const page = pages.find((p) => p.startsWith("[imprint page: "));
-  if (!page) return "We found no Impressum on the website.";
+  if (!page) return "We found no imprint (the legal notice German websites must have) on the website.";
   const [head, ...lines] = page.split("\n");
 
   const registers = lines.flatMap((l) => [...l.matchAll(/\bHR\s?([AB])\b[^\d\n]{0,20}(\d(?:[ .]?\d){1,7})(\s?[A-Z]{1,2}(?![\p{L}\p{N}]))?/gu)]
@@ -362,7 +363,7 @@ function readImprint(site: string, asked: string, city: string | null): Imprint 
   const elsewhere = () => site.split("\n").map((l) => statedName(l, asked)).filter((n) => n !== null);
   const names = named.length > 0 ? named : elsewhere();
   if (stranger || names.length === 0 || new Set(names.map(companyKey)).size > 1)
-    return "Not matched: we could not read this company's name in the website's Impressum automatically. That says nothing about the company.";
+    return "Not matched: we could not read this company's name in the website's imprint automatically. That says nothing about the company.";
 
   const others = lines.findIndex((l) => OTHER_PARTIES.test(l));
   const towns = (others < 0 ? lines : lines.slice(0, others)).flatMap(segmentsOf).flatMap((s) => {
@@ -370,7 +371,7 @@ function readImprint(site: string, asked: string, city: string | null): Imprint 
     return m ? [{ postcode: m[1], name: m[2].trim() }] : [];
   });
   const town = city ? towns.find((t) => cityFits(t.name, city)) : towns[0];
-  if (city && towns.length > 0 && !town) return "Not matched: the website's Impressum states another city, so it may be a different company.";
+  if (city && towns.length > 0 && !town) return "Not matched: the website's imprint states another city, so it may be a different company.";
 
   const courts = lines.flatMap((l) => [...l.matchAll(/(?:Amtsgericht(?:e?s)?|Registergericht)[\s:]+(?!Amtsgericht|Register|Handels|Nummer|HR[AB]|Gesch|Umsatz)((?:Bad\s)?\p{Lu}[\p{L}-]+(?:\sam\sMain|\s\([\p{L} ]+\))?)/gu)].map((m) => m[1]));
   return {
@@ -389,13 +390,13 @@ const numbersOf = (imprint: Imprint, lei: LeiRecord | null) => [registerKey(impr
 
 function imprintFacts(imprint: Imprint, lei: LeiRecord | null): CompanyFact[] {
   const fact = (label: string, value: string, status: CompanyFact["status"] = "ok"): CompanyFact => ({ label, value, status, source: SELF, sourceUrl: imprint.url });
-  const facts = [fact("Name in the Impressum", `${imprint.name}${imprint.city ? `, ${imprint.city}` : ""}`)];
+  const facts = [fact("Name in the imprint", `${imprint.name}${imprint.city ? `, ${imprint.city}` : ""}`)];
   if (imprint.register) {
     const [ours, theirs] = numbersOf(imprint, lei);
     const compared = !theirs ? "" : ours === theirs ? " This is the same number as in the LEI register." : " The LEI register shows another number. Numbers change when a company moves, so please check the Handelsregister.";
-    facts.push(fact("Register number in the Impressum", `${imprint.register}${imprint.court ? `, Amtsgericht ${imprint.court}` : ""}.${compared}`, theirs && ours !== theirs ? "unknown" : "ok"));
+    facts.push(fact("Register number in the imprint", `${imprint.register}${imprint.court ? `, register court ${imprint.court}` : ""}.${compared}`, theirs && ours !== theirs ? "unknown" : "ok"));
   }
-  if (imprint.vatId) facts.push(fact("VAT number in the Impressum", `${imprint.vatId}. We have not checked whether it is valid.`));
+  if (imprint.vatId) facts.push(fact("VAT number in the imprint", `${imprint.vatId}. We have not checked whether it is valid.`));
   return facts;
 }
 
@@ -424,7 +425,7 @@ async function loadTed(name: string, fetchImpl: typeof fetch, signal: AbortSigna
 
   // One request only. When it fails, the next check of this company may try again.
   const res = await fetchImpl(TED_API, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal });
-  if (res.status === 429) memory.pausedUntil = Date.now() + TED_PAUSE_MS;
+  if (res.status === 429) { memory.pausedUntil = Date.now() + TED_PAUSE_MS; pauseTed(fetchImpl); } // the tender search and the history pause too
   const data = JSON.parse(await res.text()) as { notices?: Record<string, unknown>[]; totalNoticeCount?: number };
   if (!res.ok || !Array.isArray(data.notices)) throw new Error(`TED answered ${res.status}`);
   const wins = data.notices.map((n): Win => {
@@ -448,7 +449,8 @@ async function loadTed(name: string, fetchImpl: typeof fetch, signal: AbortSigna
 
 const sampleWins = (awards: Award[]): Win[] =>
   awards.flatMap((a) => a.winners.map((w) => ({
-    id: a.id, procedure: a.id, title: a.title, buyer: a.buyer, date: a.publishedAt, names: [w.name], places: w.city ? [w.city] : [], url: a.url,
+    // One procurement is often published as one notice per lot (one cloud tender has 39). They count once, as in lib/competition.ts.
+    id: a.id, procedure: `${a.buyer}|${a.title.replace(/\blos\s*\d+/gi, "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")}|${a.publishedAt}`, title: a.title, buyer: a.buyer, date: a.publishedAt, names: [w.name], places: w.city ? [w.city] : [], url: a.url,
   })));
 
 interface Judged { fact: CompanyFact; work: PublicWork["items"] }
@@ -479,10 +481,10 @@ function contractsFact(name: string, city: string | null, live: Loaded<TedAnswer
     return { kind: result.kind, work, fact: fact(value, "ok", { sourceUrl: contracts[0].url, examples }) };
   };
 
-  const saved = judge(sampleWins(awards), false, "TED, the EU tender journal (our saved sample of German IT awards)", "in our saved sample of German IT awards");
+  const saved = judge(sampleWins(awards), false, "TED, the EU tender journal (our saved sample of German awards)", "in our saved sample of German awards");
   if (!live || saved.kind === "found") return saved;
   if (live.value) return judge(live.value.wins, live.value.more, "TED, the EU tender journal", "published in the EU since late 2023, across all sectors");
-  return { work: [], fact: { ...saved.fact, value: `${failed(live)} Our saved sample of German IT awards does not list this company.`, source: "TED, the EU tender journal" } };
+  return { work: [], fact: { ...saved.fact, value: `${failed(live)} Our saved sample of German awards does not list this company.`, source: "TED, the EU tender journal" } };
 }
 
 // ---------- EU research projects ----------
@@ -607,7 +609,7 @@ export async function checkCompany(input: CompanyCheckInput, deps: CompanyCheckD
   const facts = [
     ...(typeof entry === "string" ? [unknown("Register entry", entry, GLEIF, GLEIF_SEARCH)] : leiFacts(entry, city ?? self?.city ?? null)),
     ...(self ? imprintFacts(self, record) : []),
-    ...(site && !self ? [{ ...unknown("Impressum", typeof imprint === "string" ? imprint : failed({ value: null, late: site.late || Boolean(site.value) }), SELF, ""), sourceUrl: null }] : []),
+    ...(site && !self ? [{ ...unknown("Imprint", typeof imprint === "string" ? imprint : failed({ value: null, late: site.late || Boolean(site.value) }), SELF, ""), sourceUrl: null }] : []),
     contracts.fact,
     research.fact,
     unknown("Annual accounts", "Not checked automatically, because the register's site asks automated tools to stay out of its search. You can look them up yourself.", "Unternehmensregister", REGISTER_URL),

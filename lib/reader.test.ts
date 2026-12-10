@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { pickPages, readSite, tidy } from "./reader";
+import { fetchSiteBest, pickPages, readSite, tidy } from "./reader";
 
 const home = new URL("https://example.de/");
 
@@ -26,4 +26,13 @@ test("picks reference and certificate pages too", () => {
 test("tidy drops menu lines and link targets but keeps badge alt text", () => {
   const md = "[Home](https://x.de/) | [Über uns](https://x.de/about)\nWir prüfen [Webseiten](https://x.de/web) auf Lücken.\n![ISO 27001 zertifiziert](https://x.de/badge.png)";
   expect(tidy(md)).toBe("Wir prüfen Webseiten auf Lücken.\nISO 27001 zertifiziert");
+});
+
+test("two requests at the same moment read a site once, and a failed read may be tried again", async () => {
+  let reads = 0;
+  const read = async () => { reads++; return "text"; };
+  expect(await Promise.all([fetchSiteBest("once.example", read), fetchSiteBest("https://once.example/", read)])).toEqual(["text", "text"]);
+  expect(reads).toBe(1);
+  await fetchSiteBest("fails.example", async () => { throw new Error("down"); }).catch(() => {});
+  expect(await fetchSiteBest("fails.example", read)).toBe("text");
 });
