@@ -91,7 +91,7 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
   };
   return (
     <figure ref={wrapRef} className={styles.mapWrap} style={{ margin: 0 }}>
-      <svg className={styles.mapSvg} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Funding database map: ${dots.length} programme dots grouped by ${themes.length} themes`}>
+      <svg className={styles.mapSvg} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Funding database map: ${dots.length} programme dots grouped by ${themes.length} theme and place hubs`}>
         {hubs.map((hub) => (
           <g key={hub.theme}>
             <circle className={styles.hub} cx={hub.x} cy={hub.y} r="4" aria-hidden="true" />
@@ -136,7 +136,7 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
       </svg>
       <p className={styles.mapSelected} role="status" aria-live="polite">{selected ?? "Hover or focus a dot to see the programme title. Keyboard: Tab reaches the map once, arrow keys move between dots, Shift plus an arrow key jumps a hub, Enter opens a dot."}</p>
       <figcaption className={styles.mapCaption}>
-        {caption ?? `Sample only: ${dots.length} dots sampled from the ${programmes.length} items supplied to this map, grouped by theme. Not a live or current programme count.`}
+        {caption ?? `Sample only: ${dots.length} dots sampled from the ${programmes.length} items supplied to this map, grouped by hub. Not a live or current programme count.`}
       </figcaption>
     </figure>
   );

@@ -92,6 +92,8 @@ export default function MapPage() {
   const sampled = useMemo(() => samplePerHub(filtered, hubsOf, matchedIds), [filtered, hubsOf, matchedIds]);
   /** Defined counts: rendered dots are memberships; unique programmes are distinct item ids behind them. */
   const uniqueSampled = useMemo(() => new Set(sampled.map((m) => m.item.id)).size, [sampled]);
+  /** Distinct item ids, not rows: the snapshot holds 2,043 rows but fewer distinct ids, so "unique" counts ids. */
+  const uniqueFiltered = useMemo(() => new Set(filtered.map((it) => it.id)).size, [filtered]);
   const totalMemberships = useMemo(
     () => filtered.reduce((n, it) => n + hubsOf(it).length, 0),
     [filtered, hubsOf],
@@ -179,7 +181,7 @@ export default function MapPage() {
               themes={mapThemes}
               matchedThemes={matchedThemes}
               companyLabel={company ? company.name : "No company selected"}
-              caption={`Showing ${sampled.length} dots for ${uniqueSampled} unique programmes, sampled from ${totalMemberships} programme-to-hub links across ${filtered.length} unique programmes matching the filters. One dot stands for one programme at one hub it is linked to, so a programme can appear at several hubs. Snapshot of 10 Dec 2026, at most 600 dots, not a live or current count.`}
+              caption={`Showing ${sampled.length} dots for ${uniqueSampled} unique programmes, sampled from ${totalMemberships} programme-to-hub links across ${uniqueFiltered} unique programmes matching the filters. One dot stands for one programme at one hub it is linked to, so a programme can appear at several hubs. Snapshot of 10 Dec 2026, at most 600 dots, not a live or current count.`}
               onSelect={(p) => setSelected(data.items.find((i) => i.id === p.id) ?? null)}
             />
           </div>
