@@ -11,7 +11,7 @@
 .letter { margin-top: 1rem; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .bar :global(.btn) { display: inline-flex; align-items: center; gap: 0.45rem; }
-.languages { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); }
+.languages { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; color: var(--muted); }
 .languages button { min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
 .languages button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .text { margin: 0.75rem 0; padding: 1rem 1.25rem; white-space: pre-line; font-family: var(--font-serif); border-left: 3px solid var(--accent); background: var(--paper); max-width: none; overflow-wrap: anywhere; }

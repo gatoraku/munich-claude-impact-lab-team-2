@@ -8,7 +8,7 @@ import type { MatrixRow } from "@/lib/matrix";
 import { Icon } from "../ui/Icon";
 import css from "./AskOffice.module.css";
 
-const LANGUAGES: [AskLanguage, string][] = [["de", "Deutsch"], ["en", "English"]];
+const LANGUAGES: [AskLanguage, string][] = [["de", "Deutsch"], ["en", "English"], ["fr", "Français"], ["it", "Italiano"], ["es", "Español"]];
 
 /** In a tender: pick a rule that is in the way, get a polite question to the office. Nothing is sent. */
 export function AskOffice({ row, company }: { row: MatrixRow; company: string }) {

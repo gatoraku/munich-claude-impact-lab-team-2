@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import examples from "../data/buyer-examples.json";
 import type { BuyerCheck } from "./buyer";
 import { askPoints, officeQuestion } from "./ask-office";
+import { SUGGESTIONS } from "./ask-office-words";
 import type { RequirementMark } from "./types";
 
 const bank = examples.checks[0] as unknown as BuyerCheck;
@@ -38,4 +39,12 @@ test("without an office check, only points that are not met are asked", () => {
 test("grants have no office to ask, and nothing chosen gives no text", () => {
   expect(askPoints({ kind: "grant", marks: [mark({})] }, null)).toEqual([]);
   expect(officeQuestion(tender, [], "A", "de")).toBe("");
+});
+
+test("French, Italian and Spanish know the fairer rule of every saved office check", () => {
+  for (const check of examples.checks) for (const h of check.hurdles) expect(Object.keys(SUGGESTIONS[h.suggestion] ?? {})).toEqual(["fr", "it", "es"]);
+  const points = askPoints({ kind: "tender", marks: [] }, bank).slice(1, 2);
+  expect(officeQuestion(tender, points, "", "fr")).toContain("compétences en anglais du personnel au lieu d'un projet en anglais ?");
+  expect(officeQuestion(tender, points, "", "es")).toContain("¿Sería posible aceptar");
+  expect(officeQuestion({ id: "x", buyer: "" }, askPoints({ kind: "tender", marks: [mark({})] }), "", "it")).toContain("Quali altre prove equivalenti");
 });
