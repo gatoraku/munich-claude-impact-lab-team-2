@@ -1,0 +1,248 @@
+{
+ "savedAt": "2026-12-10T13:46:49.675Z",
+ "examples": [
+  {
+   "id": "826634-2026",
+   "text": "Muster Security GmbH is an IT security company in Nuremberg with 18 employees.\n\nWe have much experience with penetration tests and work to a high standard.\n\nReference 1: In 2025 we tested the citizen portal of a German city. The project took 14 person-days, ran in Germany and in German, and is finished.\n\nReference 2: In 2024 we tested the online banking of a savings bank in Bavaria in 9 person-days, also in German. The project is finished.\n\nOur yearly net turnover with penetration tests was 290,000 euros in 2023, 310,000 euros in 2024 and 340,000 euros in 2025.\n\nWe have business liability insurance.",
+   "result": {
+    "programme": {
+     "id": "826634-2026",
+     "title": "Framework Contract for IT Security Penetration Testing",
+     "org": "Deutsche Bundesbank, Zentralbereich Beschaffungen",
+     "kind": "tender",
+     "deadline": "2026-12-29",
+     "url": "https://ted.europa.eu/en/notice/-/detail/826634-2026"
+    },
+    "score": 40,
+    "afterFixes": 90,
+    "fixes": 3,
+    "verdict": "required point missing",
+    "points": [
+     {
+      "requirement": "Reference 2: EU, English, 7 days",
+      "quote": "bei dem die Leistung sowohl innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde",
+      "must": true,
+      "status": "missing",
+      "evidence": "",
+      "why": "The reference was done in German. Reference 2 must be done in English.",
+      "fix": "Check whether you have a finished project in the EU, in English, for a public or financial client in the last 3 years. If not, ask the office or consider a joint bid.",
+      "example": "",
+      "gain": 20
+     },
+     {
+      "requirement": "Reference 3: EU, German or English",
+      "quote": "bei dem die Leistung innerhalb der Europäischen Union in deutscher oder englischer Sprache erbracht wurde",
+      "must": true,
+      "status": "missing",
+      "evidence": "",
+      "why": "The draft names only two references. The notice asks for three.",
+      "fix": "Add a third finished project of at least 7 person-days from the last 3 years. If you have none, ask the office or form a joint bid.",
+      "example": "",
+      "gain": 20
+     },
+     {
+      "requirement": "Reference 1: Germany, German, 10 days",
+      "quote": "bei dem die Leistung sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde",
+      "must": true,
+      "status": "partly",
+      "evidence": "In 2025 we tested the citizen portal of a German city. The project took 14 person-days, ran in Germany and in German, and is finished.",
+      "why": "Public client, place, language and 14 days fit. The draft does not name the client or the technologies tested.",
+      "fix": "Name the client and the contract period. State which technologies or methods from the service description you tested and assessed.",
+      "example": "The client was [name of city]. The project ran from [start date] to [end date]. We tested [technology from the service description].",
+      "gain": 10
+     },
+     {
+      "requirement": "Liability insurance of 500,000 euros",
+      "quote": "Berufshaftpflichtversicherung oder Betriebshaftpflichtversicherung i.H.v. mind. 500.000,00 Euro für Personenschäden, 500.000,00 Euro für Sachschäden, mind. 500.000,00 Euro für Vermögensschäden",
+      "must": true,
+      "status": "partly",
+      "evidence": "We have business liability insurance.",
+      "why": "The draft names the insurance but gives no sums and no cover for IT risks.",
+      "fix": "State the sums for personal injury, property damage and financial loss. Say if IT risks are included and that the yearly maximum is twice the sums.",
+      "example": "Our insurance covers [amount] euros for personal injury, [amount] euros for property damage and [amount] euros for financial loss, including IT risks.",
+      "gain": 10
+     },
+     {
+      "requirement": "Yearly turnover of 250,000 euros",
+      "quote": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen.",
+      "must": true,
+      "status": "shown",
+      "evidence": "Our yearly net turnover with penetration tests was 290,000 euros in 2023, 310,000 euros in 2024 and 340,000 euros in 2025.",
+      "why": "The draft gives net turnover for three years, each above 250,000 euros.",
+      "fix": "",
+      "example": "",
+      "gain": 0
+     }
+    ],
+    "forms": [
+     {
+      "name": "Professional register entry",
+      "quote": "Eigenerklärung gemäß Nummer 4 Vordruck 11078 II (s. C2) über die Eintragung im Berufsregister"
+     },
+     {
+      "name": "Insolvency and liquidation statement",
+      "quote": "Angaben gemäß Nummer 5 Vordruck 11078 II (s. C2) zu Insolvenzverfahren und Liquidation"
+     },
+     {
+      "name": "No serious misconduct",
+      "quote": "dass nachweislich keine schwere Verfehlung begangen wurde, die die Zuverlässigkeit als Bewerber/Bieter in Frage stellt"
+     },
+     {
+      "name": "Taxes and social security",
+      "quote": "zur Zahlung von Steuern, Abgaben und Beiträgen zur gesetzlichen Sozialversicherung"
+     },
+     {
+      "name": "Trade association membership",
+      "quote": "Angaben gemäß Nummer 9 Vordruck 11078 II (s. C2) zur Mitgliedschaft bei der Berufsgenossenschaft"
+     }
+    ],
+    "beforeSending": [],
+    "typicalBids": 4,
+    "note": "The score shows how well your text answers the official requirements. It is not your chance of winning: only the office or the funding body decides."
+   }
+  },
+  {
+   "id": "fdb-bund-bmds-digital-to-tech-products",
+   "text": "Muster Robotics GmbH is a young company in Dresden with 12 employees.\n\nWe want to turn our research on safe robot arms into a product. The software already works in our laboratory.\n\nWith the funding we will build a first version for customers and test it with a partner. The project will take 18 months.\n\nOur product is innovative and has a large market.",
+   "result": {
+    "programme": {
+     "id": "fdb-bund-bmds-digital-to-tech-products",
+     "title": "Digital-Tech-to-Product funding for software and digital technologies",
+     "org": "Bundesministerium für Digitales und Staatsmodernisierung (BMDS)",
+     "kind": "grant",
+     "deadline": "",
+     "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMDS/digital-to-tech-products.html"
+    },
+    "score": 34,
+    "afterFixes": 66,
+    "fixes": 3,
+    "verdict": "required point missing",
+    "points": [
+     {
+      "requirement": "Contribution to digital sovereignty",
+      "quote": "Ihr Vorhaben muss einen nachgewiesenen Beitrag zur Stärkung der digitalen Souveränität und Verringerung technologischer Abhängigkeiten leisten.",
+      "must": true,
+      "status": "missing",
+      "evidence": "",
+      "why": "The draft does not mention digital sovereignty or reducing technology dependencies.",
+      "fix": "Explain how the project improves security, openness, interoperability or reduces dependence on foreign providers. Give concrete facts.",
+      "example": "Our software for safe robot arms [describe how it reduces dependence on foreign providers, e.g. open interfaces, own components].",
+      "gain": 11
+     },
+     {
+      "requirement": "Disclosure of technology stack and owners",
+      "quote": "Sie müssen die bestehenden Software-, Daten-, Cloud- und Schnittstellenkomponenten des Technologie-Stacks sowie die Eigentümerstrukturen transparent offenlegen.",
+      "must": true,
+      "status": "missing",
+      "evidence": "",
+      "why": "The draft does not describe software, data, cloud or interface components or ownership.",
+      "fix": "List all software, data, cloud and interface components you use, and name the owners of the company.",
+      "example": "Our stack uses [component list]. The company is owned by [owner names and shares].",
+      "gain": 11
+     },
+     {
+      "requirement": "Own contribution of at least 20%",
+      "quote": "Unternehmen müssen eine Eigenbeteiligung von mindestens 20 % der zuwendungsfähigen Kosten erbringen und ihre Bonität nachweisen.",
+      "must": true,
+      "status": "missing",
+      "evidence": "",
+      "why": "The draft gives no own contribution, project costs or credit standing evidence.",
+      "fix": "State total project costs and how you will pay at least 20%. Add equity, turnover, annual result and a business plan.",
+      "example": "Our project costs are [amount] euros. We will pay [amount] euros ourselves, from [source].",
+      "gain": 11
+     },
+     {
+      "requirement": "Exploitation for 5 years in Germany/EEA",
+      "quote": "Geförderte Ergebnisse müssen für die Dauer von mindestens 5 Jahren nach Ablauf des Bewilligungszeitraums in Deutschland oder im EWR wirtschaftlich verwertet werden.",
+      "must": true,
+      "status": "missing",
+      "evidence": "",
+      "why": "The draft says nothing about using the results commercially for five years after the project.",
+      "fix": "Commit to exploiting the results in Germany or the EEA for at least five years and outline how.",
+      "example": "We will exploit the results commercially in [Germany/EEA] for at least 5 years after the project ends, by [sales plan].",
+      "gain": 11
+     },
+     {
+      "requirement": "SME applying alone",
+      "quote": "Bei Einzelvorhaben sind ausschließlich kleine und mittlere Unternehmen (KMU) antragsberechtigt.",
+      "must": true,
+      "status": "partly",
+      "evidence": "Muster Robotics GmbH is a young company in Dresden with 12 employees.",
+      "why": "The draft gives 12 employees but no turnover or balance sheet figures for SME status.",
+      "fix": "State your annual turnover and balance sheet total, and say whether you are an independent company or part of a group.",
+      "example": "Our annual turnover is [amount] euros and our balance sheet total is [amount] euros. We are an independent company.",
+      "gain": 5
+     },
+     {
+      "requirement": "Successful proof of concept",
+      "quote": "Die technische Durchführbarkeit muss bereits durch einen erfolgreichen Machbarkeitsnachweis ( Proof of Concept ) belegt sein.",
+      "must": true,
+      "status": "partly",
+      "evidence": "The software already works in our laboratory.",
+      "why": "The draft says the software works in the lab but gives no test results or TRL level.",
+      "fix": "Describe the proof of concept: what was tested, the results, the date and the TRL level reached.",
+      "example": "In [year] we tested our robot arm software in the laboratory and reached [result]. This corresponds to TRL [number].",
+      "gain": 5
+     },
+     {
+      "requirement": "Proven market need and exploitation plan",
+      "quote": "Das Projekt muss auf einen klar belegten Markt- oder gesellschaftlichen Bedarf ausgerichtet sein (Market-Pull-Prinzip) und ein tragfähiges Verwertungskonzept besitzen.",
+      "must": true,
+      "status": "partly",
+      "evidence": "Our product is innovative and has a large market.",
+      "why": "The draft only claims a large market, with no evidence of demand or exploitation plan.",
+      "fix": "Name customers, letters of intent or market data, and describe how and where you will sell the product.",
+      "example": "[Customer name] has confirmed interest in our product in [year]. We plan to sell it to [target group] in [region].",
+      "gain": 5
+     },
+     {
+      "requirement": "Project start only after approval",
+      "quote": "Vorhaben, mit denen vor der Bewilligung bereits begonnen wurde, einschließlich des vorzeitigen Abschlusses von Lieferungs- oder Leistungsverträgen .",
+      "must": true,
+      "status": "partly",
+      "evidence": "With the funding we will build a first version for customers and test it with a partner.",
+      "why": "The draft implies the work starts after funding, but does not say that no contracts were signed yet.",
+      "fix": "State that the project has not started and that no supply or service contracts have been signed.",
+      "example": "We have not started the project and have signed no supply or service contracts for it.",
+      "gain": 5
+     },
+     {
+      "requirement": "Product development to market readiness",
+      "quote": "Gefördert werden vorwiegend produktorientierte Innovationsprojekte nach erfolgreicher technologischer Demonstration (ab TRL 6) bis zur Marktreife ( TRL 8).",
+      "must": false,
+      "status": "partly",
+      "evidence": "we will build a first version for customers and test it with a partner. The project will take 18 months.",
+      "why": "The draft gives a product plan and 18 months, but no work plan or TRL targets.",
+      "fix": "Describe work steps, milestones and the TRL at start and end of the project.",
+      "example": "We start at TRL [number] and reach TRL [number] after 18 months. Milestones: [milestone 1], [milestone 2].",
+      "gain": 2
+     },
+     {
+      "requirement": "Seat in Germany or EEA",
+      "quote": "Sie müssen zum Zeitpunkt der Auszahlung einen Sitz im Inland oder im Europäischen Wirtschaftsraum (EWR) unterhalten.",
+      "must": true,
+      "status": "shown",
+      "evidence": "Muster Robotics GmbH is a young company in Dresden with 12 employees.",
+      "why": "The draft names Dresden as the company's location, which is in Germany.",
+      "fix": "",
+      "example": "",
+      "gain": 0
+     }
+    ],
+    "forms": [
+     {
+      "name": "Project outline via easy-Online",
+      "quote": "Sie reichen die Projektskizze fristgerecht über das elektronische Antragssystem „easy-Online“ (siehe weiterführende Links) ein."
+     },
+     {
+      "name": "Commercial register extract",
+      "quote": "Handelsregisterauszug, Angaben zu Eigenkapital, Umsatz, Jahresergebnis, Beschäftigtenzahl sowie Geschäftsplan"
+     }
+    ],
+    "beforeSending": [],
+    "typicalBids": null,
+    "note": "The score shows how well your text answers the official requirements. It is not your chance of winning: only the office or the funding body decides."
+   }
+  }
+ ]
+}

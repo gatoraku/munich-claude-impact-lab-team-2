@@ -582,3 +582,6 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
   .matrix .c-cell { width: 6.25rem; min-width: 5.75rem; } .matrix .c-cell * { white-space: normal; }
   .detail { max-width: min(calc(100vw - 5rem - 2px), 1238px); }
 }
+
+.score-link { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0; }
+.score-link .btn { display: inline-flex; align-items: center; gap: 0.45rem; }
