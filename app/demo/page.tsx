@@ -1,13 +1,15 @@
 "use client";
 // For companies: enter a name, see fitting tenders and grants, what is missing, and which companies could be partners.
 // Saved results show at once and work without wifi. "Check live" runs the real thing.
-import { ArrowUpDown, Building2, CalendarClock, CircleCheck, CircleHelp, CircleX, Coins, ExternalLink, Gavel, Globe, History, IdCard, LoaderCircle, MapPin, MousePointerClick, RefreshCw, Search, SlidersHorizontal, Timer, TriangleAlert } from "lucide-react";
+import { ArrowUpDown, Building2, CalendarClock, Coins, ExternalLink, Gavel, Globe, IdCard, LoaderCircle, MapPin, MousePointerClick, RefreshCw, Search, SlidersHorizontal, Timer, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { SavedExample } from "@/lib/examples";
 import type { FirstLook } from "@/lib/first-look";
 import type { Recommendation } from "@/lib/funding";
 import type { GrantsResponse, MarkStatus, Profile, TenderMatch } from "@/lib/types";
 import { Dialog } from "../ui/Dialog";
+import { FitBar } from "../ui/FitBar";
+import { How } from "../ui/How";
 import { Icon } from "../ui/Icon";
 import { Page } from "../ui/Page";
 import { Split } from "../ui/Split";
@@ -15,13 +17,14 @@ import ui from "../ui/theme.module.css";
 import { Facts } from "./Facts";
 import css from "./find.module.css";
 import { Result } from "./Result";
-import { answered, call, clock, day, deadlineOf, fromOf, idOf, saveFile, titleOf, type Answers, type Extra, type Match } from "./shared";
+import { answered, call, clock, count, day, deadlineOf, fromOf, idOf, isTender, pointsOf, saveFile, titleOf, type Answers, type Extra, type Match } from "./shared";
 import { Waiting } from "./Waiting";
 
-/** The United Kingdom is a test. Turn it on when the backend knows `country`. */
-const SHOW_UK = false;
+/** All but Germany are a test. Turn this on when the backend knows `country`. */
+const SHOW_COUNTRIES = false;
+const COUNTRIES = { DE: "Germany", UK: "United Kingdom", US: "United States", CA: "Canada" } as const;
 
-const EMPTY = { companyName: "", website: "", about: "", city: "", purpose: "", months: "", country: "DE" as "DE" | "UK" };
+const EMPTY = { companyName: "", website: "", about: "", city: "", purpose: "", months: "", country: "DE" as keyof typeof COUNTRIES };
 const PATHS = { history: "/api/history", partners: "/api/partners", coach: "/api/coach" } as const;
 
 export default function Find() {
@@ -48,7 +51,16 @@ export default function Find() {
   const run = useRef(0); // answers of an earlier search are ignored
 
   useEffect(() => {
-    fetch("/api/examples").then((r) => r.json()).then((d) => setExamples(d.examples)).catch(() => setError("The saved examples did not load."));
+    fetch("/api/examples").then((r) => r.json()).then((d: { examples: SavedExample[] }) => {
+      setExamples(d.examples);
+      // A link such as /demo?example=aware7#partners opens a saved example at once.
+      const wanted = new URLSearchParams(location.search).get("example")?.toLowerCase();
+      const example = wanted && d.examples.find((x) => x.input.companyName.toLowerCase().startsWith(wanted));
+      if (!example) return;
+      showSaved(example);
+      const first = example.matches?.[0] ?? example.grants?.grants[0];
+      if (first && location.hash) setPicked(idOf(first));
+    }).catch(() => setError("The saved examples did not load."));
   }, []);
   useEffect(() => {
     const read = () => {
@@ -89,7 +101,7 @@ export default function Find() {
     e?.preventDefault();
     const id = reset();
     const now = () => id === run.current;
-    const country = SHOW_UK ? { country: form.country } : {};
+    const country = SHOW_COUNTRIES ? { country: form.country } : {};
     setChecking(true);
     try {
       const site = describe ? null : form.website;
@@ -156,14 +168,14 @@ export default function Find() {
   if (asking) return (
     <Page>
       <div className={css.start}>
-        <h1>Where companies and public offices meet.</h1>
-        <p className={css.sub}>See open tenders and grants that may fit your company.</p>
+        <header><h1>Find tenders and grants that fit.</h1><p className={css.sub}>See what is missing, and who could help.</p></header>
         {alert}
-        <form onSubmit={checkLive} className={css.form}>
-          {SHOW_UK && (
-            <fieldset className={css.options}>
+        <div className={css.both}>
+          <form onSubmit={checkLive} className={`${ui.box} ${css.form}`}>
+          {SHOW_COUNTRIES && (
+            <fieldset className={`${css.options} ${css.wide}`}>
               <legend><Icon of={MapPin} />Country</legend>
-              {(["DE", "UK"] as const).map((c) => <label key={c}><input type="radio" name="country" checked={form.country === c} onChange={() => set({ country: c })} />{c === "DE" ? "Germany" : "United Kingdom"}{c === "UK" && <span className={ui.tag}>Beta</span>}</label>)}
+              {(Object.keys(COUNTRIES) as (keyof typeof COUNTRIES)[]).map((c) => <label key={c}><input type="radio" name="country" checked={form.country === c} onChange={() => set({ country: c })} />{COUNTRIES[c]}{c !== "DE" && <span className={ui.tag}>Beta</span>}</label>)}
             </fieldset>
           )}
           <label className={ui.field}><span><Icon of={Building2} />Company</span><input required minLength={2} maxLength={120} value={form.companyName} onChange={(e) => set({ companyName: e.target.value })} placeholder="Example GmbH" /></label>
@@ -171,7 +183,7 @@ export default function Find() {
           <div className={`${ui.field} ${css.wide}`}>
             <span>
               <Icon of={describe ? IdCard : Globe} /><label htmlFor="who">{describe ? "Describe your company" : "Website"}</label>
-              <button type="button" className={css.inline} onClick={() => setDescribe(!describe)}>{describe ? "Use a website" : "No website?"}</button>
+              <button type="button" className={`${css.inline} ${css.aside}`} onClick={() => setDescribe(!describe)}>{describe ? "Use a website" : "No website?"}</button>
             </span>
             {describe
               ? <textarea id="who" required minLength={30} maxLength={2000} rows={3} value={form.about} onChange={(e) => set({ about: e.target.value })} placeholder="What you do, for whom, and where" />
@@ -181,10 +193,12 @@ export default function Find() {
           <label className={ui.field}><span><Icon of={CalendarClock} />Months</span><input type="number" min={1} max={240} value={form.months} onChange={(e) => set({ months: e.target.value })} placeholder="24" /></label>
           <button className={ui.button}><Icon of={Search} />Check live</button>
         </form>
+          <div className={`${ui.box} ${css.how}`}><h2>How it works</h2><How /></div>
+        </div>
         {examples.length > 0 && (
           <section className={css.examples}>
-            <h2><Icon of={History} />Saved examples</h2>
-            <div>{examples.map((x) => <button key={x.input.companyName} type="button" className={css.example} onClick={() => showSaved(x)}><b>{x.input.companyName}</b><span>{x.input.purpose}</span></button>)}</div>
+            <h2>Or open a saved example</h2>
+            <div>{examples.map((x) => <button key={x.input.companyName} type="button" className={`${ui.box} ${ui.pick}`} onClick={() => showSaved(x)}><span className={ui.square}><Icon of={Building2} /></span><span className={css.example}><b>{x.input.companyName}</b><span>{x.matches?.length ? count(x.matches.length, "tender") : count(x.grants?.grants.length ?? 0, "grant")}</span></span></button>)}</div>
           </section>
         )}
       </div>
@@ -195,14 +209,11 @@ export default function Find() {
   return (
     <Page>
       <header className={css.top}>
-        <div>
-          <h1>{profile?.companyName || form.companyName}</h1>
-          {look && <Facts look={look} city={form.city || profile?.city || null} change={() => setAsking(true)} />}
-        </div>
+        <h1>{profile?.companyName || form.companyName}</h1>
+        {look && <Facts look={look} city={form.city || profile?.city || null} change={() => setAsking(true)} />}
         <div className={css.row}>
-          {savedAt ? <span className={ui.note}>Saved result, {day(savedAt)}</span> : seconds > 0 && <span className={css.took}><Icon of={checking ? LoaderCircle : Timer} />{clock(seconds)}</span>}
-          {savedAt && <button type="button" className={ui.second} onClick={() => checkLive()}><Icon of={RefreshCw} />Check live</button>}
-          <button type="button" className={ui.second} onClick={() => { run.current++; setChecking(false); setAsking(true); }}><Icon of={SlidersHorizontal} />Change search</button>
+          {savedAt && <button type="button" className={ui.second} aria-label="Check live" onClick={() => checkLive()}><Icon of={RefreshCw} /><span className={css.wideOnly}>Check live</span></button>}
+          <button type="button" className={ui.second} onClick={() => { run.current++; setChecking(false); setAsking(true); }}><Icon of={SlidersHorizontal} /><span>Change<span className={css.wideOnly}> search</span></span></button>
         </div>
       </header>
       {alert}
@@ -214,12 +225,12 @@ export default function Find() {
                 <button type="button" aria-pressed={shownKind === "tenders"} onClick={() => { setKind("tenders"); setPicked(null); }}><Icon of={Gavel} />Tenders<i>{tenders?.length ?? "…"}</i></button>
                 <button type="button" aria-pressed={shownKind === "grants"} onClick={() => { setKind("grants"); setPicked(null); }}><Icon of={Coins} />Grants<i>{programmes?.length ?? "…"}</i></button>
               </div>
-              <button type="button" className={css.inline} onClick={() => setSort(sort === "fit" ? "deadline" : "fit")}><Icon of={ArrowUpDown} />{sort === "fit" ? "Best fit first" : "Deadline first"}</button>
+              <div><button type="button" className={css.inline} onClick={() => setSort(sort === "fit" ? "deadline" : "fit")}><Icon of={ArrowUpDown} />{sort === "fit" ? "Best fit first" : "Deadline first"}</button>{savedAt ? <span>Saved {day(savedAt)}</span> : <span><Icon of={checking ? LoaderCircle : Timer} size={16} />{clock(seconds)}</span>}</div>
             </div>
-            {!sorted && (checking ? <p role="status" className={ui.busy}><Icon of={LoaderCircle} />Checking each requirement…</p> : <p className={ui.note}>Nothing to show.</p>)}
-            {sorted?.length === 0 && <p className={ui.note}>No open {shownKind === "tenders" ? "tender" : "grant"} fits today.</p>}
-            <div className={css.list}>{sorted?.map((m) => <Row key={idOf(m)} match={m} on={m === current} pick={() => { setPicked(idOf(m)); location.hash ||= "fit"; }} />)}</div>
             {shownKind === "grants" && urgent && <button type="button" className={css.urgent} onClick={() => setTip(urgent)}><Icon of={TriangleAlert} /><span>{urgent.title}</span></button>}
+            {!sorted && (checking ? <p role="status" className={ui.busy}><Icon of={LoaderCircle} />Checking each requirement…</p> : <p className={ui.note}>Nothing to show.</p>)}
+            {sorted?.length === 0 && <p className={ui.note}>No open {shownKind === "tenders" ? "tender fits today. Look at grants." : "grant fits today. Look at tenders."}</p>}
+            <div className={`${ui.boxes} ${css.list}`}>{sorted?.map((m) => <Row key={idOf(m)} match={m} on={m === current} pick={() => { setPicked(idOf(m)); location.hash ||= "fit"; }} />)}</div>
           </>
         }>
           {current
@@ -236,18 +247,24 @@ export default function Find() {
   );
 }
 
+const WORD = { met: "shown", ask: "open", missing: "missing" } as const;
+
 function Row({ match, on, pick }: { match: Match; on: boolean; pick: () => void }) {
-  const { met, toConfirm, missing } = match.eligibility;
   const deadline = deadlineOf(match);
+  const points = pointsOf(match.marks);
+  const number = (status: MarkStatus) => points.filter((m) => m.status === status).length;
   return (
-    <button type="button" className={css.result} aria-pressed={on} onClick={pick}>
-      <b>{titleOf(match)}</b>
-      <span><Icon of={Building2} size={16} /><em>{fromOf(match)}</em></span>
-      <span>
-        <Icon of={CalendarClock} size={16} />{deadline ? day(deadline) : "See programme"}
-        {met > 0 && <i data-status="met"><Icon of={CircleCheck} size={16} />{met} shown</i>}
-        {toConfirm > 0 && <i data-status="ask"><Icon of={CircleHelp} size={16} />{toConfirm} open</i>}
-        {missing > 0 && <i data-status="missing"><Icon of={CircleX} size={16} />{missing} missing</i>}
+    <button type="button" className={`${ui.box} ${ui.pick} ${css.result}`} aria-pressed={on} onClick={pick}>
+      <span className={ui.square}><Icon of={isTender(match) ? Gavel : Coins} /></span>
+      <span className={css.resultText}>
+        <b>{titleOf(match)}</b>
+        <span className={css.meta}>{deadline ? day(deadline) : "See programme"} · {fromOf(match)}</span>
+        {points.length > 0 && (
+          <span className={css.small}>
+            <FitBar size="sm" points={points.map((m) => ({ status: m.status, label: m.requirement }))} />
+            {(["met", "ask", "missing"] as const).map((status) => number(status) > 0 && <i key={status} data-status={status}>{number(status)} {WORD[status]}</i>)}
+          </span>
+        )}
       </span>
     </button>
   );
