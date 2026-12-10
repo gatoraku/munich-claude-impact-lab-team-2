@@ -64,7 +64,7 @@ const LAWS: Record<Exclude<LawTopic, "none">, Law> = {
 
 const NOTE =
   "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. " +
-  "The laws apply to EU-wide tenders. Smaller tenders and utility companies follow other rules. Numbers: our sample of past IT contracts.";
+  "The laws cover most large, EU-wide tenders. Smaller tenders, and many by utilities or for defence, follow other rules. Numbers: our sample of past IT contracts.";
 
 const Schema = z.object({
   isIt: z.boolean(),
