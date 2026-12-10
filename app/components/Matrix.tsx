@@ -1,21 +1,21 @@
 "use client";
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Cell, MatrixRow } from "@/lib/matrix";
 import { SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
+import { Star } from "./Stars";
+import { findQuote } from "./quote";
 
 const EXPERT: [keyof MatrixRow["expert"], string][] = [["applicant", "Who may apply"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"], ["timing", "Timing"], ["status", "Status"]];
 const KEYWORD: [keyof MatrixRow["keyword"], string][] = [["topic", "Topic"], ["region", "Region"], ["size", "Size"], ["timing", "Timing"], ["type", "Funding type"]];
+const HINT_FOR: Partial<Record<keyof MatrixRow["expert"], keyof MatrixRow["keyword"]>> = { purpose: "topic", region: "region", size: "size", timing: "timing" };
 
 const FILTERS = {
-  view: [["expert", "Expert check (grouped automatically)"], ["keyword", "Keywords only"]],
   type: [["all", "Grants and tenders"], ["grant", "Grants"], ["tender", "Tenders"]],
   level: [["all", "All levels"], ["eu", "EU"], ["federal", "Federal"], ["state", "State"]],
   fit: [["all", "Any fit"], ["likely", "Good possible fit"], ["possible", "Possible fit"], ["unlikely", "Probably not a fit"], ["unknown", "Can't tell yet"]],
 } as const;
 const LEVEL: Record<string, string> = { eu: "EU", federal: "Federal", state: "State" };
-
-// Christoph's eleven recommendations, short form (docs/funding-logic.md on main).
 const RECOMMENDATIONS: [string, string][] = [
   ["Do research and make it visible", "Run development as planned projects with a novelty claim and a technical risk, and show it publicly."],
   ["Think European", "Find a partner in another European country and check EU calls such as Eurostars alongside German ones."],
@@ -29,36 +29,73 @@ const RECOMMENDATIONS: [string, string][] = [
   ["A rejection is not the end", "Ask for the reasons in writing and have them checked by a lawyer."],
   ["After approval, document everything", "Keep timesheets, invoices and the project log from day one, and meet every reporting deadline."],
 ];
-
 const DUE = "2026-12-31";
+const GLYPH: Record<string, string> = { met: "✓", ask: "?", missing: "✕", info: "i" };
 
-export function Matrix({ rows, notes, company, onEdit }: { rows: MatrixRow[]; notes: string[]; company: string; onEdit: () => void }) {
+/** Expert cell. A still-open (ask, not checked) cell may carry a quiet keyword hint; verified cells never change. */
+function ExpertCellView({ row, colKey, cell }: { row: MatrixRow; colKey: keyof MatrixRow["expert"]; cell: Cell }) {
+  const hintKey = HINT_FOR[colKey];
+  const hint = cell.status === "ask" && cell.note === "Not checked yet" && hintKey ? row.keyword[hintKey] : null;
+  return (
+    <span className="cell-stack">
+      <StatusMark cell={cell} />
+      <span className="cell-word">{statusLabel(cell)}</span>
+      {hint && hint.status === "met" && <span className="keyword-hint" title={"Keyword view: " + hint.note}>keyword match</span>}
+    </span>
+  );
+}
+
+export function Matrix({ rows, notes, company, purpose, onEdit }: { rows: MatrixRow[]; notes: string[]; company: string; purpose?: string; onEdit: () => void }) {
   const q = useSearchParams();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { headingRef.current?.focus(); }, []);
   const pick = <K extends keyof typeof FILTERS>(k: K) => {
     const v = q.get(k);
     return (FILTERS[k] as readonly (readonly [string, string])[]).some(([x]) => x === v) ? v! : FILTERS[k][0][0];
   };
-  const view = pick("view"), type = pick("type"), level = pick("level"), fit = pick("fit");
+  const view = q.get("view") === "keyword" ? "keyword" : "expert";
+  const type = pick("type"), level = pick("level"), fit = pick("fit");
   const fundingTypes = [...new Set(rows.flatMap((r) => r.fundingTypes))].sort();
   const funding = fundingTypes.includes(q.get("funding") ?? "") ? q.get("funding")! : "all";
   const set = (k: string, v: string, dflt: string) => setQuery({ [k]: v === dflt ? null : v });
   const [open, setOpen] = useState<string | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const cols = view === "keyword" ? KEYWORD : EXPERT;
   const shown = rows.filter((r) =>
     (type === "all" || r.kind === type) && (level === "all" || r.level === level) && (fit === "all" || r.fit === fit) && (funding === "all" || r.fundingTypes.includes(funding)));
   const watch = rows.filter((r) => r.warning);
   const daysLeft = Math.ceil((Date.parse(DUE) - Date.parse(new Date().toISOString().slice(0, 10))) / 86_400_000);
-  const cellsOf = (r: MatrixRow) => cols.map(([k, label]) => [label, (view === "keyword" ? r.keyword : r.expert)[k as never] as Cell] as const);
+  const cellsOf = (r: MatrixRow) => cols.map(([k, label]) => [label, (view === "keyword" ? r.keyword : r.expert)[k as never] as Cell, k] as const);
+  const fits = rows.filter((r) => r.fit === "likely" || r.fit === "possible").length;
+  const confirm = rows.filter((r) => Object.values(r.expert).some((c) => c.status === "ask")).length;
+  const notChecked = rows.filter((r) => r.marks.length === 0).length;
+
+  const onTabKey = (e: KeyboardEvent) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    set("view", view === "expert" ? "keyword" : "expert", "expert");
+    setTimeout(() => document.getElementById(view === "expert" ? "tab-keyword" : "tab-expert")?.focus(), 0);
+  };
+  const reset = () => { setQuery({ view: null, type: null, level: null, fit: null, funding: null }); };
+
+  const renderDetail = (r: MatrixRow, detailId: string) => <Detail r={r} cells={cellsOf(r)} detailId={detailId} />;
 
   return (
     <div className="matrix-screen">
       <div className="matrix-head">
         <div>
-          <h1>Possible fits for {company || "your company"}</h1>
-          <p className="lede">Grants and tenders in one table, best first. Paused programmes come last. A possible fit is not a legal or tax decision; check with an adviser before you apply.</p>
+          <h1 ref={headingRef} tabIndex={-1}>Possible fits for {company || "your company"}</h1>
+          {purpose && <p className="purpose-line">Purpose: {purpose}</p>}
         </div>
         <button type="button" className="btn btn-quiet" onClick={onEdit}>Edit the profile</button>
+      </div>
+
+      <div className="summary-bar" role="group" aria-label="Summary">
+        <span><strong className="num">{fits}</strong> possible fits</span>
+        <span><strong className="num">{confirm}</strong> points to confirm</span>
+        <span><strong className="num">{watch.length}</strong> paused, prepare now</span>
+        <span><strong className="num">{notChecked}</strong> not checked</span>
       </div>
 
       {notes.length > 0 && (
@@ -68,17 +105,32 @@ export function Matrix({ rows, notes, company, onEdit }: { rows: MatrixRow[]; no
         </div>
       )}
 
-      <form className="filters" aria-label="Filter the table" onSubmit={(e) => e.preventDefault()}>
-        <Select label="View" value={view} options={FILTERS.view} onChange={(v) => set("view", v, "expert")} />
+      <button type="button" className="filters-toggle" aria-expanded={filtersOpen} aria-controls="matrix-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
+        {filtersOpen ? "▾" : "▸"} Filters
+      </button>
+      <div id="matrix-filters" className="filters-sticky" hidden={false}>
+      <form className={"filters" + (filtersOpen ? " filters-open" : "")} aria-label="Filter the table" onSubmit={(e) => e.preventDefault()}>
+        <div className="view-tabs" role="tablist" aria-label="View" onKeyDown={onTabKey}>
+          {(["expert", "keyword"] as const).map((v) => (
+            <button key={v} type="button" role="tab" id={"tab-" + v} aria-selected={view === v} tabIndex={view === v ? 0 : -1}
+              className={"tab" + (view === v ? " tab-on" : "")} onClick={() => set("view", v, "expert")}>
+              {v === "expert" ? "✓ Expert check" : "⌕ Keywords only"}
+            </button>
+          ))}
+        </div>
         <Select label="Type" value={type} options={FILTERS.type} onChange={(v) => set("type", v, "all")} />
-        <Select label="Level" value={level} options={FILTERS.level} onChange={(v) => set("level", v, "all")} />
+        <Select label="Level (grants)" value={level} options={FILTERS.level} onChange={(v) => set("level", v, "all")} />
         <Select label="Fit" value={fit} options={FILTERS.fit} onChange={(v) => set("fit", v, "all")} />
         <Select label="Funding type" value={funding} options={[["all", "Any funding type"], ...fundingTypes.map((f) => [f, f[0].toUpperCase() + f.slice(1)] as const)]} onChange={(v) => set("funding", v, "all")} />
+        <button type="button" className="btn btn-quiet reset-btn" onClick={reset}>Reset filters</button>
       </form>
-
-      {view === "expert" && <p className="hint view-note">The expert columns are grouped automatically from the requirements we found, so a point can sit under the wrong column. Open a row to read the requirement and its quote. A dash means not checked yet, never a pass.</p>}
+      </div>
+      {level !== "all" && <p className="hint view-note">Level applies to grants. Tenders are hidden while a level is chosen.</p>}
+      {view === "expert" && <p className="hint view-note">Expert columns grouped automatically. A dash means not checked yet, never a pass. A dotted “keyword match” is a hint from keywords only, not a verified tick.</p>}
       <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown</p>
 
+      {rows.length === 0 ? <p className="empty-box">No results were returned for this profile.</p> : (
+      <>
       <div className="table-wrap">
         <table className="matrix">
           <thead>
@@ -91,11 +143,11 @@ export function Matrix({ rows, notes, company, onEdit }: { rows: MatrixRow[]; no
           </thead>
           <tbody>
             {shown.length === 0 && <tr><td colSpan={cols.length + 3} className="empty">No rows match these filters.</td></tr>}
-            {shown.map((r) => {
+            {shown.map((r, ri) => {
               const key = r.kind + ":" + r.id, isOpen = open === key, detail = "detail-" + r.kind + "-" + r.id.replace(/[^a-zA-Z0-9-]/g, "");
               return (
                 <Fragment key={key}>
-                  <tr className={"row" + (isOpen ? " is-open" : "") + (r.warning ? " is-paused" : "")}>
+                  <tr className={"row" + (isOpen ? " is-open" : "") + (r.warning ? " is-paused" : "")} style={{ animationDelay: (ri * 30) + "ms" }}>
                     <th scope="row" className="c-prog">
                       <button type="button" className="row-toggle" aria-expanded={isOpen} aria-controls={detail} onClick={() => setOpen(isOpen ? null : key)}>
                         <span className="chev" aria-hidden="true">›</span>
@@ -104,23 +156,51 @@ export function Matrix({ rows, notes, company, onEdit }: { rows: MatrixRow[]; no
                       <span className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</span>
                       {r.warning && <span className="flag">Prepare now</span>}
                     </th>
-                    <td className="c-fit"><span className={"fit fit-" + r.fit}>{r.headline}</span><span className="score num" title="Match score out of 100">{r.score ?? "–"}</span></td>
-                    {cellsOf(r).map(([label, cell]) => <td key={label} className="c-cell"><StatusMark cell={cell} /></td>)}
+                    <td className="c-fit">
+                      <span className={"fit fit-" + r.fit}>{r.headline}</span>
+                      <span className="score num">{r.score ?? "–"} / 100</span>
+                      <span className="scorebar" aria-hidden="true"><span style={{ width: (r.score ?? 0) + "%" }} /></span>
+                    </td>
+                    {cellsOf(r).map(([label, cell, k]) => (
+                      <td key={label} className="c-cell">
+                        {view === "expert" ? <ExpertCellView row={r} colKey={k as keyof MatrixRow["expert"]} cell={cell} /> : <span className="cell-stack"><StatusMark cell={cell} /><span className="cell-word">{statusLabel(cell)}</span></span>}
+                      </td>
+                    ))}
                     <td className="c-date num">{r.deadline ?? "None given"}</td>
                   </tr>
-                  {isOpen && (
-                    <tr className="detail-row">
-                      <td colSpan={cols.length + 3} id={detail}>
-                        <Detail r={r} cells={cellsOf(r)} />
-                      </td>
-                    </tr>
-                  )}
+                  <tr className="detail-row" hidden={!isOpen}>
+                    <td colSpan={cols.length + 3} id={detail}>
+                      {isOpen && renderDetail(r, detail)}
+                    </td>
+                  </tr>
                 </Fragment>
               );
             })}
           </tbody>
         </table>
       </div>
+
+      <div className="cards">
+        {shown.length === 0 && <p className="empty-box">No rows match these filters.</p>}
+        {shown.map((r) => {
+          const key = r.kind + ":" + r.id, isOpen = open === key, detail = "card-" + r.kind + "-" + r.id.replace(/[^a-zA-Z0-9-]/g, "");
+          return (
+            <article key={key} className="prog-card">
+              <button type="button" className="row-toggle" aria-expanded={isOpen} aria-controls={detail} onClick={() => setOpen(isOpen ? null : key)}>
+                <span className="chev" aria-hidden="true">›</span><span className="title">{r.title}</span>
+              </button>
+              <p className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</p>
+              <p><span className={"fit fit-" + r.fit}>{r.headline}</span> <span className="score num">{r.score ?? "–"} / 100</span></p>
+              <p className="card-marks">{cellsOf(r).map(([label, cell]) => <span key={label} className="card-mark"><StatusMark cell={cell} /> {label}: {statusLabel(cell)}</span>)}</p>
+              <div id={detail} hidden={!isOpen}>{isOpen && renderDetail(r, detail)}</div>
+            </article>
+          );
+        })}
+      </div>
+      </>
+      )}
+
+      <div className="star-divider" aria-hidden="true"><Star size={12} /><Star size={12} /><Star size={12} /></div>
 
       <div className="below">
         <section className="card" aria-labelledby="watch">
@@ -136,7 +216,6 @@ export function Matrix({ rows, notes, company, onEdit }: { rows: MatrixRow[]; no
             </ul>
           )}
         </section>
-
         <section className="card card-urgent" aria-labelledby="fz">
           <h2 id="fz">Forschungszulage for 2022: claim by 31 December 2026</h2>
           <p>If the company did research and development in financial year 2022, it can still claim the research allowance for that year. The claim must reach the tax office by 31 December 2026{daysLeft > 0 ? <>, in <span className="num">{daysLeft}</span> days</> : ""}.</p>
@@ -153,45 +232,72 @@ export function Matrix({ rows, notes, company, onEdit }: { rows: MatrixRow[]; no
   );
 }
 
-function Detail({ r, cells }: { r: MatrixRow; cells: (readonly [string, Cell])[] }) {
+function Detail({ r, cells, detailId }: { r: MatrixRow; cells: readonly (readonly [string, Cell, string])[]; detailId: string }) {
+  const [active, setActive] = useState(0);
+  const ranges = r.marks.map((m) => (m.quote ? findQuote(r.original, m.quote) : null));
+  const segments: { text: string; mark?: number }[] = [];
+  const found = ranges.map((range, i) => range ? { ...range, i } : null).filter(Boolean).sort((a, b) => a!.start - b!.start) as { start: number; end: number; i: number }[];
+  let pos = 0;
+  for (const f of found) {
+    if (f.start < pos) continue;
+    if (f.start > pos) segments.push({ text: r.original.slice(pos, f.start) });
+    segments.push({ text: r.original.slice(f.start, f.end), mark: f.i });
+    pos = f.end;
+  }
+  if (pos < r.original.length) segments.push({ text: r.original.slice(pos) });
+  if (segments.length === 0) segments.push({ text: r.original || "The source gives no text." });
+
+  const choose = (i: number) => {
+    setActive(i);
+    if (ranges[i]) setTimeout(() => document.getElementById(detailId + "-phrase-" + i)?.scrollIntoView({ block: "center", behavior: "smooth" }), 0);
+  };
+  const verdict = r.marks.some((m) => m.status === "missing") ? "A required point is not met." : r.marks.some((m) => m.status === "ask") ? "Some points still need confirming." : r.marks.length ? "All checked points are met." : "No requirements verified.";
+
   return (
     <div className="detail">
       {r.warning && <p className="warn"><strong>Prepare now, do not apply yet.</strong> {r.warning}</p>}
+      <div className="check-strip" role="group" aria-label="Expert check">
+        {cells.map(([label, c]) => (
+          <span key={label} className="check-cell"><StatusMark cell={c} /><span>{label}: {statusLabel(c)}</span></span>
+        ))}
+        <strong className="verdict">{verdict}</strong>
+      </div>
       <section>
         <h3>Original programme text</h3>
-        <p className="muted small">Word for word from the source, in its original language.</p>
-        <blockquote className="original" lang="de">{r.original || "The source gives no text."}</blockquote>
+        <p className="muted small">Word for word from the source.</p>
+        <blockquote className="original" lang="de">
+          {segments.map((s, i) => s.mark === undefined
+            ? <Fragment key={i}>{s.text}</Fragment>
+            : <mark key={i} id={detailId + "-phrase-" + s.mark} className={"phrase" + (active === s.mark ? " phrase-on" : "")}>{s.text}<sup className="phrase-badge">{s.mark + 1}</sup></mark>)}
+        </blockquote>
         <p className="credit">Source: <SafeLink href={r.url}>{r.url}</SafeLink> · {r.source}</p>
       </section>
       <section>
-        <h3>Our summary</h3>
-        <p className="muted small">Written by an AI model from the text above. Not the programme's words.</p>
-        <p>{r.summary || "No summary yet; this row was not checked by the model."}</p>
-      </section>
-      <section>
-        <h3>Why each column shows what it shows</h3>
-        <dl className="reasons">
-          {cells.map(([label, c]) => (
-            <div key={label}><dt>{label}</dt><dd><StatusMark cell={c} /> <span className="sr-only">{statusLabel(c)}.</span>{c.status !== "info" && <span>{c.note}</span>}</dd></div>
-          ))}
-        </dl>
-      </section>
-      <section>
         <h3>Requirements we checked</h3>
-        {r.marks.length === 0 ? <p className="muted">None yet. Nothing here counts as met.</p> : (
-          <ul className="marks">
+        {r.marks.length === 0 ? <p className="muted">No requirements verified. The model returned none, so nothing here counts as met.</p> : (
+          <ol className="marks">
             {r.marks.map((m, i) => (
-              <li key={i}>
-                <StatusMark cell={{ status: m.status, note: m.requirement }} />
-                <div>
-                  <p><strong>{m.requirement}</strong>{m.mandatory ? " (required)" : ""}</p>
-                  {m.quote && <p className="quote">“<span lang="de">{m.quote}</span>”</p>}
-                  {m.evidence && <p className="muted small">{m.evidence}</p>}
-                </div>
+              <li key={i} className={active === i ? "mark-on" : ""}>
+                <button type="button" className="mark-btn" aria-pressed={active === i} onClick={() => choose(i)} onFocus={() => choose(i)}>
+                  <span className="mark-num num">{i + 1}</span>
+                  <StatusMark cell={{ status: m.status, note: m.requirement }} />
+                  <span><strong>{m.requirement}</strong>{m.mandatory ? " (required)" : ""} — {m.status === "met" ? "Met" : m.status === "missing" ? "Not met" : "To confirm"}</span>
+                </button>
+                {m.quote && <p className="quote">“<span lang="de">{m.quote}</span>”</p>}
+                {m.evidence && <p className="muted small">{m.evidence}</p>}
               </li>
             ))}
-          </ul>
+          </ol>
         )}
+        <h3 className="summary-head">Our summary — written by the model</h3>
+        <p>{r.summary || "No summary yet; this row was not checked by the model."}</p>
+        <dl className="status-list">
+          <div><dt>Status</dt><dd>{r.warning ? "Paused — prepare now" : "Open"}</dd></div>
+          <div><dt>Deadline</dt><dd className="num">{r.deadline ?? "None given"}</dd></div>
+          <div><dt>Level</dt><dd>{r.level ? LEVEL[r.level] : "Tender"}</dd></div>
+          <div><dt>Funding type</dt><dd>{r.fundingTypes.join(", ") || "Tender"}</dd></div>
+          <div><dt>Source</dt><dd>{r.source}</dd></div>
+        </dl>
       </section>
     </div>
   );

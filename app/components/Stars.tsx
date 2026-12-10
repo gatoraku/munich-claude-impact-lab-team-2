@@ -6,9 +6,11 @@
  */
 
 const BASE_SIZES = [10, 14, 18, 22, 18, 14, 10];
-const ANGLES = [180, 140, 100, 60, 20, -20, -60];
-const CENTER = 60;
-const RADIUS = 38;
+const ANGLES = [170, 143, 117, 90, 63, 37, 10];
+const CX = 60;
+const CY = 108;
+const RX = 68;
+const RY = 62;
 
 function starPoints(cx: number, cy: number, outer: number): string {
   const inner = outer * 0.382;
@@ -23,8 +25,8 @@ function starPoints(cx: number, cy: number, outer: number): string {
 
 const STARS = ANGLES.map((deg, i) => {
   const a = (deg * Math.PI) / 180;
-  const cx = CENTER + RADIUS * Math.cos(a);
-  const cy = CENTER - RADIUS * Math.sin(a);
+  const cx = CX + RX * Math.cos(a);
+  const cy = CY - RY * Math.sin(a);
   return { points: starPoints(cx, cy, BASE_SIZES[i] * 0.8), key: deg };
 });
 

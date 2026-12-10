@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { MatrixRow } from "@/lib/matrix";
 import type { CompanySize, Profile, SearchGoal } from "@/lib/types";
@@ -25,16 +25,44 @@ const EMPTY: Saved = {
 };
 const STORE = "matrix-session";
 
-async function post<T>(path: string, body: unknown): Promise<T> {
+async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-  } catch {
+    res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal });
+  } catch (e) {
+    if ((e as Error).name === "AbortError") throw e;
     throw new Error("We could not reach the server. Check your connection and try again.");
   }
   const data = await res.json().catch(() => null);
-  if (!res.ok || !data) throw new Error(data?.error || "Something went wrong. Please try again.");
+  if (!res.ok || !data) {
+    const err = new Error(data?.error || "Something went wrong. Please try again.") as Error & { status?: number };
+    err.status = res.status;
+    throw err;
+  }
   return data as T;
+}
+
+const WRONG = "The answer looked wrong, please try again";
+const isStr = (v: unknown) => typeof v === "string";
+const isStrOrNull = (v: unknown) => v === null || typeof v === "string";
+const isStrArr = (v: unknown) => Array.isArray(v) && v.every(isStr);
+
+export function validateProfile(p: unknown): asserts p is Profile {
+  const o = p as Record<string, unknown> | null;
+  if (!o || !isStr(o.companyName) || !isStrOrNull(o.website) || !isStr(o.summary) || !isStrArr(o.services) || !isStrArr(o.technologies)
+    || !isStrOrNull(o.city) || !isStrOrNull(o.country) || !["micro", "small", "medium", "large", "unknown"].includes(o.size as string)
+    || !isStrArr(o.certifications) || !isStrArr(o.languages) || !isStrArr(o.openQuestions) || !Array.isArray(o.references)) throw new Error(WRONG);
+}
+
+export function validateMatrix(data: unknown): asserts data is { rows: MatrixRow[]; notes: string[] } {
+  const o = data as { rows?: unknown; notes?: unknown } | null;
+  if (!o || !Array.isArray(o.rows) || !isStrArr(o.notes)) throw new Error(WRONG);
+  const cell = (c: unknown) => { const x = c as Record<string, unknown> | null; return !!x && ["met", "missing", "ask", "info"].includes(x.status as string) && isStr(x.note); };
+  const cells = (v: unknown) => { const x = v as Record<string, unknown> | null; return !!x && Object.values(x).every(cell); };
+  for (const r of o.rows as Record<string, unknown>[]) {
+    if (!r || !["grant", "tender"].includes(r.kind as string) || !isStr(r.id) || !isStr(r.title) || !isStr(r.org) || !isStr(r.original)
+      || !isStr(r.summary) || !isStr(r.headline) || !Array.isArray(r.marks) || !cells(r.expert) || !cells(r.keyword)) throw new Error(WRONG);
+  }
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -53,6 +81,10 @@ export function App() {
   const [askText, setAskText] = useState(false);
   const [savedLabel, setSavedLabel] = useState("");
   const [optionalOpen, setOptionalOpen] = useState(true);
+  const abortRef = useRef<AbortController | null>(null);
+  const retryRef = useRef<(() => void) | null>(null);
+  const timedOutRef = useRef(false);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
 
   // The profile lives in the browser only (no accounts, no server storage), so a reload keeps the user's work.
   useEffect(() => {
@@ -89,38 +121,56 @@ export function App() {
   const setProfile = (patch: Partial<Profile>) => setS((p) => (p.profile ? { ...p, profile: { ...p.profile, ...patch } } : p));
   const setAnswers = (patch: Partial<Answers>) => setS((p) => ({ ...p, answers: { ...p.answers, ...patch } }));
 
-  async function readSite(e: FormEvent) {
-    e.preventDefault();
+  function beginRequest(retry: () => void): AbortSignal {
+    retryRef.current = retry;
+    timedOutRef.current = false;
+    const ctl = new AbortController();
+    abortRef.current = ctl;
+    setTimeout(() => { timedOutRef.current = true; ctl.abort(); }, 90_000);
+    return ctl.signal;
+  }
+  const abortMessage = () => timedOutRef.current ? "This took longer than 90 seconds, so we stopped. Your entries are still here." : "Stopped. Your entries are still here.";
+
+  async function readSite(e?: FormEvent) {
+    e?.preventDefault();
     if (busy) return;
     setError(""); setBusy("profile");
+    const signal = beginRequest(() => readSite());
     try {
-      const body = { companyName: start.companyName.trim() || undefined, url: askText ? undefined : start.url.trim() || undefined, text: askText ? start.text.trim() : undefined };
-      const profile = demo ? (await wait(700), { ...sampleProfile, website: start.url || sampleProfile.website, companyName: start.companyName || sampleProfile.companyName }) : await post<Profile>("/api/profile", body);
-      // Never show an empty profile as if it were real: ask for a description instead.
+      const body = { companyName: start.companyName.trim().slice(0, 2000) || undefined, url: askText ? undefined : start.url.trim() || undefined, text: askText ? start.text.trim().slice(0, 2000) : undefined };
+      const profile = demo ? (await wait(700), { ...sampleProfile, website: start.url || sampleProfile.website, companyName: start.companyName || sampleProfile.companyName }) : await post<Profile>("/api/profile", body, signal);
+      if (signal.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
+      validateProfile(profile);
       if (!profile.summary.trim() && clean(profile.services).length === 0) {
         setAskText(true);
         throw new Error("We could not read enough from that site. Please paste a short description of the company below.");
       }
+      setSavedLabel("");
       setS((p) => ({ ...p, profile, rows: null, notes: [] }));
       go("review");
     } catch (err) {
+      if ((err as Error).name === "AbortError") { setError(abortMessage()); return; }
       setError((err as Error).message);
-      if (!demo && !askText) setAskText(true);
-    } finally { setBusy(""); }
+      const status = (err as Error & { status?: number }).status;
+      // Only reader and too-little-text failures switch to the pasted description. 429 and server errors keep the address form.
+      if (!demo && !askText && status !== 429 && !(status !== undefined && status >= 500)) setAskText(true);
+    } finally { setBusy(""); abortRef.current = null; }
   }
 
-  async function match(e: FormEvent) {
-    e.preventDefault();
+  async function match(e?: FormEvent) {
+    e?.preventDefault();
     if (busy || !s.profile) return;
     setError(""); setBusy("matrix");
+    const signal = beginRequest(() => match());
     const a = s.answers;
     const word = (v: YesNo) => (v === "yes" ? "Yes" : v === "no" ? "No" : "Not sure");
-    const purpose = [start.purpose, start.purposeText.trim()].filter(Boolean).join(": ");
+    const purpose = [start.purpose, start.purposeText.trim().slice(0, 500)].filter(Boolean).join(": ");
     const asked = ["Purpose", "Project already started", "Partner or linked companies", "De-minimis aid in the last three years"];
+    const lim = (v: string) => v.trim().slice(0, 2000);
     const profile: Profile = {
-      ...s.profile,
-      services: clean(s.profile.services), technologies: clean(s.profile.technologies), certifications: clean(s.profile.certifications),
-      city: s.profile.city?.trim() || null, country: s.profile.country?.trim() || null,
+      ...s.profile, companyName: lim(s.profile.companyName), summary: lim(s.profile.summary),
+      services: clean(s.profile.services).slice(0, 60), technologies: clean(s.profile.technologies).slice(0, 60), certifications: clean(s.profile.certifications).slice(0, 60),
+      city: s.profile.city?.trim().slice(0, 2000) || null, country: s.profile.country?.trim().slice(0, 2000) || null,
       details: [
         ...(s.profile.details ?? []).filter((d) => !asked.includes(d.topic)),
         { topic: asked[0], detail: purpose || "Not given" },
@@ -132,11 +182,20 @@ export function App() {
     const months = parseInt(start.duration, 10);
     const goal: SearchGoal = { purpose, durationMonths: months >= 1 && months <= 240 ? months : null };
     try {
-      const res = demo ? (await wait(900), { rows: sampleRows, notes: ["Demo data: these rows are examples, not a real check."] }) : await post<{ rows: MatrixRow[]; notes: string[] }>("/api/matrix", { profile, goal });
+      if (JSON.stringify({ profile, goal }).length >= 60_000) throw new Error("The profile is too long. Shorten a field and try again.");
+      const res = demo ? (await wait(900), { rows: sampleRows, notes: ["Demo data: these rows are examples, not a real check."] }) : await post<{ rows: MatrixRow[]; notes: string[] }>("/api/matrix", { profile, goal }, signal);
+      if (signal.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
+      validateMatrix(res);
+      setSavedLabel("");
       setS((p) => ({ ...p, profile, rows: res.rows, notes: res.notes }));
       go("matrix");
-    } catch (err) { setError((err as Error).message); } finally { setBusy(""); }
+    } catch (err) {
+      if ((err as Error).name === "AbortError") { setError(abortMessage()); return; }
+      setError((err as Error).message);
+    } finally { setBusy(""); abortRef.current = null; }
   }
+
+  useEffect(() => { if (ready) headingRef.current?.focus(); }, [ready, step, s.profile?.companyName]);
 
   if (!ready) return <main className="page" />;
   const screen = step === "matrix" && s.rows && s.profile ? "matrix" : step !== "start" && s.profile ? "review" : "start";
@@ -159,7 +218,7 @@ export function App() {
           <ol className="steps" aria-label="Progress">
             {["Website", "Profile", "Matrix"].map((label, i) => (
               <li key={label} aria-current={i === stepIndex ? "step" : undefined} className={i <= stepIndex ? "step-lit" : "step-dim"}>
-                <Star size={12} /> {label}
+                <Star size={12} /><span className="sr-only">Step {i + 1} of 3, </span>{label}
               </li>
             ))}
           </ol>
@@ -168,14 +227,19 @@ export function App() {
       </header>
 
       <div className="live" aria-live="polite">
-        {progress && <p className="progress">{progress} <span aria-hidden="true" className="num">{seconds} s</span></p>}
-        {error && <p className="error">{error}</p>}
+        {progress && (
+          <p className="progress"><span>{progress} <span className="num">{seconds} s</span></span>
+            <button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}>Cancel</button></p>
+        )}
+        {error && (
+          <p className="error">{error} {retryRef.current && !busy && <button type="button" className="link-btn error-retry" onClick={() => retryRef.current?.()}>Retry</button>}</p>
+        )}
       </div>
 
       {screen === "start" && (
         <div className="start-grid">
         <form className="start-form" onSubmit={readSite}>
-          <h1 className="page-title">Which grants and tenders could fit your company?</h1>
+          <h1 className="page-title" ref={headingRef} tabIndex={-1}>Which grants and tenders could fit your company?</h1>
           <p className="lede">Enter a website. We draft the profile. You check it. We compare it with grants and tenders.</p>
           {!askText ? (
             <div className="hero-field">
@@ -260,6 +324,7 @@ export function App() {
           <h2 className="rule-title"><span>Sources we read</span></h2>
           <p className="sources-line">TED · Förderdatenbank of the federal government · EU Funding &amp; Tenders Portal · State development banks</p>
           <p className="sources-line num">Data as of 10 Dec 2026 · 1,531 grants · 351 tenders</p>
+          <p className="sources-line">Independent service. Sources are not partners or endorsers.</p>
         </section>
         <section className="three-steps" aria-label="How it works">
           {["Read the site", "Check the profile", "See the matrix"].map((t, i) => (
@@ -269,73 +334,83 @@ export function App() {
         </div>
       )}
 
-      {screen === "review" && s.profile && (
-        <form className="panel" onSubmit={match}>
-          <h1>Check the profile</h1>
-          <p className="lede">This is what we read from {s.profile.website ? <SafeLink href={s.profile.website}>the website</SafeLink> : "your description"}. Correct anything that is wrong, then answer the four questions below.</p>
-          <div className="cols">
-            <fieldset>
-              <legend>Company</legend>
-              <label className="field"><span>Company name</span><input value={s.profile.companyName} onChange={(e) => setProfile({ companyName: e.target.value })} /></label>
-              <label className="field"><span>Summary</span><textarea rows={5} value={s.profile.summary} onChange={(e) => setProfile({ summary: e.target.value })} /></label>
-              <label className="field"><span>Services <small>one per line</small></span><textarea rows={4} value={s.profile.services.join("\n")} onChange={(e) => setProfile({ services: lines(e.target.value) })} /></label>
-              <label className="field"><span>Technologies <small>one per line</small></span><textarea rows={3} value={s.profile.technologies.join("\n")} onChange={(e) => setProfile({ technologies: lines(e.target.value) })} /></label>
-              <div className="row2">
-                <label className="field"><span>City</span><input autoComplete="address-level2" value={s.profile.city ?? ""} onChange={(e) => setProfile({ city: e.target.value })} /></label>
-                <label className="field"><span>Country</span><input autoComplete="country-name" value={s.profile.country ?? ""} onChange={(e) => setProfile({ country: e.target.value })} /></label>
-              </div>
-              {!s.profile.city?.trim() && <p className="hint">Without a city, region checks show a question mark. We never guess it.</p>}
-              <label className="field"><span>Certifications <small>one per line</small></span><textarea rows={2} value={s.profile.certifications.join("\n")} onChange={(e) => setProfile({ certifications: lines(e.target.value) })} /></label>
-            </fieldset>
-
-            <fieldset>
-              <legend>Four questions the website cannot answer</legend>
+      {screen === "review" && s.profile && (() => {
+        const prof = s.profile;
+        const readCount = [prof.companyName, prof.summary, prof.services.join(""), prof.technologies.join(""), prof.city ?? "", prof.country ?? "", prof.size !== "unknown" ? "x" : "", prof.certifications.join("")].filter((v) => v.trim()).length;
+        const answered = [start.purpose ? 1 : 0, s.answers.started ? 1 : 0, s.answers.group ? 1 : 0, s.answers.deMinimis ? 1 : 0].reduce((a, b) => a + b, 0);
+        return (
+        <form onSubmit={match}>
+          <h1 ref={headingRef} tabIndex={-1}>Check the profile</h1>
+          <p className="profile-count num">{readCount} of 8 fields read · {8 - readCount} empty · Source: {prof.website ? <SafeLink href={prof.website}>the website</SafeLink> : "your description"}</p>
+          <div className="review-grid">
+            <div className="review-fields">
+              <section aria-labelledby="rv-company"><h2 id="rv-company" className="rule-title"><span>Company</span></h2>
+                <label className="field"><span>Company name</span><input maxLength={2000} value={prof.companyName} onChange={(e) => setProfile({ companyName: e.target.value })} /></label>
+                <label className="field"><span>Summary</span><textarea rows={4} maxLength={2000} value={prof.summary} onChange={(e) => setProfile({ summary: e.target.value })} /></label>
+              </section>
+              <section aria-labelledby="rv-what"><h2 id="rv-what" className="rule-title"><span>What it does</span></h2>
+                <label className="field"><span>Services <small>one per line, at most 60</small></span><textarea rows={4} value={prof.services.join("\n")} onChange={(e) => setProfile({ services: lines(e.target.value).slice(0, 60) })} /></label>
+                <label className="field"><span>Technologies <small>one per line, at most 60</small></span><textarea rows={3} value={prof.technologies.join("\n")} onChange={(e) => setProfile({ technologies: lines(e.target.value).slice(0, 60) })} /></label>
+              </section>
+              <section aria-labelledby="rv-where"><h2 id="rv-where" className="rule-title"><span>Where</span></h2>
+                <div className="row2">
+                  <label className="field"><span>City</span><input maxLength={2000} autoComplete="address-level2" value={prof.city ?? ""} onChange={(e) => setProfile({ city: e.target.value })} /></label>
+                  <label className="field"><span>Country</span><input maxLength={2000} autoComplete="country-name" value={prof.country ?? ""} onChange={(e) => setProfile({ country: e.target.value })} /></label>
+                </div>
+                {!prof.city?.trim() && <p className="hint">No city: region checks show a question mark.</p>}
+              </section>
+              <section aria-labelledby="rv-cert"><h2 id="rv-cert" className="rule-title"><span>Certifications</span></h2>
+                <label className="field"><span>Certifications <small>one per line, at most 60</small></span><textarea rows={2} value={prof.certifications.join("\n")} onChange={(e) => setProfile({ certifications: lines(e.target.value).slice(0, 60) })} /></label>
+              </section>
+            </div>
+            <aside className="review-side">
+              <h2 className="rule-title"><span>Four questions</span></h2>
+              <p className="answered-count num" aria-live="polite">{answered} of 4 answered</p>
               <div className="q">
-                <h2 className="q-title">1. What should be funded?</h2>
+                <h3 className="q-title">1. What should be funded?</h3>
                 <label className="field"><span>Purpose</span>
                   <select value={start.purpose} onChange={(e) => setStart({ purpose: e.target.value })} required>
                     <option value="">Choose a purpose</option>
                     {PURPOSES.map((p) => <option key={p}>{p}</option>)}
                   </select>
                 </label>
-                <label className="field"><span>In your own words <small>optional</small></span><input value={start.purposeText} onChange={(e) => setStart({ purposeText: e.target.value })} /></label>
+                <label className="field"><span>In your own words <small>optional</small></span><input maxLength={500} value={start.purposeText} onChange={(e) => setStart({ purposeText: e.target.value })} /><small className="counter num">{start.purposeText.length} / 500</small></label>
               </div>
-              <Choice n={2} title="Has the project already started?" hint="Begun, or supply contracts already signed. Most grants need the application first." value={s.answers.started} onChange={(v) => setAnswers({ started: v })} name="started" />
+              <Choice n={2} title="Has the project already started?" hint="Begun, or contracts signed." value={s.answers.started} onChange={(v) => setAnswers({ started: v })} name="started" />
               <div className="q">
-                <h2 className="q-title">3. Size and group</h2>
+                <h3 className="q-title">3. Size and group</h3>
                 <label className="field"><span>Company size</span>
-                  <select value={s.profile.size} onChange={(e) => setProfile({ size: e.target.value as CompanySize })}>
+                  <select value={prof.size} onChange={(e) => setProfile({ size: e.target.value as CompanySize })}>
                     {SIZES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                   </select>
                 </label>
-                <Choice title="Is the company linked to or partnered with other companies (25% or more)?" value={s.answers.group} onChange={(v) => setAnswers({ group: v })} name="group" />
+                <Choice title="Linked to other companies (25% or more)?" value={s.answers.group} onChange={(v) => setAnswers({ group: v })} name="group" />
               </div>
-              <Choice n={4} title="Has the company received de-minimis aid in the last three years?" hint="The cap is €300,000 for all companies linked by control." value={s.answers.deMinimis} onChange={(v) => setAnswers({ deMinimis: v })} name="deminimis" />
+              <Choice n={4} title="De-minimis aid in the last three years?" hint="Cap: €300,000 with linked companies." value={s.answers.deMinimis} onChange={(v) => setAnswers({ deMinimis: v })} name="deminimis" />
               {s.answers.deMinimis === "yes" && (
-                <label className="field"><span>Roughly how much? <small>optional</small></span><input value={s.answers.deMinimisAmount} onChange={(e) => setAnswers({ deMinimisAmount: e.target.value })} placeholder="e.g. €40,000" /></label>
+                <label className="field"><span>Roughly how much? <small>optional</small></span><input maxLength={2000} value={s.answers.deMinimisAmount} onChange={(e) => setAnswers({ deMinimisAmount: e.target.value })} placeholder="e.g. €40,000" /></label>
               )}
-            </fieldset>
+              {prof.openQuestions.length > 0 && (
+                <section className="open-q" aria-labelledby="openq">
+                  <h3 id="openq">Still open</h3>
+                  <ul>{prof.openQuestions.map((q) => <li key={q}>{q}</li>)}</ul>
+                </section>
+              )}
+            </aside>
           </div>
-
-          {s.profile.openQuestions.length > 0 && (
-            <section className="open-q" aria-labelledby="openq">
-              <h2 id="openq">Questions the website left open</h2>
-              <ul>{s.profile.openQuestions.map((q) => <li key={q}>{q}</li>)}</ul>
-            </section>
-          )}
-
-          <p className="fineprint">When you approve, the fields above, your answers and the purpose are sent to the AI model provider (Anthropic's Claude) to check them against grants and tenders. Do not enter confidential details.</p>
-          <div className="actions">
+          <div className="sticky-bar">
+            <span className="sticky-note">Fields, answers and purpose go to the model provider (Anthropic Claude, or OpenRouter and its model provider). No confidential details.</span>
             <button type="button" className="btn btn-quiet" onClick={() => go("start")}>Back</button>
             <Button type="submit" busy={busy === "matrix"}>Approve and match</Button>
           </div>
         </form>
-      )}
+        );
+      })()}
 
       {screen === "matrix" && s.rows && s.profile && (
         <>
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
-          <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} onEdit={() => go("review")} />
+          <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")} onEdit={() => go("review")} />
         </>
       )}
       <footer className="site-foot">
