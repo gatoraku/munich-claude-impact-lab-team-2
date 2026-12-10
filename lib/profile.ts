@@ -11,7 +11,7 @@ const MAX_TEXT_CHARS = 20_000;
 
 /** Everything in `Profile` except `website`, which code fills in. */
 export const profileSchema = z.object({
-  companyName: z.string().describe("Legal name if stated (usually in the Impressum), otherwise the name used on the site. Empty if unknown."),
+  companyName: z.string().describe("Legal name if stated (usually in the imprint, called Impressum in German), otherwise the name used on the site. Empty if unknown."),
   summary: z.string().describe("Two short plain sentences on what the company does and for whom."),
   services: z.array(z.string()).describe("What it sells, as short noun phrases, most important first, at most 10."),
   technologies: z.array(z.string()).describe("Named products, languages, platforms and standards it works with, at most 12."),
