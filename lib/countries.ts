@@ -14,6 +14,8 @@ export interface CountryInfo {
   /** Credit line the licence asks for. Show it with the results. */
   credit: string;
   tenderSource: string;
+  /** How a company profile names this country. */
+  home: RegExp;
   /** Official pages to look up a company. */
   registers: { label: string; why: string; url: string }[];
   /** Reads the files, only when somebody asks for this country. */
@@ -29,10 +31,35 @@ export const COUNTRIES: Partial<Record<CountryAbroad, CountryInfo>> = {
     currency: "GBP",
     credit: "Contains public sector information licensed under the Open Government Licence v3.0.",
     tenderSource: "Find a Tender and Contracts Finder",
+    home: /^(uk|u\.k\.|gb|gbr|united kingdom|great britain|england|scotland|wales|northern ireland)\b/i,
     registers: [{ label: "Companies House", why: "The official UK company register, with filed accounts.", url: "https://find-and-update.company-information.service.gov.uk/" }],
     load: async () => {
       const [tenders, awards, grants] = await Promise.all([import("../data/tenders-uk.json"), import("../data/awards-uk.json"), import("../data/grants-uk.json")]);
       return { tenders: rows<Tender>(tenders), awards: rows<Award>(awards), grants: rows<Grant>(grants) };
+    },
+  },
+  US: {
+    name: "the United States",
+    currency: "USD",
+    credit: "Source: SAM.gov, USAspending.gov and Grants.gov, U.S. Government, public domain.",
+    tenderSource: "SAM.gov (federal tenders only)",
+    home: /^(us|usa|u\.s\.a?\.?|united states|america)\b/i,
+    registers: [{ label: "SAM.gov", why: "Companies must usually be registered here to win a US federal contract.", url: "https://sam.gov/search" }],
+    load: async () => {
+      const [tenders, awards, grants] = await Promise.all([import("../data/tenders-us.json"), import("../data/awards-us.json"), import("../data/grants-us.json")]);
+      return { tenders: rows<Tender>(tenders), awards: rows<Award>(awards), grants: rows<Grant>(grants) };
+    },
+  },
+  CA: {
+    name: "Canada",
+    currency: "CAD",
+    credit: "Contains information licensed under the Open Government Licence – Canada.",
+    tenderSource: "CanadaBuys",
+    home: /^(ca|can|canada)\b/i,
+    registers: [{ label: "Corporations Canada", why: "The official register of federal corporations.", url: "https://ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html" }],
+    load: async () => {
+      const [tenders, awards] = await Promise.all([import("../data/tenders-ca.json"), import("../data/awards-ca.json")]);
+      return { tenders: rows<Tender>(tenders), awards: rows<Award>(awards), grants: [] }; // we found no list that says which programmes are open
     },
   },
 };
@@ -41,7 +68,10 @@ const loaded = new Map<CountryAbroad, Promise<CountryData>>();
 export function dataFor(country: CountryAbroad): Promise<CountryData> {
   let data = loaded.get(country);
   if (!data) {
-    data = infoFor(country).load();
+    data = infoFor(country).load().then(async (d) => {
+      const { isOpenCompetition } = await import("./access"); // loaded here, because access.ts needs this table
+      return country === "UK" ? d : { ...d, tenders: d.tenders.filter(isOpenCompetition) };
+    });
     data.catch(() => loaded.delete(country));
     loaded.set(country, data);
   }
@@ -69,6 +99,7 @@ export function abroadOf(id: string): CountryInfo | null {
 /** Sent along with every result from abroad. Says nothing about who may bid. */
 export const tenderNote = (info: CountryInfo) =>
   `Beta: saved notices from ${info.tenderSource}, not a live search. If your company is not based in ${info.name}, check the rules on access for foreign bidders.`;
+export const NO_GRANTS = (info: CountryInfo) => `We have no list of open funding programmes in ${info.name} yet, so we cannot show any. This does not mean that there are none.`;
 export const grantNote = (info: CountryInfo) =>
   `Beta: a saved list. Many programmes ask for a company based or working in ${info.name}, so check who may apply first.`;
 

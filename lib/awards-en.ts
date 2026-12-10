@@ -1,7 +1,7 @@
 // Past winners of similar contracts outside Germany, from saved English award notices.
 // Strict on purpose: naming nobody is better than naming the wrong company.
 import { companyKey, isSameCompany } from "./competition";
-import { wordsOf } from "./search-en";
+import { sameTrade, wordsOf } from "./search-en";
 import type { Award, Competition, Competitor, Tender } from "./types";
 
 const MIN_AWARDS_WITH_BIDS = 4;
@@ -15,6 +15,9 @@ const VAGUE = new Set(wordsOf(
 
 /** Reference numbers such as "FSCS580" say nothing about the work. */
 const titleWords = (title: string) => wordsOf(title.replace(/\b\w*\d[\w/-]*/g, " "));
+
+/** One of these alone does not make two contracts similar. */
+const BROAD = new Set(wordsOf("training trainer course workshop construction renovation cleaning survey audit event waste food print canada canadian states america army navy force"));
 
 interface Index { entries: { award: Award; words: string[] }[]; weight: (w: string) => number; since: string }
 const cache = new WeakMap<Award[], Index>();
@@ -53,8 +56,14 @@ export function similarAwards(tender: Pick<Tender, "id" | "title" | "buyer" | "c
     const clear = shared.filter((w) => !VAGUE.has(w));
     const specific = tender.cpv.some((c) => isSpecific(c) && award.cpv.includes(c));
     const sameBranch = tender.cpv.some((c) => award.cpv.some((a) => a.slice(0, 3) === c.slice(0, 3)));
+    if (!clear.length) return [];
+    // The USA and Canada have no product codes, so the titles must name the same kind of work and share a word that says more than "training".
+    if (!tender.cpv.length || !award.cpv.length) {
+      const share = (2 * sum(shared)) / (whole + sum(words));
+      return share >= 0.3 && clear.some((w) => !BROAD.has(w)) && sameTrade(tender.title, award.title) ? [{ award, score: share }] : [];
+    }
     // One clear word needs the same specific code. Two clear words need at least the same branch.
-    if (!clear.length || !(specific || (clear.length >= 2 && sameBranch))) return [];
+    if (!(specific || (clear.length >= 2 && sameBranch))) return [];
     const share = (2 * sum(shared)) / (whole + sum(words));
     return share >= (clear.length >= 2 ? 0.3 : 0.45) ? [{ award, score: share + (specific ? 0.2 : 0) }] : [];
   }).sort((a, b) => b.score - a.score || b.award.publishedAt.localeCompare(a.award.publishedAt)).slice(0, 30);

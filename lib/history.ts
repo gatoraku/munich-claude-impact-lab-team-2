@@ -347,7 +347,7 @@ export async function previousRounds(
 ): Promise<TenderHistory> {
   const { fetchImpl = fetch, timeoutMs = 5000, awards = awardData as Award[] } = deps;
   const abroad = abroadOf(tender.id);
-  if (abroad) return { rounds: [], note: `We cannot look up earlier rounds in ${abroad.name} yet: our saved award notices only cover recent weeks.` };
+  if (abroad) return { rounds: [], note: `We cannot look up earlier rounds in ${abroad.name} yet: our saved award notices only cover recent months.` };
   const stop = new AbortController();
   const timer = setTimeout(() => stop.abort(), timeoutMs);
   try {

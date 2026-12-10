@@ -9,7 +9,7 @@ Each file does one job. Most have a test next to them, called `name.test.ts`. Pa
 | **Check the fit** | `match.ts` compares requirements and proves every quote, `score.ts` and `eligibility.ts` turn that into one answer, `pipeline.ts` runs the whole check |
 | **Funding knowledge** | `funding.ts` holds the expert's rules, `facts.ts` the researched amounts |
 | **Past contracts** | `fields.ts` tells which field a contract is in, so that cleaning is compared with cleaning and IT with IT. `competition.ts` finds similar contracts and winners, `history.ts` earlier rounds of the same tender |
-| **Countries** | `countries.ts` is the table of countries with their files, currency and credit line. `search-en.ts` (tenders), `awards-en.ts` (past winners) and `grants-abroad.ts` do the search outside Germany, `uk.ts` reads UK notices |
+| **Countries** | `countries.ts` is the table of countries with their files, currency and credit line. `search-en.ts` (tenders), `awards-en.ts` (past winners) and `grants-abroad.ts` do the search outside Germany, `access.ts` reads who may bid at all, `uk.ts` and `north-america.ts` read the notices |
 | **Help to win** | `partners.ts` finds companies to bid with, `outreach.ts` drafts a message to them, `calendar.ts` saves the deadline, `coach.ts` suggests improvements, `pack.ts` writes the export |
 | **Join the platform** | `registry.ts` keeps the profiles that companies publish |
 | **Where both sides meet** | `calls.ts` keeps the calls that offices publish, who is interested, and the answers for everyone |

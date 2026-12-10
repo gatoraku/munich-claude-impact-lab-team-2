@@ -36,14 +36,14 @@ Call `/api/match` and `/api/grants` at the same time, so each list appears as so
 
 If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The message is written for users, so you can show it as it is.
 
-## Germany or the United Kingdom (beta)
+## Germany, the United Kingdom, the USA or Canada (beta)
 
-Send `"country": "UK"` with `/api/first-look`, `/api/match` and `/api/grants`. Without it, or with `"DE"`, everything works as before. Use the same country in all three calls. The other calls need nothing new: they see the country from the tender or grant you send.
+Send `"country": "UK"`, `"US"` or `"CA"` with `/api/first-look`, `/api/match` and `/api/grants`. Without it, or with `"DE"`, everything works as before. Use the same country in all three calls. The other calls need nothing new: they see the country from the tender or grant you send.
 
-| What | For the United Kingdom |
+| What | Outside Germany |
 |---|---|
 | `country`, `note`, `credit` | Come with the first look, matches and grants. Always show `note` and `credit`. The licence asks for the credit line |
-| `live` | Always `false`, because UK tenders are a saved list. `checked`, `weak`, `notChecked`, `partial`, `timeLeft` and the time limits work as for Germany |
+| `live` | Always `false`, because these tenders are a saved list. `checked`, `weak`, `notChecked`, `partial`, `timeLeft` and the time limits work as for Germany |
 | `tender.estimatedValue` | `{ "amount": 120000, "currency": "GBP" }` or `null`. Format it with its own currency. `estimatedValueEur` is always `null`, so never print a euro sign |
 | `grant.level` | Can also be `"national"` |
 | `detailsNeeded[].unit` | `"GBP"` instead of `"EUR"` |
@@ -51,6 +51,14 @@ Send `"country": "UK"` with `/api/first-look`, `/api/match` and `/api/grants`. W
 | `/api/history` | Always an empty list with a `note` |
 | `/api/coach` | `draft.language` is `"en"`, and `draft.german` holds the English text too. Show one text without a language switch |
 | Message to a partner | `german` and `english` are the same English text |
+
+**USA and Canada only:**
+
+| What | Meaning |
+|---|---|
+| `warning` on a tender, in the first look and in matches | Only certain companies may bid, such as small US firms or suppliers on a list. Show it at the top of the card. The same point is the first entry in `marks`, with the quote. For companies from other countries these tenders come last |
+| `tender.estimatedValue` | Always missing. Show "not stated" |
+| Grants in Canada | Always empty. Show `note`, which explains why |
 
 An unknown country gives a 422. To empty the results when the user switches, call again with the new country. Saved examples are for Germany only.
 

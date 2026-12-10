@@ -12,7 +12,7 @@ const SUBJECTS: Subject[] = [
   [/web ?-?(site|seite|design|dev|portal|entwick)|homepage|\bcms\b|content management|wordpress|drupal/i, /web ?sites?|web (design|development|portal|platform|services)|content management|\bCMS\b|intranet/i, ["72413000", "72415000", "72212220", "72420000"]],
   [/\bapps?\b|mobile app/i, /mobile app\w*|\bapps?\b|application development/i, ["72212210", "48219100"]],
   [/software ?-?(dev|eng|entwick)|develop\w* (\w+ ){0,3}(software|apps?|application|platform)|(custom|bespoke) software|individualsoftware|programmier/i,
-    /software (development|engineering|design)|bespoke (software|application|system)\w*|(application|web ?site|web|app|digital|platform|portal|database|system) (design and |build and )?(development|build)|digital (development|delivery|product)|develop\w*[^.|]{0,40}\b(software|platform|portal|web ?site|app|application|digital)\b|(software|web|application|app) developers?/i, ["72200000", "72210000", "72211000", "72212000", "72230000", "72240000", "72262000"]],
+    /software (development|engineering|design)|bespoke (software|application|system)\w*|(application|web ?site|web|app|digital|platform|portal|database|system) (design and |build and )?(development|build)|digital (development|delivery|product)|develop\w*[^.|]{0,40}\b(software|platform|portal|web ?site|app|application|digital)\b|(software|web|application|app) developers?|software or hardware engineering|application programming services|web platform development/i, ["72200000", "72210000", "72211000", "72212000", "72230000", "72240000", "72262000"]],
   [/artificial intelligence|machine learning|\b(ai|ki|llms?)\b|künstliche intelligenz|chat ?-?bot/i, /\bAI\b|artificial intelligence|machine learning|chat ?bots?|language models?|\bLLMs?\b|automation/i, []],
   [/dashboard|business intelligence|data (warehouse|analy|platform|science|engineer)|datenanalyse|analytics/i, /dashboards?|business intelligence|data (warehouse|analy\w+|platform|science|engineering|management)|analytics/i, ["72316000", "48482000", "72330000"]],
   [/\bgis\b|geo-?(spatial|data|inform|daten)|mapping/i, /\bGIS\b|geographic information|geospatial|mapping/i, ["38221000", "48326000"]],
@@ -63,6 +63,8 @@ const FILLER = new Set(("about above also and any are for from have help into li
   "council authority government national local united kingdom british england scotland wales small large good best offer offering looking find des der die das und für von mit eine einer unternehmen dienstleistung dienstleistungen").split(" "));
 
 const stem = (w: string) => w.toLowerCase().replace(/ies$/, "y").replace(/(?<=\w{4})(ings?|ers?|es|s)$/, "");
+/** Do both titles name the same kind of work, such as cleaning? */
+export const sameTrade = (a: string, b: string) => SUBJECTS.some(([, words]) => all(words, a).length > 0 && all(words, b).length > 0);
 export const wordsOf = (s: string) => [...new Set((s.match(/\p{L}{3,}/gu) ?? []).filter((w) => !FILLER.has(w.toLowerCase())).map(stem))];
 
 const codeStem = (code: string) => code.replace(/0+$/, "").padEnd(3, "0");
@@ -121,7 +123,8 @@ export function searchEnglish(
     let score = 0;
     subjects.forEach(([, words, cpv], i) => {
       const inTitle = all(words, x.title), inIntro = all(words, x.intro), mentions = inIntro.length ? all(words, x.body).length : 0;
-      const main = hasCode(tender.cpv.slice(0, 1), cpv), other = hasCode(tender.cpv, cpv);
+      // The USA and Canada have no such codes. There the category name says the same.
+      const main = tender.cpv.length ? hasCode(tender.cpv.slice(0, 1), cpv) : all(words, x.category).length > 0, other = hasCode(tender.cpv, cpv);
       if (!inTitle.length && !main && !(inIntro.length && (other || wide || mentions >= 4))) return;
       matched.push(...(inTitle.length ? inTitle : inIntro), ...(inTitle.length || inIntro.length ? [] : [x.category].filter(Boolean)));
       score += ((inTitle.length ? 10 : 0) + (main ? 7 : other ? 3 : 0) + (inIntro.length ? 3 : 0) + Math.min(3, mentions) / 2) * (1 - 0.25 * i);

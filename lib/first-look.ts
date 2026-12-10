@@ -6,8 +6,9 @@ import tenderData from "../data/tenders.json";
 import awardData from "../data/awards.json";
 import cascadeData from "../data/grants-cascade.json";
 import grantData from "../data/grants.json";
+import { goesLast, restrictionOf } from "./access";
 import { competitionAbroad } from "./awards-en";
-import { dataFor, infoFor, tenderNote, type Country, type CountryAbroad, type CountryInfo } from "./countries";
+import { dataFor, infoFor, NO_GRANTS, tenderNote, type Country, type CountryAbroad, type CountryInfo } from "./countries";
 import { matchGrantsAbroad } from "./grants-abroad";
 import { searchEnglish } from "./search-en";
 import { bidsReason, competitionFor, withoutLegalForm } from "./competition";
@@ -23,6 +24,8 @@ export interface FirstLookTender {
   view: "strong" | "possible";
   reasons: string[];
   competition: Competition;
+  /** Only certain companies may bid. Show it at the top. Outside Germany only. */
+  warning?: string;
 }
 
 /**
@@ -115,15 +118,19 @@ export function detailsAbroad(tenders: Tender[], grants: Grant[], { currency }: 
 async function firstLookAbroad(country: CountryAbroad, input: { companyName: string; website?: string | null; city?: string | null; vatId?: string | null } & SearchGoal, check: typeof checkCompany, limit: number, today: string): Promise<FirstLook> {
   const info = infoFor(country);
   const [checked, data] = await Promise.all([check({ name: input.companyName, website: input.website, city: input.city, vatId: input.vatId }), dataFor(country)]);
-  const rank = (t: FirstLookTender) => (t.view === "strong" ? 0 : durationFits(t.tender, input.durationMonths) === false ? 2 : 1);
-  const tenders = searchEnglish(input.purpose, data.tenders, { limit: limit + 3, today })
-    .map((hit) => view(hit.tender, hit.matched, input.companyName, input, data.awards, competitionAbroad)).sort((a, b) => rank(a) - rank(b)).slice(0, limit);
+  // We do not know yet where the company is based, so tenders kept for certain companies come last.
+  const rank = (t: FirstLookTender) => (goesLast(t.tender, null) ? 3 : 0) + (t.view === "strong" ? 0 : durationFits(t.tender, input.durationMonths) === false ? 2 : 1);
+  const tenders = searchEnglish(input.purpose, data.tenders, { limit: country === "UK" ? limit + 3 : 25, today })
+    .map((hit): FirstLookTender => {
+      const warning = restrictionOf(hit.tender)?.warning;
+      return { ...view(hit.tender, hit.matched, input.companyName, input, data.awards, competitionAbroad), ...(warning && { warning }) };
+    }).sort((a, b) => rank(a) - rank(b)).slice(0, limit);
   const grants = matchGrantsAbroad(country, input.purpose, data.grants, { city: input.city }, { today, limit }).map((hit) => ({ ...hit, warning: null }));
   // German registers only help when the company's own site has a German legal notice.
   const company = { ...checked, manualChecks: [...info.registers, ...(checked.imprint ? checked.manualChecks : [])] };
   return {
     company, tenders, grants, detailsNeeded: detailsAbroad(tenders.map((t) => t.tender), grants.map((g) => g.grant), info),
-    note: `${NOTE} ${tenderNote(info)}`, country, credit: info.credit,
+    note: [NOTE, tenderNote(info), data.grants.length ? "" : NO_GRANTS(info)].filter(Boolean).join(" "), country, credit: info.credit,
   };
 }
 
@@ -140,7 +147,7 @@ function view(tender: Tender, matched: string[], companyName: string, goal: Sear
   const competition = past ? compete(tender, awards, { excludeCompany: companyName }) : everyone;
 
   const reasons = past
-    ? [`A company with this name has won ${past.wins === 1 ? "a similar contract" : `${past.wins} similar contracts`} since ${compete === competitionFor ? "2025" : "autumn 2026"}.`]
+    ? [`A company with this name has won ${past.wins === 1 ? "a similar contract" : `${past.wins} similar contracts`} since ${compete === competitionFor ? "2025" : awards.map((a) => a.publishedAt.slice(0, 7)).filter(Boolean).sort()[0]}.`]
     : [matched.length ? `The notice mentions ${matched.slice(0, 3).map((w) => `"${w}"`).join(", ")}.` : "Found by searching for what you described."];
   const fits = durationFits(tender, goal.durationMonths);
   if (fits !== null) reasons.push(`It runs for ${tender.durationMonths} months${fits ? ", close to what you want." : `, but you asked for about ${goal.durationMonths}.`}`);

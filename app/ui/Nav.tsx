@@ -19,7 +19,7 @@ export function Nav() {
   const here = usePathname();
   return (
     <nav className={css.nav} aria-label="Pages">
-      <Link href="/demo" className={css.brand}><Mark />Tender match</Link>
+      <Link href="/demo" className={css.brand}><Mark />GrantMax</Link>
       <div>{PAGES.map(({ href, word, icon }) => <Link key={href} href={href} aria-current={here === href ? "page" : undefined}><Icon of={icon} size={20} />{word}</Link>)}</div>
     </nav>
   );

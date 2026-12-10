@@ -1,8 +1,8 @@
-# Where companies and public offices meet
+# GrantMax
 
 **An open platform for public tenders and grants. Companies see what may fit. Public offices find companies that fit.**
 
-Team 2 at the Claude Impact Lab Munich, 10 December 2026. Working title: _Second Opinion_ (not final).
+Team 2 at the Claude Impact Lab Munich, 10 December 2026.
 
 ![Earlier winners of a tender, and companies that won similar contracts](docs/images/partners.png)
 
@@ -41,7 +41,7 @@ Connect Claude, ChatGPT or another AI app to our data, then ask in your own word
 - **Address:** `https://tender-match-sage.vercel.app/api/mcp` (an MCP server, no login needed)
 - **Claude:** Settings, Connectors, Add custom connector, paste the address.
 - **ChatGPT:** turn on developer mode, then add the address as a new app without login.
-- **Claude Code:** `claude mcp add --transport http tender-match https://tender-match-sage.vercel.app/api/mcp`
+- **Claude Code:** `claude mcp add --transport http grantmax https://tender-match-sage.vercel.app/api/mcp`
 
 It can find and read tenders, grants, past winners and companies on the platform. It only reads, so it can't publish or send anything. The code is in `lib/mcp.ts`.
 
@@ -52,6 +52,7 @@ It can find and read tenders, grants, past winners and companies on the platform
 - Profiles are written by the companies. We don't check them. There is no login or database yet: profiles are kept in a file on the machine that runs the app.
 - We save German tenders and past winners of all fields, but outside IT only a sample: up to about 200 open tenders and 1,700 past awards per field. The live search finds more open tenders, but only those on TED.
 - For rare kinds of work we have too few past contracts. Then the app shows no usual number of bids.
+- The UK, the USA and Canada are a beta with saved notices, not a live search. US and Canadian tenders show a warning when only certain companies may bid. For Canada we have no grants.
 - Tenders and grants of other EU countries are not covered yet.
 
 ## Demo

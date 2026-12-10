@@ -5,16 +5,17 @@ import nationalData from "../data/tenders-national.json";
 import euTenderData from "../data/tenders-eu.json";
 import tenderData from "../data/tenders.json";
 import { UserError, type AskJson } from "./claude";
+import { goesLast, restrictionMark, restrictionOf } from "./access";
 import { competitionAbroad } from "./awards-en";
 import { chanceFor, competitionFor } from "./competition";
+import { dataFor, grantNote, NO_GRANTS, infoFor, tenderNote, type Country, type CountryAbroad } from "./countries";
 import { inSameFields } from "./fields";
-import { dataFor, grantNote, infoFor, tenderNote, type Country, type CountryAbroad } from "./countries";
 import { eligibilityFor } from "./eligibility";
 import { moneyFor, statusWarning } from "./facts";
 import { recommendations, standardCheck, watchList } from "./funding";
 import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
 import { shortlistGrantsAbroad } from "./grants-abroad";
-import { CHECK_MS, SHORTLIST_MS, checkTender, shortlist } from "./match";
+import { CHECK_MS, NO_REQUIREMENTS, SHORTLIST_MS, checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
 import { sameField, searchEnglish } from "./search-en";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
@@ -41,7 +42,9 @@ export function candidatesAbroad(profile: Profile, goal: SearchGoal | undefined,
   const asked = purpose ? searchEnglish(purpose, all, { limit: 40, today, wide: true }).map((h) => h.tender) : [];
   const hits = profile.services.slice(0, 10).map((s) => searchEnglish(s, all, { limit: 8, today }).map((h) => h.tender));
   const inTurn = Array.from({ length: 8 }, (_, i) => hits.flatMap((h) => h[i] ?? [])).flat();
-  const found = [...new Set([...asked, ...inTurn])].slice(0, 50);
+  // For a company from elsewhere, tenders kept for certain companies come last.
+  const closed = (t: Tender) => Number(goesLast(t, profile.country));
+  const found = [...new Set([...asked, ...inTurn])].sort((a, b) => closed(a) - closed(b)).slice(0, 50);
   return found.length >= ENOUGH_ABROAD ? found : [...new Set([...found, ...sameField(purpose || profile.services.join(". "), all, today)])].slice(0, MAX_CANDIDATES);
 }
 
@@ -141,11 +144,19 @@ async function pickAndCheck(
   // replaced by the search order as well. Each notice is still checked, and weak fits are dropped.
   if (abroad && !picked.length) picked = inOrder();
   const results = await Promise.allSettled(picked.map((tender) => inTime((async (): Promise<TenderMatch> => {
-    const { fit, summary, marks, tips, unproven } = await checkTender(profile, tender, { goal, today, ...(ask && { ask }) });
+    const restriction = restrictionOf(tender);
+    // Claude checks the rest of the notice. Who may bid at all is read by code and comes first.
+    const rest = restriction ? { ...tender, selectionCriteria: tender.selectionCriteria.filter((c) => c.trim() !== restriction.quote) } : tender;
+    const checked = await checkTender(profile, rest, { goal, today, ...(ask && { ask }) });
+    const { fit, tips, unproven } = checked;
+    const marks = restriction
+      ? [restrictionMark(restriction, tender.id, profile.country), ...checked.marks.filter((m) => !restriction.quote.includes(m.quote) && !/set[- ]aside|selective tendering/i.test(`${m.requirement} ${m.quote}`))]
+      : checked.marks;
+    const summary = restriction ? checked.summary.replace(NO_REQUIREMENTS, "Apart from who may bid, we found no requirement we can check, so please read the official documents.") : checked.summary;
     const { counted, score, eligibility } = judge(marks, unproven);
     const competition = compete(tender);
     const timeLeft = timeLeftFor(tender.deadline, counted, today);
-    return { tender, fit, eligibility, score, summary, marks, tips, competition, chance: chanceFor(counted, score, competition), ...(timeLeft && { timeLeft }) };
+    return { tender, fit, eligibility, score, summary, marks, tips, competition, chance: chanceFor(counted, score, competition), ...(timeLeft && { timeLeft }), ...(restriction && { warning: restriction.warning }) };
   })(), checkMs)));
   // One failed check should not cost the user the others.
   const matches = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
@@ -156,8 +167,10 @@ async function pickAndCheck(
   }
   const notChecked = picked.length - matches.length;
   const fitting = matches.filter((m) => m.fit !== "weak");
+  const kept = (m: TenderMatch) => Number(goesLast(m.tender, profile.country));
   return {
-    matches: checkableFirst(fitting.sort(bestFirst)).slice(0, limit),
+    // Tenders kept for certain companies stay last, whatever else speaks for them.
+    matches: checkableFirst(fitting.sort(bestFirst)).sort((a, b) => kept(a) - kept(b)).slice(0, limit),
     checked: picked.length,
     weak: matches.length - fitting.length,
     notChecked,
@@ -168,6 +181,10 @@ async function pickAndCheck(
 
 /** Profile in, best grants out. A separate call, so the screen can load tenders and grants side by side. */
 export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5, { checkMs = CHECK_MS + SLACK_MS, country = "DE" }: Pick<MatchDeps, "checkMs" | "country"> = {}): Promise<GrantsResponse> {
+  if (country !== "DE" && !(await dataFor(country)).grants.length) {
+    const info = infoFor(country);
+    return { grants: [], checked: 0, weak: 0, notChecked: 0, partial: false, standard: [], watchList: [], recommendations: [], country, note: NO_GRANTS(info), credit: info.credit };
+  }
   // Paused programmes belong on the watch list, not among the things to apply for now.
   const picked = country === "DE"
     ? await shortlistGrants(profile, openGrants, { limit: limit + SPARE, goal })
