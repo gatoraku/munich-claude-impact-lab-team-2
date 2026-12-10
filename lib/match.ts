@@ -93,6 +93,7 @@ export async function shortlist(
     user: `${profileBlock(profile)}${goalBlock(goal)}\n\nToday is ${today}. Pick ${Math.min(limit + 3, open.length)} tenders.`,
     effort: "low",
     maxTokens: 4000,
+    light: true,
     timeoutMs: SHORTLIST_MS,
   });
 

@@ -4,6 +4,9 @@ import type { z } from "zod";
 
 export const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5"; // Haiku or Sonnet only: never Opus. Set CLAUDE_MODEL=claude-haiku-5-5 for a cheaper, slower run
 
+/** For picking from a list: reads much, writes a few ids, at a twentieth of the price per token. The checks themselves stay on MODEL. */
+export const LIGHT_MODEL = process.env.CLAUDE_LIGHT_MODEL || "claude-haiku-5-5";
+
 /** An error whose message is safe to show to the user. */
 export class UserError extends Error {}
 
@@ -16,6 +19,8 @@ export type AskJson = <S extends z.ZodType>(args: {
   maxTokens?: number;
   /** Limit for this call including its retries. A step the user waits for passes a short one. */
   timeoutMs?: number;
+  /** Use LIGHT_MODEL. If it fails, MODEL answers instead. */
+  light?: boolean;
 }) => Promise<z.infer<S>>;
 
 let client: Anthropic | undefined;
@@ -39,23 +44,27 @@ const status = (error: unknown) => (error instanceof Anthropic.APIError ? error.
 // The longest any call may take, including its retries. Steps the user waits for pass a shorter `timeoutMs`.
 const CALL_MS = 50_000;
 
-const askClaude: AskJson = async ({ schema, system, user, effort = "low", maxTokens = 16000, timeoutMs = CALL_MS }) => {
+const askClaude: AskJson = async ({ schema, system, user, effort = "low", maxTokens = 16000, timeoutMs = CALL_MS, light = false }) => {
   const format = zodOutputFormat(schema);
   const signal = AbortSignal.timeout(timeoutMs);
   // Not messages.parse(): it throws on a cut-off answer before we can see why it stopped.
   const anthropic = getClient();
   countCall();
-  const send = (speed: "fast" | "standard") => anthropic.messages.create({
-    model: MODEL,
+  const send = (speed: "fast" | "standard", model = MODEL) => anthropic.messages.create({
+    model,
     speed,
     max_tokens: maxTokens,
-    system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
+    // Storing a prompt costs extra, so only rules that every company shares are stored, not a list picked for one company.
+    system: [{ type: "text", text: system, ...(!light && { cache_control: { type: "ephemeral" as const } }) }],
     messages: [{ role: "user", content: user }],
     output_config: { effort, format },
   }, { signal, maxRetries: speed === "fast" ? 0 : 2 });
   // Fast mode is the same model with quicker output, at double the price. It has its own rate limit, so fall back to normal speed.
   // Only Opus has it.
-  const res = await send(MODEL.includes("opus") ? "fast" : "standard").catch((error) => {
+  const first = light
+    ? send("standard", LIGHT_MODEL).catch((error) => { if (signal.aborted) throw error; console.error(error); return send("standard"); })
+    : send(MODEL.includes("opus") ? "fast" : "standard");
+  const res = await first.catch((error) => {
     if (signal.aborted || !MODEL.includes("opus") || status(error) === 401 || /credit balance|usage limits/i.test(String(error))) throw error;
     return send("standard");
   }).catch((error) => {
