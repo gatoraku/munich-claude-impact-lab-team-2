@@ -2,7 +2,7 @@
 // Contact persons, emails and phone numbers are never requested.
 import { writeFile } from "node:fs/promises";
 import type { Award, CompanySize, Tender } from "../lib/types";
-import { FIELDS, parseTender } from "../lib/ted";
+import { FIELDS, openOn, parseTender } from "../lib/ted";
 
 const API = "https://api.ted.europa.eu/v3/notices/search";
 const BASE = "buyer-country=DEU AND classification-cpv=72000000";
@@ -45,9 +45,9 @@ const link = (id: string) => `https://ted.europa.eu/en/notice/-/detail/${id}`;
 const today = new Date().toISOString().slice(0, 10).replaceAll("-", "");
 
 const openRaw = await search(
-  `${BASE} AND notice-type=cn-standard AND publication-date>=20260901 AND deadline-receipt-tender-date-lot>${today} SORT BY publication-date DESC`,
+  `${BASE} AND notice-type=cn-standard AND publication-date>=20260901 AND ${openOn(today)} SORT BY publication-date DESC`,
   FIELDS,
-  250,
+  1000,
 );
 const tenders: Tender[] = openRaw.map(parseTender);
 

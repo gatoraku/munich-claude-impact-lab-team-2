@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { checkCompany, type CheckCache, type CompanyCheck } from "./credibility";
-import type { Award } from "./types";
+import { checkCompany, enrichProfile, newTedMemory, type CheckCache, type CompanyCheck } from "./credibility";
+import type { Award, Profile } from "./types";
 
 function record(name: string, city: string, entity: object = {}, status = "ISSUED") {
   return {
@@ -129,12 +129,12 @@ const notice = (id: string, winners: string[], cities: string[], procedure = id)
   "winner-name": { deu: winners }, "winner-city": cities, "procedure-identifier": procedure,
 });
 
-test("live wins replace the saved sample, count each procedure once and skip similar names", async () => {
+test("live wins count each procedure once and skip similar names", async () => {
   const ted = [
     notice("5", ["Muster GmbH", "Muster GmbH", "Petra Beispiel"], ["Bonn", "Kiel"]), notice("4", ["Muster GmbH"], ["Bonn"], "p"), notice("3", ["Muster GmbH"], ["Bonn"], "p"),
     notice("2", ["Muster GmbH & Co. KG"], ["Bonn"]), notice("1", ["Hans Muster GmbH"], ["Bonn"]),
   ];
-  const c = await checkCompany({ name: "Muster GmbH", city: "Bonn" }, { fetchImpl: fakeFetch([], 0, ted).impl, awards: [award("1", "Muster GmbH", "Bonn")] });
+  const c = await checkCompany({ name: "Muster GmbH", city: "Bonn" }, { fetchImpl: fakeFetch([], 0, ted).impl, awards: [] });
   expect(c.facts.filter((f) => f.label === "Public contracts won")).toHaveLength(1);
   const won = get(c, "Public contracts won");
   expect(won?.value).toContain("in 2 award procedures published in the EU");
@@ -185,6 +185,7 @@ const own = (name: string, imprint: string, city: string | null = null, records:
 test("the Impressum gives company data and no people", async () => {
   const c = await own("Muster GmbH", IMPRINT, "Bonn", [record("Muster GmbH", "Bonn", { registeredAs: "HRB12345" })]);
   expect(get(c, "Name in the Impressum")).toMatchObject({ value: "Muster GmbH, Bonn", source: expect.stringContaining("Stated by the company itself"), sourceUrl: "https://muster.example/impressum" });
+  expect(c.imprint).toEqual({ name: "Muster GmbH", postcode: "53111", town: "Bonn", registerCourt: "Bonn" });
   expect(get(c, "Register number in the Impressum")).toMatchObject({ status: "ok", value: expect.stringMatching(/^HRB 12345, Amtsgericht Bonn\..*same number/) });
   expect(get(c, "VAT number in the Impressum")?.value).toContain("DE123456789");
   expect(JSON.stringify(c)).not.toMatch(/Erika|Beispiel|123456"|erika@|0228/);
@@ -241,4 +242,80 @@ test("a finished check is served from memory, unchanged by its readers, until it
   for (const entry of cache.values()) entry.until = 0;
   await run();
   expect(calls.length).toBeGreaterThan(asked);
+});
+
+test("TED is not asked about companies the saved sample knows", async () => {
+  const { impl, calls } = fakeFetch([], 0, []);
+  const c = await checkCompany({ name: "Muster GmbH", city: "Bonn" }, { fetchImpl: impl, awards: [award("1", "Muster GmbH", "Bonn")] });
+  expect(get(c, "Public contracts won")).toMatchObject({ value: expect.stringContaining("saved sample"), source: expect.stringContaining("saved sample") });
+  expect(calls.some((u) => u.includes("ted."))).toBe(false);
+});
+
+test("TED gets one request per company and a pause after a 429", async () => {
+  let status = 200;
+  let asked = 0;
+  const impl = (async (url: string) => {
+    if (!url.includes("ted.")) return new Response("", { status: 503 });
+    asked++;
+    return status === 200 ? Response.json({ notices: [], totalNoticeCount: 0 }) : new Response("busy", { status });
+  }) as unknown as typeof fetch;
+  const tedMemory = newTedMemory();
+  const run = (name: string) => checkCompany({ name }, { fetchImpl: impl, awards: [], tedMemory });
+  await run("Muster GmbH");
+  await run("Muster GmbH");
+  expect(asked).toBe(1);
+  status = 429;
+  expect(get(await run("Anders GmbH"), "Public contracts won")).toMatchObject({ status: "unknown", value: expect.stringContaining("could not be reached") });
+  await run("Dritte GmbH");
+  expect(asked).toBe(2);
+  tedMemory.pausedUntil = 0;
+  await run("Dritte GmbH");
+  expect(asked).toBe(3);
+});
+
+// ---------- Into the profile ----------
+
+const profile = (over: Partial<Profile> = {}): Profile => ({
+  companyName: "Muster GmbH", website: null, summary: "", services: [], technologies: [], city: null, country: null, size: "unknown",
+  references: [], certifications: [], languages: [], openQuestions: [], ...over,
+});
+const project = Object.fromEntries(Object.entries({ name: "MUSTER GMBH", city: "Bonn", id: "11", title: "Safe Cloud", start: "2025-01-01" }).map(([k, value]) => [k, { value }]));
+const checked = (city: string | null, ted: object[], records: object[] = []) =>
+  checkCompany({ name: "Muster GmbH", city }, { fetchImpl: fakeFetch(records, records.length, ted, [project]).impl, awards: [] });
+
+test("contracts and EU projects become references once, and the user's own words stay", async () => {
+  const check = await checked("Bonn", [notice("3", ["Muster GmbH"], ["Bonn"]), notice("2", ["Muster GmbH"], ["Bonn"], "p"), { ...notice("1", ["Muster GmbH"], ["Bonn"]), "title-proc": "Vertrag p" }]);
+  const own = { client: "Stadt Muster", description: "Vertrag 3: our largest project", publicSector: true };
+  const before = profile({ references: [own] });
+  const after = enrichProfile(before, check);
+  expect(after).toMatchObject({ city: "Bonn", references: [
+    own,
+    { client: "Stadt Muster", description: "Vertrag p", publicSector: true },
+    { client: "European Union (research funding)", description: "Safe Cloud", publicSector: true },
+  ] });
+  expect(after.references).toHaveLength(3);
+  expect(before.references).toEqual([own]);
+  expect(enrichProfile(after, check)).toEqual(after);
+});
+
+test("uncertain matches never become references", async () => {
+  // Only the name fits, even though GLEIF knows one company of that name.
+  const byName = await checked(null, [notice("1", ["Muster GmbH"], ["Bonn"])], [record("Muster GmbH", "Bonn")]);
+  expect(get(byName, "Public contracts won")?.status).toBe("ok");
+  expect(byName.publicWork).toBeUndefined();
+  expect(enrichProfile(profile(), byName)).toEqual(profile());
+  // Two winners, two towns: "Bonn" may be the other company's.
+  const shared = await checked("Bonn", [notice("1", ["Muster GmbH", "Anders AG"], ["Kiel", "Bonn"])]);
+  expect(shared.publicWork?.items.map((i) => i.kind)).toEqual(["eu-project"]);
+});
+
+test("a check about another company or city changes nothing", async () => {
+  const check = await checked("Bonn", [notice("1", ["Muster GmbH"], ["Bonn"])]);
+  for (const p of [profile({ companyName: "Muster AG" }), profile({ city: "Kiel" })]) expect(enrichProfile(p, check)).toEqual(p);
+});
+
+test("the Impressum fills an empty city only", async () => {
+  const check = await own("Muster GmbH", IMPRINT);
+  expect(enrichProfile(profile(), check).city).toBe("Bonn");
+  expect(enrichProfile(profile({ city: "Köln" }), check).city).toBe("Köln");
 });

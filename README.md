@@ -12,7 +12,6 @@ Built on **Thursday, 10 December 2026** at the Claude Impact Lab, KI-Campus Tuch
 | Vahid | Data / backend |
 | Hugo | Generalist / AI transformation |
 | Karolina | _tbd_ |
-| Paola | _tbd_ |
 
 ## Problem
 
@@ -25,12 +24,15 @@ Small and mid-sized companies miss public tenders and grants they could win, bec
 1. **Tell us about you:** company name, what you are looking for, website, city, and for how long.
 2. **First look, in seconds:** public facts about the company, open tenders and grants that may fit, and who won similar contracts before. It uses public data only.
 3. **A few questions** the website can't answer, such as what the money should pay for and whether the project has started.
-4. **How eligible are you?** Claude compares each requirement with your profile and quotes the official text. Code checks that every quote is real, then works out the score and one answer: looks eligible, could be, probably not yet, or we can't tell.
+4. **How well do you fit?** Claude compares each requirement with your profile and quotes the official text. Code checks that every quote is real, then works out the score and one answer: good possible fit, some points open, probably not yet, or we can't tell.
+5. **Who won last time?** For tenders bought before, see the earlier winner and how many bids there were.
+6. **Application coach:** Claude suggests what to put first, what to improve and how you compare with past winners, and drafts the opening paragraph in German and English.
+7. **Application pack:** export the requirements, a to-do list and open questions as a Markdown file.
 
 | Data | Amount | Source |
 |---|---|---|
 | Grants | 1,309 German programmes and 222 open EU calls | Förderdatenbank, EU Funding & Tenders Portal |
-| Open tenders | 302 saved, plus live search | TED, oeffentlichevergabe.de |
+| Open tenders | 351 saved, plus live search | TED, oeffentlichevergabe.de |
 | Past winners | 5,000 award notices | TED |
 
 Numbers are from 10 December 2026. Sources and terms are in [`data/README.md`](data/README.md).
@@ -75,6 +77,7 @@ curl -X POST localhost:3000/api/first-look -H 'content-type: application/json' \
 | `bun test` | Runs the tests |
 | `bun run data` | Refreshes tenders and past winners |
 | `bun run data:grants` | Refreshes the grants |
+| `bun run data:examples` | Saves the example companies for the demo |
 
 The API is described in [`docs/api.md`](docs/api.md).
 

@@ -19,17 +19,59 @@ export type AskJson = <S extends z.ZodType>(args: {
 let client: Anthropic | undefined;
 export function getClient(): Anthropic {
   if (!process.env.ANTHROPIC_API_KEY) throw new UserError("The Claude API key is not set up on this server yet.");
-  return (client ??= new Anthropic({ timeout: 60_000, maxRetries: 1 }));
+  return (client ??= new Anthropic({ maxRetries: 2 }));
 }
 
+/** Stops a script or a forgotten tab from spending the whole credit. Counted per server process, so also set a spend limit in the Claude Console. */
+const CALLS_PER_DAY = Number(process.env.CLAUDE_CALLS_PER_DAY) || 1500; // one full check is about 15 calls
+let day = "";
+let callsToday = 0;
+function countCall() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (today !== day) [day, callsToday] = [today, 0];
+  if (++callsToday > CALLS_PER_DAY) throw new UserError("We have reached today's limit for new checks. Please look at the saved examples.");
+}
+
+const status = (error: unknown) => (error instanceof Anthropic.APIError ? error.status : undefined);
+
+// One limit for a call including its retries. Matching makes two calls in a row and has 120 seconds in total.
+const CALL_MS = 50_000;
+
 export const askJson: AskJson = async ({ schema, system, user, effort = "low", maxTokens = 16000 }) => {
-  const res = await getClient().messages.parse({
+  const format = zodOutputFormat(schema);
+  const signal = AbortSignal.timeout(CALL_MS);
+  // Not messages.parse(): it throws on a cut-off answer before we can see why it stopped.
+  const anthropic = getClient();
+  countCall();
+  const send = (speed: "fast" | "standard") => anthropic.messages.create({
     model: MODEL,
+    speed,
     max_tokens: maxTokens,
     system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
     messages: [{ role: "user", content: user }],
-    output_config: { effort, format: zodOutputFormat(schema) },
+    output_config: { effort, format },
+  }, { signal, maxRetries: speed === "fast" ? 0 : 2 });
+  // Fast mode is the same model with quicker output, at double the price. It has its own rate limit, so fall back to normal speed.
+  const res = await send("fast").catch((error) => {
+    if (signal.aborted || status(error) === 401 || /credit balance/i.test(String(error))) throw error;
+    return send("standard");
+  }).catch((error) => {
+    if (signal.aborted) throw new UserError("Claude took too long to answer. Please try again.");
+    if (status(error) === 429 || status(error) === 529) throw new UserError("Claude is very busy right now. Please try again in a minute.");
+    if (status(error) === 401 || /credit balance/i.test(String(error))) {
+      console.error(error);
+      throw new UserError("New checks are not available right now. Please look at the saved examples.");
+    }
+    throw error;
   });
-  if (res.stop_reason === "refusal" || !res.parsed_output) throw new UserError("Claude could not answer this one. Please try again.");
-  return res.parsed_output as never;
+  const text = res.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("");
+  if (res.stop_reason === "end_turn" && text) {
+    try {
+      return format.parse(text) as never;
+    } catch {
+      // falls through to the message below
+    }
+  }
+  console.error(`Claude gave no usable answer: stop_reason ${res.stop_reason}, ${res.usage.output_tokens} output tokens`);
+  throw new UserError("Claude could not answer this one. Please try again.");
 };

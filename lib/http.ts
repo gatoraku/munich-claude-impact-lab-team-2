@@ -3,7 +3,7 @@ import { UserError } from "./claude";
 /** Simple per-visitor limit. It lives in memory, so each server instance counts on its own. */
 const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60_000;
-const MAX_HITS = 20;
+const MAX_HITS = 60; // everyone at the venue may share one address
 
 function limited(req: Request): boolean {
   const who = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
@@ -15,6 +15,24 @@ function limited(req: Request): boolean {
   return recent.length > MAX_HITS;
 }
 
+/**
+ * The same request gives the same answer for half an hour, also while the first one is still running.
+ * So the page can ask early, for example for the profile while the user still reads the first look.
+ */
+const answers = new Map<string, { until: number; answer: Promise<unknown> }>();
+const ANSWER_MS = 30 * 60_000;
+const MAX_ANSWERS = 100;
+
+function once(key: string, run: () => Promise<unknown>): Promise<unknown> {
+  const known = answers.get(key);
+  if (known && known.until > Date.now()) return known.answer;
+  const answer = run();
+  if (answers.size >= MAX_ANSWERS) answers.delete(answers.keys().next().value!);
+  answers.set(key, { until: Date.now() + ANSWER_MS, answer });
+  answer.catch(() => { if (answers.get(key)?.answer === answer) answers.delete(key); }); // a failure may be retried
+  return answer;
+}
+
 /** Runs a handler and turns every failure into {error}, without leaking internals. */
 export async function respond(req: Request, handler: (body: unknown) => Promise<unknown>): Promise<Response> {
   if (limited(req)) return Response.json({ error: "Too many requests. Please wait a few minutes." }, { status: 429 });
@@ -23,7 +41,7 @@ export async function respond(req: Request, handler: (body: unknown) => Promise<
   let body: unknown;
   try { body = JSON.parse(raw); } catch { return Response.json({ error: "The request was not valid JSON." }, { status: 400 }); }
   try {
-    return Response.json(await handler(body));
+    return Response.json(await once(`${new URL(req.url).pathname} ${raw}`, () => handler(body)));
   } catch (e) {
     if (e instanceof UserError) return Response.json({ error: e.message }, { status: 422 });
     console.error(e);

@@ -1,7 +1,8 @@
 /// <reference types="bun" />
 import { describe, expect, test } from "bun:test";
 import type { AskJson } from "./claude";
-import { grantAsTender, homeState, rankGrants, shortlistGrants } from "./grants";
+import grantData from "../data/grants.json";
+import { grantAsTender, homeState, matchGrants, rankGrants, shortlistGrants } from "./grants";
 import type { Grant, Profile } from "./types";
 
 const today = "2026-12-10";
@@ -24,8 +25,14 @@ function fake(picked: string[]) {
 
 test.each([
   ["Munich", "Germany", "Bayern"], ["80331 München", null, "Bayern"], ["Frankfurt (Oder)", "DE", "Brandenburg"], ["Frankfurt am Main", "DE", "Hessen"],
-  ["Magdeburg, Sachsen-Anhalt", "Deutschland", "Sachsen-Anhalt"], ["Kleindorf", "Germany", null], [null, null, null], ["Vienna", "Austria", "abroad"],
+  ["Magdeburg, Sachsen-Anhalt", "Deutschland", "Sachsen-Anhalt"], ["Kleindorf", "Germany", null], [null, null, null], ["Gilching", null, "Bayern"], ["Neustadt", null, null], ["Sachsen bei Ansbach", null, "Bayern"], ["Sachsen", null, "Sachsen"], ["Vienna", "Austria", "abroad"],
 ])("homeState(%p, %p) is %p", (city, country, state) => expect(homeState({ city, country })).toBe(state));
+
+test.each([
+  [{ postcode: "82205" }, "Bayern"], [{ postcode: "14715" }, null], [{ city: "Rathenow", postcode: "14715" }, "Brandenburg"], // 14715 lies in two states
+  [{ city: "Hamburg", postcode: "22113" }, "Hamburg"], [{ city: "Neustadt", postcode: "67433" }, "Rheinland-Pfalz"],
+  [{ city: "Neustadt", registerCity: "Ludwigshafen am Rhein" }, "Rheinland-Pfalz"], [{ registerCity: "Charlottenburg" }, "Berlin"],
+])("homeState(%p) is %p", (place, state) => expect(homeState(place)).toBe(state));
 
 describe("rankGrants", () => {
   test("drops expired grants, other states and programmes that are not for companies", () => {
@@ -42,9 +49,9 @@ describe("rankGrants", () => {
     expect(ids(rankGrants(profile, grants, today)).sort()).toEqual(["fdb-bayern", "fdb-mixed", "fdb-ok", "fdb-today"]);
   });
 
-  test("keeps every state when the city says nothing, and none for a company abroad", () => {
+  test("shows no state programme when the state is unknown or the company is abroad", () => {
     const grants = [grant("fdb-berlin", { level: "state", regions: ["Berlin"] }), grant("fdb-federal")];
-    expect(rankGrants({ ...profile, city: null }, grants, today)).toHaveLength(2);
+    expect(ids(rankGrants({ ...profile, city: null }, grants, today))).toEqual(["fdb-federal"]);
     expect(ids(rankGrants({ ...profile, city: "Vienna", country: "Austria" }, grants, today))).toEqual(["fdb-federal"]);
   });
 
@@ -62,6 +69,43 @@ describe("rankGrants", () => {
     const goal = { purpose: "build an AI tool for hospitals", durationMonths: 12 };
     expect(ids(rankGrants(profile, grants, today, { goal }))[0]).toBe("fdb-clinic");
   });
+});
+
+describe("matchGrants on the real data", () => {
+  const look = (purpose: string, place: Parameters<typeof matchGrants>[2]) => matchGrants(purpose, grantData as Grant[], place, { today });
+  const titles = (purpose: string, city: string) => look(purpose, { city }).map((m) => m.grant.title).join(" | ");
+
+  test("solar panels find solar money, not hydrogen or Interreg", () => {
+    const found = titles("solar panels for our factory", "Gilching");
+    expect(found).toContain("Erneuerbare Energien");
+    expect(found).not.toMatch(/wasserstoff|interreg|biomasse/i);
+    expect(titles("Photovoltaikanlage auf dem Dach", "Berlin")).toStartWith("SolarPLUS");
+  });
+
+  test("a chatbot finds no 6G research and puts the broad programmes last", () => {
+    const found = look("KI Chatbot für Bürger", { city: "Wiesbaden" });
+    expect(found.map((m) => m.grant.title).join()).not.toMatch(/6G/);
+    expect(found.map((m) => m.general)).toEqual([...found.map((m) => m.general)].sort());
+    expect(found.at(-1)!.general).toBe(true);
+    expect(found.every((m) => m.matched.length > 0)).toBe(true);
+  });
+
+  test("only programmes of the own state, and none when the state is unknown", () => {
+    const states = (city: string) => ["Messe im Ausland", "renovate our hotel", "software", "hire staff"].flatMap((p) => look(p, { city }).flatMap((m) => m.grant.regions));
+    expect(new Set(states("Gilching"))).toEqual(new Set(["Bayern"]));
+    expect(states("Kleindorf")).toEqual([]);
+  });
+
+  test("returns nothing rather than something unrelated", () => expect(look("Kletterhalle", { city: "Magdeburg" })).toEqual([]));
+});
+
+test("matchGrants leaves out programmes for towns, universities and associations", () => {
+  const grants = [
+    grant("fdb-town", { title: "Photovoltaik", summary: "Wenn Sie als Kommune Solaranlagen planen, erhalten Sie einen Zuschuss." }),
+    grant("fdb-club", { title: "Photovoltaik", description: "Antragsberechtigt sind gemeinnützige Vereine mit Sitz in Deutschland." }),
+    grant("fdb-firm", { title: "Photovoltaik", summary: "Wenn Sie als Kommune oder Unternehmen Solaranlagen planen, erhalten Sie einen Zuschuss." }),
+  ];
+  expect(matchGrants("solar panels", grants, {}, { today }).map((m) => m.grant.id)).toEqual(["fdb-firm"]);
 });
 
 describe("shortlistGrants", () => {
