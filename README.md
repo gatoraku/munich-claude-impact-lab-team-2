@@ -34,6 +34,17 @@ An office checks a tender **before** publishing it: which rules may keep small c
 
 ![The same tender, checked from the public office's side](docs/images/public-office.png)
 
+### In your AI chat
+
+Connect Claude, ChatGPT or another AI app to our data, then ask in your own words: "Which public tenders fit a cleaning company in Leeds?"
+
+- **Address:** `https://tender-match-sage.vercel.app/api/mcp` (an MCP server, no login needed)
+- **Claude:** Settings, Connectors, Add custom connector, paste the address.
+- **ChatGPT:** turn on developer mode, then add the address as a new app without login.
+- **Claude Code:** `claude mcp add --transport http tender-match https://tender-match-sage.vercel.app/api/mcp`
+
+It can find and read tenders, grants, past winners and companies on the platform. It only reads, so it can't publish or send anything. The code is in `lib/mcp.ts`.
+
 ### What it can't do
 
 - It gives an estimate, not legal advice. Only the buyer or funding body decides.

@@ -13,7 +13,7 @@ function visitor(req: Request): string {
   return from("cf-connecting-ip") || from("x-vercel-forwarded-for") || from("x-forwarded-for") || "local";
 }
 
-function limited(req: Request, max: number): boolean {
+export function limited(req: Request, max: number): boolean {
   const who = `${visitor(req)}${max === MAX_HITS ? "" : ` ${new URL(req.url).pathname}`}`;
   const now = Date.now();
   const recent = (hits.get(who) ?? []).filter((t) => now - t < WINDOW_MS);
@@ -24,7 +24,7 @@ function limited(req: Request, max: number): boolean {
 }
 
 /** Stops reading as soon as the text is too long, so a huge upload can't fill the memory. Null means too long. */
-async function readBody(req: Request): Promise<string | null> {
+export async function readBody(req: Request): Promise<string | null> {
   if (Number(req.headers.get("content-length")) > MAX_BYTES) return null;
   const reader = req.body?.getReader();
   if (!reader) return "";
