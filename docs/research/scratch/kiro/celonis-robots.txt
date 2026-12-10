@@ -1,0 +1,11 @@
+User-Agent: *
+Disallow: /ibc-banner/
+Disallow: /de/ibc-banner/
+Disallow: /ibc-banner-parent/
+Disallow: /de/ibc-banner-parent/
+Disallow: /de/sandbox/
+Disallow: /sandbox/
+Disallow: /jp/blog/celonis-for-tariff-management-navigating-supply-chain-disruptions-with-process-intelligence/
+Disallow: /search?*
+
+Sitemap: https://www.celonis.com/sitemap.xml

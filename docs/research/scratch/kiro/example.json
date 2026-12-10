@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1",
+  "subject": {
+    "url": "https://isarvolt.example",
+    "fetched_at": "2026-12-10T10:15:00Z",
+    "mode": "own_company",
+    "pages": [
+      { "url": "https://isarvolt.example/", "page_type": "home", "status": 200, "robots_allowed": true },
+      { "url": "https://isarvolt.example/impressum", "page_type": "legal", "status": 200, "robots_allowed": true },
+      { "url": "https://isarvolt.example/team", "page_type": "team", "status": 200, "robots_allowed": true },
+      { "url": "https://isarvolt.example/jobs", "page_type": "careers", "status": 200, "robots_allowed": true }
+    ]
+  },
+  "generated_by": { "ai": true, "model": "claude-sonnet-5.5", "disclaimer_id": "proto-v1" },
+  "facts": {
+    "core.legal_name": {
+      "value": "Isarvolt GmbH", "type": "string", "confidence": 0.98, "basis": "stated",
+      "evidence": [{ "url": "https://isarvolt.example/impressum", "quote": "Isarvolt GmbH, Musterstraße 1, 80331 München", "fetched_at": "2026-12-10T10:15:02Z" }],
+      "editable": true, "pii": "none", "lenses": ["core", "funding"]
+    },
+    "core.founded_year": {
+      "value": 2024, "type": "number", "confidence": 0.7, "basis": "stated",
+      "evidence": [{ "url": "https://isarvolt.example/about", "quote": "Founded in Munich in 2024", "fetched_at": "2026-12-10T10:15:03Z" }],
+      "editable": true, "pii": "none", "lenses": ["core", "funding"]
+    },
+    "core.headcount_band": {
+      "value": "6-10", "type": "enum", "confidence": 0.4, "basis": "inferred",
+      "evidence": [{ "url": "https://isarvolt.example/team", "quote": "6 team cards listed (names not stored)", "fetched_at": "2026-12-10T10:15:05Z" }],
+      "editable": true, "user_value": "11-25", "edited_at": "2026-12-10T10:17:40Z", "pii": "aggregate", "lenses": ["core", "funding", "growth"]
+    },
+    "positioning.one_liner": {
+      "value": "Battery health analytics for e-bike fleet operators", "type": "string", "confidence": 0.9, "basis": "stated",
+      "evidence": [{ "url": "https://isarvolt.example/", "quote": "Know which batteries fail before they do.", "fetched_at": "2026-12-10T10:15:02Z" }],
+      "editable": true, "pii": "none", "lenses": ["core", "positioning", "funding"]
+    },
+    "rnd.rnd_activity": {
+      "value": "ML models for battery degradation prediction (own model development)", "type": "string", "confidence": 0.6, "basis": "inferred",
+      "evidence": [{ "url": "https://isarvolt.example/", "quote": "our degradation models trained on 2M charge cycles", "fetched_at": "2026-12-10T10:15:02Z" }],
+      "editable": true, "pii": "none", "lenses": ["rnd", "funding"]
+    },
+    "funding.public_funding_mentions": {
+      "value": ["EXIST-Gründerstipendium"], "type": "list", "confidence": 0.85, "basis": "stated",
+      "evidence": [{ "url": "https://isarvolt.example/about", "quote": "Supported by the EXIST programme", "fetched_at": "2026-12-10T10:15:03Z" }],
+      "editable": true, "pii": "none", "lenses": ["funding"]
+    },
+    "growth.open_roles": {
+      "value": { "total": 4, "engineering": 3, "sales": 1 }, "type": "object", "confidence": 0.8, "basis": "stated",
+      "evidence": [{ "url": "https://isarvolt.example/jobs", "quote": "4 open positions", "fetched_at": "2026-12-10T10:15:06Z" }],
+      "editable": false, "pii": "none", "lenses": ["growth", "rnd"]
+    },
+    "tech.detected_stack": {
+      "value": ["Next.js", "Cloudflare", "HubSpot"], "type": "list", "confidence": 0.75, "basis": "inferred",
+      "evidence": [{ "url": "https://isarvolt.example/", "quote": "script src=_next/static; header server: cloudflare", "fetched_at": "2026-12-10T10:15:02Z" }],
+      "editable": true, "pii": "none", "lenses": ["tech"]
+    },
+    "compliance.ai_disclosure": {
+      "value": null, "type": "boolean", "confidence": 0.3, "basis": "not_found", "evidence": [],
+      "editable": true, "pii": "none", "lenses": ["compliance"]
+    }
+  },
+  "lenses": [
+    {
+      "lens": "funding",
+      "headline": "Early-stage Munich software company with R&D indications; 3 programme families look worth checking.",
+      "indicators": [
+        { "label": "Early-stage / young company criterion", "level": "high", "reason": "Founded 2024 per About page", "fact_keys": ["core.founded_year"] },
+        { "label": "R&D tax credit (Forschungszulage) indication", "level": "medium", "reason": "Own ML model development described; no project documentation visible", "fact_keys": ["rnd.rnd_activity", "growth.open_roles"] },
+        { "label": "Size class (SME)", "level": "unknown", "reason": "Headcount inferred 6-10, user corrected to 11-25; turnover not on site", "fact_keys": ["core.headcount_band"] }
+      ],
+      "next_steps": ["Confirm turnover and balance-sheet total", "Check programme guidelines before applying"],
+      "caveats": ["Screening indication, not an eligibility decision.", "Only public pages were read."]
+    }
+  ]
+}

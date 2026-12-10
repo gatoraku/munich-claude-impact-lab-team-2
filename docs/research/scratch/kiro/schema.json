@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CompanyProfile v0.1",
+  "type": "object",
+  "required": ["schema_version", "subject", "generated_by", "facts"],
+  "properties": {
+    "schema_version": { "const": "0.1" },
+    "subject": {
+      "type": "object",
+      "required": ["url", "fetched_at", "mode", "pages"],
+      "properties": {
+        "url": { "type": "string" },
+        "fetched_at": { "type": "string" },
+        "mode": { "enum": ["own_company", "third_party"] },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["url", "page_type", "status", "robots_allowed"],
+            "properties": {
+              "url": { "type": "string" },
+              "page_type": { "enum": ["home", "about", "team", "careers", "pricing", "legal", "privacy", "blog", "press", "product", "other"] },
+              "status": { "type": "integer" },
+              "robots_allowed": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "generated_by": {
+      "type": "object",
+      "required": ["ai", "model", "disclaimer_id"],
+      "properties": { "ai": { "const": true }, "model": { "type": "string" }, "disclaimer_id": { "type": "string" } }
+    },
+    "facts": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z_]+\\.[a-z_]+$" },
+      "additionalProperties": { "$ref": "#/$defs/Fact" }
+    },
+    "lenses": { "type": "array", "items": { "$ref": "#/$defs/LensResult" } }
+  },
+  "$defs": {
+    "Evidence": {
+      "type": "object",
+      "required": ["url", "quote", "fetched_at"],
+      "properties": {
+        "url": { "type": "string" },
+        "quote": { "type": "string", "maxLength": 200 },
+        "fetched_at": { "type": "string" }
+      }
+    },
+    "Fact": {
+      "type": "object",
+      "required": ["value", "type", "confidence", "basis", "evidence", "editable", "pii", "lenses"],
+      "properties": {
+        "value": {},
+        "type": { "enum": ["string", "number", "boolean", "enum", "date", "list", "object"] },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "basis": { "enum": ["stated", "inferred", "external", "user", "not_found"] },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/Evidence" } },
+        "editable": { "type": "boolean" },
+        "user_value": {},
+        "edited_at": { "type": "string" },
+        "pii": { "enum": ["none", "aggregate", "personal"] },
+        "lenses": { "type": "array", "items": { "enum": ["core", "funding", "rnd", "compliance", "growth", "tech", "positioning"] } }
+      },
+      "allOf": [
+        { "if": { "properties": { "basis": { "enum": ["stated", "inferred", "external"] } } },
+          "then": { "properties": { "evidence": { "minItems": 1 } } } },
+        { "if": { "properties": { "basis": { "const": "not_found" } } },
+          "then": { "properties": { "value": { "const": null }, "confidence": { "maximum": 0.5 } } } }
+      ]
+    },
+    "LensResult": {
+      "type": "object",
+      "required": ["lens", "headline", "indicators", "caveats"],
+      "properties": {
+        "lens": { "enum": ["funding", "rnd", "compliance", "growth", "tech", "positioning"] },
+        "headline": { "type": "string" },
+        "indicators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "level", "reason", "fact_keys"],
+            "properties": {
+              "label": { "type": "string" },
+              "level": { "enum": ["low", "medium", "high", "unknown"] },
+              "reason": { "type": "string" },
+              "fact_keys": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "next_steps": { "type": "array", "items": { "type": "string" } },
+        "caveats": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}
