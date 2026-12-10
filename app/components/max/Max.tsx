@@ -67,7 +67,8 @@ const RIGS: Record<Look, Rig> = {
   puff: { body: PUFF, armL: [28, 98], armR: [172, 98], handL: [18, 122], handR: [182, 122], legs: null, shadowY: 206, face: 1.16, vars: { "--read": "-110deg", "--wave": "130deg" } },
 };
 
-const INK = "#14213D", CREAM = "#FFFDF8", CORAL = "#F08A7A";
+// Palette (owner decision, Codex reviewed): blue body, navy outline and face, yellow only for cheeks, lantern window and beam, each outlined in navy.
+const INK = "#14213D", BLUE = "#2F6FAE", YELLOW = "#F2C94C";
 const origin = (p: P): CSSProperties => ({ transformOrigin: `${p[0]}px ${p[1]}px` });
 
 type Props = { pose?: Pose; look?: Look; size?: number | string; className?: string };
@@ -76,7 +77,7 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
   const still = useStill();
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const rig = RIGS[look];
-  const fill = `url(#${id}b)`;
+  const fill = BLUE;
   const w = typeof size === "number" ? `${size}px` : size;
   const cls = [s.max, s[pose], s[look], still && s.still, className].filter(Boolean).join(" ");
   const box = "0 0 200 220";
@@ -91,7 +92,7 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
   const stub = (a: P, h: P) => (
     <>
       <path d={`M${f(a)}L${f(h)}`} stroke={INK} strokeWidth={7} strokeLinecap="round" />
-      <circle cx={h[0]} cy={h[1]} r={5.5} fill={CREAM} stroke={INK} strokeWidth={3} />
+      <circle cx={h[0]} cy={h[1]} r={5.5} fill={BLUE} stroke={INK} strokeWidth={3} />
     </>
   );
   const [hx, hy] = rig.handR;
@@ -109,27 +110,8 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
       </svg>
       <span className={s.float}>
         <span className={s.rig}>
-          {/* back layer: legs and arms (one SVG holds the shared gradients) */}
+          {/* back layer: legs and arms */}
           <svg viewBox={box} className={s.back}>
-            <defs>
-              <radialGradient id={`${id}b`} gradientUnits="userSpaceOnUse" cx="80" cy="72" r="140">
-                <stop offset="0" stopColor={CREAM} />
-                <stop offset="0.55" stopColor="#FFF4E2" />
-                <stop offset="1" stopColor="#EBDDC8" />
-              </radialGradient>
-              <linearGradient id={`${id}d`} gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="160" y2="200">
-                <stop offset="0.45" stopColor={INK} stopOpacity="0" />
-                <stop offset="1" stopColor={INK} stopOpacity="0.14" />
-              </linearGradient>
-              <radialGradient id={`${id}h`}>
-                <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
-                <stop offset="1" stopColor="#fff" stopOpacity="0" />
-              </radialGradient>
-              <linearGradient id={`${id}c`} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#FFE9CC" stopOpacity="0.9" />
-                <stop offset="1" stopColor="#FFE9CC" stopOpacity="0" />
-              </linearGradient>
-            </defs>
             {look === "tip" && <circle cx={CX} cy={CY} r={50} fill={fill} stroke={INK} strokeWidth={5} />}
             {rig.legs?.map((h, i) => (
               <g key={i} className={`${s.limb} ${i ? s.legR : s.legL}`} style={origin(h)}>
@@ -150,11 +132,10 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
               {look === "tip" ? petal(72) : stub(rig.armR, rig.handR)}
               {/* the search lamp, hanging from the right hand */}
               <g className={s.lantern} style={origin(rig.handR)}>
-                {pose === "read" && <path className={s.cone} d={`M${hx + 6} ${hy + 19}L${hx + 120} ${hy - 22}L${hx + 120} ${hy + 64}Z`} fill={`url(#${id}c)`} />}
+                {pose === "read" && <path className={s.cone} d={`M${hx + 6} ${hy + 19}L${hx + 120} ${hy - 22}L${hx + 120} ${hy + 64}Z`} fill={YELLOW} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />}
                 <path d={`M${hx - 6} ${hy + 7}Q${hx} ${hy - 5} ${hx + 6} ${hy + 7}`} fill="none" stroke={INK} strokeWidth={3} strokeLinecap="round" />
                 <rect x={hx - 9} y={hy + 6} width={18} height={5} rx={2} fill={INK} />
-                <rect x={hx - 8} y={hy + 10} width={16} height={18} rx={4} fill="#FFE9CC" stroke={INK} strokeWidth={3} />
-                <ellipse cx={hx} cy={hy + 20} rx={3} ry={5} fill={CORAL} />
+                <rect x={hx - 8} y={hy + 10} width={16} height={18} rx={4} fill={YELLOW} stroke={INK} strokeWidth={3} />
                 <rect x={hx - 9} y={hy + 27} width={18} height={4} rx={2} fill={INK} />
               </g>
             </g>
@@ -164,8 +145,6 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
           <svg viewBox={box}>
             {look === "tip" && petal(0)}
             {rig.body ? bodyShape() : <circle cx={CX} cy={CY} r={47.5} fill={fill} />}
-            {rig.body && bodyShape({ fill: `url(#${id}d)`, stroke: "none" })}
-            <ellipse cx={74} cy={74} rx={16} ry={9} transform="rotate(-32 74 74)" fill={`url(#${id}h)`} />
           </svg>
 
           {/* face layer: sits forward for parallax, hidden from behind */}
@@ -175,7 +154,7 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
             </g>
             {pose === "think" &&
               [[146, 42, 4], [160, 28, 5.5], [177, 14, 7]].map(([x, y, r], i) => (
-                <circle key={i} className={s.dot} style={{ animationDelay: `${i * 0.2}s` }} cx={x} cy={y} r={r} fill={CREAM} stroke={INK} strokeWidth={2.5} />
+                <circle key={i} className={s.dot} style={{ animationDelay: `${i * 0.2}s` }} cx={x} cy={y} r={r} fill={BLUE} stroke={INK} strokeWidth={2.5} />
               ))}
             {pose === "oops" && (
               <path className={s.mark} d="M150 34q0-12 12-12t12 11q0 7-8 10-4 2-4 7M162 62v.5" fill="none" stroke={INK} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
@@ -191,7 +170,7 @@ function Face({ pose }: { pose: Pose }) {
   const eyes: P[] = [[82, 104], [118, 104]];
   return (
     <>
-      {[70, 130].map((x) => <ellipse key={x} cx={x} cy={123} rx={8} ry={4.5} fill={CORAL} opacity={0.55} />)}
+      {[70, 130].map((x) => <ellipse key={x} cx={x} cy={123} rx={8} ry={4.5} fill={YELLOW} stroke={INK} strokeWidth={2} />)}
       {pose === "happy" ? (
         eyes.map(([x, y]) => <path key={x} d={`M${x - 8} ${y + 3}Q${x} ${y - 9} ${x + 8} ${y + 3}`} fill="none" stroke={INK} strokeWidth={4.5} strokeLinecap="round" />)
       ) : (

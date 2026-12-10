@@ -1,7 +1,7 @@
 import type { Ref } from "react";
 import { SAVED_EXAMPLES } from "./saved/examples";
 import { StatusMark } from "./ui";
-import Max from "./max/Max";
+import MaxScene from "./max/MaxScene";
 import { BRAND } from "./max/brand";
 
 // Landing story around the address field: a hero band and three short sections (Read, Check, Match).
@@ -13,11 +13,10 @@ const met = (r: (typeof ex.rows)[number]) => COLS.filter(([k]) => r.expert[k].st
 export function LandingHero({ headingRef }: { headingRef: Ref<HTMLHeadingElement> }) {
   return (
     <section className="lp-hero" aria-label={BRAND}>
-      <Max look="pip" pose="wave" size="clamp(72px, 9vw, 120px)" />
-      <div>
+      <MaxScene look="pip">
         <h1 className="lp-title" ref={headingRef} tabIndex={-1}>Find your website. Find the best grants.</h1>
         <p className="lp-sentence">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 351 tenders.</p>
-      </div>
+      </MaxScene>
     </section>
   );
 }
