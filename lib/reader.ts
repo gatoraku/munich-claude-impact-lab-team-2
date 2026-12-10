@@ -65,7 +65,8 @@ const IMPRESSUM = /impressum|imprint|legal notice|registergericht|handelsregiste
 async function findImpressum(home: URL, deadline: AbortSignal): Promise<string[]> {
   const urls = ["/impressum", "/imprint", "/legal-notice", "/de/impressum"].map((p) => home.origin + p);
   const pages = await Promise.all(urls.map((u) => read(u, deadline).catch(() => "")));
-  const i = pages.findIndex((t) => t.length > 300 && IMPRESSUM.test(t));
+  // A 404 page of a menu-heavy site still mentions "Impressum" in its footer, so it must be refused first.
+  const i = pages.findIndex((t) => t.length > 300 && IMPRESSUM.test(t) && !/returned error 4\d\d|page not found|seite nicht gefunden/i.test(t.slice(0, 400)));
   return i < 0 ? [] : [`## ${urls[i]}\n${pages[i]}`];
 }
 
@@ -83,7 +84,21 @@ export async function readSite(input: string): Promise<string> {
   return parts.join("\n\n").slice(0, MAX_CHARS);
 }
 
+// ponytail: in-memory, per server instance, 5 minutes, so the preview call and the profile call read the site once. Upgrade path: a shared cache.
+const CACHE = new Map<string, { at: number; text: string }>();
+const CACHE_MS = 5 * 60_000;
+
 export async function fetchSiteBest(input: string): Promise<string> {
+  const key = input.trim().toLowerCase();
+  const hit = CACHE.get(key);
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit.text;
+  const text = await fetchSiteBestUncached(input);
+  if (CACHE.size >= 20) CACHE.delete(CACHE.keys().next().value as string);
+  CACHE.set(key, { at: Date.now(), text });
+  return text;
+}
+
+async function fetchSiteBestUncached(input: string): Promise<string> {
   try {
     const text = await readSite(input);
     if (text.length >= MIN_CHARS) return text;
