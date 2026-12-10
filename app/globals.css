@@ -55,8 +55,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: var(--text-md)/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--text-md)/1.55 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3 { line-height: 1.25; margin: 0 0 0.5rem; text-wrap: balance; font-family: var(--font-serif); }
 h1 { font-size: var(--text-xl); font-weight: 650; }
 h2 { font-size: var(--text-lg); font-weight: 600; }
@@ -563,7 +563,7 @@ h1[tabindex="-1"]:focus-visible { box-shadow: none; outline: none; }
 
 /* ===== landing story (app/components/Landing.tsx) ===== */
 .lp-hero { margin: 0 0 1.25rem; }
-.lp-title { font: 700 clamp(2rem, 4.6vw, 3.4rem)/1.1 var(--font-serif); color: var(--ink); margin: 0; }
+.lp-title { font: 700 clamp(2rem, 4.6vw, 3.4rem)/1.1 var(--font-serif); color: var(--ink); margin: 0; overflow-wrap: break-word; }
 h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 .lp-sentence { font-size: var(--text-body); color: var(--muted); margin: 0.6rem 0 0; max-width: 56ch; }
 .lp-story { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1rem; }
@@ -846,7 +846,7 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 
 /* ===== Act 7: pinned top bar — take Max to Claude (app/components/ClaudeHandoff.tsx) ===== */
 .handoff-bar { position: sticky; top: 0; z-index: 40; margin: 0 0 1rem; background: var(--story-navy); color: var(--story-ink); border: 1px solid var(--story-line); border-radius: var(--r-lg); box-shadow: 0 6px 20px rgb(14 26 51 / 0.25); }
-.handoff-bar-row { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1.1rem; }
+.handoff-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.75rem 1.1rem; }
 .handoff-bar-line { margin: 0; font-weight: 600; color: var(--story-ink); }
 .handoff-bar-toggle { margin-left: auto; color: var(--story-gold); border-color: var(--story-gold); background: transparent; }
 .handoff-bar-panel { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 220ms ease-out, opacity 220ms ease-out; }
