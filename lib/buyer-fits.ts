@@ -3,7 +3,7 @@
 import { z } from "zod";
 import awardData from "../data/awards.json";
 import { askJson, UserError, type AskJson } from "./claude";
-import { companyKey, isSameCompany } from "./competition";
+import { companyKey } from "./competition";
 import { isPrivatePerson } from "./history";
 import { verifyQuotes } from "./match";
 import { pastContracts } from "./partners";
@@ -20,7 +20,7 @@ export interface JoinedFit {
   size: CompanySize;
   example: boolean; // invented for the demo; always show it
   openToPartners: boolean;
-  level: "good possible fit" | "some points open";
+  level: "good possible fit" | "some points open"; // not used for the order. It can differ between two runs, so better show the counts of `fits` and `open`
   why: string;
   interest: string;
   fits: { requirement: string; quote: string; wrote: string }[];
@@ -36,13 +36,13 @@ export interface Bidder {
 }
 
 export interface BestFits {
-  joined: JoinedFit[]; // best first
+  joined: JoinedFit[]; // real companies first, then our examples, each from A to Z
   notAsked: Bidder[]; // small and medium ones first, then by how similar the contract is
   problem: string | null; // set when Claude could not check the companies that joined
 }
 
 const MAX_EACH = 6;
-const MAX_COMPANIES = 60; // sent to Claude; the registry gives the newest first and our examples last
+const MAX_COMPANIES = 12; // sent to Claude. More than that made the answer too long, and then no company was shown at all
 const MAX_LINE = 300;
 const MAX_LINES = 14; // per company
 const FALLBACK_CONTRACTS = 15;
@@ -81,6 +81,21 @@ function linesOf(c: Company) {
     ...one("about", c.about.split(/(?<=[.!?])\s+/).slice(0, 4)), ...one("service", c.services.slice(0, 6)),
     ...one("reference", c.references.slice(0, 5)), ...one("certificate", c.certificates.slice(0, 5)),
   ].slice(0, MAX_LINES);
+}
+
+const fold = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+/** How many of a company's own words are in the tender. "Penetration" also finds "Penetrationstests", so English profiles match German tenders. */
+function overlap(c: Company, tenderText: string): number {
+  const starts = new Set(fold([c.interests, c.about, ...c.services, ...c.references].join(" ")).split(/[^\p{L}]+/u).filter((w) => w.length >= 5).map((w) => w.slice(0, 6)));
+  return [...starts].filter((s) => tenderText.includes(s)).length;
+}
+
+/** With many profiles, only those closest to the tender go to Claude. Ties keep the registry's order: newest first, our examples last. */
+export function closest(companies: Company[], tender: Tender, max = MAX_COMPANIES): Company[] {
+  if (companies.length <= max) return companies;
+  const text = fold([tender.title, ...tender.descriptions, ...tender.selectionCriteria].join(" "));
+  return companies.map((company) => ({ company, score: overlap(company, text) })).sort((a, b) => b.score - a.score).slice(0, max).map((s) => s.company);
 }
 
 function webAddress(value: string): string | null {
@@ -124,7 +139,7 @@ export async function findBestFits(
   { companies, ask = askJson, awards = awardData as Award[] }: { companies: Company[]; ask?: AskJson; awards?: Award[] },
 ): Promise<BestFits> {
   let next = 1;
-  const asked = companies.filter((c) => c.interests.trim()).slice(0, MAX_COMPANIES)
+  const asked = closest(companies.filter((c) => c.interests.trim()), tender)
     .map((company) => ({ company, lines: new Map(linesOf(company).map((l) => [next++, l])) }));
   const contracts = pastContracts(tender, [], "", awards);
 
@@ -139,7 +154,7 @@ export async function findBestFits(
         `<joined_companies>\n${asked.map(({ lines }, i) => `company ${i + 1}\n${[...lines].map(([n, l]) => `  line ${n}, ${l.label}: ${asData(l.text)}`).join("\n")}`).join("\n") || "(none)"}\n</joined_companies>`,
         `<past_contracts>\n${contracts.map((a, i) => `${i + 1}. ${asData(oneLine(a.title, 200))}`).join("\n") || "(none)"}\n</past_contracts>`,
       ].join("\n\n"),
-      maxTokens: 8000,
+      maxTokens: 16000,
     });
   } catch (e) {
     if (!(e instanceof UserError)) console.error(e);
@@ -169,10 +184,11 @@ export async function findBestFits(
 
   // Without Claude we take the closest titles. A draft has no product codes, so there we could not tell if they fit at all.
   const close = answer ? [...new Set(answer.similarContracts)].flatMap((n) => contracts[n - 1] ?? []) : tender.cpv.length ? contracts.slice(0, FALLBACK_CONTRACTS) : [];
-  const known = companies.filter((c) => !c.example);
   return {
-    joined: joined.sort((a, b) => Number(b.level === "good possible fit") - Number(a.level === "good possible fit")).slice(0, MAX_EACH),
-    notAsked: winnersOf(close, awards).filter((w) => !known.some((c) => isSameCompany(w.name, c.name)))
+    // A neutral order: real companies before our invented examples, then by name. Never by how well Claude thinks they fit.
+    joined: joined.slice(0, MAX_EACH).sort((a, b) => Number(a.example) - Number(b.example) || a.name.localeCompare(b.name, "de")),
+    // A past winner stays here even if a profile has its name: we cannot check who wrote that profile, and the award notice is the public record.
+    notAsked: winnersOf(close, awards)
       .sort((a, b) => SMALL_FIRST[a.size] - SMALL_FIRST[b.size]).slice(0, MAX_EACH),
     problem,
   };

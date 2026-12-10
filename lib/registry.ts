@@ -6,6 +6,7 @@ import { dirname, join } from "node:path";
 import { z } from "zod";
 import exampleData from "../data/example-companies.json";
 import { UserError } from "./claude";
+import { isSameCompany } from "./competition";
 
 const line = (max: number) => z.string().trim().max(max);
 const list = (items: number) => z.array(line(160)).max(items).transform((all) => [...new Set(all.filter(Boolean))]);
@@ -58,7 +59,11 @@ export async function listCompanies(): Promise<Company[]> {
   return [...(await read()).map(show).reverse(), ...(exampleData as Company[])];
 }
 
-const CONTACT = /[\w.+-]+@[\w-]+\.\w{2,}|(?:\+|\b00|\b0)\d[\d\s()/-]{6,}\d/;
+const CONTACT = /[\w.+-]+@[\w-]+\.\w{2,}|[\w.+-]+\s*[([{]\s*at\s*[)\]}]\s*[\w-]+|(?:\+|\b00|\b0)\d[\d\s()/-]{6,}\d/i;
+const MONTH = /\b\d{1,2}\/(?:19|20)\d{2}\b/g; // "01/2023 - 12/2024" in a reference is a time span, not a phone number
+
+/** Is there an email address or a phone number in this text? Everything here is public. */
+export const hasContact = (text: string) => CONTACT.test(text.replace(MONTH, " "));
 
 function webAddress(text: string): string {
   if (!text) return "";
@@ -77,12 +82,20 @@ export async function joinPlatform(body: unknown): Promise<{ company: Company; k
     throw new UserError(hint[field] ?? "Please check your details. Some are missing or too long.");
   }
   const { mayPublish: _, ...entry } = input.data;
-  if (CONTACT.test(JSON.stringify({ ...entry, website: "" }))) throw new UserError("Please leave out email addresses and phone numbers. This profile is public.");
+  if (hasContact(JSON.stringify({ ...entry, website: "" }))) throw new UserError("Please leave out email addresses and phone numbers. This profile is public.");
   const company: Stored = { ...entry, website: webAddress(entry.website), id: randomUUID(), example: false, createdAt: new Date().toISOString(), key: randomUUID() };
   return change((all) => {
     if (all.length >= MAX_COMPANIES) throw new UserError("The platform is full for today.");
+    // We cannot check who is typing, so a name can be used once only. Nobody can add a second profile under a name that is already there.
+    if ([...all, ...(exampleData as Company[])].some((c) => isSameCompany(c.name, company.name))) throw new UserError("A company with this name has already joined.");
     return { next: [...all, company], result: { company: show(company), key: company.key } };
   });
+}
+
+/** The profile, if this key belongs to it. This is the only proof that a request comes from the company. */
+export async function ownProfile(id: unknown, key: unknown): Promise<Company | null> {
+  const found = (await read()).find((c) => c.id === id && c.key === key);
+  return found ? show(found) : null;
 }
 
 export async function leavePlatform(body: unknown): Promise<{ removed: true }> {
