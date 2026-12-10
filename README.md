@@ -39,8 +39,9 @@
 3. ✅ **See why:** each point is met, missing or still open. An open point never counts as a pass.
 4. 📜 **See the proof:** the official sentence, in the original language, one click away.
 5. 🙋 **Ask the office:** a rule is in your way? Bidders may ask the office before the deadline. Pick the rule, and GrantMax writes the question in German, with a fairer version where we have checked the tender. You can also read it in English, French, Italian or Spanish. You send it yourself.
-6. 💬 **Continue in Claude:** one click opens a Claude chat with your company and the best fits already written in.
-7. 📥 **Take it with you:** copy or download the result with the next steps.
+6. 🎯 **Score your application:** paste your draft at [`/score`](https://grantmax.vercel.app/score), like a CV check. You get a score against the official requirements, what each fix adds, and sentences to fill in. It is not a winning chance.
+7. 💬 **Continue in Claude:** one click opens a Claude chat with your company and the best fits already written in.
+8. 📥 **Take it with you:** copy or download the result with the next steps.
 
 ![A rule is in the way: GrantMax writes the question to the office](docs/images/ask-office.png)
 

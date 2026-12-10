@@ -3,6 +3,7 @@ import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react
 import { useSearchParams } from "next/navigation";
 import type { Overview } from "@/lib/standard-cards";
 import { RowFacts, StandardStrip } from "./StandardStrip";
+import { Gauge } from "lucide-react";
 import { AskOffice } from "./AskOffice";
 import type { Cell, MatrixRow } from "@/lib/matrix";
 import { KEYWORD_HIT, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
@@ -358,6 +359,7 @@ function Detail({ r, company, cells, keyword, detailId }: { r: MatrixRow; compan
           <div><dt>Source</dt><dd>{r.source}</dd></div>
         </dl>
       </section>
+      <p className="score-link"><a className="btn" href={"/score?id=" + encodeURIComponent(r.id)}><Gauge size={18} aria-hidden /> Score my application</a> <span className="muted">Already have a draft? See what is missing.</span></p>
       <AskOffice row={r} company={company} />
     </div>
   );
