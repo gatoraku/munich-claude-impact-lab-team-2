@@ -26,6 +26,20 @@ test("Codex's examples land under the right column", () => {
   expect(cells.timing.note).toBe("Not checked yet");
 });
 
+test("real BayTP+ marks from the live run land where a reader expects", () => {
+  const cells = expertCells([
+    mark("Application submitted before the project starts", "met"),
+    mark("Technology projects with eligible costs of at least EUR 1 million", "ask"),
+    mark("Seat, branch or site in Bavaria", "met"),
+    mark("Company of the commercial economy, mid-sized, under 400 employees including group", "ask"),
+  ], statusCell(null, null, "2026-12-10"));
+  expect(cells.timing.status).toBe("met");
+  expect(cells.purpose.status).toBe("ask"); // the cost threshold is about the project, not about who applies
+  expect(cells.applicant.note).toBe("Not checked yet");
+  expect(cells.region.status).toBe("met");
+  expect(cells.size.status).toBe("ask");
+});
+
 test("a paused programme is 'ask' (prepare now), a closed one is 'missing'", () => {
   expect(statusCell(null, "Applications paused", "2026-12-10").status).toBe("ask");
   expect(statusCell("2026-01-01", null, "2026-12-10").status).toBe("missing");

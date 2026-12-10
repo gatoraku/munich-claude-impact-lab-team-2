@@ -37,12 +37,12 @@ export interface MatrixRow {
 /** Order matters: the first pattern that fits wins, anything else counts as "who may apply". */
 const BUCKETS: [Exclude<ExpertColumn, "status">, RegExp][] = [
   // Who may apply comes first, so "only municipalities may apply for digital training" is about the applicant, not the topic.
-  ["applicant", /\b(applicants?|may apply|can apply|eligible|municipalit\w*|associations?|non-?profit|legal form|universit\w*|public bod\w*|sole trader|gmbh)\b/i],
+  ["applicant", /\b(applicants?|may apply|can apply|eligible to apply|municipalit\w*|associations?|non-?profit|legal form|universit\w*|public bod\w*|sole trader|gmbh)\b/i],
   ["size", /\b(sme|kmu|small|medium|micro|employees?|headcount|turnover|balance sheet|company size)\b/i],
   // "already" alone is too loose: "must already hold ISO 27001" is a qualification, not timing.
-  ["timing", /\b(start(ed)?|begun|project start|not yet|before (the )?(start|application)|deadline|retroactive|submission date)\b/i],
+  ["timing", /\b(starts?|started|begun|not yet|before the (project|start|application)|deadline|retroactive|submission date)\b/i],
   ["region", /\b(region|state|bavaria|bayern|location|seat|based in|registered|germany|german|country|member state)\b/i],
-  ["purpose", /\b(purpose|project|research|r&d|development|innovation|invest|topic|field|activity|digital|energy|training|consult)/i],
+  ["purpose", /\b(purpose|projects?|research|r&d|development|innovation|invest|topic|field|activity|digital|energy|training|consult|eligible costs?|costs?|budget)/i],
   ["applicant", /./],
 ];
 
