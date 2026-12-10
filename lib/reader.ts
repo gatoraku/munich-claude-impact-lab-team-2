@@ -1,9 +1,13 @@
 // Reads a company site through the Jina Reader API (a hosted reader that runs the JavaScript for us, so no browser on our side).
 // Home page plus the few pages that say most about the company. Falls back to the built-in reader in website.ts.
-import { fetchSite as fetchPlain, normalizeUrl } from "./website";
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
+import { fetchSite as fetchPlain, isPublicIp, normalizeUrl } from "./website";
 
 const READER = "https://r.jina.ai/";
-const PAGE_MS = 25_000;
+const PAGE_MS = 20_000;
+const TOTAL_MS = 40_000; // one deadline for everything the reader does for a site
+const MAX_BYTES = 80_000; // read no more than this from any one page
 const MAX_PAGES = 4;
 const MAX_PER_PAGE = 6_000;
 const MAX_CHARS = 20_000;
@@ -11,12 +15,31 @@ const MIN_CHARS = 300;
 // Pages that tell what the company does, who it is and whether it grows. First match per topic wins.
 const TOPICS = [/impressum|imprint|legal-notice/, /about|ueber-uns|unternehmen|company|who-we-are/, /leistung|produkt|product|solution|loesung|service/, /karriere|career|jobs/];
 
-async function read(url: string): Promise<string> {
+/** Only public hosts go to the reader: no IP literals, nothing that resolves to a private or reserved address. */
+async function assertPublic(url: URL): Promise<void> {
+  const host = url.hostname.replace(/^\[|\]$/g, "");
+  if (isIP(host)) throw new Error("IP addresses are not read");
+  const addresses = await lookup(host, { all: true });
+  if (!addresses.length || !addresses.every((a) => isPublicIp(a.address))) throw new Error("not a public address");
+}
+
+async function read(url: string, deadline: AbortSignal): Promise<string> {
   const headers: Record<string, string> = { Accept: "text/plain", "X-Return-Format": "markdown" };
   if (process.env.JINA_API_KEY) headers.Authorization = `Bearer ${process.env.JINA_API_KEY}`;
-  const res = await fetch(READER + url, { headers, signal: AbortSignal.timeout(PAGE_MS) });
-  if (!res.ok) throw new Error(`reader HTTP ${res.status}`);
-  return (await res.text()).slice(0, MAX_PER_PAGE);
+  const res = await fetch(READER + url, { headers, signal: AbortSignal.any([deadline, AbortSignal.timeout(PAGE_MS)]) });
+  if (!res.ok || !res.body) throw new Error(`reader HTTP ${res.status}`);
+  // Stop reading at MAX_BYTES, so a huge page cannot fill memory before we cut it.
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  while (size < MAX_BYTES) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    size += value.length;
+  }
+  await reader.cancel().catch(() => {});
+  return new TextDecoder().decode(Buffer.concat(chunks)).slice(0, MAX_PER_PAGE);
 }
 
 /** Internal links of the home page worth reading, at most one per topic. */
@@ -36,26 +59,27 @@ export function pickPages(markdown: string, home: URL): string[] {
   return picked.slice(0, MAX_PAGES);
 }
 
-/** First of the usual Impressum paths that answers with a page that looks like one. Returns it already read, marked with "## ". */
-async function findImpressum(home: URL): Promise<string[]> {
-  for (const path of ["/impressum", "/imprint", "/legal-notice", "/de/impressum"]) {
-    const url = home.origin + path;
-    try {
-      const text = await read(url);
-      if (text.length > 300 && /impressum|imprint|legal notice|registergericht|handelsregister|HRB/i.test(text)) return [`## ${url}\n${text}`];
-    } catch { /* try the next path */ }
-  }
-  return [];
+const IMPRESSUM = /impressum|imprint|legal notice|registergericht|handelsregister|HRB/i;
+
+/** The usual Impressum paths, tried at the same time. Returns the first one, in path order, that looks like an Impressum. */
+async function findImpressum(home: URL, deadline: AbortSignal): Promise<string[]> {
+  const urls = ["/impressum", "/imprint", "/legal-notice", "/de/impressum"].map((p) => home.origin + p);
+  const pages = await Promise.all(urls.map((u) => read(u, deadline).catch(() => "")));
+  const i = pages.findIndex((t) => t.length > 300 && IMPRESSUM.test(t));
+  return i < 0 ? [] : [`## ${urls[i]}\n${pages[i]}`];
 }
 
 export async function readSite(input: string): Promise<string> {
-  const home = normalizeUrl(input); // refuses private and odd addresses before anything is sent out
-  const first = await read(home.href);
+  const home = normalizeUrl(input); // refuses odd addresses before anything is sent out
+  await assertPublic(home);
+  const deadline = AbortSignal.timeout(TOTAL_MS);
+  const first = await read(home.href, deadline);
   const picked = pickPages(first, home);
-  // The home page markdown often has no footer links, so try the usual Impressum paths (research/06) when none was found.
-  if (!picked.some((u) => /impressum|imprint|legal-notice/i.test(u))) picked.unshift(...(await findImpressum(home)));
-  const extra = await Promise.allSettled(picked.map(async (u) => (u.startsWith("## ") ? u : `## ${u}\n${await read(u)}`)));
-  const parts = [`## ${home.href}\n${first}`, ...extra.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []))];
+  const readOthers = Promise.allSettled(picked.map(async (u) => `## ${u}\n${await read(u, deadline)}`));
+  // The home page markdown often has no footer links, so look for the usual Impressum paths (research/06) when none was linked.
+  const impressum = picked.some((u) => /impressum|imprint|legal-notice/i.test(u)) ? Promise.resolve([]) : findImpressum(home, deadline);
+  const [others, legal] = await Promise.all([readOthers, impressum]);
+  const parts = [`## ${home.href}\n${first}`, ...legal, ...others.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []))];
   return parts.join("\n\n").slice(0, MAX_CHARS);
 }
 
