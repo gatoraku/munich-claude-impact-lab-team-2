@@ -1,13 +1,13 @@
 "use client";
 // For companies: enter a name, see fitting tenders and grants, what is missing, and which companies could be partners.
 // Saved results show at once and work without wifi. "Check live" runs the real thing.
-import { ArrowUpDown, Building2, CalendarClock, Coins, ExternalLink, Gavel, Globe, IdCard, LoaderCircle, MapPin, MousePointerClick, RefreshCw, Search, SlidersHorizontal, Timer, TriangleAlert } from "lucide-react";
+import { ArrowUpDown, Building2, CalendarClock, Coins, ExternalLink, Gavel, Globe, IdCard, Info, LoaderCircle, MapPin, MousePointerClick, RefreshCw, Search, SlidersHorizontal, Timer, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Call } from "@/lib/calls";
 import type { SavedExample } from "@/lib/examples";
 import type { FirstLook } from "@/lib/first-look";
 import type { Recommendation } from "@/lib/funding";
-import type { CheckStatus, GrantsResponse, MarkStatus, MatchResponse, Profile, TenderMatch } from "@/lib/types";
+import type { AbroadInfo, GrantsResponse, MarkStatus, MatchResponse, Profile, TenderMatch } from "@/lib/types";
 import { Band } from "../ui/Band";
 import { Dialog } from "../ui/Dialog";
 import { FitBar } from "../ui/FitBar";
@@ -21,9 +21,8 @@ import { Result } from "./Result";
 import { answered, call, clock, count, day, deadlineOf, fromOf, idOf, pointsOf, saveFile, titleOf, type Answers, type Extra, type Match } from "./shared";
 import { Waiting } from "./Waiting";
 
-/** All but Germany are a test. Turn this on when the backend knows `country`. */
-const SHOW_COUNTRIES = false;
-const COUNTRIES = { DE: "Germany", UK: "United Kingdom", US: "United States", CA: "Canada" } as const;
+/** All but Germany are a test. Add a country here when lib/countries.ts has its data. */
+const COUNTRIES = { DE: "Germany", UK: "United Kingdom" } as const;
 
 const EMPTY = { companyName: "", website: "", about: "", city: "", purpose: "", months: "", country: "DE" as keyof typeof COUNTRIES };
 const PATHS = { history: "/api/history", partners: "/api/partners", coach: "/api/coach" } as const;
@@ -37,7 +36,7 @@ export default function Find() {
   const [look, setLook] = useState<FirstLook | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [matches, setMatches] = useState<TenderMatch[] | null>(null);
-  const [status, setStatus] = useState<CheckStatus | null>(null); // how complete the tender answer is
+  const [status, setStatus] = useState<MatchResponse | null>(null); // how complete the tender answer is
   const [callFor, setCallFor] = useState<Record<string, string>>({}); // tender id → open call on our platform
   const [grants, setGrants] = useState<GrantsResponse | null>(null);
   const [extras, setExtras] = useState<Record<string, Extra>>({});
@@ -45,6 +44,7 @@ export default function Find() {
   const [kind, setKind] = useState<"tenders" | "grants" | null>(null); // null until the user chooses
   const [sort, setSort] = useState<"fit" | "deadline">("fit");
   const [picked, setPicked] = useState<string | null>(null);
+  const [about, setAbout] = useState(false); // the window about the beta country
   const [tip, setTip] = useState<Recommendation | null>(null);
   const [checking, setChecking] = useState(false);
   const [seconds, setSeconds] = useState(0);
@@ -95,6 +95,12 @@ export default function Find() {
     return ++run.current;
   }
 
+  /** Results of one country never stay on the screen of another. */
+  function switchTo(country: typeof form.country) {
+    if (country === form.country) return;
+    reset(); setChecking(false); setAsking(true); set({ country });
+  }
+
   function showSaved(x: SavedExample) {
     reset(); setChecking(false); setDescribe(false);
     setForm({ ...EMPTY, ...x.input, months: String(x.input.durationMonths ?? "") });
@@ -107,15 +113,15 @@ export default function Find() {
     e?.preventDefault();
     const id = reset();
     const now = () => id === run.current;
-    const country = SHOW_COUNTRIES ? { country: form.country } : {};
+    const { country } = form;
     setChecking(true);
     try {
       const site = describe ? null : form.website;
-      call<FirstLook>("/api/first-look", { companyName: form.companyName, ...goal(), website: site, city: form.city || null, ...country }).then((r) => { if (now()) setLook(r); }).catch(() => {});
+      call<FirstLook>("/api/first-look", { companyName: form.companyName, ...goal(), website: site, city: form.city || null, country }).then((r) => { if (now()) setLook(r); }).catch(() => {});
       const found = await call<Profile>("/api/profile", { companyName: form.companyName, ...(site ? { url: site } : { text: form.about }) });
       if (!now()) return;
       setProfile(found);
-      const body = { profile: found, goal: goal(), ...country };
+      const body = { profile: found, goal: goal(), country };
       const results = await Promise.allSettled([
         call<MatchResponse>("/api/match", body).then((r) => { if (now()) { setMatches(r.matches); setStatus(r); } }),
         call<GrantsResponse>("/api/grants", body).then((r) => { if (now()) setGrants(r); }),
@@ -171,6 +177,8 @@ export default function Find() {
     if (status === "missing") setExtras((all) => (all[id]?.partners?.gaps.some((g) => g.requirement === requirement) === false ? { ...all, [id]: { ...all[id], partners: undefined } } : all));
   }
 
+  const abroad = form.country !== "DE";
+  const { note, credit }: AbroadInfo = (shownKind === "tenders" ? status : grants) ?? look ?? {};
   const alert = error && <p role="alert" className={ui.error}><Icon of={TriangleAlert} />{error}</p>;
 
   if (asking) return (
@@ -179,14 +187,11 @@ export default function Find() {
         <Band title="Find public work that fits." text="Tenders, grants and partners." bar />
         {alert}
         <form onSubmit={checkLive} className={`${ui.box} ${css.form}`}>
-          {SHOW_COUNTRIES && (
-            <fieldset className={`${css.options} ${css.wide}`}>
-              <legend><Icon of={MapPin} />Country</legend>
-              {(Object.keys(COUNTRIES) as (keyof typeof COUNTRIES)[]).map((c) => <label key={c}><input type="radio" name="country" checked={form.country === c} onChange={() => set({ country: c })} />{COUNTRIES[c]}{c !== "DE" && <span className={ui.tag}>Beta</span>}</label>)}
-            </fieldset>
-          )}
-          <label className={ui.field}><span><Icon of={Building2} />Company</span><input required minLength={2} maxLength={120} value={form.companyName} onChange={(e) => set({ companyName: e.target.value })} placeholder="Example GmbH" /></label>
-          <label className={ui.field}><span><Icon of={MapPin} />City</span><input maxLength={80} value={form.city} onChange={(e) => set({ city: e.target.value })} placeholder="Munich" /></label>
+          <div className={`${css.switch} ${css.wide}`} role="group" aria-label="Country">
+            {(Object.keys(COUNTRIES) as (keyof typeof COUNTRIES)[]).map((c) => <button key={c} type="button" aria-pressed={form.country === c} onClick={() => switchTo(c)}>{COUNTRIES[c]}{c !== "DE" && <i>Beta</i>}</button>)}
+          </div>
+          <label className={ui.field}><span><Icon of={Building2} />Company</span><input required minLength={2} maxLength={120} value={form.companyName} onChange={(e) => set({ companyName: e.target.value })} placeholder={abroad ? "Example Ltd" : "Example GmbH"} /></label>
+          <label className={ui.field}><span><Icon of={MapPin} />City</span><input maxLength={80} value={form.city} onChange={(e) => set({ city: e.target.value })} placeholder={abroad ? "Leeds" : "Munich"} /></label>
           <div className={`${ui.field} ${css.wide}`}>
             <span>
               <Icon of={describe ? IdCard : Globe} /><label htmlFor="who">{describe ? "Describe your company" : "Website"}</label>
@@ -194,13 +199,13 @@ export default function Find() {
             </span>
             {describe
               ? <textarea id="who" required minLength={30} maxLength={2000} rows={3} value={form.about} onChange={(e) => set({ about: e.target.value })} placeholder="What you do, for whom, and where" />
-              : <input id="who" required inputMode="url" autoCapitalize="none" maxLength={200} value={form.website} onChange={(e) => set({ website: e.target.value })} placeholder="example.de" />}
+              : <input id="who" required inputMode="url" autoCapitalize="none" maxLength={200} value={form.website} onChange={(e) => set({ website: e.target.value })} placeholder={abroad ? "example.co.uk" : "example.de"} />}
           </div>
           <label className={ui.field}><span><Icon of={Search} />Looking for</span><input required minLength={3} maxLength={500} value={form.purpose} onChange={(e) => set({ purpose: e.target.value })} placeholder="Penetration testing" /></label>
           <label className={ui.field}><span><Icon of={CalendarClock} />Months</span><input type="number" min={1} max={240} value={form.months} onChange={(e) => set({ months: e.target.value })} placeholder="24" /></label>
           <button className={ui.button}><Icon of={Search} />Check live</button>
         </form>
-        {examples.length > 0 && (
+        {!abroad && examples.length > 0 && (
           <section className={css.examples}>
             <h2>Saved examples</h2>
             <div>{examples.map((x) => <button key={x.input.companyName} type="button" className={`${ui.box} ${ui.pick} ${css.example}`} onClick={() => showSaved(x)}><b>{x.input.companyName}</b><span>{x.matches?.length ? count(x.matches.length, "tender") : count(x.grants?.grants.length ?? 0, "grant")}</span></button>)}</div>
@@ -237,6 +242,7 @@ export default function Find() {
             {sorted?.length === 0 && <p className={ui.note}>No open {shownKind === "tenders" ? "tender fits today. Look at grants." : "grant fits today. Look at tenders."}</p>}
             {sorted && gap && <p className={`${ui.note} ${css.gapNote}`}>{gap}</p>}
             <div className={`${ui.boxes} ${css.list}`}>{sorted?.map((m) => <Row key={idOf(m)} match={m} on={m === current} pick={() => { setPicked(idOf(m)); location.hash ||= "fit"; }} />)}</div>
+            {abroad && credit && <p className={css.credit}>{credit} <button type="button" className={css.inline} onClick={() => setAbout(true)}><Icon of={Info} size={16} />About the beta</button></p>}
           </>
         }>
           {current
@@ -244,6 +250,7 @@ export default function Find() {
             : <p className={css.empty}><Icon of={MousePointerClick} />Choose a result.</p>}
         </Split>
       )}
+      {about && <Dialog title={`${COUNTRIES[form.country]}, beta`} icon={Info} onClose={() => setAbout(false)}><div className={css.stack}><p>{note}</p><p className={ui.note}>{credit}</p></div></Dialog>}
       {tip && (
         <Dialog title="Act soon" icon={TriangleAlert} onClose={() => setTip(null)}>
           <div className={css.stack}><p><b>{tip.title}</b></p><p>{tip.action}</p><p className={ui.line}>{tip.sources.map((s) => <a key={s.url} href={s.url} target="_blank" rel="noreferrer"><Icon of={ExternalLink} size={16} />{s.label}</a>)}</p></div>

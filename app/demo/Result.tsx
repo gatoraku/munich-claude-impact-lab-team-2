@@ -14,7 +14,7 @@ import { Tabs, type Tab } from "../ui/Tabs";
 import ui from "../ui/theme.module.css";
 import css from "./find.module.css";
 import { Message, PartnerWindow } from "./PartnerWindow";
-import { count, day, deadlineOf, fromOf, isTender, LEVEL, MARK, pointsOf, reminderFor, saveFile, shortName, titleOf, urlOf, type Extra, type Match } from "./shared";
+import { count, day, deadlineOf, fromOf, isTender, langOf, LEVEL, MARK, pointsOf, reminderFor, saveFile, shortName, titleOf, urlOf, valueOf, type Extra, type Match } from "./shared";
 
 interface Props {
   tab: string; setTab: (tab: string) => void;
@@ -57,7 +57,7 @@ export function Result({ tab, setTab, callId, match, profile, extra, mine, worki
         </p>
         {callId && <Link href={`/calls#${callId}`} className={`${ui.second} ${css.callLink}`}><Icon of={Megaphone} />I am interested</Link>}
       </header>
-      <Cover marks={match.marks} time={isTender(match) ? match.timeLeft?.note : undefined} partner={partner} open={setQuote} action={isTender(match) && missing.size > 0 && !partner && tab !== "partners" && (
+      <Cover marks={match.marks} time={[isTender(match) && match.timeLeft?.note, valueOf(match)].filter(Boolean).join(" · ")} partner={partner} open={setQuote} action={isTender(match) && missing.size > 0 && !partner && tab !== "partners" && (
         <button type="button" className={ui.button} disabled={working("partners")} onClick={() => { setTab("partners"); if (!extra.partners) find("partners"); }}>
           <Icon of={Handshake} />{extra.partners ? count(possible.length, "possible partner") : "Find partners"}
         </button>
@@ -67,7 +67,7 @@ export function Result({ tab, setTab, callId, match, profile, extra, mine, worki
         <Dialog title="Official text" icon={Quote} onClose={() => setQuote(null)}>
           <div className={css.stack}>
             <p><b>{shown.requirement}</b></p>
-            <blockquote lang="de" className={css.quote}>{shown.quote}</blockquote>
+            <blockquote lang={langOf(match)} className={css.quote}>{shown.quote}</blockquote>
             <a href={urlOf(match)} target="_blank" rel="noreferrer" className={css.link}><Icon of={ExternalLink} />Official page</a>
             <h3><Icon of={MARK[shown.status].icon} />{MARK[shown.status].word}</h3>
             <p>{shown.evidence}</p>
@@ -81,10 +81,10 @@ export function Result({ tab, setTab, callId, match, profile, extra, mine, worki
 const WORDS = { missing: "missing", partner: "for a partner", met: "shown", ask: "open" } as const;
 
 /** One field per required point, and the count. A chosen partner fills the missing ones it has a public record of. */
-function Cover({ marks, time, partner, open, action }: { marks: RequirementMark[]; time?: string; partner: Partner | null; open: (requirement: string) => void; action: React.ReactNode }) {
+function Cover({ marks, time, partner, open, action }: { marks: RequirementMark[]; time: string; partner: Partner | null; open: (requirement: string) => void; action: React.ReactNode }) {
   const points = pointsOf(marks).map((m) => ({ ...m, status: m.status === "missing" && partner?.mayHelpWith.some((h) => h.requirement === m.requirement) ? "partner" as const : m.status }));
   const counts = (["missing", "partner", "met", "ask"] as const).map((status) => ({ status, n: points.filter((m) => m.status === status).length })).filter((c) => c.n);
-  if (!points.length) return <p className={`${css.cover} ${ui.note}`}>{time ?? "No points to check in the notice."}</p>;
+  if (!points.length) return <p className={`${css.cover} ${ui.note}`}>{time || "No points to check in the notice."}</p>;
   return (
     <section className={css.cover} aria-label="Required points">
       <FitBar plain points={points.map((m) => ({ status: m.status, label: `${m.requirement}. ${m.status === "partner" ? `Ask ${partner!.name}` : MARK[m.status].word}` }))} onPick={(i) => open(points[i]!.requirement)} />
@@ -143,12 +143,13 @@ const bids = (n: number) => (Number.isInteger(n) ? count(n, "bid") : `${Math.flo
 function Past({ match, extra, busy, find }: { match: TenderMatch; extra: Extra; busy: boolean; find: () => void }) {
   const { competitors, typicalBids } = match.competition;
   const { history } = extra;
+  const german = langOf(match) === "de"; // we only have earlier rounds for Germany
   return (
     <>
-      <h3 className={css.first}>This buyer before</h3>
+      {german && <h3 className={css.first}>This buyer before</h3>}
       {busy && <Busy words="Searching past contracts…" />}
-      {!history && !busy && <button type="button" className={ui.second} onClick={find}><Icon of={Trophy} />Find past winners</button>}
-      {history && (history.rounds.length ? (
+      {german && !history && !busy && <button type="button" className={ui.second} onClick={find}><Icon of={Trophy} />Find past winners</button>}
+      {german && history && (history.rounds.length ? (
         <ul className={`${ui.boxes} ${css.grid}`}>
           {history.rounds.map((r) => (
             <li key={r.id} className={ui.box}>
@@ -161,7 +162,7 @@ function Past({ match, extra, busy, find }: { match: TenderMatch; extra: Extra; 
       ) : <p className={ui.note}>No earlier contract found.</p>)}
       {competitors.length > 0 && (
         <>
-          <h3>Others in this field</h3>
+          <h3 className={german ? undefined : css.first}>Others in this field</h3>
           <ul className={`${ui.boxes} ${css.grid}`}>
             {competitors.slice(0, 4).map((c) => (
               <li key={c.name} className={ui.box}>
@@ -174,7 +175,7 @@ function Past({ match, extra, busy, find }: { match: TenderMatch; extra: Extra; 
         </>
       )}
       {typicalBids !== null && <p className={css.after}>{bids(typicalBids)} {typicalBids === 1 ? "is" : "are"} typical.</p>}
-      <p className={`${ui.note} ${css.after}`}>Public notices name winners only.</p>
+      {german || competitors.length > 0 ? <p className={`${ui.note} ${css.after}`}>Public notices name winners only.</p> : <p className={ui.note}>No past winners in our data yet.</p>}
     </>
   );
 }
@@ -189,7 +190,7 @@ function Partners({ match, profile, extra, missing, possible, chosen, choose, bu
   if (busy) return <Busy words="Reading past contracts…" />;
   // Nothing is missing yet, so ask here: one "No" shows the companies that could help.
   const asked = match.marks.filter((m) => m.status === "ask");
-  if (!missing.size) return asked.length ? <><p className={css.lead}><b>Do you have this?</b></p><Points marks={asked} mine={mine} answer={answer} open={see} /></> : <p>No partner needed.</p>;
+  if (!missing.size) return asked.length ? <><p className={css.lead}><b>Do you have this?</b></p><Points marks={asked} mine={mine} answer={answer} open={see} /></> : <p>{match.marks.length ? "No partner needed." : "No points to check in the notice."}</p>;
   if (!extra.partners) return <button type="button" className={ui.button} onClick={find}><Icon of={Handshake} />Find partners</button>;
   const others = extra.partners.gaps.filter((g) => missing.has(g.requirement) && !(g.partnerCanHelp && g.kind === "references"));
   const current = possible.find((p) => p.name === open?.name);
@@ -260,17 +261,17 @@ function Apply({ match, extra, working, find }: { match: Match; extra: Extra; wo
             {coach.improvements.map((i, n) => <li key={i.action}><button type="button" onClick={() => setOpen(i)}><b>{n + 1}</b><span className={css.oneLine}>{i.action}</span><span className={css.quiet}>{EFFORT[i.effort]}</span></button></li>)}
           </ol>
           <div className={`${css.row} ${css.after}`}>
-            {coach.draft && <button type="button" className={ui.second} onClick={() => setOpen("draft")}><Icon of={FileText} />German draft</button>}
+            {coach.draft && <button type="button" className={ui.second} onClick={() => setOpen("draft")}><Icon of={FileText} />{coach.draft.language === "en" ? "Draft" : "German draft"}</button>}
             {coach.comparison.summary && <button type="button" className={ui.second} onClick={() => setOpen("past")}><Icon of={Trophy} />Past winners</button>}
           </div>
           <p className={`${ui.note} ${css.after}`}>Written with AI. Please check.</p>
         </>
       )}
-      {open === "draft" && coach?.draft && <Dialog title="German draft" icon={FileText} onClose={() => setOpen(null)}><Message draft={coach.draft} /></Dialog>}
+      {open === "draft" && coach?.draft && <Dialog title={coach.draft.language === "en" ? "Draft" : "German draft"} icon={FileText} onClose={() => setOpen(null)}><Message draft={coach.draft} /></Dialog>}
       {open === "past" && coach && <Dialog title="Past winners and you" icon={Trophy} onClose={() => setOpen(null)}><div className={css.stack}><p>{coach.comparison.summary}</p><ul className={css.plain}>{coach.comparison.winners.map((w) => <li key={w.name}><b>{w.name}</b><p>{w.comparison}</p></li>)}</ul></div></Dialog>}
       {open && typeof open === "object" && (
         <Dialog title="Next step" icon={ListChecks} onClose={() => setOpen(null)}>
-          <div className={css.stack}><p><b>{open.action}</b></p><p>{open.why}</p>{open.quote ? <blockquote lang="de" className={css.quote}>{open.quote}</blockquote> : <p className={ui.note}>Not stated in the notice.</p>}</div>
+          <div className={css.stack}><p><b>{open.action}</b></p><p>{open.why}</p>{open.quote ? <blockquote lang={langOf(match)} className={css.quote}>{open.quote}</blockquote> : <p className={ui.note}>Not stated in the notice.</p>}</div>
         </Dialog>
       )}
     </>

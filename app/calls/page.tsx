@@ -134,7 +134,7 @@ function Interest({ call, me, name, sent, busy, say, withdraw }: { call: Call; m
     <form className={css.act} onSubmit={(e) => { e.preventDefault(); say(question.trim()); }}>
       <label className={ui.field}><span><Icon of={MessageCircle} />Question to the office<small>Optional</small></span><input value={question} maxLength={200} onChange={(e) => setQuestion(e.target.value)} /></label>
       <button className={ui.button} disabled={busy}><Icon of={busy ? LoaderCircle : Hand} />I am interested</button>
-      <p className={ui.note}>The office sees {name ? `the profile of ${name}` : "your profile"}.</p>
+      <p className={`${ui.note} ${css.oneLine}`}>The office sees {name ?? "your profile"}.</p>
     </form>
   );
 }

@@ -31,6 +31,7 @@ export function PartnerWindow({ partner, draft, note, start, onClose }: { partne
 
 /** A German text with its English version. The user changes, copies and sends it. We never send anything. */
 export function Message({ draft, toPartner }: { draft: PartnerMessage; toPartner?: boolean }) {
+  const english = draft.german === draft.english; // outside Germany there is only one text
   const [text, setText] = useState(draft.german);
   const [copied, setCopied] = useState<string | null>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -40,11 +41,11 @@ export function Message({ draft, toPartner }: { draft: PartnerMessage; toPartner
   }
   return (
     <div className={css.stack}>
-      <label className={ui.field}><span><Icon of={Mail} />{toPartner ? "German message" : "First paragraph"}</span><textarea ref={box} lang="de" rows={11} value={text} onChange={(e) => { setText(e.target.value); setCopied(null); }} /></label>
+      <label className={ui.field}><span><Icon of={Mail} />{!toPartner ? "First paragraph" : english ? "Message" : "German message"}</span><textarea ref={box} lang={english ? "en" : "de"} rows={11} value={text} onChange={(e) => { setText(e.target.value); setCopied(null); }} /></label>
       <div className={css.row}><button type="button" className={ui.button} onClick={copy}><Icon of={Copy} />Copy</button><span role="status">{copied}</span></div>
       <p className={ui.note}>Fill in the [ ].{toPartner && " Then send it yourself."}</p>
-      <details className={css.more}><summary><Icon of={Languages} />English version</summary><p>{draft.english}</p></details>
-      {toPartner && <details className={css.more}><summary><Icon of={CircleHelp} />Before you send</summary><p>{"Change English words to German.\nCheck the facts about your company.\nIt says what you are missing.\nFind the contact on their website."}</p></details>}
+      {!english && <details className={css.more}><summary><Icon of={Languages} />English version</summary><p>{draft.english}</p></details>}
+      {toPartner && <details className={css.more}><summary><Icon of={CircleHelp} />Before you send</summary><p>{english ? "" : "Change English words to German.\n"}{"Check the facts about your company.\nIt says what you are missing.\nFind the contact on their website."}</p></details>}
     </div>
   );
 }
