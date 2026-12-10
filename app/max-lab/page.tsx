@@ -8,7 +8,7 @@ import { BRAND, TAGLINE } from "../components/max/brand";
 import s from "./lab.module.css";
 
 const NOTES: Record<Look, string> = {
-  pip: "Chubby star body, tiny legs and arms. Clearest at 32px.",
+  pip: "Blue star body, tiny legs and arms. Clearest at 32px.",
   tip: "Round core, the points are the limbs. Most character, busier when small.",
   puff: "Pillow-soft star, bigger face, hops. Calmest, least star-like when small.",
 };
