@@ -1,0 +1,579 @@
+{
+  "slug": "invitris",
+  "ranAt": "2026-12-10T11:42:07.596Z",
+  "base": "http://localhost:3200",
+  "profileInput": {
+    "companyName": "Invitris",
+    "url": "https://www.invitris.com/"
+  },
+  "goal": {
+    "purpose": "research and development of cell-free protein production",
+    "durationMonths": null
+  },
+  "profile": {
+    "status": 200,
+    "seconds": 7.626,
+    "body": {
+      "companyName": "Invitris",
+      "summary": "Invitris develops cell-free, autonomous biomanufacturing technology to produce proteins, antibodies and phages from digital sequence in hours. It serves developers of AI-designed and individualized medicines, including antimicrobials.",
+      "services": [
+        "Cell-free protein synthesis platform",
+        "Individualized protein drug manufacturing",
+        "Pathogen-specific antimicrobial (bacteriophage) production",
+        "Autonomous on-demand biomanufacturing machines (Invitris Pods)",
+        "High-throughput microfluidic protein screening",
+        "Computational design coupled to wet-lab validation"
+      ],
+      "technologies": [
+        "Cell-free protein synthesis",
+        "Microfluidic screening",
+        "GMP aseptic manufacturing",
+        "Bacteriophages",
+        "Antibodies and multispecifics"
+      ],
+      "city": "Planegg-Martinsried",
+      "country": "Germany",
+      "size": "unknown",
+      "references": [],
+      "certifications": [],
+      "languages": [],
+      "openQuestions": [
+        "Do you hold any certificates such as ISO 27001 or ISO 9001?",
+        "Do you have public-sector references from the last three years, and what was the contract size?",
+        "How many staff do you employ and what is your yearly turnover?",
+        "Do you offer IT services at all, or is your work limited to biotech manufacturing?"
+      ],
+      "website": "https://www.invitris.com/"
+    }
+  },
+  "matrix": {
+    "status": 200,
+    "seconds": 12.949,
+    "body": {
+      "rows": [
+        {
+          "kind": "grant",
+          "id": "eu-horizon-hlth-2027-01-ind-01",
+          "title": "Development of cell-free protein synthesis platforms for discovery and/or production of biologicals",
+          "org": "European Union, Horizon Europe",
+          "level": "eu",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": "2027-02-17",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-01-IND-01",
+          "source": "EU Funding & Tenders Portal, European Commission",
+          "original": "This topic aims at supporting activities that are enabling or contributing to one or several expected impacts of destination “Maintaining an innovative, sustainable, and competitive EU health industry”.\n\nExpected Outcome:\nThis topic aims at supporting activities that are enabling or contributing to one or several expected impacts of destination “Maintaining an innovative, sustainable, and competitive EU health industry”. To that end, proposals under this topic should aim to deliver results that are directed at, tailored towards and contributing to all the following expected outcomes:\n- Biopharmaceutical industries get access to streamlined development and production processes for peptide- or protein-based biologicals.\n- Health systems benefit from the availability of enhanced or decentralised production systems for innovative health technologies that involve peptides or proteins, and which improve health and care.\n- Citizens and patients will benefit from better access, availability and affordability of pharmaceuticals based on biologicals.\nScope:\nCell-Free Protein Synthesis (CFPS) has been employed in fundamental biological research for decades, however, interest for the approach as a viable means for drug development and production has only emerged in recent years. The advantages that CFPS provides in terms of efficiency, simplicity, flexibility, cost- and time savings outweigh the hurdles that are still to be overcome for CFPS to become a routine manufacturing system for peptide- or protein-based biologicals.\nCurrently, there are several CFPS systems used that are either based on prokaryotic or eukaryotic cell lysates (including mammalian) or fully synthetic systems consisting of all the molecular machinery necessary to create functional proteins. The choice of a specific lysate is dictated by the target protein and the end-use application. Proteins that require post-translational modification are generally produced using lysates of mammalian cells. Hence systems based on mammalian cells are of particular interest as they combine properties inherent to eukaryotic cells and their ability to produce human-like glycosylated proteins with the advantages of cell-free synthesis. These proteins include antibody fragments, antigens, virus-like particles, cytokines, enzymes, antimicrobial peptides and proteins containing non-natural amino acids. The benefits of CFPS are manifold, from ease of handling and scalability, on-demand launch of production, ability to rapidly switch products, simplified purification to facilitated standardisation and quality control. CFPS needs less energy resources, the manufacturing footprint is less complex and smaller than in cell cultivation and it enables production of proteins that have toxic effects on cells. In addition, CFPS has the potential as an enabling technology for personalised medicines and is amenable to decentralised manufacturing. CFPS has gained even more interest in the recent past owing to advances in synthetic biology and thanks to the rise of Machine-Learning/Artificial Intelligence (ML/AI). The use of generative deep learning and artificial intelligence has high potential in the de-novo design of biomolecules with specific properties of therapeutic and/or preventive nature. CFPS offers here great opportunities to increase the throughput in screening of the de-novo created biomolecules.\nThe application of synthetic biology, potentially also combined with generative AI, and cell-free biosynthesis open up new avenues for the design, discovery and manufacture of therapeutics not only against infectious diseases, but also non-communicable diseases and equally for vaccines.\nProposals should address at least two of the following elements:\n- Address the bottlenecks that currently hamper the large-scale deployment of CFPS, i.e. the lack of a quality-by-design approach, the need to fully characterise the underlying cell lysates and their critical quality attributes and the need for better understanding of the correlations between specific cell lysate properties and CFPS process parameters, specific product quality attributes (such as protein folding), and CFPS platform performance.\n- Use synthetic biology techniques for the design of de-novo biomolecules with specific desired properties (antimicrobial, immunogenic, angiogenic, etc.) and develop suitable cell-free systems for the high-throughput screening of the designed biomolecules.\n- Develop novel or optimise existing CFPS platforms for the production of the targeted biomolecule to a Good Manufacturing Practices (GMP)[1] conform process, producing clinical-grade material that can be tested in clinical trials.\nThe demonstration of the superiority of the developed CFPS platform as compared to the current state-of-the art production system for a specific therapeutic peptide or protein would be an asset and participation of start-ups, micro, small and medium-sized enterprises (SMEs)[2] is encouraged.\nApplicants envisaging to include clinical studies[3] should provide details of their clinical studies in the dedicated annex using the template provided in the submission system.\n[1] https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en\n[2] https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32003H0361\n[3] Please note that the definition of clinical studies (see introduction to this Work Programme part) is broad and it is recommended that you review it thoroughly before submitting your application.\n\n2. Eligible Countries\nEligible countries are described in Annex B of the Work Programme General Annexes.\nA number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n3. Other Eligibility Conditions\nIn recognition of the opening of the US National Institutes of Health’s programmes to European researchers, any legal entity established in the United States of America is eligible to receive Union funding.\nIf projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).\nSubject to restrictions for the protection of European communication networks.\nOther eligibility conditions are described in Annex B of the Work Programme General Annexes.\n4. Financial and operational capacity and exclusion\nFinancial and operational capacity and exclusion are described in Annex C of the Work Programme General Annexes.\nSpecific conditions\nSpecific conditions are described in the specific topic of the Work Programme.",
+          "score": 64,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "Invitris builds cell-free protein synthesis platforms with GMP manufacturing and AI-linked screening, which is the core of this topic. It serves the R&D search goal; no duration is stated, so length is not an issue.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant established in a possibly fitting country (Annex B)",
+              "quote": "Eligible countries are described in Annex B of the Work Programme General Annexes.",
+              "mandatory": true,
+              "evidence": "Company is based in Planegg-Martinsried, Germany, an EU member state.",
+              "status": "met"
+            },
+            {
+              "requirement": "Proposal addresses at least two of the three listed elements",
+              "quote": "Proposals should address at least two of the following elements:",
+              "mandatory": true,
+              "evidence": "Profile shows CFPS platform, high-throughput screening, computational design and GMP manufacturing; the project plan is not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Financial and operational capacity as set in Annex C",
+              "quote": "Financial and operational capacity and exclusion are described in Annex C of the Work Programme General Annexes.",
+              "mandatory": true,
+              "evidence": "Company size, turnover and staff are not stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "GMP-conform process producing clinical-grade material for clinical trials",
+              "quote": "to a Good Manufacturing Practices (GMP)[1] conform process, producing clinical-grade material",
+              "mandatory": false,
+              "evidence": "Profile lists GMP aseptic manufacturing, but no GMP certificate or clinical-grade output is shown.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Start-up/SME participation is encouraged",
+              "quote": "participation of start-ups, micro, small and medium-sized enterprises (SMEs)[2] is encouraged",
+              "mandatory": false,
+              "evidence": "Company size is unknown, though it looks like a start-up.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Proposal addresses at least two of the three listed elements — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Start-up/SME participation is encouraged — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open until 2027-02-17"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 64"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of eu"
+            },
+            "size": {
+              "status": "ask",
+              "note": "No size stated"
+            },
+            "timing": {
+              "status": "met",
+              "note": "Until 2027-02-17"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmwi-high-tech-gruenderfonds-bund",
+          "title": "High-Tech Gründerfonds (HTGF)",
+          "org": "Bundesministerium für Wirtschaft und Energie (BMWE)",
+          "level": "federal",
+          "fundingTypes": [
+            "equity",
+            "loan"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/high-tech-gruenderfonds-bund.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "High-Tech Gründerfonds (HTGF) Ziel und Gegenstand Der Seedinvestor High-Tech Gründerfonds (HTGF) finanziert seit 2005 Technologie- Start-ups made in Germany. Mit Know-how , Entrepreneurial -Spirit und Leidenschaft begleitet das erfahrene Team aus Investment-Managerinnen und -managern die besten Unternehmen auf ihrem Weg bis zum Exit.\n\nHigh-Tech Gründerfonds (HTGF) Ziel und Gegenstand Der Seedinvestor High-Tech Gründerfonds (HTGF) finanziert seit 2005 Technologie- Start-ups made in Germany. Mit Know-how , Entrepreneurial -Spirit und Leidenschaft begleitet das erfahrene Team aus Investment-Managerinnen und -managern die besten Unternehmen auf ihrem Weg bis zum Exit. Dabei liegt der Fokus auf Start-ups mit Wachstumspotential aus den Bereichen Digital Tech , Industrial Tech , Life Sciences , Chemie und angrenzenden Geschäftsfeldern. Ziel der Seed-Finanzierung ist die Schließung der Finanzierungslücke neugegründeter Technologie-Start-ups und die Schaffung neuer Arbeitsplätze. Antragsberechtigte Antragsberechtigt sind Existenzgründerinnen und -gründer und kleine Unternehmen (nicht älter als 3 Jahre) aus High-Tech Branchen im Sinne der KMU -Definition der EU mit Sitz und Standort oder einer Betriebsstätte in Deutschland. Voraussetzungen Das Start-up muss wachstumsorientiert sein und sich mehrheitlich im Besitz des Managements befinden. Die Produkte, Verfahren und wissenschaftlich-technischen Dienstleistungen müssen einen hohen Innovationsgrad, deutliche Wettbewerbsvorteile und nachhaltige Marktchancen erwarten lassen. Die Technologie bildet den Kern des Unternehmens. Die Weiterentwicklung dieser soll anspruchsvoll und anwendungsnah sein, sodass mit der Finanzierung des High-Tech Gründerfonds mindestens ein Prototyp bzw. „proof of concept“ entwickelt werden kann. Technologisches Know-how muss im Unternehmen gebunden sein, Schutzrechte und geistiges Eigentum sollen dem Unternehmen uneingeschränkt und exklusiv zur Verfügung stehen bzw. ins Unternehmen eingebracht werden. Art und Höhe der Förderung Die Finanzierungskonditionen des High-Tech Gründerfonds werden flexibel und passgenau auf das Start-up ausgerichtet. Der Fonds investiert in der Seedrunde als Leadinvestor oder auch zusammen mit Partnern bis zu 1 Million EUR . Ein Eigenanteil ist nicht notwendig, aber erwünscht. Insgesamt stehen bis zu 4 Millionen EUR Eigenkapital pro Unternehmen zur Verfügung. Bei Bedarf stellt der High-Tech Gründerfonds dem Management Unterstützung durch Scouts und Experten zur Verfügung. Business Angels und weitere Investoren sind als Side-Investoren eingeladen, sich in die Finanzierung einzubringen. Antragsverfahren Reichen Sie Ihr Pitch Deck oder Ihren Business Plan bei der High-Tech Gründerfonds Management GmbH ein. Weiterführende Informationen, Merkblätter und Formblätter können im Internet unter http://www.high-tech-gruenderfonds.de abgerufen werden. Quelle Informationen der High-Tech Gründerfonds Management GmbH , Stand März 2023.",
+          "score": 62,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "Invitris is a deep-tech biotech start-up in Germany, which suits HTGF's Life Sciences focus and could fund cell-free protein work. Age, size and ownership decide fit. Duration is not stated and you have no preference.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Company not older than 3 years",
+              "quote": "kleine Unternehmen (nicht älter als 3 Jahre)",
+              "mandatory": true,
+              "evidence": "Founding date of Invitris is not stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Small company under EU SME definition, high-tech sector",
+              "quote": "aus High-Tech Branchen im Sinne der KMU -Definition der EU",
+              "mandatory": true,
+              "evidence": "Sector fits, but staff count and turnover are unknown.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Seat, site or branch in Germany",
+              "quote": "mit Sitz und Standort oder einer Betriebsstätte in Deutschland",
+              "mandatory": true,
+              "evidence": "Profile lists Planegg-Martinsried, Germany.",
+              "status": "met"
+            },
+            {
+              "requirement": "Majority owned by management",
+              "quote": "sich mehrheitlich im Besitz des Managements befinden",
+              "mandatory": true,
+              "evidence": "Ownership structure is not stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Know-how in company; IP exclusively available to it",
+              "quote": "Schutzrechte und geistiges Eigentum sollen dem Unternehmen uneingeschränkt und exklusiv zur Verfügung stehen",
+              "mandatory": false,
+              "evidence": "Patents and IP ownership are not mentioned in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Company not older than 3 years — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Small company under EU SME definition, high-tech sector — to confirm"
+            },
+            "region": {
+              "status": "met",
+              "note": "Seat, site or branch in Germany"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 62"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "equity, loan"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmbf-eurostars-3",
+          "title": "Förderung von Projekten im Programm Eurostars 3",
+          "org": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/eurostars-3.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als kleines oder mittleres Unternehmen ein Forschungs- und Entwicklungsprojekt mit europäischen Partnern durchführen wollen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.\n\nDas themenoffene Förderprogramm Eurostars unterstützt kleine und mittlere Unternehmen ( KMU ), die im Rahmen der europäischen Forschungsinitiative EUREKA mit Partnern in anderen Mitgliedsländern gemeinsam Forschungs- und Entwicklungsprojekte durchführen. Sie erhalten die Förderung für zivile Verbundprojekte zur Entwicklung neuer Produkte, Verfahren und Dienstleistungen. Sie erhalten die Förderung als Zuschuss für bis zu 3 Jahre. Als Unternehmen der gewerblichen Wirtschaft beträgt Ihr Zuschuss bis zu 50 Prozent der zuwendungsfähigen Kosten. Als Hochschule und außeruniversitäre Forschungseinrichtung beträgt Ihr Zuschuss bis zu 100 Prozent der zuwendungsfähigen Ausgaben. Die maximale Förderhöhe für deutsche Teilnehmer an einem Eurostars-Projekt beträgt 500.000 EUR . Das gesamte Antragsverfahren erfolgt über das elektronische Antragsportal des EUREKA-Sekretariates. Außerdem müssen Sie bei dem DLR Projektträger einen formlosen easy-Antrag (nur Kosten-/Ausgabenkalkulation) einreichen. Für die Erstellung Ihres Antrags nutzen Sie bitte das elektronische Antragssystem easy-Online. Nehmen Sie bitte Kontakt mit dem Projektträger auf, bevor Sie Ihren Projektvorschlag einreichen.\n\nAntragsberechtigt sind innovative kleine und mittlere Unternehmen gemäß KMU -Definition der EU mit Betriebsstätte oder Niederlassung in Deutschland sowie – in Verbindung mit diesen – Forschungseinrichtungen und Hochschulen in Deutschland. Forschungseinrichtungen, die von Bund und/oder Ländern grundfinanziert werden, kann nur unter bestimmten Voraussetzungen ergänzend zu ihrer Grundfinanzierung eine Projektförderung für ihren zusätzlichen Aufwand bewilligt werden. Ausländische Kooperationspartner aus den Eurostars-Mitgliedsländern sind in ihrem Herkunftsland antragsberechtigt. Die Förderung ist an folgende Bedingungen geknüpft: Ihr Projekt muss auf die Entwicklung eines innovativen Produkts, Verfahrens oder einer Dienstleistung abzielen und zivilen Zwecken dienen. An dem Forschungsprojekt müssen sich Partner aus mindestens 2 verschiedenen Teilnehmerstaaten beteiligen. Die Projektkoordination (Projektleitung) hat durch ein innovatives KMU zu erfolgen. Mindestens 50 Prozent der Forschungs- und Entwicklungs-Gesamtkosten des Vorhabens müssen von KMU aufgebracht werden. Die Beteiligung der Projektpartner muss ausgewogen sein, das heißt, kein Teilnehmer beziehungsweise Teilnehmerstaat darf mehr als 70 Prozent der Gesamtkosten tragen. Ihr Produkt oder Verfahren sollte innerhalb von 2 Jahren nach Abschluss des Vorhabens Marktreife erlangen.",
+          "score": 60,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "Invitris is a German biotech developing new cell-free production technology, which suits an open-topic Eurostars R&D project. Whether it qualifies depends on SME status and finding a foreign partner; the programme has no fixed duration issue (up to 3 years).",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Innovative SME under EU definition with site in Germany",
+              "quote": "Antragsberechtigt sind innovative kleine und mittlere Unternehmen gemäß KMU -Definition der EU mit Betriebsstätte oder Niederlassung in Deutschland",
+              "mandatory": true,
+              "evidence": "Based in Planegg-Martinsried, Germany; staff count and turnover not stated, so SME status unconfirmed.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project partners from at least 2 different participating countries",
+              "quote": "An dem Forschungsprojekt müssen sich Partner aus mindestens 2 verschiedenen Teilnehmerstaaten beteiligen.",
+              "mandatory": true,
+              "evidence": "Profile names no foreign partners or consortium.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project led by an innovative SME as coordinator",
+              "quote": "Die Projektkoordination (Projektleitung) hat durch ein innovatives KMU zu erfolgen.",
+              "mandatory": true,
+              "evidence": "Innovative technology is clear, but SME status and planned coordination role are not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project aims at innovative civil product, process or service",
+              "quote": "Ihr Projekt muss auf die Entwicklung eines innovativen Produkts, Verfahrens oder einer Dienstleistung abzielen und zivilen Zwecken dienen.",
+              "mandatory": true,
+              "evidence": "Cell-free biomanufacturing for medicines is innovative and civil; a concrete project is not yet described.",
+              "status": "met"
+            },
+            {
+              "requirement": "SMEs bear at least 50% of R&D costs; no partner over 70%",
+              "quote": "kein Teilnehmer beziehungsweise Teilnehmerstaat darf mehr als 70 Prozent der Gesamtkosten tragen.",
+              "mandatory": true,
+              "evidence": "No project budget or cost split is given in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project partners from at least 2 different participating countries — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Innovative SME under EU definition with site in Germany — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 60"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "eu-horizon-hlth-2027-01-disease-08",
+          "title": "Development of innovative antimicrobials against pathogens resistant to antimicrobials",
+          "org": "European Union, Horizon Europe",
+          "level": "eu",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": "2027-02-17",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-HLTH-2027-01-DISEASE-08",
+          "source": "EU Funding & Tenders Portal, European Commission",
+          "original": "This topic aims at supporting activities that are enabling or contributing to one or several expected impacts of destination “Tackling diseases and reducing disease burden”.\n\nExpected Outcome:\nThis topic aims at supporting activities that are enabling or contributing to one or several expected impacts of destination “Tackling diseases and reducing disease burden”. To that end, proposals under this topic should aim to deliver results that are directed at, tailored towards and contributing to all the following expected outcomes:\n- The scientific and clinical communities have a better understanding of and access to new and innovative products for the treatment of antimicrobial resistant bacteria and fungi, as well as for further clinical investigation.\n- Candidate therapies are available to treat patients for antimicrobial resistant bacteria and fungi, increasing therapeutic options for clinical deployment in the fight against Antimicrobial Resistance (AMR).\nScope:\nThe rapid rise of AMR presents a formidable threat to public health, challenging our ability to treat infections that were once easily managed with standard antimicrobials. As pathogens continually adapt and develop resistance to existing drugs, the efficacy of these treatments diminishes, leading to more severe and prolonged illnesses, increased healthcare costs and productivity losses, and higher mortality rates. This escalating crisis underscores an urgent need for viable therapeutic alternatives required to reduce the burden of diseases caused by antibiotic resistance. Innovative solutions are crucial to maintaining effective disease management and safeguarding public health.\nProposals should pursue the development of innovative and effective antibacterial and antifungal agents, including antibody-based therapies, which meet at least one of the four World Health Organization (WHO) innovation criteria[1], namely: i) new chemical class, ii) new target, iii) new mode of action and iv) no evidence of cross-resistance.\nThis topic contributes to strengthening the Research and Innovation ecosystem within the EU and supports the implementation of the European Medical Countermeasures Strategy[2] and the forthcoming Critical Medicines Act[3].\nProposals under this topic should not pursue the development of phage-therapies.\nApplicants should explicitly state in their proposal which of the following pathogens is targeted and the proposed work should address only this specific pathogen. The proposed work should pursue the development of existing therapeutic candidates targeting exclusively one of the following pathogens:\n- Carbapenem resistant Acinetobacter baumanii (CRAB)\n- Carbapenem-resistant Enterobacterales (CRE) and third-generation cephalosporin-resistant Enterobacterales (C3GRE)\n- Carbapenem resistant Pseudomonas aeruginosa\n- Methicillin-Resistant Staphylococcus aureus (MRSA)\n- (Drug)-resistant Aspergillus fumigatus\n- (Drug)-resistant Candida spp\nIdentifying a specific pathogen does not preclude the exploration of these candidates' effects on other bacteria or fungi. Proposals should thus aim to accelerate testing of novel candidates in human trials, diversify and accelerate the global prophylactic and therapeutic research and development portfolio for AMR bacterial and fungal infections, and to strengthen the leading role of the EU in prophylactic and therapeutic research and development.\nProposals should address all the following areas:\n- If necessary, finalisation of in-vivo tests in at least one animal model or, if available in humanised immune system animal models, to demonstrate the protective function of the therapeutics deemed sufficient for moving to first clinical trials.\n- If requested by regulators as pre-requisite for clinical studies, in-vivo tests in a non-human primate model.\n- Production of batches of the most promising antimicrobials candidates according to the Good Manufacturing Practices (GMP)[4].\n- In human clinical safety and efficacy studies, demonstrating a clear regulatory pathway for market authorisation. Attention should be paid to critical biological and social factors such as sex, age, ethnicity, disability and vulnerability.\nParticipation of third countries where AMR bacteria and fungi in the proposal are endemic or where outbreaks have occurred or are ongoing is encouraged.\nThe participation of start-ups, micro, small and medium-sized enterprises (SMEs)[5] is encouraged with the aim of strengthening their scientific and technological foundations, enhancing their innovation potential, and exploring possibilities for commercial exploitation.\nAll projects funded under this topic are expected to engage with regulatory bodies in a timely manner to ensure adequacy of the actions from a regulatory point of view.\nProposals should advance research by leveraging already existing and emerging state-of-the-art research initiatives such as the co-funded European Partnership on One Health Anti-Microbial Resistance (EUP OHAMR)[6].\nApplicants should provide details of their clinical studies[7] in the dedicated annex using the template provided in the submission system. As proposals under this topic are expected to include clinical studies, the use of the template is strongly encouraged.\n[1] https://www.who.int/publications/i/item/9789240093461\n[2] https://health.ec.europa.eu/health-emergency-preparedness-and-response-hera/preparedness/medical-countermeasures-strategy_en\n[3] https://health.ec.europa.eu/publications/proposal-critical-medicines-act_en\n[4] https://health.ec.europa.eu/medicinal-products/eudralex/eudralex-volume-4_en\n[5] https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32003H0361\n[6] https://cordis.europa.eu/project/id/101217154, https://ohamr.eu\n[7] Please note that the definition of clinical studies (see introduction to this Work Programme part) is broad and it is recommended that you review it thoroughly before submitting your application.\n\n2. Eligible Countries\nEligible countries are described in Annex B of the Work Programme General Annexes.\nA number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n3. Other Eligibility Conditions\nIn recognition of the opening of the US National Institutes of Health’s programmes to European researchers, any legal entity established in the United States of America is eligible to receive Union funding.\nIf projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).\nOther eligibility conditions are described in Annex B of the Work Programme General Annexes.\n4. Financial and operational capacity and exclusion\nFinancial and operational capacity and exclusion are described in Annex C of the Work Programme General Annexes.\nSpecific conditions\nSpecific conditions are described in the specific topic of the Work Programme.",
+          "score": 60,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "Invitris has GMP-style cell-free manufacturing and antibody know-how that could supply candidate batches, but it is not clearly a drug developer with existing candidates. The call only partly serves its cell-free goal; length is not stated.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant is based in a possibly fitting country (Annex B)",
+              "quote": "Eligible countries are described in Annex B of the Work Programme General Annexes.",
+              "mandatory": true,
+              "evidence": "Company is in Planegg-Martinsried, Germany, an EU member state.",
+              "status": "met"
+            },
+            {
+              "requirement": "Work develops an existing candidate against one named resistant pathogen",
+              "quote": "The proposed work should pursue the development of existing therapeutic candidates targeting exclusively one of the following pathogens",
+              "mandatory": true,
+              "evidence": "Profile names no own antimicrobial candidate or target pathogen; antimicrobials are mentioned only generally.",
+              "status": "ask"
+            },
+            {
+              "requirement": "GMP production of batches of the most promising antimicrobial candidates",
+              "quote": "Production of batches of the most promising antimicrobials candidates according to the Good Manufacturing Practices (GMP)",
+              "mandatory": true,
+              "evidence": "Profile lists GMP aseptic manufacturing and antibody production; GMP licence not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Clinical safety and efficacy studies with a clear regulatory pathway",
+              "quote": "In human clinical safety and efficacy studies, demonstrating a clear regulatory pathway for market authorisation.",
+              "mandatory": true,
+              "evidence": "No clinical trial or regulatory experience stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "No phage therapy development",
+              "quote": "Proposals under this topic should not pursue the development of phage-therapies.",
+              "mandatory": true,
+              "evidence": "Profile offers bacteriophage production, but antibodies are allowed; project must avoid phages.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Work develops an existing candidate against one named resistant pathogen — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "No phage therapy development — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open until 2027-02-17"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 60"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of eu"
+            },
+            "size": {
+              "status": "ask",
+              "note": "No size stated"
+            },
+            "timing": {
+              "status": "met",
+              "note": "Until 2027-02-17"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmbf-zulage-forschung-entwicklung",
+          "title": "Förderung von Forschung und Entwicklung (Forschungszulagengesetz – FZulG)",
+          "org": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/zulage-forschung-entwicklung.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Beantragen Sie bei der Bescheinigungsstelle Forschungszulage (BSFZ) für Ihr Unternehmen eine steuerliche Forschungsförderung für Grundlagen-, industrielle Forschung oder experimentelle Entwicklung.\n\nOb Start-Up, kleines, mittelständisches oder Großunternehmen: Alle in Deutschland steuerpflichtigen Unternehmen, die Forschung und Entwicklung betreiben, können von der Forschungszulage profitieren. Stellen Sie dafür einen \"Antrag auf Bescheinigung eines FuE -Vorhabens\" bei der Bescheinigungsstelle Forschungszulage (BSFZ). Diese prüft, ob es sich bei Ihrem Vorhaben um ein förderfähiges Forschungsprojekt handelt. Die BSFZ--Bescheinigungsstelle Forschungszulage untersucht dazu Ihre Eingaben auf Neuartigkeit, Risiko oder Unwägbarkeit und auf Planmäßigkeit. Eine Bescheinigung für eine Forschungszulage können Sie vor, während oder nach Abschluss Ihres Vorhabens beantragen. Beachten Sie dabei, dass Sie immer zuerst die Bescheinigung beantragen. Sie ist Voraussetzung dafür, dass Sie anschließend bei Ihrem zuständigen Finanzamt den \"Antrag auf Forschungszulage\" stellen können.\n\nUm die Bescheinigung für die Forschungszulage zu beantragen, folgen Sie diesen Schritten: Registrierung und Anmeldung: Besuchen Sie das Web-Portal der Bescheinigungsstelle Forschungszulage (BSFZ) (siehe weiterführende Links) und registrieren Sie sich dort. Nach der Registrierung können Sie sich mit Ihren Zugangsdaten anmelden. Antragsformular ausfüllen: Füllen Sie das Online-Antragsformular aus. Hier müssen Sie detaillierte Informationen zu Ihrem Forschungs- und Entwicklungsvorhaben (FuE-Vorhaben) angeben. Dazu gehören: Beschreibung des Projekts Zielsetzung und erwartete Ergebnisse Zeitplan und Meilensteine Budget und geplante Ausgaben Einreichung des Antrags: Reichen Sie den ausgefüllten Antrag online ein. Prüfung durch die BSFZ--Bescheinigungsstelle Forschungszulage : Die BSFZ--Bescheinigungsstelle Forschungszulage prüft Ihren Antrag auf Begünstigungsfähigkeit. Bescheinigung erhalten: Nach erfolgreicher Prüfung erhalten Sie eine Bescheinigung über die Begünstigungsfähigkeit Ihres FuE -Vorhabens. Diese Bescheinigung wird auch direkt an das zuständige Finanzamt übermittelt. Forschungszulage beim Finanzamt beantragen: Mit der Bescheinigung können Sie nun die Forschungszulage beim zuständigen Finanzamt über das ELSTER--Elektron ische Steuererklärung -Portal (siehe weiterführende Links) beantragen. Das Finanzamt prüft Ihren Antrag und setzt die Forschungszulage fest.\n\nIhr Unternehmen unterliegt der Steuerpflicht in Deutschland. Ihr Unternehmen erzielt Einkünfte. Sie haben sich auf dem Webportal der Bescheinigungsstelle Forschungszulage (BSFZ) registriert und einen Antrag gestellt. Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung. Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "Invitris does R&D-style work on cell-free protein production, which suits the Forschungszulage as a tax incentive for German companies. Duration is not stated, so no conflict with the no-preference goal.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Company is tax-liable in Germany",
+              "quote": "Ihr Unternehmen unterliegt der Steuerpflicht in Deutschland.",
+              "mandatory": true,
+              "evidence": "Based in Planegg-Martinsried, Germany; tax status not explicitly stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Company earns income",
+              "quote": "Ihr Unternehmen erzielt Einkünfte.",
+              "mandatory": true,
+              "evidence": "Profile does not state revenue or income.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project is basic research, industrial research or experimental development",
+              "quote": "Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung.",
+              "mandatory": true,
+              "evidence": "Cell-free synthesis and screening likely fit, but no specific project is described.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Registered on BSFZ portal and submitted an application",
+              "quote": "Sie haben sich auf dem Webportal der Bescheinigungsstelle Forschungszulage (BSFZ) registriert und einen Antrag gestellt.",
+              "mandatory": true,
+              "evidence": "Profile does not mention BSFZ registration or an application.",
+              "status": "ask"
+            },
+            {
+              "requirement": "fundable expenses incurred, for example employee wages",
+              "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+              "mandatory": true,
+              "evidence": "Staff numbers and R&D costs are not stated.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Company earns income — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project is basic research, industrial research or experimental development — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "fundable expenses incurred, for example employee wages — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Company is tax-liable in Germany — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "No size stated"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        }
+      ],
+      "notes": []
+    }
+  }
+}

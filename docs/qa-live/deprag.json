@@ -1,0 +1,566 @@
+{
+  "slug": "deprag",
+  "ranAt": "2026-12-10T11:41:25.012Z",
+  "base": "http://localhost:3200",
+  "profileInput": {
+    "companyName": "DEPRAG SCHULZ GMBH u. CO. KG",
+    "url": "https://www.deprag.com/de/"
+  },
+  "goal": {
+    "purpose": "research and development of screwdriving and automation technology",
+    "durationMonths": null
+  },
+  "profile": {
+    "status": 200,
+    "seconds": 21.426,
+    "body": {
+      "companyName": "DEPRAG SCHULZ GMBH u. CO. KG",
+      "summary": "DEPRAG appears to be a manufacturer of screwdriving technology, with automation and parts manufacturing, serving industrial customers worldwide. The text provided is mostly navigation menus, so details are limited.",
+      "services": [
+        "Screwdriving technology",
+        "Electric screwdrivers",
+        "Hand screwdrivers",
+        "Service and repair",
+        "Training (DEPRAG Academy)",
+        "Webinars",
+        "Parts manufacturing"
+      ],
+      "technologies": [],
+      "city": null,
+      "country": null,
+      "size": "unknown",
+      "references": [],
+      "certifications": [],
+      "languages": [],
+      "openQuestions": [
+        "Do you hold ISO 27001 or other certificates, and if so which ones?",
+        "Can you name public-sector references from the last three years, with contract size?",
+        "How many staff do you have, and what is your yearly turnover?",
+        "Do you work with IT services or software for public bodies, or only with industrial products?"
+      ],
+      "website": "https://www.deprag.com/de/"
+    }
+  },
+  "matrix": {
+    "status": 200,
+    "seconds": 11.649,
+    "body": {
+      "rows": [
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmbf-zulage-forschung-entwicklung",
+          "title": "Förderung von Forschung und Entwicklung (Forschungszulagengesetz – FZulG)",
+          "org": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/zulage-forschung-entwicklung.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Beantragen Sie bei der Bescheinigungsstelle Forschungszulage (BSFZ) für Ihr Unternehmen eine steuerliche Forschungsförderung für Grundlagen-, industrielle Forschung oder experimentelle Entwicklung.\n\nOb Start-Up, kleines, mittelständisches oder Großunternehmen: Alle in Deutschland steuerpflichtigen Unternehmen, die Forschung und Entwicklung betreiben, können von der Forschungszulage profitieren. Stellen Sie dafür einen \"Antrag auf Bescheinigung eines FuE -Vorhabens\" bei der Bescheinigungsstelle Forschungszulage (BSFZ). Diese prüft, ob es sich bei Ihrem Vorhaben um ein förderfähiges Forschungsprojekt handelt. Die BSFZ--Bescheinigungsstelle Forschungszulage untersucht dazu Ihre Eingaben auf Neuartigkeit, Risiko oder Unwägbarkeit und auf Planmäßigkeit. Eine Bescheinigung für eine Forschungszulage können Sie vor, während oder nach Abschluss Ihres Vorhabens beantragen. Beachten Sie dabei, dass Sie immer zuerst die Bescheinigung beantragen. Sie ist Voraussetzung dafür, dass Sie anschließend bei Ihrem zuständigen Finanzamt den \"Antrag auf Forschungszulage\" stellen können.\n\nUm die Bescheinigung für die Forschungszulage zu beantragen, folgen Sie diesen Schritten: Registrierung und Anmeldung: Besuchen Sie das Web-Portal der Bescheinigungsstelle Forschungszulage (BSFZ) (siehe weiterführende Links) und registrieren Sie sich dort. Nach der Registrierung können Sie sich mit Ihren Zugangsdaten anmelden. Antragsformular ausfüllen: Füllen Sie das Online-Antragsformular aus. Hier müssen Sie detaillierte Informationen zu Ihrem Forschungs- und Entwicklungsvorhaben (FuE-Vorhaben) angeben. Dazu gehören: Beschreibung des Projekts Zielsetzung und erwartete Ergebnisse Zeitplan und Meilensteine Budget und geplante Ausgaben Einreichung des Antrags: Reichen Sie den ausgefüllten Antrag online ein. Prüfung durch die BSFZ--Bescheinigungsstelle Forschungszulage : Die BSFZ--Bescheinigungsstelle Forschungszulage prüft Ihren Antrag auf Begünstigungsfähigkeit. Bescheinigung erhalten: Nach erfolgreicher Prüfung erhalten Sie eine Bescheinigung über die Begünstigungsfähigkeit Ihres FuE -Vorhabens. Diese Bescheinigung wird auch direkt an das zuständige Finanzamt übermittelt. Forschungszulage beim Finanzamt beantragen: Mit der Bescheinigung können Sie nun die Forschungszulage beim zuständigen Finanzamt über das ELSTER--Elektron ische Steuererklärung -Portal (siehe weiterführende Links) beantragen. Das Finanzamt prüft Ihren Antrag und setzt die Forschungszulage fest.\n\nIhr Unternehmen unterliegt der Steuerpflicht in Deutschland. Ihr Unternehmen erzielt Einkünfte. Sie haben sich auf dem Webportal der Bescheinigungsstelle Forschungszulage (BSFZ) registriert und einen Antrag gestellt. Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung. Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "DEPRAG makes screwdriving and automation technology, so an R&D project in that field could qualify for the Forschungszulage. This tax incentive has no fixed term, so length is no issue.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Company is subject to tax in Germany and earns income",
+              "quote": "Ihr Unternehmen unterliegt der Steuerpflicht in Deutschland. Ihr Unternehmen erzielt Einkünfte.",
+              "mandatory": true,
+              "evidence": "Profile gives no city or country; a GmbH & Co. KG with German name is likely but not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Research project is basic research, industrial research or experimental development",
+              "quote": "Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung.",
+              "mandatory": true,
+              "evidence": "No specific R&D project is described in the profile; only products and services.",
+              "status": "ask"
+            },
+            {
+              "requirement": "fundable expenses incurred, for example wages of employees",
+              "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+              "mandatory": true,
+              "evidence": "Staff numbers and R&D personnel costs are not stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Registered on the BSFZ web portal and submitted an application",
+              "quote": "Sie haben sich auf dem Webportal der Bescheinigungsstelle Forschungszulage (BSFZ) registriert und einen Antrag gestellt.",
+              "mandatory": true,
+              "evidence": "Profile does not say whether a BSFZ registration or application exists.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Research project is basic research, industrial research or experimental development — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "fundable expenses incurred, for example wages of employees — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Company is subject to tax in Germany and earns income — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "No size stated"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "eu-horizon-cl4-2027-01-mat-prod-02",
+          "title": "Advanced manufacturing for key products (IA) (Made in Europe partnership)",
+          "org": "European Union, Horizon Europe",
+          "level": "eu",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": "2027-02-02",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-02",
+          "source": "EU Funding & Tenders Portal, European Commission",
+          "original": "- Advanced manufacturing technology and machinery becomes available in Europe for the manufacturing of key and high-performance products; - Where relevant, production becomes increasingly circular through the reuse of secondary raw materials; and/or innovative advanced materials are incorporated in manufactured products, leading to better performance and quality; - Resource efficiency in terms of materials and energy is increased significantly;\n\nExpected Outcome:\n- Advanced manufacturing technology and machinery becomes available in Europe for the manufacturing of key and high-performance products;\n- Where relevant, production becomes increasingly circular through the reuse of secondary raw materials; and/or innovative advanced materials are incorporated in manufactured products, leading to better performance and quality;\n- Resource efficiency in terms of materials and energy is increased significantly; and\n- Circularity, productivity and competitiveness are increased, and hence resilience of European industry is enhanced.\nScope:\nThis topic addresses technologies and machinery for advanced manufacturing, focusing on manufacturing excellence and on increasing circularity, including through the better use of innovative advanced materials and secondary raw materials. The focus is on key manufactured components and products that are competitive and have enhanced performance, and contribute to Europe’s technological leadership in manufacturing, but which are at risk of being lost to Europe or rely on raw materials or parts whose supply is mostly coming from outside Europe.\nProposals should develop technologies and machinery to enable the manufacturing of these components with a minimal use of critical raw materials [reference to overall targets] or imported materials. This includes an increased use of secondary raw materials or biobased materials or revalorised components.\nWhere appropriate to enhance performance and quality, proposals should target the use of innovative advanced materials (such as lightweight, functionalised or self-healing materials). In this case, the development of the advanced materials should not be the main focus of proposals, nevertheless the necessary steps to adapt such innovative advanced materials to the needs of the manufacturing application should be included. These can include digital twins for materials as well as SSbD-design steps.\nExamples of advanced manufacturing technologies and machinery include, but are not restricted to:\n- Innovative additive manufacturing;\n- Hybrid manufacturing (additive, subtractive);\n- Photonics;\n- Advanced joining technologies;\n- Polymer composite manufacturing;\n- Advanced technologies for surface treatment and structuring, to tailor surface properties for specific applications;\n- Manufacturing of components with lightweight materials; and\n- In-line testing.\nProposals should include a business case and exploitation strategy, as outlined in the introduction to this Destination.\nApplications in the automotive industry may be considered. However, the production of batteries is not within the scope of this topic.[1]\nInternational cooperation is encouraged, especially with Japan or Taiwan.\nThis topic implements the co-programmed European Partnership Made in Europe.\nTechnology Readiness Level - Technology readiness level expected from completed projects\nActivities are expected to start at TRL 5 and achieve TRL 7 by the end of the project – see General Annex B.\n[1] The production of batteries (including for automotive use) is addressed by topic HORIZON-CL5-2026-05-D2-03: Integrated Production and Product Development for Next-Generation Lithium-based Batteries for Mobility.\n\n2. Eligible Countries\ndescribed in Annex B of the Work Programme General Annexes.\nA number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n3. Other Eligible Conditions\nIn line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.\ndescribed in Annex B of the Work Programme General Annexes.\n4. Financial and operational capacity and exclusion\ndescribed in Annex C of the Work Programme General Annexes.\nSpecific conditions\ndescribed in the [specific topic of the Work Programme]",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "DEPRAG makes screwdriving and automation equipment, which is close to advanced manufacturing machinery, but the topic names other technologies. A project on joining or assembly technology could fit the goal; no duration is stated.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant must be established in a possibly fitting country (EU or Associated Country)",
+              "quote": "described in Annex B of the Work Programme General Annexes.",
+              "mandatory": true,
+              "evidence": "Profile gives no country or city; company name suggests Germany, but this is not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Applicant must not be controlled by China or a Chinese legal entity",
+              "quote": "entities established in an eligible country but which are directly or indirectly controlled by China",
+              "mandatory": true,
+              "evidence": "Profile says nothing about ownership or control.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project must develop advanced manufacturing technology and machinery for key products",
+              "quote": "This topic addresses technologies and machinery for advanced manufacturing, focusing on manufacturing excellence",
+              "mandatory": true,
+              "evidence": "Screwdriving and automation fit joining technology, but no R&D project is described.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Activities must start at TRL 5 and reach TRL 7",
+              "quote": "Activities are expected to start at TRL 5 and achieve TRL 7 by the end of the project",
+              "mandatory": true,
+              "evidence": "Profile does not state the maturity of any technology to be developed.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Proposal must include a business case and exploitation strategy",
+              "quote": "Proposals should include a business case and exploitation strategy",
+              "mandatory": false,
+              "evidence": "No business case or exploitation plan is described in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Applicant must be established in a possibly fitting country (EU or Associated Country) — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project must develop advanced manufacturing technology and machinery for key products — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Activities must start at TRL 5 and reach TRL 7 — to confirm"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open until 2027-02-02"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of eu"
+            },
+            "size": {
+              "status": "ask",
+              "note": "No size stated"
+            },
+            "timing": {
+              "status": "met",
+              "note": "Until 2027-02-02"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "eu-horizon-cl4-2027-01-mat-prod-03",
+          "title": "Factory processes and automation for de- and re-manufacturing (RIA) (Made in Europe partnership)",
+          "org": "European Union, Horizon Europe",
+          "level": "eu",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": "2027-02-02",
+          "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-CL4-2027-01-MAT-PROD-03",
+          "source": "EU Funding & Tenders Portal, European Commission",
+          "original": "- A viable industrial ecosystem for circularity in manufacturing industries emerges, enhancing both circularity and resilience; - De-manufacturing technologies and practices become available, making decisive contributions to a European remanufacturing industry and market; - Functions of products are retained, reused, upgraded or adapted through de-manufacturing and re-manufacturing;\n\nExpected Outcome:\n- A viable industrial ecosystem for circularity in manufacturing industries emerges, enhancing both circularity and resilience;\n- De-manufacturing technologies and practices become available, making decisive contributions to a European remanufacturing industry and market;\n- Functions of products are retained, reused, upgraded or adapted through de-manufacturing and re-manufacturing; and\n- Skills, standards and safety measures relevant to remanufacturing are developed.\nScope:\nProposals should focus on developing de-manufacturing and re-manufacturing technologies at the factory level, addressing at least three of the following:\n- Technologies to efficiently analyse part condition and support predictive maintenance, including for re-manufactured parts or components of lower value, e.g. by combining multimodal sensor data, AI and human inputs;\n- AI and robotic-assisted technologies, e.g. innovative end-effectors, to de-manufacture products and components, including handling, sorting and extended logistics;\n- Model-based systems, to allow de-manufacturing and re-manufacturing operators to use CAD data and digital twins related to the original parts (and contribute to the development of a digital ecosystem);\n- Solutions allowing local (on-site) repair or re-manufacturing of high-added value components (applied to e.g. wind turbines, aircraft and vessels); and\n- Solutions to plan the sequence of operations based on the characteristics of the incoming products to be re-manufactured.\nProposals should include a business case and exploitation strategy, as outlined in the introduction to this Destination. Depending on the approaches to be pursued, these should consider the best solutions to enhance adoption, for example coupling manufacturing with de-/re- manufacturing plants, product and component value, risk mitigation for variable de-/re-manufacturing flows.\nThis topic implements the co-programmed European Partnership Made in Europe.\nTechnology Readiness Level - Technology readiness level expected from completed projects\nActivities are expected to start at TRL 4-5 and achieve TRL 6 by the end of the project – see General Annex B.\n\n2. Eligible Countries\ndescribed in Annex B of the Work Programme General Annexes.\nA number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the Horizon Europe Programme Guide.\n3. Other Eligible Conditions\ndescribed in Annex B of the Work Programme General Annexes.\n4. Financial and operational capacity and exclusion\ndescribed in Annex C of the Work Programme General Annexes.\nSpecific conditions\ndescribed in the [specific topic of the Work Programme]",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "The call funds factory-level de- and re-manufacturing technology, including robotic handling. DEPRAG's screwdriving and automation could fit disassembly work. This is an R&D call (TRL 4-5 to 6), so it can serve the goal, but duration is not stated.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant from a possibly fitting country (EU, Associated or specifically provided)",
+              "quote": "described in Annex B of the Work Programme General Annexes.",
+              "mandatory": true,
+              "evidence": "Profile gives no country or city; the company is likely German but this is not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project addresses at least three of the five listed technology areas",
+              "quote": "addressing at least three of the following:",
+              "mandatory": true,
+              "evidence": "Screwdriving and automation may fit robotic de-manufacturing; no AI, sensor or digital twin work is stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project starts at TRL 4-5 and reaches TRL 6",
+              "quote": "Activities are expected to start at TRL 4-5 and achieve TRL 6",
+              "mandatory": true,
+              "evidence": "Profile lists no R&D projects or technology readiness levels.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Business case and exploitation strategy included in the proposal",
+              "quote": "Proposals should include a business case and exploitation strategy",
+              "mandatory": true,
+              "evidence": "Profile says nothing about a business case for de- or re-manufacturing.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Financial and operational capacity as set in Annex C",
+              "quote": "described in Annex C of the Work Programme General Annexes.",
+              "mandatory": true,
+              "evidence": "Profile states no turnover, staff count or size.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Applicant from a possibly fitting country (EU, Associated or specifically provided) — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project addresses at least three of the five listed technology areas — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Project starts at TRL 4-5 and reaches TRL 6 — to confirm"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open until 2027-02-02"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of eu"
+            },
+            "size": {
+              "status": "ask",
+              "note": "No size stated"
+            },
+            "timing": {
+              "status": "met",
+              "note": "Until 2027-02-02"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmbf-eurostars-3",
+          "title": "Förderung von Projekten im Programm Eurostars 3",
+          "org": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/eurostars-3.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als kleines oder mittleres Unternehmen ein Forschungs- und Entwicklungsprojekt mit europäischen Partnern durchführen wollen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.\n\nDas themenoffene Förderprogramm Eurostars unterstützt kleine und mittlere Unternehmen ( KMU ), die im Rahmen der europäischen Forschungsinitiative EUREKA mit Partnern in anderen Mitgliedsländern gemeinsam Forschungs- und Entwicklungsprojekte durchführen. Sie erhalten die Förderung für zivile Verbundprojekte zur Entwicklung neuer Produkte, Verfahren und Dienstleistungen. Sie erhalten die Förderung als Zuschuss für bis zu 3 Jahre. Als Unternehmen der gewerblichen Wirtschaft beträgt Ihr Zuschuss bis zu 50 Prozent der zuwendungsfähigen Kosten. Als Hochschule und außeruniversitäre Forschungseinrichtung beträgt Ihr Zuschuss bis zu 100 Prozent der zuwendungsfähigen Ausgaben. Die maximale Förderhöhe für deutsche Teilnehmer an einem Eurostars-Projekt beträgt 500.000 EUR . Das gesamte Antragsverfahren erfolgt über das elektronische Antragsportal des EUREKA-Sekretariates. Außerdem müssen Sie bei dem DLR Projektträger einen formlosen easy-Antrag (nur Kosten-/Ausgabenkalkulation) einreichen. Für die Erstellung Ihres Antrags nutzen Sie bitte das elektronische Antragssystem easy-Online. Nehmen Sie bitte Kontakt mit dem Projektträger auf, bevor Sie Ihren Projektvorschlag einreichen.\n\nAntragsberechtigt sind innovative kleine und mittlere Unternehmen gemäß KMU -Definition der EU mit Betriebsstätte oder Niederlassung in Deutschland sowie – in Verbindung mit diesen – Forschungseinrichtungen und Hochschulen in Deutschland. Forschungseinrichtungen, die von Bund und/oder Ländern grundfinanziert werden, kann nur unter bestimmten Voraussetzungen ergänzend zu ihrer Grundfinanzierung eine Projektförderung für ihren zusätzlichen Aufwand bewilligt werden. Ausländische Kooperationspartner aus den Eurostars-Mitgliedsländern sind in ihrem Herkunftsland antragsberechtigt. Die Förderung ist an folgende Bedingungen geknüpft: Ihr Projekt muss auf die Entwicklung eines innovativen Produkts, Verfahrens oder einer Dienstleistung abzielen und zivilen Zwecken dienen. An dem Forschungsprojekt müssen sich Partner aus mindestens 2 verschiedenen Teilnehmerstaaten beteiligen. Die Projektkoordination (Projektleitung) hat durch ein innovatives KMU zu erfolgen. Mindestens 50 Prozent der Forschungs- und Entwicklungs-Gesamtkosten des Vorhabens müssen von KMU aufgebracht werden. Die Beteiligung der Projektpartner muss ausgewogen sein, das heißt, kein Teilnehmer beziehungsweise Teilnehmerstaat darf mehr als 70 Prozent der Gesamtkosten tragen. Ihr Produkt oder Verfahren sollte innerhalb von 2 Jahren nach Abschluss des Vorhabens Marktreife erlangen.",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "A themed-open R&D grant could fund screwdriving and automation development, but fit depends on SME status, a foreign partner and project details the profile does not show. Duration is up to 3 years, no preference stated.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant must be an innovative SME under EU definition, with site in Germany",
+              "quote": "Antragsberechtigt sind innovative kleine und mittlere Unternehmen gemäß KMU -Definition der EU",
+              "mandatory": true,
+              "evidence": "Company size, staff and turnover are not stated; the profile lists no location.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Partners from at least 2 different participating countries",
+              "quote": "An dem Forschungsprojekt müssen sich Partner aus mindestens 2 verschiedenen Teilnehmerstaaten beteiligen.",
+              "mandatory": true,
+              "evidence": "No international research partners are named in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project must develop an innovative product, process or service for civil use",
+              "quote": "Ihr Projekt muss auf die Entwicklung eines innovativen Produkts, Verfahrens oder einer Dienstleistung abzielen",
+              "mandatory": true,
+              "evidence": "Screwdriving and automation development fits the goal, but no concrete project is described.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project led by an innovative SME as coordinator",
+              "quote": "Die Projektkoordination (Projektleitung) hat durch ein innovatives KMU zu erfolgen.",
+              "mandatory": true,
+              "evidence": "SME status is unknown, and no R&D or coordination experience is stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "SMEs bear at least 50% of R&D costs; no partner over 70%",
+              "quote": "Mindestens 50 Prozent der Forschungs- und Entwicklungs-Gesamtkosten des Vorhabens müssen von KMU aufgebracht werden.",
+              "mandatory": true,
+              "evidence": "Cost split depends on a project and consortium that are not yet defined.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Applicant must be an innovative SME under EU definition, with site in Germany — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project must develop an innovative product, process or service for civil use — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Project led by an innovative SME as coordinator — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmwi-wipano-foerderung",
+          "title": "Förderung des Technologie- und Wissenstransfers durch Patente, Normung und Standardisierung zur wirtschaftlichen Verwertung innovativer Ideen von Hochschulen und Unternehmen (WIPANO)",
+          "org": "Bundesministerium für Wirtschaft und Energie (BMWE)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/wipano-foerderung.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie neueste Forschungsergebnisse umsetzen, patentieren lassen oder für die Verwertung vorbereiten wollen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.\n\nDas Bundesministerium für Wirtschaft und Klimaschutz ( BMWK ) unterstützt Sie als Unternehmen, Hochschule oder Forschungseinrichtung bei der effizienten Nutzung von geistigem Eigentum sowie beim Transfer von neuesten Forschungsergebnissen in die Normung. Sie erhalten die Förderung in 2 Bereichen. Gefördert werden im Bereich der Patentierung im Förderschwerpunkt „Patentierung – Unternehmen“ in Modul 1 der gesamte Prozess der Schutzrechtsanmeldung inklusive der dafür erforderlichen Beratungsleistungen sowie in Modul 2 eine auf die Erfindung bezogene Kosten-Nutzen-Analyse hinsichtlich der Verwertung und erster Aktivitäten zur Verwertung. Gefördert werden im Bereich der Normung und Standardisierung im Förderschwerpunkt „Normung – Unternehmen“ die aktive Beteiligung von Unternehmen in nationalen, europäischen und internationalen Normungs- und Standardisierungsgremien sowie im Förderschwerpunkt „Wissenstransfer durch Normung und Standardisierung“ Kooperationsprojekte zwischen Hochschulen, Forschungseinrichtungen und Unternehmen, die neueste Erkenntnisse der Forschung in Normen und Standards überführen. Im Bereich der Normung und Standardisierung werden folgende weiteren Leistungspakete gefördert: Normungsrecherchen sowie Aufbau und Umsetzung eines Normenmanagements, Erstellung einer DIN SPEC (PAS)/ VDE SPEC (PAS)/ VDE -Anwenderregel oder einer internationalen Entsprechung. Sie erhalten die Förderung als Zuschuss. Die Höhe der Förderung ist in den verschiedenen Bereichen unterschiedlich. Patentierung „Patentierung – Unternehmen“: bis zu 50 Prozent der zuwendungsfähigen Ausgaben, in Modul 1 bis zu EUR 10.000, in Modul 2 bis zu EUR 6.000. Ihr Förderzeitraum beträgt maximal 24 Monate. Normung und Standardisierung „Normung – Unternehmen“: bis zu 70 Prozent der zuwendungsfähigen Ausgaben, bis zu EUR 45.000 in Form einer De-minimis-Beihilfe. Der Förderzeitraum beträgt maximal 36 Monate. Beratung und aktive Teilnahme in Normengremien: maximal EUR 25.000, Normungsrecherchen und Normenmanagement: maximal EUR 5.000, Erstellung einer DIN SPEC (PAS)/ VDE SPEC (PAS)/ VDE -Anwenderregel oder einer internationalen Entsprechung: maximal EUR 10.000. Für die Teilnahme an Gremiensitzungen erhalten Sie Personalkostenpauschalen: nationale Gremiensitzungen: EUR 1.000 (in Präsenz), EUR 500,00 (virtuell), europäische Gremiensitzungen: EUR 1.500 (in Präsenz), EUR 750,00 (virtuell), internationale Gremiensitzungen EUR 2.000 (in Präsenz), EUR 1.000 (virtuell). Normung und Standardisierung „Wissenstransfer durch Normung und Standardisierung“: für Unternehmen der gewerblichen Wirtschaft in der Regel bis zu 50 Prozent, für KMU bis zu 80 Prozent der zuwendungsfähigen Kosten, für Hochschulen und außeruniversitäre Forschungseinrichtungen bis zu 85 Prozent der zuwendungsfähigen Ausgaben, und maximal EUR 200.000 je Verbundpartner und Projekt für eine Laufzeit von maximal 24 Monaten. Je nachdem, welchen Förderschwerpunkt Sie für Ihren Antrag wählen, ist das Verfahren ein- oder zweistufig. Ansprechpartner ist der Projektträger Jülich ( PtJ ). Bitte reichen Sie Ihre Projektskizzen und förmlichen Anträge über das elektronische Antragssystem easy-Online ein. Anträge können fortlaufend bis zum Ablauf einzelner Termine je Förderschwerpunkt gestellt werden.\n\nAntragsberechtigt sind im Rahmen von Patentierung „Patentierung – Unternehmen“: kleine und mittlere Unternehmen der gewerblichen Wirtschaft gemäß KMU -Definition der EU , die im Hauptgewerbe betrieben werden und eine Niederlassung oder Betriebsstätte in Deutschland haben, im Rahmen von Normung und Standardisierung „Normung – Unternehmen“: Unternehmen der gewerblichen Wirtschaft mit bis zu 1.000 Mitarbeiterinnen und Mitarbeitern, einem Jahresumsatz von bis zu EUR 100 Millionen, Sitz, Betriebsstätte oder Niederlassung in Deutschland und Förderfähigkeit nach der De-minimis-Verordnung, im Rahmen von Normung und Standardisierung „Wissenstransfer durch Normung und Standardisierung“: Unternehmen der gewerblichen Wirtschaft, gemeinnützige Unternehmen und Vereine, insbesondere regelsetzende Institutionen oder deren Ausschüsse mit Betriebsstätte oder Niederlassung in Deutschland sowie staatliche und staatlich anerkannte Hochschulen und öffentlich grundfinanzierte Forschungseinrichtungen. Für jeden Bereich gelten außerdem eigene Voraussetzungen: Patentierung „Patentierung – Unternehmen“: Antragstellende dürfen in den letzten 3 Jahren vor Antragstellung kein Patent oder Gebrauchsmuster angemeldet haben. Alle förderfähigen Leistungen müssen kostenpflichtig durch externe Dienstleisterinnen oder Dienstleister erbracht werden, soweit bereits durchgeführt schriftlich vorliegen und dürfen nicht älter als 6 Monate sein. Modul 2 kann nur genutzt werden, wenn Modul 1 vollständig durchgeführt wurde. Normung und Standardisierung „Normung – Unternehmen“ Antragstellende dürfen in den letzten 3 Jahren vor Antragstellung nicht aktiv in nationalen, europäischen und internationalen Normungs- und Standardisierungsgremien mitgearbeitet haben. Nach Bewilligung des Förderantrags müssen Sie aktiv als Mitglied in einem Normen- beziehungsweise Standardisierungsausschuss mitarbeiten. Normung und Standardisierung „Wissenstransfer durch Normung und Standardisierung“ An dem Kooperationsprojekt müssen mindestens eine Hochschule oder eine öffentlich grundfinanzierte Forschungseinrichtung und ein Unternehmen der gewerblichen Wirtschaft beteiligt sein. Die Partnerinnen und Partner eines Verbundprojekts haben ihre Zusammenarbeit in einer schriftlichen Kooperationsvereinbarung zu regeln. Antragstellende müssen prüfen, ob eine ausschließliche oder ergänzende Förderung aus dem EU -Forschungsrahmenprogramm möglich ist.",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "A manufacturer like DEPRAG could apply for patent or standardisation funding, but this is not R&D funding for screwdriving technology. It only serves the goal indirectly, and the 24 to 36 month periods are no problem.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Company must meet the EU SME definition, or have up to 1,000 staff and EUR 100 million turnover",
+              "quote": "Unternehmen der gewerblichen Wirtschaft mit bis zu 1.000 Mitarbeiterinnen und Mitarbeitern, einem Jahresumsatz von bis zu EUR 100 Millionen",
+              "mandatory": true,
+              "evidence": "Staff count and turnover are not stated in the profile; size is unknown.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Seat, branch or permanent establishment in Germany",
+              "quote": "Sitz, Betriebsstätte oder Niederlassung in Deutschland",
+              "mandatory": true,
+              "evidence": "City and country are not stated; the GmbH & Co. KG legal form and .de website suggest Germany.",
+              "status": "ask"
+            },
+            {
+              "requirement": "No patent or utility model filed in the last 3 years (patent funding)",
+              "quote": "dürfen in den letzten 3 Jahren vor Antragstellung kein Patent oder Gebrauchsmuster angemeldet haben",
+              "mandatory": true,
+              "evidence": "The profile does not say whether any patents were filed recently.",
+              "status": "ask"
+            },
+            {
+              "requirement": "No active work in standardisation bodies in the last 3 years (standardisation funding)",
+              "quote": "nicht aktiv in nationalen, europäischen und internationalen Normungs- und Standardisierungsgremien mitgearbeitet haben",
+              "mandatory": true,
+              "evidence": "The profile does not mention standardisation committee work.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Knowledge transfer projects need a university or research body plus a company",
+              "quote": "mindestens eine Hochschule oder eine öffentlich grundfinanzierte Forschungseinrichtung und ein Unternehmen der gewerblichen Wirtschaft beteiligt sein",
+              "mandatory": true,
+              "evidence": "No research partner is named in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "No patent or utility model filed in the last 3 years (patent funding) — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company must meet the EU SME definition, or have up to 1,000 staff and EUR 100 million turnover — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Seat, branch or permanent establishment in Germany — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        }
+      ],
+      "notes": []
+    }
+  }
+}
