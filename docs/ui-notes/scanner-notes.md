@@ -23,7 +23,7 @@ Screenshots: `scanner-{landing,skeleton,midscan,filled,reduced}-{1440,390}.png`.
 ## Still open
 - `lib/preview.ts` (not mine to edit): `clean()` misses `![x](` when the image URL is cut off, misses the "Final URL:" header, and misses in-page repeated menus. Excerpts are the first 700 characters, which are mostly menu, so imprint facts rarely reach the screen. Suggestion: drop menu lines (link-only lines) before slicing.
 - App's top progress bar (not in scope) also puts its seconds inside `aria-live`, so a screen reader hears a tick every second. Move `{seconds} s` out of the live region.
-- Stage B (database check) is unchanged.
+- Stage B (database check) has the honest wording below but not the scanner look.
 
 ## Codex finding 6 (P1): timed steps claimed work was done
 - `Loading.tsx` no longer has a step timer. The fallback list (stage A) and the database list (stage B) are headed "What we usually do". Each item is a present-tense "We …" line with no read, done, now or waiting word. The star arc is static and is not used as progress.
