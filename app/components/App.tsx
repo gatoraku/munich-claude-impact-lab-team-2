@@ -83,7 +83,7 @@ export function App() {
   const [error, setError] = useState("");
   const [askText, setAskText] = useState(false);
   const [savedLabel, setSavedLabel] = useState("");
-  const [optionalOpen, setOptionalOpen] = useState(true);
+  const [optionalOpen, setOptionalOpen] = useState(false);
   const [filledProfile, setFilledProfile] = useState<Profile | null>(null);
   const [pages, setPages] = useState<PreviewPage[] | null | undefined>(undefined);
   const [shot, setShot] = useState<Screenshot | null | undefined>(undefined);
