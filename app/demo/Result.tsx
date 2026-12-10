@@ -75,7 +75,7 @@ export function Result({ tab, setTab, match, profile, extra, mine, working, find
   );
 }
 
-const WORDS = { missing: "missing", partner: "with a partner", met: "shown", ask: "open" } as const;
+const WORDS = { missing: "missing", partner: "for a partner", met: "shown", ask: "open" } as const;
 
 /** One field per required point, and the count. A chosen partner fills the missing ones it has a public record of. */
 function Cover({ marks, partner, open, action }: { marks: RequirementMark[]; partner: Partner | null; open: (requirement: string) => void; action: React.ReactNode }) {
