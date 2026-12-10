@@ -1,5 +1,6 @@
 import awardData from "../data/awards.json";
 import { companyKey } from "./competition";
+import { pauseTed } from "./ted";
 import type { Award, Profile, Reference } from "./types";
 import { fetchSite } from "./website";
 
@@ -424,7 +425,7 @@ async function loadTed(name: string, fetchImpl: typeof fetch, signal: AbortSigna
 
   // One request only. When it fails, the next check of this company may try again.
   const res = await fetchImpl(TED_API, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal });
-  if (res.status === 429) memory.pausedUntil = Date.now() + TED_PAUSE_MS;
+  if (res.status === 429) { memory.pausedUntil = Date.now() + TED_PAUSE_MS; pauseTed(fetchImpl); } // the tender search and the history pause too
   const data = JSON.parse(await res.text()) as { notices?: Record<string, unknown>[]; totalNoticeCount?: number };
   if (!res.ok || !Array.isArray(data.notices)) throw new Error(`TED answered ${res.status}`);
   const wins = data.notices.map((n): Win => {
@@ -448,7 +449,8 @@ async function loadTed(name: string, fetchImpl: typeof fetch, signal: AbortSigna
 
 const sampleWins = (awards: Award[]): Win[] =>
   awards.flatMap((a) => a.winners.map((w) => ({
-    id: a.id, procedure: a.id, title: a.title, buyer: a.buyer, date: a.publishedAt, names: [w.name], places: w.city ? [w.city] : [], url: a.url,
+    // One procurement is often published as one notice per lot (one cloud tender has 39). They count once, as in lib/competition.ts.
+    id: a.id, procedure: `${a.buyer}|${a.title.replace(/\blos\s*\d+/gi, "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")}|${a.publishedAt}`, title: a.title, buyer: a.buyer, date: a.publishedAt, names: [w.name], places: w.city ? [w.city] : [], url: a.url,
   })));
 
 interface Judged { fact: CompanyFact; work: PublicWork["items"] }
