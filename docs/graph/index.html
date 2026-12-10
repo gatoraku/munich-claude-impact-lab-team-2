@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funding and tenders map</title>
+<meta name="claude:search" content="An interactive network map of every open public grant and tender in a hackathon team's database, for Germany and the EU. Each grant or tender is a dot linked to shared theme hubs (Digital & IT, Research, Energy, …) and place hubs (EU, Germany, each German state). Hover, search, filter and click to see details, and fly an example company in as a rocket that lands among its best matches. Like a knowledge-graph or force-directed network explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a newspaper graphics-desk network chart, dense and exact
+   IDEA the full-page network diagram a business paper prints to show who connects to whom
+   PICTURE the force-directed map itself: 2,000+ dots pulled toward theme and place hubs
+   COLOUR white, ink #121212, slate #2e6f8e grants, red #e3120b tenders, green #1d8a5a EU cascade calls, pale panels #e3ecf0
+   TYPE Source Serif 4 600 headlines + Inter
+   LAYOUT red tab and headline across the top, figures row, map left with panel right; phone: title, map, panel */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e8edf0);--mute:light-dark(#5b6670,#9aa8b2);--rule:light-dark(#d5dde2,#2a3a44);--panel:light-dark(#e3ecf0,#18262e);--g:light-dark(#2e6f8e,#6fb1d2);--t:light-dark(#e3120b,#ff5a4f);--c:light-dark(#1d8a5a,#4cc38a);--hub:light-dark(#121212,#e8edf0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.tab{display:inline-block;background:var(--t);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:14px}
+h1{font:600 clamp(30px,4.4vw,48px)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance;max-width:24ch}
+.lede{margin:0;max-width:68ch;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:0;border-top:1px solid var(--ink);margin-top:22px}
+.figs div{padding:10px 14px 4px 0;border-right:1px solid var(--rule)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font:600 clamp(26px,3vw,36px)/1.1 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.fig{position:relative;min-height:min(72vh,760px);background:var(--bg);touch-action:none}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.fig>canvas.over{cursor:pointer}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;pointer-events:none}
+#tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);padding:6px 9px;font-size:13px;max-width:280px;box-shadow:0 2px 8px #0002;display:none}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+.side{background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:16px;max-height:min(72vh,760px);overflow:auto}
+label.s{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+input[type=search]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+input[type=search]:focus-visible,button:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 14px Inter,sans-serif;min-height:40px;padding:6px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=false]{opacity:.45}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:wait}
+.res{list-style:none;margin:0;padding:0;font-size:14px}
+.res li{padding:6px 0;border-top:1px solid var(--rule);cursor:pointer}
+.res li:hover{text-decoration:underline}
+#info h2{font:600 22px/1.15 "Source Serif 4",Georgia,serif;margin:4px 0 6px}
+#info p{margin:4px 0;font-size:14px}
+#info .meta{color:var(--mute)}
+#info a{color:var(--g);font-weight:600}
+.badge{font-size:13px;font-weight:600}
+.empty{color:var(--mute);font-size:14px;margin:0}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+h3{font:600 24px/1.15 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 3.2em minmax(0,1fr) 3.2em;align-items:center;gap:8px;font-size:14px}
+.row .b{height:14px}
+.row .gb{background:var(--g);justify-self:end}
+.row .tb{background:var(--t)}
+.row .n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.row .gn{text-align:right}
+.head{color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.fit{font-size:12px;font-weight:600;color:var(--mute)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.side{max-height:none}.meet{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.row{grid-template-columns:7.5em minmax(0,1fr) 2.6em minmax(0,1fr) 2.6em;font-size:13px}.fig{min-height:62vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+  <span class="tab">Team 2 · data map</span>
+  <h1>Grants and tenders meet in Digital & IT; everything else is grant territory</h1>
+  <p class="lede">Every open grant and tender in our database is a dot. Each one is pulled toward the themes it funds or buys and the places it applies to, so dots that share a hub sit close together. Hover to see a name, click to see its links, search to find one.</p>
+  <div class="figs" id="figs"><div><b>…</b><span>loading</span></div></div>
+</header>
+
+<section class="main">
+  <div class="fig" id="fig">
+    <canvas id="cv" aria-label="Network map of grants, tenders, themes and places"></canvas>
+    <div id="load">Loading the map…</div>
+    <div id="tip"></div>
+    <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit">Fit</button></div>
+  </div>
+  <aside class="side">
+    <div>
+      <span class="s">Fly a company in</span>
+      <div class="chips" id="cos"></div>
+      <p class="note" style="margin-top:6px">Vahid's saved demo companies. The rocket lands where the grants and tenders the app matched for it sit.</p>
+    </div>
+    <div>
+      <label class="s" for="q">Search a title, funder or buyer</label>
+      <input type="search" id="q" placeholder="e.g. Digitalbonus, KI, Bundeswehr" autocomplete="off">
+      <ul class="res" id="res"></ul>
+    </div>
+    <div>
+      <span class="s">Show</span>
+      <div class="chips">
+        <button id="kg" aria-pressed="true"><span class="key" style="background:var(--g)"></span>Grants</button>
+        <button id="kc" aria-pressed="true"><span class="key" style="background:var(--c)"></span>EU cascade calls</button>
+        <button id="kt" aria-pressed="true"><span class="key" style="background:var(--t)"></span>Tenders</button>
+      </div>
+    </div>
+    <div>
+      <span class="s">Draw links to</span>
+      <div class="chips">
+        <button id="lth" aria-pressed="true">Themes</button>
+        <button id="lpl" aria-pressed="false">Places</button>
+      </div>
+    </div>
+    <div id="info"><p class="empty">Click a dot or a hub. Large dark dots are themes, rings are places.</p></div>
+  </aside>
+</section>
+
+<section class="band meet">
+  <div>
+    <h3>Where the two lists overlap</h3>
+    <p class="lede">Open grants (left) and tenders (right) per theme. Only Digital & IT has both in strength; most tenders we collect are IT contracts.</p>
+    <div class="rows" id="rows"></div>
+  </div>
+  <div>
+    <h3>By place</h3>
+    <p class="lede">Every state has its own grants; tenders cluster where public buyers sit: Berlin, Bonn, Munich and the EU institutions.</p>
+    <div class="rows" id="prows"></div>
+    <p class="note" id="built"></p>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const fmt = (n) => n.toLocaleString("en");
+const KIND = { g: "Grant", c: "EU cascade call", t: "Tender" };
+const cv = $("cv"), fig = $("fig"), tip = $("tip"), ctx = cv.getContext("2d");
+let W = 0, H = 0, dpr = 1, nodes = [], links = [], adj = [], hubs = [], items = [], transform = d3.zoomIdentity, hover = null, sel = null, matches = null, companies = [], rocket = null;
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const show = { g: true, c: true, t: true }, linkShow = { theme: true, place: false };
+let colors = {};
+
+function readColors() {
+  const cs = getComputedStyle(document.body);
+  const v = (n) => { const p = document.createElement("span"); p.style.color = `var(${n})`; document.body.appendChild(p); const c = getComputedStyle(p).color; p.remove(); return c; };
+  colors = { g: v("--g"), t: v("--t"), c: v("--c"), hub: v("--hub"), bg: v("--bg"), rule: v("--rule"), ink: cs.color, mute: v("--mute") };
+}
+
+async function load() {
+  const res = await fetch("graph.json");
+  const reader = res.body.getReader(); let got = 0; const parts = [];
+  for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; $("load").textContent = `Loading the map… ${Math.round(got / 1024)} KB`; }
+  return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+}
+
+function figures(d) {
+  const n = d.items.length, l = d.items.reduce((s, i) => s + i.h.length, 0);
+  $("figs").innerHTML = [[d.counts.grants, "open grants", "g"], [d.counts.cascade, "EU cascade calls", "c"], [d.counts.tenders, "open tenders", "t"], [d.hubs.length, "theme and place hubs"], [l, "links between them"]]
+    .map(([v, t, k]) => `<div><b>${fmt(v)}</b><span>${k ? `<span class="key" style="background:var(--${k})"></span>` : ""}${esc(t)}</span></div>`).join("");
+  $("built").textContent = `Built ${d.built} from data/grants.json, data/grants-cascade.json and the three tender files. ${fmt(n)} items in all.`;
+}
+
+function tables(d) {
+  const count = (hubIdx, k) => d.items.filter((i) => i.k === k && i.h.includes(hubIdx)).length;
+  const rowsFor = (kind) => d.hubs.map((h, i) => ({ h, g: count(i, "g") + count(i, "c"), t: count(i, "t") })).filter((r) => r.h.kind === kind);
+  const draw = (el, rows) => {
+    const max = Math.max(...rows.flatMap((r) => [r.g, r.t]), 1);
+    el.innerHTML = `<div class="row head"><span></span><span style="text-align:right">grants</span><span></span><span>tenders</span><span></span></div>` + rows.sort((a, b) => b.g + b.t - a.g - a.t).map((r) =>
+      `<div class="row"><span>${esc(r.h.label)}</span><span class="b gb" style="width:${(100 * r.g) / max}%"></span><span class="n gn">${fmt(r.g)}</span><span class="b tb" style="width:${(100 * r.t) / max}%"></span><span class="n">${fmt(r.t)}</span></div>`).join("");
+  };
+  draw($("rows"), rowsFor("theme"));
+  draw($("prows"), rowsFor("place"));
+}
+
+function build(d) {
+  hubs = d.hubs; items = d.items; companies = d.companies ?? [];
+  const nh = hubs.length;
+  nodes = hubs.map((h, i) => ({ i, hub: true, kind: h.kind, label: h.label, r: 0, deg: 0 }))
+    .concat(items.map((it, j) => ({ i: nh + j, hub: false, k: it.k, it, r: it.k === "t" ? 3 : 2.6 })));
+  links = [];
+  items.forEach((it, j) => it.h.forEach((h) => { links.push({ source: nh + j, target: h, type: hubs[h].kind }); nodes[h].deg++; }));
+  nodes.forEach((n) => { if (n.hub) n.r = 7 + Math.sqrt(n.deg) * 1.1; });
+  adj = nodes.map(() => []);
+  links.forEach((l) => { adj[l.source].push(l.target); adj[l.target].push(l.source); });
+  // Hubs are pinned on two rings, themes inside and places outside, so labels never collide and the layout is the same each time.
+  const themes = nodes.filter((n) => n.hub && n.kind === "theme").sort((a, b) => b.deg - a.deg), places = nodes.filter((n) => n.hub && n.kind === "place");
+  themes.forEach((n, i) => { const a = (i / themes.length) * 2 * Math.PI - Math.PI / 2; n.fx = n.x = Math.cos(a) * 360; n.fy = n.y = Math.sin(a) * 360; n.a = a; });
+  places.forEach((n, i) => { const a = (i / places.length) * 2 * Math.PI - Math.PI / 2; n.fx = n.x = Math.cos(a) * 720; n.fy = n.y = Math.sin(a) * 720; n.a = a; });
+  nodes.forEach((n) => { if (!n.hub) { const h = adj[n.i].map((j) => nodes[j]); n.x = d3.mean(h, (m) => m.x) + (Math.random() - 0.5) * 30; n.y = d3.mean(h, (m) => m.y) + (Math.random() - 0.5) * 30; } });
+}
+
+function simulate() {
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).distance(30).strength((l) => (l.type === "theme" ? 0.08 : 0.04)))
+    .force("charge", d3.forceManyBody().strength((n) => (n.hub ? -60 : -4)).distanceMax(120).theta(0.95))
+    .force("collide", d3.forceCollide((n) => (n.hub ? n.r + 6 : n.r + 1)).iterations(1))
+    .stop();
+  const total = 260; let done = 0;
+  const step = () => {
+    for (let k = 0; k < 20 && done < total; k++, done++) sim.tick();
+    $("load").textContent = `Laying out ${fmt(nodes.length)} dots… ${Math.round((100 * done) / total)}%`;
+    fit(); draw();
+    if (done < total) requestAnimationFrame(step); else { $("load").style.display = "none"; document.querySelectorAll("#cos button").forEach((b) => (b.disabled = false)); }
+  };
+  requestAnimationFrame(step);
+}
+
+const visible = (n) => n.hub || show[n.k];
+
+function fit(animate) {
+  const vis = nodes.filter((n) => n.hub);
+  const [x0, x1] = d3.extent(vis, (n) => n.x), [y0, y1] = d3.extent(vis, (n) => n.y);
+  const k = Math.min(W / (x1 - x0 + 380), H / (y1 - y0 + 140));
+  const t = d3.zoomIdentity.translate(W / 2 - (k * (x0 + x1)) / 2, H / 2 - (k * (y0 + y1)) / 2).scale(k);
+  if (animate) d3.select(cv).transition().duration(500).call(zoom.transform, t); else { transform = t; d3.select(cv).call(zoom.transform, t); }
+}
+
+function focusSet() {
+  const f = sel ?? hover;
+  if (!f && rocket) return new Set(rocket.m.map((m) => m.n.i).concat(rocket.home ?? []));
+  if (!f) return null;
+  const s = new Set([f.i, ...adj[f.i]]);
+  return s;
+}
+
+function draw() {
+  if (!W) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = colors.bg; ctx.fillRect(0, 0, W, H);
+  ctx.translate(transform.x, transform.y); ctx.scale(transform.k, transform.k);
+  const f = focusSet(), dim = f || matches;
+  ctx.lineWidth = 0.5 / Math.sqrt(transform.k);
+  const fc = sel ?? hover;
+  for (const l of links) {
+    const touches = !!fc && (l.source === fc || l.target === fc);
+    if (!linkShow[l.type] && !touches) continue;
+    if (!visible(l.source)) continue;
+    const on = f ? touches : !matches || matches.has(l.source.i);
+    ctx.strokeStyle = on && dim ? colors.ink : colors.rule;
+    ctx.globalAlpha = dim ? (on ? 0.55 : 0.06) : 0.35;
+    ctx.beginPath(); ctx.moveTo(l.source.x, l.source.y); ctx.lineTo(l.target.x, l.target.y); ctx.stroke();
+  }
+  for (const n of nodes) {
+    if (n.hub || !visible(n)) continue;
+    const on = f ? f.has(n.i) : !matches || matches.has(n.i);
+    ctx.globalAlpha = on ? 0.9 : 0.12;
+    ctx.fillStyle = colors[n.k];
+    ctx.beginPath(); ctx.arc(n.x, n.y, (n.r * (on && dim ? 1.4 : 1)) / Math.sqrt(Math.max(transform.k, 1)), 0, 2 * Math.PI); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  const fs = 13 / transform.k;
+  for (const n of nodes) {
+    if (!n.hub) continue;
+    const on = !f || f.has(n.i);
+    ctx.globalAlpha = on ? 1 : 0.3;
+    const hr = n.r / Math.sqrt(Math.max(transform.k, 1));
+    ctx.beginPath(); ctx.arc(n.x, n.y, hr, 0, 2 * Math.PI);
+    if (n.kind === "theme") { ctx.fillStyle = colors.hub; ctx.fill(); }
+    else { ctx.fillStyle = colors.bg; ctx.fill(); ctx.lineWidth = 2.5 / Math.sqrt(transform.k); ctx.strokeStyle = colors.hub; ctx.stroke(); }
+    ctx.font = `${n.kind === "theme" ? 600 : 500} ${fs}px Inter, sans-serif`;
+    ctx.lineWidth = 4 / transform.k; ctx.strokeStyle = colors.bg; ctx.fillStyle = colors.ink;
+    const cx = Math.cos(n.a), cy = Math.sin(n.a), gap = hr + 6 / transform.k;
+    const out = 1; // labels sit outside their hub, away from the centre
+    ctx.textAlign = Math.abs(cx) < 0.3 ? "center" : (cx * out > 0 ? "left" : "right");
+    ctx.textBaseline = Math.abs(cy) < 0.3 ? "middle" : (cy * out > 0 ? "top" : "bottom");
+    const lx = n.x + cx * gap * out, ly = n.y + cy * gap * out;
+    ctx.strokeText(n.label, lx, ly); ctx.fillText(n.label, lx, ly);
+  }
+  if (rocket) drawRocket();
+  const s = sel ?? hover;
+  if (s && !s.hub) { ctx.globalAlpha = 1; ctx.lineWidth = 2 / transform.k; ctx.strokeStyle = colors.ink; ctx.beginPath(); ctx.arc(s.x, s.y, 7 / transform.k + 2, 0, 2 * Math.PI); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+}
+
+function nodeAt(px, py) {
+  const [x, y] = transform.invert([px, py]);
+  let best = null, bd = Infinity;
+  for (const n of nodes) {
+    if (!visible(n)) continue;
+    const r = n.hub ? n.r / Math.sqrt(Math.max(transform.k, 1)) : Math.max(6 / transform.k, n.r);
+    const d = (n.x - x) ** 2 + (n.y - y) ** 2;
+    if (d < r * r && d < bd) { bd = d; best = n; }
+  }
+  return best;
+}
+
+// ---------- The rocket ----------
+
+const bez = (r, t) => { const u = 1 - t; return [u * u * r.a[0] + 2 * u * t * r.c[0] + t * t * r.b[0], u * u * r.a[1] + 2 * u * t * r.c[1] + t * t * r.b[1]]; };
+
+function launch(ci) {
+  const co = companies[ci];
+  const m = co.matches.map((x) => ({ ...x, n: nodes[nodeById.get(x.id)] })).filter((x) => x.n && visible(x.n));
+  const home = nodes.find((n) => n.hub && n.label === co.state);
+  // Land at the weighted centre of the matches, pulled a little toward the home state.
+  const pts = m.map((x) => [x.n.x, x.n.y, x.w]).concat(home ? [[home.x, home.y, 1]] : []);
+  const tw = d3.sum(pts, (p) => p[2]) || 1;
+  const b = [d3.sum(pts, (p) => p[0] * p[2]) / tw, d3.sum(pts, (p) => p[1] * p[2]) / tw];
+  const a = [-1000, 900], c = [b[0] - 500, b[1] + 100];
+  rocket = { ci, co, m, home: home?.i, a, b, c, t: calm ? 1 : 0, start: performance.now(), dur: 1800 };
+  sel = null;
+  document.querySelectorAll("#cos button").forEach((el, i) => el.classList.toggle("on", i === ci));
+  companyInfo();
+  // Frame the landing area: the matches and the rocket's spot.
+  const xs = pts.map((p) => p[0]).concat(b[0]), ys = pts.map((p) => p[1]).concat(b[1]);
+  const [x0, x1] = d3.extent(xs), [y0, y1] = d3.extent(ys);
+  const k = Math.min(2.2, W / (x1 - x0 + 260), H / (y1 - y0 + 200));
+  d3.select(cv).transition().duration(calm ? 0 : 900).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k));
+  const tick = (now) => {
+    if (!rocket || rocket.ci !== ci) return;
+    rocket.t = Math.min(1, (now - rocket.start) / rocket.dur);
+    draw();
+    if (rocket.t < 1) requestAnimationFrame(tick);
+  };
+  if (!calm) requestAnimationFrame(tick); else draw();
+}
+
+function drawRocket() {
+  const r = rocket, e = d3.easeCubicInOut(r.t), [x, y] = bez(r, e);
+  const k = transform.k;
+  // Trail
+  ctx.save();
+  ctx.globalAlpha = 0.5; ctx.strokeStyle = colors.mute; ctx.lineWidth = 1.5 / k; ctx.setLineDash([4 / k, 6 / k]);
+  ctx.beginPath();
+  for (let i = 0; i <= 40; i++) { const [px, py] = bez(r, (e * i) / 40); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }
+  ctx.stroke();
+  // Lines to the matches once landed
+  if (r.t >= 1) {
+    ctx.setLineDash([]);
+    for (const m of r.m) { ctx.globalAlpha = Math.min(0.9, 0.25 + m.w / 4); ctx.strokeStyle = colors[m.n.k]; ctx.lineWidth = (0.6 + m.w / 2) / k; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(m.n.x, m.n.y); ctx.stroke(); }
+    for (const m of r.m) { ctx.globalAlpha = 1; ctx.fillStyle = colors[m.n.k]; ctx.beginPath(); ctx.arc(m.n.x, m.n.y, 5 / k, 0, 2 * Math.PI); ctx.fill(); ctx.lineWidth = 1.5 / k; ctx.strokeStyle = colors.bg; ctx.stroke(); }
+  }
+  ctx.restore();
+  // The rocket: the emoji points up and to the right, so turn it along its path.
+  const [px, py] = bez(r, Math.max(0, e - 0.02));
+  const ang = r.t >= 1 ? 0 : Math.atan2(y - py, x - px) + Math.PI / 4;
+  ctx.save(); ctx.globalAlpha = 1; ctx.fillStyle = colors.bg; ctx.strokeStyle = colors.ink; ctx.lineWidth = 1.5 / k;
+  ctx.beginPath(); ctx.arc(x, y, 22 / k, 0, 2 * Math.PI); ctx.fill(); if (r.t >= 1) ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  ctx.font = `${34 / k}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.globalAlpha = 1;
+  ctx.fillText("🚀", 0, 0);
+  ctx.restore();
+  // Name tag
+  const fs = 14 / k;
+  ctx.font = `600 ${fs}px Inter, sans-serif`; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+  ctx.lineWidth = 4 / k; ctx.strokeStyle = colors.bg; ctx.fillStyle = colors.ink;
+  ctx.strokeText(r.co.name, x + 28 / k, y); ctx.fillText(r.co.name, x + 28 / k, y);
+}
+
+function companyInfo() {
+  const r = rocket, co = r.co;
+  const kindOf = (m) => KIND[m.n.k];
+  $("info").innerHTML = `<span class="badge">Example company</span><h2>🚀 ${esc(co.name)}</h2>
+    <p class="meta">${esc(co.city ?? "")}${co.state ? ` · ${esc(co.state)}` : ""}</p>
+    <p>Looking for: <b>${esc(co.purpose ?? "")}</b></p>
+    ${co.summary ? `<p class="meta">${esc(co.summary)}</p>` : ""}
+    <p style="margin-top:10px;font-weight:600">${fmt(r.m.length)} matches on the map, strongest first</p>
+    <ul class="res">${r.m.map((m) => `<li data-i="${m.n.i}"><span class="fit" style="color:var(--${m.n.k})">${esc(kindOf(m))} · ${esc(m.fit)}</span><br>${esc(m.n.it.t)}</li>`).join("") || "<li>None of its matches is open right now.</li>"}</ul>
+    <p class="note">Matches come from the saved demo run. Lines are thicker for stronger fits.</p>`;
+}
+
+function info(n) {
+  const el = $("info");
+  if (!n && rocket) { companyInfo(); return; }
+  if (!n) { el.innerHTML = `<p class="empty">Click a dot or a hub. Large dark dots are themes, rings are places.</p>`; return; }
+  if (n.hub) {
+    const its = adj[n.i].map((j) => nodes[j]).filter(visible);
+    const by = (k) => its.filter((m) => m.k === k).length;
+    const soon = its.filter((m) => m.it.d).sort((a, b) => (a.it.d < b.it.d ? -1 : 1)).slice(0, 8);
+    el.innerHTML = `<span class="badge">${n.kind === "theme" ? "Theme" : "Place"}</span><h2>${esc(n.label)}</h2>
+      <p>${fmt(by("g"))} grants · ${fmt(by("c"))} EU cascade calls · ${fmt(by("t"))} tenders</p>
+      <p class="s" style="margin-top:12px;font-weight:600">Closing soonest</p><ul class="res">${soon.map((m) => `<li data-i="${m.i}">${esc(m.it.d)} · ${esc(m.it.t)}</li>`).join("") || `<li>No dated items; all rolling</li>`}</ul>`;
+    return;
+  }
+  const it = n.it;
+  const status = it.s ? ` · <b>${esc(it.s === "paused" ? "Paused" : it.s === "upcoming" ? "Upcoming" : "Status unknown")}</b>` : "";
+  el.innerHTML = `<span class="badge" style="color:var(--${it.k})">${KIND[it.k]}</span>${status}<h2>${esc(it.t)}</h2>
+    <p class="meta">${esc(it.f)}</p>
+    <p>${it.d ? `Deadline <b>${esc(it.d)}</b>` : "No deadline: apply any time"}${it.ty ? ` · ${esc(it.ty)}` : ""}</p>
+    ${it.x ? `<p>${it.x.r ? `Rate: <b>${esc(it.x.r)}</b><br>` : ""}${it.x.m ? `Maximum: <b>${esc(it.x.m)}</b><br>` : ""}${it.x.n ? esc(it.x.n) : ""}</p><p class="meta">From our researched programme facts${it.x.v ? "" : " (partly unverified)"}.</p>` : ""}
+    <div class="chips" style="margin:10px 0">${it.h.map((h) => `<button data-i="${h}">${esc(hubs[h].label)}</button>`).join("")}</div>
+    <p><a href="${esc(it.u)}" target="_blank" rel="noopener">Official page</a></p>`;
+}
+
+function select(n, zoomTo) {
+  sel = n; info(n); draw();
+  if (n && zoomTo) {
+    const k = Math.max(transform.k, n.hub ? 1.2 : 2.5);
+    d3.select(cv).transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(W / 2 - k * n.x, H / 2 - k * n.y).scale(k));
+  }
+}
+
+$("info").addEventListener("click", (e) => { const t = e.target.closest("[data-i]"); if (t) select(nodes[+t.dataset.i], true); });
+$("res").addEventListener("click", (e) => { const t = e.target.closest("[data-i]"); if (t) select(nodes[+t.dataset.i], true); });
+
+$("q").addEventListener("input", () => {
+  const q = $("q").value.trim().toLowerCase();
+  if (q.length < 2) { matches = null; $("res").innerHTML = ""; draw(); return; }
+  const hit = nodes.filter((n) => visible(n) && (n.hub ? n.label.toLowerCase().includes(q) : (n.it.t + " " + n.it.f).toLowerCase().includes(q)));
+  matches = new Set(hit.map((n) => n.i));
+  $("res").innerHTML = `<li style="cursor:default;color:var(--mute)">${fmt(hit.length)} found</li>` + hit.slice(0, 8).map((n) => `<li data-i="${n.i}">${esc(n.hub ? n.label : n.it.t)}</li>`).join("");
+  draw();
+});
+
+for (const [id, k] of [["kg", "g"], ["kc", "c"], ["kt", "t"]]) $(id).addEventListener("click", () => { show[k] = !show[k]; $(id).setAttribute("aria-pressed", show[k]); if (sel && !visible(sel)) select(null); draw(); });
+for (const [id, k] of [["lth", "theme"], ["lpl", "place"]]) $(id).addEventListener("click", () => { linkShow[k] = !linkShow[k]; $(id).setAttribute("aria-pressed", linkShow[k]); draw(); });
+
+const zoom = d3.zoom().scaleExtent([0.1, 12]).on("zoom", (e) => { transform = e.transform; draw(); });
+d3.select(cv).call(zoom).on("dblclick.zoom", null);
+$("zin").addEventListener("click", () => d3.select(cv).transition().duration(250).call(zoom.scaleBy, 1.5));
+$("zout").addEventListener("click", () => d3.select(cv).transition().duration(250).call(zoom.scaleBy, 1 / 1.5));
+$("zfit").addEventListener("click", () => fit(true));
+
+cv.addEventListener("pointermove", (e) => {
+  const r = cv.getBoundingClientRect(), n = nodeAt(e.clientX - r.left, e.clientY - r.top);
+  if (n !== hover) { hover = n; cv.classList.toggle("over", !!n); if (!sel) draw(); }
+  if (n) { tip.style.display = "block"; tip.textContent = n.hub ? `${n.label}: ${fmt(adj[n.i].length)} linked` : `${KIND[n.k]}: ${n.it.t}`; const x = Math.min(e.clientX - r.left + 14, W - 290); tip.style.left = `${Math.max(4, x)}px`; tip.style.top = `${e.clientY - r.top + 14}px`; }
+  else tip.style.display = "none";
+});
+cv.addEventListener("pointerleave", () => { hover = null; tip.style.display = "none"; if (!sel) draw(); });
+cv.addEventListener("click", (e) => { const r = cv.getBoundingClientRect(); select(nodeAt(e.clientX - r.left, e.clientY - r.top)); });
+
+function resize() {
+  dpr = window.devicePixelRatio || 1; W = fig.clientWidth; H = fig.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; draw();
+}
+const ro = new ResizeObserver(resize); ro.observe(fig);
+new MutationObserver(() => { readColors(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); draw(); });
+
+readColors();
+let nodeById = new Map();
+function companyButtons() {
+  nodeById = new Map(nodes.filter((n) => !n.hub).map((n) => [n.it.id, n.i]));
+  $("cos").innerHTML = companies.map((c, i) => `<button data-c="${i}" disabled>🚀 ${esc(c.name)}</button>`).join("") + (companies.length ? `<button id="land">Clear</button>` : "<span class='empty'>No example companies saved.</span>");
+}
+$("cos").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "land") { rocket = null; document.querySelectorAll("#cos button").forEach((el) => el.classList.remove("on")); select(null); fit(true); return; }
+  launch(+b.dataset.c);
+});
+load().then((d) => { figures(d); tables(d); build(d); companyButtons(); resize(); simulate(); })
+  .catch((err) => { $("load").textContent = `The map could not load: ${err.message}`; });
+}
+</script>
+</body>
+</html>

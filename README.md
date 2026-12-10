@@ -79,6 +79,7 @@ curl -X POST localhost:3000/api/first-look -H 'content-type: application/json' \
 | `bun test` | Runs the tests |
 | `bun run data` | Refreshes tenders and past winners |
 | `bun run data:grants` | Refreshes the grants, plus the EU cascade calls and EU-institution tenders |
+| `bun scripts/build-graph.ts` | Rebuilds `docs/graph/graph.json` for the network map of all open grants and tenders (`docs/graph/index.html`; serve the folder, e.g. `python3 -m http.server --directory docs/graph`) |
 | `bun run data:examples` | Saves the example companies for the demo |
 
 The API is described in [`docs/api.md`](docs/api.md).
