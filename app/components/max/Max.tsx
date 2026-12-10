@@ -48,7 +48,11 @@ const star = (R: number, r: number) => Array.from({ length: 10 }, (_, i) => pola
 
 const PIP = roundPoly(star(88, 50), (i) => (i % 2 ? 12 : 24));
 const PUFF = roundPoly(star(86, 61), (i) => (i % 2 ? 18 : 28));
-const PETAL = roundPoly([[CX - 28, CY - 38], [CX, CY - 92], [CX + 28, CY - 38]], (i) => (i === 1 ? 16 : 6));
+// A petal for the Tip look, pointing at `deg`. Points are rotated here, not by a transform, so every petal shares one gradient field.
+const PETALS = Object.fromEntries([0, 72, 144, 216, 288].map((deg) => {
+  const rot = ([x, y]: P): P => polar(deg + (Math.atan2(x - CX, CY - y) * 180) / Math.PI, Math.hypot(x - CX, y - CY));
+  return [deg, roundPoly([[CX - 28, CY - 38], [CX, CY - 92], [CX + 28, CY - 38]].map((p) => rot(p as P)), (i) => (i === 1 ? 16 : 6))];
+}));
 
 type Rig = {
   body: string | null; // null = core circle plus petals
@@ -58,9 +62,9 @@ type Rig = {
   vars: Record<string, string>; // per-look pose angles used by the CSS
 };
 const RIGS: Record<Look, Rig> = {
-  pip: { body: PIP, armL: [36, 106], armR: [164, 106], handL: [26, 132], handR: [174, 132], legs: [[86, 160], [114, 160]], shadowY: 209, face: 1, vars: { "--read": "-62deg", "--wave": "135deg" } },
+  pip: { body: PIP, armL: [24, 94], armR: [176, 94], handL: [14, 120], handR: [186, 120], legs: [[86, 160], [114, 160]], shadowY: 209, face: 1, vars: { "--read": "-110deg", "--wave": "130deg" } },
   tip: { body: null, armL: polar(288, 42), armR: polar(72, 42), handL: polar(288, 90), handR: polar(72, 92), legs: null, shadowY: 195, face: 1, vars: { "--read": "-38deg", "--wave": "34deg" } },
-  puff: { body: PUFF, armL: [40, 116], armR: [160, 116], handL: [28, 134], handR: [172, 134], legs: null, shadowY: 206, face: 1.16, vars: { "--read": "-62deg", "--wave": "130deg" } },
+  puff: { body: PUFF, armL: [28, 98], armR: [172, 98], handL: [18, 122], handR: [182, 122], legs: null, shadowY: 206, face: 1.16, vars: { "--read": "-110deg", "--wave": "130deg" } },
 };
 
 const INK = "#14213D", CREAM = "#FFFDF8", CORAL = "#F08A7A";
@@ -83,7 +87,7 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
     ) : (
       <circle cx={CX} cy={CY} r={50} fill={extra?.fill ?? fill} stroke={extra?.stroke ?? INK} strokeWidth={extra?.stroke === "none" ? 0 : 5} />
     );
-  const petal = (deg: number) => <path d={PETAL} transform={`rotate(${deg} ${CX} ${CY})`} fill={fill} stroke={INK} strokeWidth={5} strokeLinejoin="round" />;
+  const petal = (deg: number) => <path d={PETALS[deg]} fill={fill} stroke={INK} strokeWidth={5} strokeLinejoin="round" />;
   const stub = (a: P, h: P) => (
     <>
       <path d={`M${f(a)}L${f(h)}`} stroke={INK} strokeWidth={7} strokeLinecap="round" />
@@ -108,12 +112,12 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
           {/* back layer: legs and arms (one SVG holds the shared gradients) */}
           <svg viewBox={box} className={s.back}>
             <defs>
-              <radialGradient id={`${id}b`} cx="0.36" cy="0.3" r="0.78">
+              <radialGradient id={`${id}b`} gradientUnits="userSpaceOnUse" cx="80" cy="72" r="140">
                 <stop offset="0" stopColor={CREAM} />
                 <stop offset="0.55" stopColor="#FFF4E2" />
                 <stop offset="1" stopColor="#EBDDC8" />
               </radialGradient>
-              <linearGradient id={`${id}d`} x1="0.2" y1="0.15" x2="0.85" y2="1">
+              <linearGradient id={`${id}d`} gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="160" y2="200">
                 <stop offset="0.45" stopColor={INK} stopOpacity="0" />
                 <stop offset="1" stopColor={INK} stopOpacity="0.14" />
               </linearGradient>
@@ -126,6 +130,7 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
                 <stop offset="1" stopColor="#FFE9CC" stopOpacity="0" />
               </linearGradient>
             </defs>
+            {look === "tip" && <circle cx={CX} cy={CY} r={50} fill={fill} stroke={INK} strokeWidth={5} />}
             {rig.legs?.map((h, i) => (
               <g key={i} className={`${s.limb} ${i ? s.legR : s.legL}`} style={origin(h)}>
                 <path d={`M${f(h)}L${h[0] + (i ? 2 : -2)} 199`} stroke={INK} strokeWidth={8} strokeLinecap="round" />
@@ -158,8 +163,8 @@ export default function Max({ pose = "idle", look = "pip", size = 96, className 
           {/* body layer */}
           <svg viewBox={box}>
             {look === "tip" && petal(0)}
-            {bodyShape()}
-            {bodyShape({ fill: `url(#${id}d)`, stroke: "none" })}
+            {rig.body ? bodyShape() : <circle cx={CX} cy={CY} r={47.5} fill={fill} />}
+            {rig.body && bodyShape({ fill: `url(#${id}d)`, stroke: "none" })}
             <ellipse cx={74} cy={74} rx={16} ry={9} transform="rotate(-32 74 74)" fill={`url(#${id}h)`} />
           </svg>
 

@@ -4,6 +4,7 @@
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 12px 0; border-block: 1px solid var(--rule); margin-top: 24px; }
 .controls fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 16px; align-items: center; }
 .controls legend { float: left; margin-right: 8px; color: var(--muted); }
+.controls input { width: auto; height: auto; margin: 0; }
 .controls label { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
 .controls button { min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--panel); color: var(--ink); font: inherit; }
 .controls button:active { transform: scale(0.97); }
@@ -18,10 +19,10 @@
 .cell > span { max-width: 100%; }
 .cell { min-width: 0; display: flex; align-items: center; min-height: 40px; padding: 8px 0; }
 .rule { border-top: 1px solid var(--rule); }
-.sweep { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.sweep { display: flex; align-items: center; gap: 32px 150px; flex-wrap: wrap; }
 .sweep p { color: var(--muted); }
 .field { display: grid; gap: 6px; max-width: 520px; }
 .field input { height: 56px; font: inherit; font-size: 1.125rem; padding: 0 16px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--panel); }
 @media (max-width: 600px) {
-  .grid { grid-template-columns: 56px 40px 104px 1fr; }
+  .grid { grid-template-columns: 48px 32px 1fr 1fr; gap: 8px; }
 }

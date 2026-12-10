@@ -14,6 +14,7 @@
 .max svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .float, .rig { position: absolute; inset: 0; transform-style: preserve-3d; }
 .back { transform: translateZ(-1em); }
+.tip .back { transform: none; } /* the ring must line up with the body cover */
 .face { transform: translateZ(1.2em); backface-visibility: hidden; }
 .limb, .lantern { transform-box: view-box; }
 .eye, .shadow, .dot, .mark { transform-box: fill-box; transform-origin: center; }
