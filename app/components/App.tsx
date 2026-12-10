@@ -8,6 +8,9 @@ import { SAVED_EXAMPLES, SAVED_LABEL, type SavedExample } from "./saved/examples
 import { Matrix } from "./Matrix";
 import { Star, Stars } from "./Stars";
 import { Loading } from "./Loading";
+import type { PreviewPage } from "@/lib/preview";
+import { validPages } from "./motion/scan";
+import SAVED_PREVIEWS from "./saved/previews.json";
 import { Button, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
 import { HEAD_LINKS } from "./links";
@@ -50,6 +53,9 @@ async function post<T>(path: string, body: unknown, signal?: AbortSignal): Promi
 const PROVIDER = process.env.NEXT_PUBLIC_LLM_PROVIDER_LABEL?.trim() || "an AI model provider";
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const host = (u: string) => { try { return new URL(/^https?:\/\//i.test(u.trim()) ? u.trim() : "https://" + u.trim()).hostname.replace(/^www\./, ""); } catch { return ""; } };
+// Demo and offline: the real pages read from the saved examples on 10 Dec 2026.
+const savedPreview = (u: string) => validPages({ pages: Object.entries(SAVED_PREVIEWS).find(([k]) => host(k) === host(u))?.[1] });
 const lines = (s: string) => s.split("\n");
 const clean = (a: string[]) => a.map((x) => x.trim()).filter(Boolean);
 
@@ -66,6 +72,7 @@ export function App() {
   const [savedLabel, setSavedLabel] = useState("");
   const [optionalOpen, setOptionalOpen] = useState(true);
   const [filledProfile, setFilledProfile] = useState<Profile | null>(null);
+  const [pages, setPages] = useState<PreviewPage[] | null | undefined>(undefined);
   const abortRef = useRef<AbortController | null>(null);
   const retryRef = useRef<(() => void) | null>(null);
   const timedOutRef = useRef(false);
@@ -123,9 +130,18 @@ export function App() {
     if (busy) return;
     setError(""); setBusy("profile");
     const signal = beginRequest(() => readSite());
+    // The pages being read, sent at the same time as the profile call; usually back first. Failure is silent: the plain loading list stays.
+    const url = start.url.trim();
+    setPages(askText || !url ? null : undefined);
+    if (!askText && url) {
+      const mine = (r: PreviewPage[] | null) => { if (!signal.aborted && abortRef.current?.signal === signal) setPages(r); };
+      if (demo) wait(1500).then(() => mine(savedPreview(url)));
+      else post<unknown>("/api/preview", { url }, signal).then((r) => mine(validPages(r)), () => mine(null));
+    }
+    const saved = SAVED_EXAMPLES.find((ex) => host(ex.address) === host(url));
     try {
       const body = { companyName: start.companyName.trim().slice(0, 200) || undefined, url: askText ? undefined : start.url.trim().slice(0, 500) || undefined, text: askText ? start.text.trim().slice(0, 20_000) : undefined };
-      const profile = demo ? (await wait(params.get("slow") === "1" ? 8000 : 2800), { ...sampleProfile, website: start.url || sampleProfile.website, companyName: start.companyName || sampleProfile.companyName }) : await post<Profile>("/api/profile", body, signal);
+      const profile = demo ? (await wait(params.get("slow") === "1" ? 8000 : 2800), saved && !askText ? saved.profile : { ...sampleProfile, website: start.url || sampleProfile.website, companyName: start.companyName || sampleProfile.companyName }) : await post<Profile>("/api/profile", body, signal);
       if (signal.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
       validateProfile(profile);
       if (!profile.summary.trim() && clean(profile.services).length === 0) {
@@ -136,6 +152,7 @@ export function App() {
       setS((p) => ({ ...p, profile, rows: null, notes: [] }));
       setFilledProfile(profile);
       setBusy("");
+      if (demo && params.get("stay") === "1") return; // demo only: hold the filled scanner for screenshots
       await wait(650);
       setFilledProfile(null);
       go("review");
@@ -230,7 +247,7 @@ export function App() {
         )}
       </div>
 
-      {((busy as string) === "profile" || filledProfile) && <Loading stage="A" address={start.url} seconds={seconds} filled={filledProfile} />}
+      {((busy as string) === "profile" || filledProfile) && <Loading stage="A" address={start.url} seconds={seconds} filled={filledProfile} pages={pages} />}
       {(busy as string) === "matrix" && <Loading stage="B" seconds={seconds} />}
 
       {screen === "start" && !busy && !filledProfile && (
@@ -238,7 +255,7 @@ export function App() {
         <form className="start-form" onSubmit={readSite}>
           <div className="start-arc-mobile"><Stars size={160} /></div>
           <h1 className="page-title" ref={headingRef} tabIndex={-1}>Which grants and tenders could fit your company?</h1>
-          <p className="lede">Enter a website. We draft the profile. You check it. We compare it with grants and tenders.</p>
+          <p className="lede">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 351 tenders.</p>
           {!askText ? (
             <div className="hero-field">
               <label className="field hero-label">
@@ -331,16 +348,16 @@ export function App() {
             ))}
           </div>
         </aside>
+        <section className="three-steps" aria-label="How it works">
+          {[["Read the site", "The home page and a few pages such as the imprint, as plain text."], ["Check the profile", "You correct the drafted profile before anything is compared."], ["See the matrix", "Each programme's requirements next to your profile, with a link to the original."]].map(([t, d], i) => (
+            <div key={t} className="three-step"><Star size={14} /><p><strong>{i + 1}. {t}</strong><span>{d}</span></p></div>
+          ))}
+        </section>
         <section className="sources" aria-label="Sources we read">
           <h2 className="rule-title"><span>Sources we read</span></h2>
           <p className="sources-line">TED · Förderdatenbank of the federal government · EU Funding &amp; Tenders Portal · State development banks</p>
           <p className="sources-line num">Data as of 10 Dec 2026 · 1,531 grants · 351 tenders</p>
           <p className="sources-line">Independent service. Sources are not partners or endorsers.</p>
-        </section>
-        <section className="three-steps" aria-label="How it works">
-          {["Read the site", "Check the profile", "See the matrix"].map((t, i) => (
-            <div key={t} className="three-step"><Star size={14} /><strong>{i + 1}. {t}</strong></div>
-          ))}
         </section>
         </div>
       )}

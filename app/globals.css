@@ -456,3 +456,66 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .progress-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: flex-end; }
 .progress-note { margin: 0; color: var(--muted); }
 .link-btn.clear-data { margin: 0.5rem 0 0; min-height: 44px; }
+
+/* Scanner: the website being read (app/components/motion/Scanner.tsx). Navy on paper; the lamp is decoration, aria-hidden. */
+.scan { position: relative; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 1fr); gap: 1.5rem 3rem; align-items: start; }
+.scan-browser { margin: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 1px 0 var(--line-2), 0 12px 32px -24px rgba(20, 33, 61, 0.35); }
+.scan-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.scan-dots { display: flex; gap: 6px; flex: none; }
+.scan-dots i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid var(--rule); background: var(--panel); }
+.scan-address { flex: 1; min-width: 0; padding: 0.25rem 0.75rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); font-size: var(--text-meta); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scan-doc { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); align-items: start; gap: 1.5rem 2rem; padding: 1.5rem 1.5rem 1.25rem; min-height: 16rem; max-height: min(34rem, 62vh); overflow: hidden auto; overscroll-behavior: contain; }
+.scan-page { position: relative; min-width: 0; padding-left: 2.5rem; }
+.scan-url { margin: 0 0 0.25rem; font-family: var(--font-mono); font-size: var(--text-meta); color: var(--muted); overflow-wrap: anywhere; }
+.scan-title { font-family: var(--font-serif); font-size: var(--text-h3); font-weight: 600; margin: 0 0 0.4rem; color: var(--ink); }
+.scan-text { margin: 0; font-family: var(--font-serif); font-size: 0.9375rem; line-height: 1.65; overflow-wrap: anywhere; }
+.chunk { color: var(--muted); opacity: 0.55; border-radius: 2px; transition: color 240ms ease, opacity 240ms ease, background-color 240ms ease; }
+.chunk.now { color: var(--ink); opacity: 1; background: var(--accent-soft); }
+.chunk.read { color: var(--ink); opacity: 1; background: rgba(31, 63, 143, 0.045); }
+.chunk mark { background: none; color: inherit; }
+.chunk.read mark.fact, .chunk.now mark.fact { background: none; box-shadow: inset 0 -0.35em 0 rgba(31, 63, 143, 0.16); border-radius: 1px; }
+.chunk mark.hit { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent); color: var(--ink); padding: 0 1px; }
+.hit-badge { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; margin: 0 0.3rem 0 0.15rem; padding: 0 0.25rem; border-radius: 999px; background: var(--accent); color: #fff; font: 600 0.75rem/1 var(--font-sans); vertical-align: 0.1em; }
+.lamp { position: absolute; top: 0; left: 0; pointer-events: none; border-radius: var(--r-md); background: linear-gradient(90deg, rgba(31, 63, 143, 0.10), rgba(31, 63, 143, 0.04) 70%, transparent); box-shadow: 0 0 24px 6px rgba(31, 63, 143, 0.06); transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), width 240ms ease, height 240ms ease; }
+.lamp::before { content: ""; position: absolute; left: 2.1rem; top: 0; bottom: 0; width: 2px; border-radius: 1px; background: var(--accent); }
+.lamp-stars { position: absolute; left: 0.1rem; top: 50%; transform: translateY(-50%) rotate(-90deg); color: var(--accent); }
+.scan-caption { padding: 0.75rem 1.5rem; border-top: 1px solid var(--line-2); font-size: var(--text-meta); color: var(--muted); }
+.scan-skeleton { display: grid; gap: 0.6rem; grid-column: 1 / -1; padding-top: 0.25rem; }
+.scan-skel-title { height: 1.4rem; width: 45%; background: repeating-linear-gradient(135deg, var(--rule) 0 4px, transparent 4px 8px); border-radius: var(--r-sm); }
+.scan-skel-line { height: 0.8rem; background: repeating-linear-gradient(135deg, var(--line-2) 0 4px, transparent 4px 8px); border-radius: var(--r-sm); }
+.scan-skel-word { position: absolute; top: 55%; left: calc(50% + 1.25rem); transform: translate(-50%, -50%); margin: 0; padding: 0.5rem 1.25rem; background: var(--panel); border-radius: var(--r-lg); font-family: var(--font-serif); font-size: var(--text-h3); color: var(--ink); white-space: nowrap; }
+.scan-skeleton .scan-skel-line, .scan-skeleton .scan-skel-title { animation: skel 1.6s ease-in-out infinite; }
+@keyframes skel { 50% { opacity: 0.5; } }
+.scan-slots { position: sticky; top: 1rem; }
+.scan-slots .load-caption { margin-top: 0; }
+.scan-slots .slot-row { grid-template-columns: 7.5rem minmax(0, 1fr); align-items: start; }
+.scan-slots .slot-row dd { overflow-wrap: anywhere; }
+.scan-filled .slot-row { animation: slot-in 220ms ease-out both; }
+@keyframes slot-in { from { opacity: 0; transform: translateX(-6px); } }
+.scan-note { margin: 0.75rem 0 0; font-size: var(--text-meta); color: var(--muted); }
+.scan-wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.scan-wires line { stroke: var(--accent); stroke-width: 1.25; opacity: 0.7; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wire 320ms ease-out forwards; }
+@keyframes wire { to { stroke-dashoffset: 0; } }
+.scan-wires circle { fill: var(--accent); }
+@media (max-width: 900px) {
+  .scan { grid-template-columns: minmax(0, 1fr); }
+  .scan-slots { position: static; }
+  .scan-doc { padding: 1rem; max-height: 26rem; }
+  .scan-page { padding-left: 1.75rem; }
+  .lamp::before { left: 1.4rem; }
+  .lamp-stars { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chunk, .lamp { transition: none; }
+  .scan-skeleton .scan-skel-line, .scan-skeleton .scan-skel-title { animation: none; }
+  .scan-filled .slot-row { animation-name: slot-fade; }
+  .scan-wires line { animation: none; stroke-dashoffset: 0; }
+}
+@keyframes slot-fade { from { opacity: 0; } }
+/* Landing: calm three-step strip above the sources; the programmatically focused heading shows no ring. */
+.three-steps { margin-top: 0.5rem; }
+.three-step { align-items: flex-start; }
+.three-step svg { margin-top: 0.3rem; flex: none; }
+.three-step p { margin: 0; display: grid; gap: 0.15rem; }
+.three-step p span { color: var(--muted); font-size: var(--text-sm); }
+h1[tabindex="-1"]:focus-visible { box-shadow: none; outline: none; }
