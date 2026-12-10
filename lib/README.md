@@ -11,6 +11,7 @@ Each file does one job. Most have a test next to them, called `name.test.ts`. Pa
 | **Past contracts** | `competition.ts` finds similar contracts and winners, `history.ts` earlier rounds of the same tender |
 | **Help to win** | `partners.ts` finds companies to bid with, `outreach.ts` drafts a message to them, `calendar.ts` saves the deadline, `coach.ts` suggests improvements, `pack.ts` writes the export |
 | **Join the platform** | `registry.ts` keeps the profiles that companies publish |
+| **Where both sides meet** | `calls.ts` keeps the calls that offices publish, who is interested, and the answers for everyone |
 | **For public offices** | `buyer.ts` checks a tender before it is published, `buyer-fits.ts` finds companies that may fit, `buyer-report.ts` writes the report, `buyer-value.ts` reads typed euro amounts |
 | **Shared** | `types.ts` is the data format shared by backend and screens, `claude.ts` makes every Claude call, `http.ts` handles limits and errors, `requests.ts` checks input, `wording.ts` keeps our wording careful, `examples.ts` describes the saved results |
 

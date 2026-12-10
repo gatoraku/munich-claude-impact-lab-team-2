@@ -14,7 +14,7 @@ export function POST(req: Request) {
   return respond(req, async (body) => {
     if (process.env.JOIN_CLOSED) throw new UserError("New profiles are closed right now.");
     return joinPlatform(body);
-  }, { fresh: true, max: 20 });
+  }, { fresh: true, max: 60 });
 }
 
 /** Needs the key that came back when the profile was published. */

@@ -11,7 +11,7 @@ The repo's MIT licence covers our code, **not** the files in this folder. Fetche
 | `tenders-national.json` | [oeffentlichevergabe.de](https://oeffentlichevergabe.de/ui/de/publicationPolicy) | CC0 |
 | Town and postcode table in `lib/places.ts` | [GeoNames](https://www.geonames.org) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-`example-companies.json` holds companies we invented. `examples.json` and `buyer-examples.json` are results we saved with our own app for the demo. They quote the sources above.
+`example-companies.json` holds companies we invented, and `example-calls.json` calls from offices we invented. `examples.json` and `buyer-examples.json` are results we saved with our own app for the demo. They quote the sources above.
 
 ## Curated files (written by the team, read through `lib/facts.ts`)
 

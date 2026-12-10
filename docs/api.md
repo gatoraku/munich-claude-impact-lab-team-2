@@ -104,7 +104,50 @@ Say "companies with a matching public record", not "partners who are available".
 | `POST /api/companies` | Publishes a profile: `name`, `website`, `city`, `size`, `services`, `about`, `interests`, `references`, `certificates`, `openToPartners`, and `mayPublish: true`. Returns `{ company, key }` |
 | `DELETE /api/companies` | Removes it again, with `{ id, key }` |
 
-Profiles are public and written by the companies themselves, so show "not checked by us". Email addresses and phone numbers are refused.
+Profiles are public and written by the companies themselves, so show "not checked by us". Email addresses and phone numbers are refused. A company name can be used once only: a second profile with the same name gets "A company with this name has already joined."
+
+Keep `key` in the browser. It is the only proof that a request comes from this company, and the calls below need it.
+
+## Calls: where both sides meet
+
+An office publishes a call. Companies say "interested". The office sees who, and answers everyone at once. There are no accounts: the office gets a `key` when it publishes, and a company uses the `key` of its profile. Types `Call`, `CallMessage`, `CallStage` and `InterestedCompany` are in [`lib/calls.ts`](../lib/calls.ts).
+
+| Call | Who | Send | Get back |
+|---|---|---|---|
+| `GET /api/calls` | everyone | | `{ calls: Call[] }`, newest first, then three invented ones (`example: true`) |
+| `POST /api/calls` | office | `{ "tenderId", "mayPublish": true }`, or `{ "title", "office", "stage", "text", "deadline", "noticeUrl", "mayPublish": true }` | `{ call, key }` |
+| `DELETE /api/calls` | office | `{ "id", "key" }` | `{ "removed": true }` |
+| `POST /api/calls/interested` | office | `{ "id", "key" }` | `{ companies: InterestedCompany[], "order": "A to Z" }` |
+| `POST /api/calls/message` | office | `{ "id", "key", "text" }`, 10 to 600 characters | `{ messages }`, all answers, oldest first |
+| `POST /api/interest` | company | `{ "callId", "companyId", "companyKey", "question" }`, `question` is optional, up to 200 characters | `{ "interested": true }` |
+| `DELETE /api/interest` | company | `{ "callId", "companyId", "companyKey" }` | `{ "interested": false }` |
+| `POST /api/interest/mine` | company | `{ "companyId", "companyKey" }` | `{ "callIds": [...] }` |
+
+- `stage` is `"market consultation"` or `"published tender"`. `text` needs at least 200 characters. `deadline` is `YYYY-MM-DD` or `null`, `noticeUrl` an `https://` link or `null`.
+- With `tenderId` (from `GET /api/buyer-check?q=`), title, office, deadline and link come from the official notice, and `official` is true. Each tender can be published once.
+- **Nobody is checked, on any call.** `official` only says that the text comes from an official notice. It does not say who published the call here: anyone can publish a notice from our data, and then sees who is interested and can answer as the office. So every call needs a note about the publisher, also the official ones. Checking offices needs accounts, which we do not have yet.
+- `tenderId` is the notice in our data, or `null`. Use it to link a tender card to its call.
+- **Who is interested is only for the office.** `GET /api/calls` never says who or how many, because that would tell bidders how much competition to expect.
+- **The list is from A to Z,** never by fit. On `/buyer`, mark a company in `joined` as interested when its `id` is in this list.
+- **A question goes to the office only. The answer goes to everyone,** without the company's name, and cannot be changed later. So all companies have the same information.
+- Email addresses and phone numbers are refused in the office name, the question and the answer. Contact and bids go through `noticeUrl`.
+- A company cannot be interested in an invented call. It needs a published profile first.
+
+### What the screen needs
+
+| Where | Text |
+|---|---|
+| `/buyer`, after the check | Button "Publish on the platform" |
+| Publish form | "Market consultation" / "Published tender", "Deadline", "Link to official notice", checkbox "We may publish this" |
+| After publishing | "Published. Keep this code." Show `key` once and save it in the browser |
+| List of calls (company side) | Heading "Open calls". Labels: "Official text. Publisher not checked." when `official`, otherwise "Not checked by us". "Example" when `example` |
+| Call card | Button "I am interested", field "Question to the office", note "The office sees your profile." |
+| After the click | "Interest sent to the office", button "Withdraw" |
+| No profile yet | "Publish your profile first" with a link to `/join` |
+| Answers on the card | Heading "Answers from the office", note "Everyone sees the same answer." |
+| Office, own call | Heading "Interested companies", note "A to Z. Not checked.", empty: "Nobody yet." |
+| Office, answer | Field "Answer for everyone", button "Answer all companies" |
+| `/buyer`, joined list | Badge "Interested in this tender" |
 
 ## Buyer check, for public offices
 
@@ -124,8 +167,8 @@ Profiles are public and written by the companies themselves, so show "not checke
 
 | Field | What to show |
 |---|---|
-| `joined` | Companies that joined and are interested: what fits, with the tender's `quote` and the company's own line (`wrote`), and what is still open. Mark `example: true` as "Example" |
-| `notAsked` | Companies that won similar contracts but have not joined. Say that nobody asked them |
+| `joined` | Real companies first, then examples, each from A to Z; never by fit. `level` can differ between two runs, so show the counts of `fits` and `open` instead. Companies that joined and are interested: what fits, with the tender's `quote` and the company's own line (`wrote`), and what is still open. Mark `example: true` as "Example" |
+| `notAsked` | Companies that won similar contracts, from public award notices. A past winner stays here even if a profile uses its name. Say that nobody asked them |
 | `problem` | A message when Claude could not check the joined companies, otherwise null |
 
 ## Application coach

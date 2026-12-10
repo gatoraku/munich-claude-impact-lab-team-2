@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { findBestFits } from "./buyer-fits";
+import { closest, findBestFits } from "./buyer-fits";
 import type { Company } from "./registry";
 import type { Award, Tender } from "./types";
 
@@ -50,18 +50,33 @@ describe("companies that joined", () => {
     for (const r of rejected) expect((await run([r])).joined).toEqual([]);
   });
 
-  test("puts good fits first and keeps company text from leaving its tag", async () => {
+  test("lists real companies first, then examples, and keeps company text from leaving its tag", async () => {
     const open = [{ requirement: "References", quote: refQuote }];
     const { joined, sent } = await run([fit({ companyNumber: 4, interestLine: 7, fits: [{ requirement: "x", quote: testQuote, line: 8 }], open }), fit({ fits: [{ requirement: "a", quote: testQuote, line: 2 }, { requirement: "b", quote: refQuote, line: 3 }] })]);
-    expect(joined.map((j) => [j.name, j.level])).toEqual([["Testfuchs GmbH", "good possible fit"], ["Wolkenbau GmbH", "some points open"]]);
+    expect(joined.map((j) => [j.name, j.example])).toEqual([["Wolkenbau GmbH", false], ["Testfuchs GmbH", true]]);
     expect(sent.match(/<\/joined_companies>/g)).toHaveLength(1);
     expect(sent).not.toContain("company 5");
   });
 });
 
+test("with many profiles, only those closest to the tender are sent to Claude", () => {
+  const many = [...Array.from({ length: 20 }, (_, i) => company(`Garten${i}`, { services: ["Gardening"] })), company("Spät", { services: ["Penetration tests"] })];
+  const sent = closest(many, tender);
+  expect([sent.length, sent[0]!.name]).toEqual([12, "Spät GmbH"]);
+  expect(closest(companies, tender)).toEqual(companies);
+});
+
+test("an invented example never takes the place of a real company", async () => {
+  const real = Array.from({ length: 6 }, (_, i) => company(`Echt${i}`, { example: false, interests: "Penetration tests", services: ["Web penetration tests"] }));
+  const all = [companies[0]!, ...real]; // the example has lines 1 to 3, then two lines per real company
+  const found = [fit({}), ...real.map((_, i) => fit({ companyNumber: i + 2, interestLine: 4 + 2 * i, fits: [{ requirement: "Web tests", quote: testQuote, line: 5 + 2 * i }] }))];
+  const { joined } = await findBestFits(tender, { companies: all, awards, ask: (async () => ({ companies: found, similarContracts: [] })) as never });
+  expect(joined.map((j) => j.name)).toEqual(real.map((c) => c.name));
+});
+
 describe("companies with a public record", () => {
-  test("lists small ones first and leaves out those that joined", async () => {
-    expect((await run([], { similar: [1, 2, 3, 99] })).notAsked.map((c) => c.name)).toEqual(["Klein GmbH", "Groß AG"]);
+  test("lists small ones first, and keeps a past winner even when a profile uses its name", async () => {
+    expect((await run([], { similar: [1, 2, 3, 99] })).notAsked.map((c) => c.name)).toEqual(["Wolkenbau GmbH", "Klein GmbH", "Groß AG"]);
   });
 
   test("asks once more when Claude names no past contract, and takes the fuller answer", async () => {
@@ -73,7 +88,7 @@ describe("companies with a public record", () => {
 
   test("still works for a published tender when Claude does not answer", async () => {
     const down = await run([], { fail: true });
-    expect([down.joined, down.notAsked.length, down.problem !== null]).toEqual([[], 2, true]);
+    expect([down.joined, down.notAsked.length, down.problem !== null]).toEqual([[], 3, true]);
     expect((await run([], { fail: true, of: { ...tender, cpv: [] } })).notAsked).toEqual([]);
   });
 });
