@@ -181,7 +181,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .error { background: var(--miss-bg); color: var(--miss); font-weight: 500; }
 
 /* Matrix screen */
-.matrix-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+.matrix-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.5rem; }
 .notes ul { margin: 0; padding-left: 1.2rem; }
 .notes p { margin: 0 0 0.25rem; }
 .view-note { margin: 0.75rem 0 0; max-width: 90ch; }
@@ -313,7 +313,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .verdict { margin-left: auto; }
 .phrase { background: #E9EDF6; padding: 0 2px; border-radius: var(--r-sm); }
 .phrase-on { background: #C9D4F2; }
-.phrase-badge { font-size: 0.65rem; font-weight: 700; color: var(--accent); margin-left: 2px; }
+.phrase-badge { font-size: 0.8125rem; line-height: 0; font-weight: 700; color: var(--accent); margin-left: 2px; }
 .marks { list-style: none; }
 .mark-btn { display: flex; gap: 0.6rem; align-items: flex-start; width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: var(--r-md); font: inherit; cursor: pointer; min-height: 44px; padding: 0.4rem; }
 .mark-btn:hover, .mark-on .mark-btn { border-color: var(--line); background: var(--paper); }
@@ -354,7 +354,8 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 /* Pass 3: loading visualisation */
 .loading { display: grid; gap: 1rem; }
 .loading-status { display: flex; gap: 1rem; flex-wrap: wrap; align-items: baseline; border: 1px solid var(--line); background: var(--panel); padding: 0.75rem 1rem; font-size: var(--text-sm); }
-.flow-path { display: flex; align-items: center; gap: 0.75rem; color: var(--accent); }
+.flow-path { display: flex; align-items: center; gap: 0.75rem; color: var(--accent); flex-wrap: wrap; }
+.flow-path > * { min-width: 0; }
 .flow-end { font-weight: 650; color: var(--ink); white-space: nowrap; }
 .flow-line { width: 180px; height: 20px; }
 .flow-line line { animation: flowdash 1.6s linear infinite; }
@@ -576,6 +577,12 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 /* ===== end intro ===== */
 /* ===== end landing story ===== */
 .head-links a[aria-current] { color: var(--ink); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.rule-title > span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.tab, .card-deadline, .flag { display: inline-flex; align-items: center; gap: 0.4rem; }
+.export-failed { color: var(--miss); }
+.filters-toggle { align-items: center; gap: 0.4rem; }
+/* A word, not a sign: the box grows with it. */
+.mark-info { width: auto; height: auto; }
 /* The whole table, deadline included, fits laptops and projectors without scrolling sideways. */
 @media (min-width: 821px) {
   .c-prog { min-width: 14rem; } .c-fit { min-width: 8.5rem; }

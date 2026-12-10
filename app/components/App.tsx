@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { MatrixRow } from "@/lib/matrix";
-import { withAnswers, type Answers, type YesNo } from "@/lib/answers";
+import { answersFrom, withAnswers, type Answers, type YesNo } from "@/lib/answers";
 import type { Overview } from "@/lib/standard-cards";
 import type { CompanySize, Profile, SearchGoal } from "@/lib/types";
 import { sampleProfile, sampleRows } from "./fixture";
@@ -19,7 +19,8 @@ import { LandingHero, LandingStory } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteHead } from "./SiteHead";
 import { ClaudeHandoff } from "./ClaudeHandoff";
-import { Lock, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, Clock, ListChecks, Lock, MapPin, ShieldCheck, Trash2, X } from "lucide-react";
+import { Icon } from "../ui/Icon";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -105,10 +106,13 @@ export function App() {
   const go = (next: string) => { setError(""); setQuery({ step: next === "start" ? null : next }, true); window.scrollTo(0, 0); };
   const fillExample = (ex: SavedExample) => { setAskText(false); setSavedLabel(""); setStart({ url: ex.address, companyName: ex.profile.companyName }); };
   const showSaved = (ex: SavedExample) => {
-    const [purpose, ...rest] = ex.goal.purpose.split(": ");
+    const [rawPurpose, ...rest] = ex.goal.purpose.split(": ");
+    const norm = (v: string) => v.toLowerCase().replace(/&/g, "and").replace(/\//g, "or").replace(/\s+/g, " ").trim();
+    const purpose = PURPOSES.find((p) => norm(p) === norm(rawPurpose)) ?? "";
     setS((p) => ({
       ...p, profile: ex.profile, rows: ex.rows, notes: ex.notes, overview: ex.overview ?? null,
-      start: { ...p.start, url: ex.address, companyName: ex.profile.companyName, purpose: PURPOSES.includes(purpose) ? purpose : "", purposeText: PURPOSES.includes(purpose) ? rest.join(": ") : ex.goal.purpose, duration: ex.goal.durationMonths ? String(ex.goal.durationMonths) : "" },
+      answers: answersFrom(ex.profile.details),
+      start: { ...p.start, url: ex.address, companyName: ex.profile.companyName, purpose, purposeText: purpose ? rest.join(": ") : ex.goal.purpose, duration: ex.goal.durationMonths ? String(ex.goal.durationMonths) : "" },
     }));
     setSavedLabel(SAVED_LABEL);
     go("matrix");
@@ -225,8 +229,8 @@ export function App() {
 
       <div className="live" aria-live="polite">
         {progress && (
-          <p className="progress"><span>{progress} <span className="num">{seconds} s</span></span>
-            <span className="progress-actions"><button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}>Cancel</button>
+          <p className="progress"><span>{progress} <span className="num"><Icon of={Clock} size={16} /> {seconds} s</span></span>
+            <span className="progress-actions"><button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}><Icon of={X} size={16} /> Cancel</button>
               <small className="progress-note">Cancel stops waiting; the check may still finish on the server.</small></span></p>
         )}
         {error && (
@@ -334,22 +338,22 @@ export function App() {
           <p className="profile-count num">{readCount} of 8 fields read · {8 - readCount} empty · Source: {prof.website ? <SafeLink href={prof.website}>the website</SafeLink> : "your description"}</p>
           <div className="review-grid">
             <div className="review-fields">
-              <section aria-labelledby="rv-company"><h2 id="rv-company" className="rule-title"><span>Company</span></h2>
+              <section aria-labelledby="rv-company"><h2 id="rv-company" className="rule-title"><span><Icon of={Building2} /> Company</span></h2>
                 <label className="field"><span>Company name</span><input maxLength={2000} value={prof.companyName} onChange={(e) => setProfile({ companyName: e.target.value })} /></label>
                 <label className="field"><span>Summary</span><textarea rows={4} maxLength={2000} value={prof.summary} onChange={(e) => setProfile({ summary: e.target.value })} /></label>
               </section>
-              <section aria-labelledby="rv-what"><h2 id="rv-what" className="rule-title"><span>What it does</span></h2>
+              <section aria-labelledby="rv-what"><h2 id="rv-what" className="rule-title"><span><Icon of={ListChecks} /> What it does</span></h2>
                 <label className="field"><span>Services <small>one per line, at most 60</small></span><textarea rows={4} value={prof.services.join("\n")} onChange={(e) => setProfile({ services: lines(e.target.value).slice(0, 60) })} /></label>
                 <label className="field"><span>Technologies <small>one per line, at most 60</small></span><textarea rows={3} value={prof.technologies.join("\n")} onChange={(e) => setProfile({ technologies: lines(e.target.value).slice(0, 60) })} /></label>
               </section>
-              <section aria-labelledby="rv-where"><h2 id="rv-where" className="rule-title"><span>Where</span></h2>
+              <section aria-labelledby="rv-where"><h2 id="rv-where" className="rule-title"><span><Icon of={MapPin} /> Where</span></h2>
                 <div className="row2">
                   <label className="field"><span>City</span><input maxLength={2000} autoComplete="address-level2" value={prof.city ?? ""} onChange={(e) => setProfile({ city: e.target.value })} /></label>
                   <label className="field"><span>Country</span><input maxLength={2000} autoComplete="country-name" value={prof.country ?? ""} onChange={(e) => setProfile({ country: e.target.value })} /></label>
                 </div>
                 {!prof.city?.trim() && <p className="hint">No city: region checks show a question mark.</p>}
               </section>
-              <section aria-labelledby="rv-cert"><h2 id="rv-cert" className="rule-title"><span>Certifications</span></h2>
+              <section aria-labelledby="rv-cert"><h2 id="rv-cert" className="rule-title"><span><Icon of={ShieldCheck} /> Certifications</span></h2>
                 <label className="field"><span>Certifications <small>one per line, at most 60</small></span><textarea rows={2} value={prof.certifications.join("\n")} onChange={(e) => setProfile({ certifications: lines(e.target.value).slice(0, 60) })} /></label>
               </section>
             </div>
@@ -382,7 +386,7 @@ export function App() {
               )}
               {prof.openQuestions.length > 0 && (
                 <section className="open-q" aria-labelledby="openq">
-                  <h3 id="openq">Still open</h3>
+                  <h3 id="openq">Good to know before applying</h3>
                   <ul>{prof.openQuestions.map((q) => <li key={q}>{q}</li>)}</ul>
                 </section>
               )}
@@ -390,8 +394,8 @@ export function App() {
           </div>
           <div className="sticky-bar">
             <span className="sticky-note">Fields, answers and purpose go to {PROVIDER}. No confidential details.</span>
-            <button type="button" className="btn btn-quiet" onClick={() => go("start")}>Back</button>
-            <Button type="submit" busy={(busy as string) === "matrix"}>Approve and match</Button>
+            <button type="button" className="btn btn-quiet" onClick={() => go("start")}><Icon of={ArrowLeft} /> Back</button>
+            <Button type="submit" busy={(busy as string) === "matrix"}>Find fits <Icon of={ArrowRight} /></Button>
           </div>
         </form>
         );
