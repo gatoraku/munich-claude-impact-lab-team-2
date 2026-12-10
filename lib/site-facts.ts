@@ -58,6 +58,8 @@ const sentences = (text: string) => text.split(/(?<=[.!?])\s+|\n+/).map((s) => s
 function seat(text: string): { postcode: string; town: string } | null {
   const re = /(?<![\d\p{L}])(?<!HR[AB]\s?)(?<!Nr\.?\s?)(?:D-)?(\d{5})\s+([A-ZÄÖÜ][\p{L}]+(?:[ -](?:a\.|an der|am|im|in der|bei|b\.|i\.|ob der|vor der|\(?[A-ZÄÖÜ][\p{L}.]*\)?)){0,3})/gu;
   for (const m of text.matchAll(re)) {
+    // A five-digit standard number is not a postcode: "ISO 27001 Managementsystem" would otherwise win over the seat.
+    if (/(?:ISO(?:\/IEC)?|DIN(?: EN)?|EN)\s?$/.test(text.slice(Math.max(0, m.index - 12), m.index))) continue;
     const town = m[2]!.replace(/\s+(?:Tel|Telefon|Fon|Phone|Fax|E-Mail|Email|Deutschland|Germany|Geschäftsführ\p{L}*|Vertreten|Registergericht|Amtsgericht|USt\p{L}*)\b.*$/u, "").trim();
     if (/^(?:Amtsgericht|Registergericht|Euro|EUR|Mitarbeiter)/.test(town)) continue;
     if (stateOf({ postcode: m[1] })) return { postcode: m[1]!, town };
@@ -91,7 +93,10 @@ export function siteFacts(text: string, today = new Date()): SiteFacts {
     .map((m) => Number(m[1]!.replace(/[.,]/g, ""))).filter((n) => n > 0 && n < 500_000);
 
   const all = sentences(text);
-  const certifications = CERTS.flatMap(([name, re]) => { const s = all.find((x) => re.test(x)); return s ? [{ name, context: s.slice(0, 220) }] : []; });
+  // The context shown to Claude decides whether the company holds the certificate, so prefer a sentence that
+  // says someone is certified over an earlier mention that may be a partner's certificate or advice to clients.
+  const holds = /zertifiziert|certified|akkreditiert|accredited/i;
+  const certifications = CERTS.flatMap(([name, re]) => { const hits = all.filter((x) => re.test(x)); const s = hits.find((x) => holds.test(x)) ?? hits[0]; return s ? [{ name, context: s.slice(0, 220) }] : []; });
   const funding = [...new Set(all.filter((s) => FUNDING.test(s)).map((s) => s.slice(0, 220)))].slice(0, 5);
 
   // "Angaben zur Berufshaftpflichtversicherung" is a heading, so the lines after it say with whom and where. Only the Impressum counts: elsewhere it may be a product.
