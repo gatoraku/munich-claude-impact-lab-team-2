@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Overview } from "@/lib/standard-cards";
 import { RowFacts, StandardStrip } from "./StandardStrip";
@@ -97,8 +97,8 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
   }
 
   const cols = view === "keyword" ? KEYWORD : EXPERT;
-  const shown = rows.filter((r) =>
-    (type === "all" || r.kind === type) && (level === "all" || r.level === level) && (fit === "all" || r.fit === fit || (fit === "fits" && (r.fit === "likely" || r.fit === "possible"))) && (funding === "all" || r.fundingTypes.includes(funding)));
+  const shown = useMemo(() => rows.filter((r) =>
+    (type === "all" || r.kind === type) && (level === "all" || r.level === level) && (fit === "all" || r.fit === fit || (fit === "fits" && (r.fit === "likely" || r.fit === "possible"))) && (funding === "all" || r.fundingTypes.includes(funding))), [rows, type, level, fit, funding]);
   const watch = rows.filter((r) => r.warning);
   const daysLeft = Math.ceil((Date.parse(DUE) - Date.parse(new Date().toISOString().slice(0, 10))) / 86_400_000);
   const kw = view === "keyword";
@@ -251,7 +251,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       </>
       )}
 
-      {rows.length > 0 && <Analysis company={company} profileLines={profileLines} rows={rows} litId={litId} onLit={setLitId} />}
+      {rows.length > 0 && <Analysis filteredRows={shown} company={company} profileLines={profileLines} rows={rows} litId={litId} onLit={setLitId} />}
 
       <div className="star-divider" aria-hidden="true"><Star size={12} /><Star size={12} /><Star size={12} /></div>
 

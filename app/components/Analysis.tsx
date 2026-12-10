@@ -2,10 +2,9 @@
 import { ArrowUp, CalendarClock, CircleHelp, Coins, Compass, FileText, Landmark } from "lucide-react";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { MatrixRow } from "@/lib/matrix";
-import { ClusterGraph, type ClusterNode } from "./motion/ClusterGraph";
-import { backboneEdges, matchedThemesForServices, pipelineStats, relevanceTier, themeHubsOf, topLabels, type BackboneEdge, type GraphHubLike, type GraphItemLike, type ItemType } from "./motion/analysisData";
+import { FlowGraph } from "./motion/FlowGraph";
+import { buildGraphView, matchedThemesForServices, pipelineStats, topLabels, type GraphFile, type Programme } from "./motion/analysisData";
 
-interface GraphFile { built: string; counts: { grants: number; cascade: number; tenders: number }; hubs: GraphHubLike[]; items: GraphItemLike[] }
 
 function useGraph() {
   const [data, setData] = useState<GraphFile | null>(null);
@@ -21,63 +20,25 @@ function useGraph() {
   return { data, failed };
 }
 
-const NODE_CAP = 900;
-/** A ghost mark in the far field: every item not in the near-field sample, carrying only its hub for layout. */
-export interface GhostNode { id: string; hub: string; type: ItemType }
-const typeOf = (it: GraphItemLike): ItemType => (it.k === "t" || it.k === "c" ? it.k : "g");
-
-function buildNodes(data: GraphFile, services: string[], rowById: Map<string, MatrixRow>) {
-  const matchedIds = new Set([...rowById.keys()].filter((id) => data.items.some((i) => i.id === id)));
-  const matchedHubs = new Set(data.items.filter((i) => matchedIds.has(i.id)).flatMap((i) => themeHubsOf(i, data.hubs)));
-  const primary = (it: GraphItemLike) => themeHubsOf(it, data.hubs)[0] ?? "Other supplies & services";
-  const allHubs = (it: GraphItemLike) => it.h.map((i) => data.hubs[i]?.label).filter((l): l is string => Boolean(l));
-  const groups = new Map<string, GraphItemLike[]>();
-  for (const it of data.items) (groups.get(primary(it)) ?? groups.set(primary(it), []).get(primary(it))!).push(it);
-  const picked: GraphItemLike[] = []; const seen = new Set<string>();
-  const take = (it: GraphItemLike) => { if (picked.length < NODE_CAP && !seen.has(it.id)) { picked.push(it); seen.add(it.id); } };
-  // Matched programmes first so their edges always have an endpoint...
-  for (const it of data.items.filter((i) => matchedIds.has(i.id))) take(it);
-  // ...then round-robin per hub so no theme is silently emptied.
-  let added = true;
-  while (picked.length < NODE_CAP && added) { added = false; for (const g of groups.values()) { const n = g.find((i) => !seen.has(i.id)); if (n && picked.length < NODE_CAP) { take(n); added = true; } } }
-  const nodes: ClusterNode[] = picked.map((it) => {
-    const row = rowById.get(it.id);
-    return { id: it.id, title: it.t, hub: primary(it), hubs: allHubs(it), type: typeOf(it), funder: it.f, deadline: it.d || null, heat: relevanceTier(it, data.hubs, services, matchedIds, matchedHubs), matched: Boolean(row), fit: row?.fit };
-  });
-  // Far field: every remaining item as a ghost mark, so all items (not just the sample) stay on stage.
-  const ghosts: GhostNode[] = data.items.filter((it) => !seen.has(it.id)).map((it) => ({ id: it.id, hub: primary(it), type: typeOf(it) }));
-  // Draw ALL ten theme hubs, in snapshot order, so every backbone edge has both endpoints even if a hub's sampled dots are few.
-  const hubLabels = data.hubs.filter((h) => h.kind === "theme").map((h) => h.label);
-  const backbone = backboneEdges(data.items, data.hubs);
-  return { nodes, ghosts, hubLabels, backbone, inGraph: matchedIds.size };
-}
+const NO_ROWS: MatrixRow[] = [];
+const NO_SERVICES: string[] = [];
 
 const MARK_WORD: Record<string, string> = { met: "Met", ask: "To confirm", missing: "Not met" };
 
 /** The cluster stage: the whole snapshot, the company node, its growing edges, and Max landing on the strongest matches. */
-export function Analysis({ company, profileLines = [], rows, litId = null, onLit }: { company: string; profileLines?: string[]; rows: MatrixRow[]; litId?: string | null; onLit?: (id: string | null) => void }) {
+export function Analysis({ company, profileLines = [], rows, litId = null, onLit, filteredRows = rows, source = "Your result" }: { filteredRows?: MatrixRow[]; source?: string; company: string; profileLines?: string[]; rows: MatrixRow[]; litId?: string | null; onLit?: (id: string | null) => void }) {
   const { data, failed } = useGraph();
-  const [selected, setSelected] = useState<ClusterNode | null>(null);
+  const [selected, setSelected] = useState<Programme | null>(null);
   const stats = pipelineStats(rows);
   const servicesLine = profileLines.find((l) => l.startsWith("Services:"));
-  const serviceList = servicesLine ? servicesLine.slice("Services:".length).split(",").map((x) => x.trim()).filter(Boolean) : [];
+  const serviceList = useMemo(() => (servicesLine ? servicesLine.slice("Services:".length).split(",").map((x) => x.trim()).filter(Boolean) : NO_SERVICES), [servicesLine]);
   const topServices = serviceList.slice(0, 3);
   const rowById = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
-  const view = useMemo(() => (data ? buildNodes(data, serviceList, rowById) : null), [data, serviceList, rowById]);
-  const tourIds = useMemo(() => topLabels(rows.filter((r) => view?.nodes.some((n) => n.id === r.id)), 3).map((r) => r.id), [rows, view]);
-  const tourRows = useMemo(() => tourIds.map((id) => rowById.get(id)).filter((r): r is MatrixRow => Boolean(r)), [tourIds, rowById]);
-  const selRow = selected ? rowById.get(selected.id) : undefined;
-
-  // The pre-filter the lit sub-web represents, honest: Fit → "fits" only if every matched row is likely/possible;
-  // Type → stays "all" when the result has both grants and tenders, else the single kind. Never a state the result does not satisfy.
-  const chipSync = useMemo(() => {
-    if (!view || view.inGraph === 0) return null;
-    const inGraph = rows.filter((r) => view.nodes.some((n) => n.id === r.id));
-    const fits = inGraph.length > 0 && inGraph.every((r) => r.fit === "likely" || r.fit === "possible");
-    const kinds = new Set(inGraph.map((r) => r.kind));
-    const type = kinds.size === 1 ? [...kinds][0] : "all";
-    return { fit: fits ? "fits" : "all", type };
-  }, [rows, view]);
+  const view = useMemo(() => (data ? buildGraphView(data, serviceList, rows, true) : null), [data, serviceList, rows]);
+  const tourRows = useMemo(() => topLabels(filteredRows, 3), [filteredRows]);
+  const tourIds = useMemo(() => tourRows.map((r) => r.id), [tourRows]);
+  const active = useMemo(() => new Set(filteredRows.map((r) => r.id)), [filteredRows]);
+  const selRow = selected?.rowId ? rowById.get(selected.rowId) : undefined;
 
   return (
     <section className="analysis" aria-labelledby="analysis-head">
@@ -91,12 +52,8 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
       {!data && !failed && <p role="status">Loading the database graph…</p>}
       {data && view && (
         <>
-          <ClusterGraph
-            nodes={view.nodes} ghosts={view.ghosts} backbone={view.backbone} hubs={view.hubLabels} companyName={company || "Your company"} tourIds={tourIds} litId={litId}
-            totalItems={data.items.length} chipSync={chipSync}
-            onSelect={setSelected}
-            caption={`${view.inGraph} of your ${rows.length} results, among ${data.items.length.toLocaleString("en-GB")} saved programmes. Faded dots are not in your result.`}
-          />
+          <FlowGraph {...view} company={company || "Your company"} tourIds={tourIds} active={active} source={source}
+            litId={litId} picked={selected?.id} onSelect={setSelected} />
           {tourRows.length > 0 && (
             <div className="match-stack" aria-label="Strongest matches Max lands on">
               <p className="match-stack-head"><Compass size={20} aria-hidden="true" />Look here first</p>
@@ -120,7 +77,7 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
           {selected && (
             <aside className="analysis-panel" aria-label="Programme in the graph">
               <h3>{selected.title}</h3>
-              <p className="analysis-row-meta">{selected.funder || "Funder not named"} · Theme: {selected.hub} · Hubs: {selected.hubs.join(", ") || "none"}{selected.deadline ? ` · Deadline ${selected.deadline}` : ""}</p>
+              <p className="analysis-row-meta">{selected.funder || "Funder not named"} · {selected.external ? "Found in the full search" : selected.hub || "No theme"}{selected.deadline ? ` · Deadline ${selected.deadline}` : ""}</p>
               {selRow ? (
                 <>
                   <p><strong>Why it relates:</strong> {selRow.headline}. From your result row:</p>
@@ -139,7 +96,7 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
               {rows.map((r) => (
                 <li key={r.kind + ":" + r.id} onMouseEnter={() => onLit?.(r.id)} onMouseLeave={() => onLit?.(null)} onFocus={() => onLit?.(r.id)} onBlur={() => onLit?.(null)} tabIndex={0}>
                   <span className="analysis-row-title">{r.title}</span>
-                  <span className="analysis-row-meta">{r.headline} · {view.nodes.some((n) => n.id === r.id) ? "in the snapshot, edge drawn" : "not in the snapshot, no edge"}</span>
+                  <span className="analysis-row-meta">{r.headline} · {view.programmes.some((n) => n.rowId === r.id && !n.external) ? "in the saved database" : "from the full search"}</span>
                 </li>
               ))}
             </ol>
@@ -168,18 +125,16 @@ export function LookingMap({ company, services }: { company?: string; services?:
       if (p && typeof p.companyName === "string" && Array.isArray(p.services)) setStored({ company: p.companyName, services: p.services.filter((x: unknown): x is string => typeof x === "string") });
     } catch { /* storage unavailable: the unmarked field below still shows where we look */ }
   }, []);
-  const svc = services ?? stored?.services ?? [];
-  const view = useMemo(() => (data ? buildNodes(data, svc, new Map()) : null), [data, svc]);
+  const svc = services ?? stored?.services ?? NO_SERVICES;
+  const view = useMemo(() => (data ? buildGraphView(data, svc, NO_ROWS) : null), [data, svc]);
   const matched = useMemo(() => (data ? matchedThemesForServices(svc, data.hubs) : []), [data, svc]);
   if (failed) return <p className="analysis-note">The database graph data could not be loaded. The check continues without the picture.</p>;
   if (!data || !view) return <p role="status">Loading the database graph…</p>;
   return (
     <div className="analysis-looking">
       <p className="load-caption">Where we are looking</p>
-      <ClusterGraph
-        nodes={view.nodes} ghosts={view.ghosts} backbone={view.backbone} hubs={view.hubLabels} mode="searching" totalItems={data.items.length}
-        caption={company ? "" : `Max looks through ${data.items.length.toLocaleString("en-GB")} saved programmes while the real check runs. This picture doesn’t show the progress.${matched.length ? " Themes close to your services: " + matched.join(", ") + "." : ""}`}
-      />
+      <FlowGraph {...view} company={company ?? stored?.company ?? "Your company"} mode="searching" />
+      {!company && <p className="analysis-note">Max looks through {data.items.length.toLocaleString("en-GB")} saved programmes while the real check runs. This picture doesn’t show the progress.{matched.length > 0 && ` Themes close to your services: ${matched.join(", ")}.`}</p>}
     </div>
   );
 }

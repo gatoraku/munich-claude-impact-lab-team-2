@@ -2,7 +2,8 @@
 import { SiteFoot } from "../components/SiteFoot";
 import { SiteHead } from "../components/SiteHead";
 import { useEffect, useMemo, useState } from "react";
-import { DatabaseMap, type MapProgramme } from "../components/motion/DatabaseMap";
+import { FlowGraph } from "../components/motion/FlowGraph";
+import { buildGraphView, type GraphItemLike } from "../components/motion/analysisData";
 import { readMatrixCompany, type CompanyMarker } from "../components/motion/companyMarker";
 import { Building2, CalendarClock, Coins, FileText, Landmark, Megaphone, Search, Tag, X } from "lucide-react";
 import css from "./map.module.css";
@@ -30,36 +31,7 @@ function byDeadline(a: GraphItem, b: GraphItem) {
   return a.t.localeCompare(b.t);
 }
 
-/** One rendered dot per programme-to-hub membership: an item linked to three hubs can appear at all three. */
-export interface Membership { item: GraphItem; hub: string }
-const membershipKey = (m: Membership) => `${m.item.id}::${m.hub}`;
-
-/**
- * Sample up to `cap` rendered dots from actual hub memberships, round-robin per hub so
- * every hub keeps dots, deadline-soon first. Memberships of matched items go first.
- * The cap counts rendered dots; a programme may account for several of them.
- */
-function samplePerHub(items: GraphItem[], hubsOf: (it: GraphItem) => string[], matched: Set<string>, cap = 600): Membership[] {
-  const memberships = items.flatMap((item) => hubsOf(item).map((hub) => ({ item, hub })));
-  const picked: Membership[] = [];
-  const seen = new Set<string>();
-  const take = (m: Membership) => {
-    if (picked.length < cap && !seen.has(membershipKey(m))) { picked.push(m); seen.add(membershipKey(m)); }
-  };
-  for (const m of memberships.filter((x) => matched.has(x.item.id)).sort((a, b) => byDeadline(a.item, b.item))) take(m);
-  const groups = new Map<string, Membership[]>();
-  for (const m of memberships) (groups.get(m.hub) ?? groups.set(m.hub, []).get(m.hub)!).push(m);
-  for (const g of groups.values()) g.sort((a, b) => byDeadline(a.item, b.item));
-  let added = true;
-  while (picked.length < cap && added) {
-    added = false;
-    for (const g of groups.values()) {
-      const next = g.find((m) => !seen.has(membershipKey(m)));
-      if (next && picked.length < cap) { take(next); added = true; }
-    }
-  }
-  return picked;
-}
+const NO_SERVICES: string[] = [];
 
 export default function MapPage() {
   const [data, setData] = useState<GraphFile | null>(null);
@@ -95,28 +67,16 @@ export default function MapPage() {
   }, [data, kind, theme, query]);
 
   const matchedIds = useMemo(() => new Set(company?.ids ?? []), [company]);
-  const sampled = useMemo(() => samplePerHub(filtered, hubsOf, matchedIds), [filtered, hubsOf, matchedIds]);
-  /** Defined counts: rendered dots are memberships; unique programmes are distinct item ids behind them. */
-  const uniqueSampled = useMemo(() => new Set(sampled.map((m) => m.item.id)).size, [sampled]);
-  /** Distinct item ids, not rows: the snapshot holds 2,043 rows but fewer distinct ids, so "unique" counts ids. */
-  const uniqueFiltered = useMemo(() => new Set(filtered.map((it) => it.id)).size, [filtered]);
-  const totalMemberships = useMemo(
-    () => filtered.reduce((n, it) => n + hubsOf(it).length, 0),
-    [filtered, hubsOf],
-  );
-  const programmes: MapProgramme[] = useMemo(
-    () => sampled.map((m) => ({ id: m.item.id, title: m.item.t, theme: m.hub, funder: m.item.f, deadline: m.item.d || null })),
-    [sampled],
-  );
-  const mapThemes = useMemo(() => {
-    if (!data) return [];
-    const present = new Set(sampled.map((m) => m.hub));
-    return data.hubs.map((h) => h.label).filter((l) => present.has(l));
-  }, [data, sampled]);
-  const matchedThemes = useMemo(
-    () => [...new Set(sampled.filter((m) => matchedIds.has(m.item.id)).map((m) => m.hub))],
-    [sampled, matchedIds],
-  );
+  const view = useMemo(() => {
+    if (!data) return null;
+    const graph = buildGraphView({ ...data, items: filtered as GraphItemLike[] }, NO_SERVICES, []);
+    const seen = new Set<string>();
+    graph.programmes.forEach((p, i) => {
+      const id = filtered[i].id;
+      if (matchedIds.has(id) && !seen.has(id)) { seen.add(id); p.rowId = id; }
+    });
+    return { ...graph, found: [...seen] };
+  }, [data, filtered, matchedIds]);
   const topTen = useMemo(() => [...filtered].sort(byDeadline).slice(0, 10), [filtered]);
 
   return (
@@ -124,7 +84,7 @@ export default function MapPage() {
       <SiteHead />
 
       <h1 className="page-title">Database map</h1>
-      <p className={css.intro}>Every dot is a grant or a tender. They are grouped by theme and by place.</p>
+      <p className={css.intro}>Every dot is a grant or a tender. Each colour is a theme.</p>
       {data && (
         <ul className={css.stats}>
           <li><span className={css.badge}><Coins size={20} aria-hidden="true" /></span><span><b>{data.counts.grants.toLocaleString("en-GB")}</b>grants</span></li>
@@ -158,22 +118,18 @@ export default function MapPage() {
               </label>
             </div>
             {company
-              ? <p className={css.who}><b>{company.name}</b> {matchedIds.size} matches. Their themes are green. <button type="button" className={css.chip} onClick={() => setCompany(null)}><X size={16} aria-hidden="true" />Clear</button></p>
+              ? <p className={css.who}><b>{company.name}</b> {matchedIds.size} matches, in blue. <button type="button" className={css.chip} onClick={() => setCompany(null)}><X size={16} aria-hidden="true" />Clear</button></p>
               : <p className={css.who}>Show matches for an example {data.companies.map((c) => (
                 <button key={c.name} type="button" className={css.chip} onClick={() => setCompany({ name: c.name, ids: c.matches.map((m) => m.id) })}><Building2 size={16} aria-hidden="true" />{c.name}</button>
               ))}</p>}
           </form>
 
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
-            <DatabaseMap
-              programmes={programmes}
-              themes={mapThemes}
-              matchedThemes={matchedThemes}
-              companyLabel={company ? company.name : "No company selected"}
-              caption={`Showing ${sampled.length} dots for ${uniqueSampled} unique programmes, sampled from ${totalMemberships} programme-to-hub links across ${uniqueFiltered} unique programmes matching the filters. One dot stands for one programme at one hub it is linked to, so a programme can appear at several hubs. Snapshot of 10 Dec 2026, at most 600 dots, not a live or current count.`}
-              onSelect={(p) => setSelected(data.items.find((i) => i.id === p.id) ?? null)}
-            />
-          </div>
+          {view && filtered.length > 0 && (
+            <FlowGraph programmes={view.programmes} hubs={view.hubs} backbone={view.backbone} searchable={false}
+              company={company?.name ?? ""} mode={view.found.length ? "result" : "searching"} active={matchedIds} tourIds={view.found.slice(0, 3)}
+              source={company ? "Example matches" : "Saved database"}
+              onSelect={(p) => setSelected(filtered[Number(p.id.replace("item-", ""))] ?? null)} />
+          )}
 
           {selected && (
             <aside aria-label="Programme details" className={css.card}>

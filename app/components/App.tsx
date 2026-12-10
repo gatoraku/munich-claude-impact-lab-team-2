@@ -24,7 +24,7 @@ import { SiteHead } from "./SiteHead";
 import { ClaudeHandoffBar } from "./ClaudeHandoff";
 import { AskMax } from "./AskMax";
 import { StoryLanding } from "./StoryLanding";
-import { ArrowLeft, ArrowRight, BookOpen, Building2, ChevronRight, Hammer, Snowflake, Volume2, CircleHelp, Eye, FileText, Globe, Lightbulb, ListChecks, Lock, MapPin, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Building2, ChevronRight, Hammer, Snowflake, Volume2, CircleHelp, Eye, FileText, Globe, Lightbulb, ListChecks, Lock, MapPin, ShieldCheck, Trash2, BadgeCheck, ChevronDown, Database, Plug } from "lucide-react";
 import { Icon } from "../ui/Icon";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
@@ -267,7 +267,7 @@ export function App() {
             <div className="hero-field">
               <label className="field hero-label">
                 <span>Website address</span>
-                <input type="text" required maxLength={500} inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} placeholder="example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
+                <input type="text" required maxLength={500} inputMode="url" autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
               </label>
               <Button type="submit" busy={(busy as string) === "profile"} className="hero-btn">Read the website</Button>
             </div>
@@ -301,12 +301,14 @@ export function App() {
               </ul>
             </div>
           )}
+          <div className="start-more">
           <button type="button" className="link-btn mode-switch" onClick={() => { setAskText(!askText); setError(""); }}>
             <Icon of={askText ? Globe : FileText} /> {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
           </button>
           <button type="button" className="disclosure-btn" aria-expanded={optionalOpen} aria-controls="optional-fields" onClick={() => setOptionalOpen(!optionalOpen)}>
             <Icon of={ChevronRight} /> Optional details
           </button>
+          </div>
           <div id="optional-fields" hidden={!optionalOpen}>
           <label className="field">
             <span>Company name <small>optional</small></span>
@@ -333,16 +335,30 @@ export function App() {
           </div>
           {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
         </form>
-        <aside className="fineprint start-aside" id="privacy">
-            <strong><Lock size={16} aria-hidden="true" /> What leaves this page</strong>
-            <ul className="short-list">
-              <li>Website address → the reader service Jina (Jina Reader, third party).</li>
-              <li>Site text, profile fields, answers, purpose → {PROVIDER}.</li>
-              <li>Public websites only. No confidential details.</li>
-              <li>Nothing stored on our server. This tab keeps your address, description, profile, answers and results until you close it or clear them.</li>
-            </ul>
-            <button type="button" className="link-btn clear-data" onClick={clearData}><Trash2 size={16} aria-hidden="true" /> Clear data in this tab</button>
-        </aside>
+        <details className="more-info" id="privacy">
+          <summary><Lock size={18} aria-hidden="true" /><span><b>Good to know</b><small>Your text goes to Jina and {PROVIDER}. Nothing is stored on our server.</small></span><ChevronDown className="more-chev" size={20} aria-hidden="true" /></summary>
+          <div className="more-grid">
+            <div>
+              <strong>What we search</strong>
+              <ul>
+                <li><Database size={16} aria-hidden="true" />1,531 grants and 1,786 tenders from Germany and the EU</li>
+                <li><MapPin size={16} aria-hidden="true" /><a href="#countries">UK, US and Canada in Claude (beta)</a></li>
+                <li><Plug size={16} aria-hidden="true" /><a href="#ways">Also inside Claude</a></li>
+                <li><BadgeCheck size={16} aria-hidden="true" />No login needed</li>
+              </ul>
+            </div>
+            <div>
+              <strong>What leaves this page</strong>
+              <ul>
+                <li><Globe size={16} aria-hidden="true" />Website address: to the reader service Jina (third party)</li>
+                <li><FileText size={16} aria-hidden="true" />Site text, profile, answers and purpose: to {PROVIDER}</li>
+                <li><ShieldCheck size={16} aria-hidden="true" />Public websites only. No confidential details.</li>
+                <li><Lock size={16} aria-hidden="true" />Nothing stored on our server. This tab keeps your entries until you close it or clear them.</li>
+              </ul>
+              <button type="button" className="link-btn clear-data" onClick={clearData}><Trash2 size={16} aria-hidden="true" /> Clear data in this tab</button>
+            </div>
+          </div>
+        </details>
         </>
         } />
         </>
