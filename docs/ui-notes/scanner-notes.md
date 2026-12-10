@@ -24,3 +24,10 @@ Screenshots: `scanner-{landing,skeleton,midscan,filled,reduced}-{1440,390}.png`.
 - `lib/preview.ts` (not mine to edit): `clean()` misses `![x](` when the image URL is cut off, misses the "Final URL:" header, and misses in-page repeated menus. Excerpts are the first 700 characters, which are mostly menu, so imprint facts rarely reach the screen. Suggestion: drop menu lines (link-only lines) before slicing.
 - App's top progress bar (not in scope) also puts its seconds inside `aria-live`, so a screen reader hears a tick every second. Move `{seconds} s` out of the live region.
 - Stage B (database check) is unchanged.
+
+## Codex finding 6 (P1): timed steps claimed work was done
+- `Loading.tsx` no longer has a step timer. The fallback list (stage A) and the database list (stage B) are headed "What we usually do". Each item is a present-tense "We …" line with no read, done, now or waiting word. The star arc is static and is not used as progress.
+- Only two real events change what the screen says: the preview arriving ("Read N pages of the website") and the profile arriving ("The profile has arrived").
+- The polite live region holds only the stage sentence. The elapsed clock and the line "Cancel stops waiting; the check may still finish on the server." are plain text outside it.
+- Screenshots: `scanner-fallback-1440.png` (no preview available), `scanner-stage-b-1440.png`.
+- The scanner's lamp tint is still paced by a timer. It is decoration: it uses no state words, it is aria-hidden, and its caption says the lamp shows where we read.
