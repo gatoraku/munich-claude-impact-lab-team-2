@@ -83,7 +83,21 @@ export async function readSite(input: string): Promise<string> {
   return parts.join("\n\n").slice(0, MAX_CHARS);
 }
 
+// ponytail: in-memory, per server instance, 5 minutes, so the preview call and the profile call read the site once. Upgrade path: a shared cache.
+const CACHE = new Map<string, { at: number; text: string }>();
+const CACHE_MS = 5 * 60_000;
+
 export async function fetchSiteBest(input: string): Promise<string> {
+  const key = input.trim().toLowerCase();
+  const hit = CACHE.get(key);
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit.text;
+  const text = await fetchSiteBestUncached(input);
+  if (CACHE.size >= 20) CACHE.delete(CACHE.keys().next().value as string);
+  CACHE.set(key, { at: Date.now(), text });
+  return text;
+}
+
+async function fetchSiteBestUncached(input: string): Promise<string> {
   try {
     const text = await readSite(input);
     if (text.length >= MIN_CHARS) return text;
