@@ -16,10 +16,11 @@ import SAVED_PREVIEWS from "./saved/previews.json";
 import SAVED_SHOTS from "./saved/shots.json";
 import { Button, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
-import { LandingHero, LandingStory } from "./Landing";
+import { LandingHero } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteHead } from "./SiteHead";
-import { ClaudeHandoff } from "./ClaudeHandoff";
+import { ClaudeHandoffBar } from "./ClaudeHandoff";
+import { StoryLanding } from "./StoryLanding";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -265,9 +266,10 @@ export function App() {
       {screen === "start" && !busy && !filledProfile && (
         <>
         <Intro />
+        <StoryLanding heroForm={
+        <>
         <LandingHero headingRef={headingRef} />
-        <div className="start-grid">
-        <form className="start-form" onSubmit={readSite}>
+        <form className="start-form" id="start-field" onSubmit={readSite}>
           {!askText ? (
             <div className="hero-field">
               <label className="field hero-label">
@@ -339,14 +341,8 @@ export function App() {
           </div>
           {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
         </form>
-        <LandingStory />
-        <section className="sources" aria-label="Sources we read">
-          <h2 className="rule-title"><span>Sources we read</span></h2>
-          <p className="sources-line">TED · Förderdatenbank of the federal government · EU Funding &amp; Tenders Portal · State development banks</p>
-          <p className="sources-line num">Data as of 10 Dec 2026 · 1,531 grants · 1,786 tenders</p>
-          <p className="sources-line">Independent service. Sources are not partners or endorsers.</p>
-        </section>
-        </div>
+        </>
+        } />
         </>
       )}
 
@@ -425,6 +421,7 @@ export function App() {
 
       {screen === "matrix" && s.rows && s.profile && (
         <>
+          <ClaudeHandoffBar profile={s.profile} rows={s.rows} />
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
           <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
             profileLines={[
@@ -432,7 +429,6 @@ export function App() {
               "Size: " + (SIZES.find(([v]) => v === s.profile!.size)?.[1] ?? "Not sure yet"),
               clean(s.profile.services).length ? "Services: " + clean(s.profile.services).slice(0, 8).join(", ") : "",
             ].filter(Boolean)} onEdit={() => go("review")} />
-          <ClaudeHandoff profile={s.profile} rows={s.rows} />
         </>
       )}
       <footer className="site-foot">

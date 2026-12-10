@@ -1,0 +1,109 @@
+"use client";
+import { useInView } from "./motion/useInView";
+
+// Vivid "data sources & countries" showcase: a logo-and-flag constellation modelled on Funnel's
+// "600+ sources" grid, but in the app's navy+gold register. Every source and every number below
+// comes from data/README.md and public/data/graph.json — none is invented. UK/US/Canada are
+// labelled BETA honestly, as data/README.md states. Flags are emoji (no third-party logo assets).
+
+interface Source { name: string; note?: string }
+interface Country { code: string; flag: string; name: string; beta?: boolean; sources: Source[] }
+
+// Real sources, grouped by country exactly as data/README.md lists them.
+const COUNTRIES: Country[] = [
+  {
+    code: "DE", flag: "🇩🇪", name: "Germany",
+    sources: [
+      { name: "Förderdatenbank des Bundes", note: "federal funding programmes" },
+      { name: "TED", note: "EU tenders, German contracts" },
+      { name: "oeffentlichevergabe.de", note: "national tender notices" },
+    ],
+  },
+  {
+    code: "EU", flag: "🇪🇺", name: "European Union",
+    sources: [
+      { name: "EU Funding & Tenders Portal", note: "grants and calls" },
+      { name: "EU-institution tenders", note: "tenders of EU bodies" },
+      { name: "Cascade-funding calls", note: "run by EU-funded projects" },
+    ],
+  },
+  {
+    code: "UK", flag: "🇬🇧", name: "United Kingdom", beta: true,
+    sources: [
+      { name: "Find a Tender", note: "open tenders" },
+      { name: "Contracts Finder", note: "contracts and awards" },
+      { name: "GOV.UK", note: "Find a Grant, Innovate UK" },
+    ],
+  },
+  {
+    code: "US", flag: "🇺🇸", name: "United States", beta: true,
+    sources: [
+      { name: "SAM.gov", note: "federal contract opportunities" },
+      { name: "USAspending.gov", note: "past award winners" },
+      { name: "Grants.gov", note: "open federal grants" },
+    ],
+  },
+  {
+    code: "CA", flag: "🇨🇦", name: "Canada", beta: true,
+    sources: [
+      { name: "CanadaBuys", note: "tender and award notices" },
+    ],
+  },
+];
+
+// Counts verified against public/data/graph.json (built 2026-12-10): grants 1531, tenders 452, cascade 60.
+const STATS: { value: string; label: string }[] = [
+  { value: "1,531", label: "grants" },
+  { value: "452", label: "tenders" },
+  { value: "60", label: "cascade calls" },
+  { value: "5", label: "countries & the EU" },
+];
+
+export function DataSources() {
+  const [ref, inView] = useInView<HTMLElement>();
+  return (
+    <section ref={ref} className={"ds" + (inView ? " in-view" : "")} aria-labelledby="ds-head">
+      <p className="ds-kicker">WHERE WE LOOK</p>
+      <h2 id="ds-head" className="ds-head">Grants and public tenders, across borders.</h2>
+      <p className="ds-sub">
+        One search over the official sources of Germany, the EU and three beta countries &mdash; not a
+        single portal, and not a reseller.
+      </p>
+
+      <ul className="ds-stats" aria-label="What is in the snapshot">
+        {STATS.map((s, i) => (
+          <li key={s.label} style={{ ["--i" as string]: i }}>
+            <span className="ds-stat-value num">{s.value}</span>
+            <span className="ds-stat-label">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+
+      <ul className="ds-grid" aria-label="Data sources by country">
+        {COUNTRIES.map((c, ci) => (
+          <li key={c.code} className={"ds-country ds-" + c.code.toLowerCase()} style={{ ["--i" as string]: ci }}>
+            <div className="ds-country-head">
+              <span className="ds-flag" aria-hidden="true">{c.flag}</span>
+              <span className="ds-country-name">{c.name}</span>
+              {c.beta && <span className="ds-beta">BETA</span>}
+            </div>
+            <ul className="ds-sources">
+              {c.sources.map((s) => (
+                <li key={s.name} className="ds-source">
+                  <span className="ds-source-name">{s.name}</span>
+                  {s.note && <span className="ds-source-note">{s.note}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+
+      <p className="ds-note">
+        Data as of 10 Dec 2026, a saved snapshot, not a live count. UK, USA and Canada are a beta:
+        a limited selection, not every open programme. Sources are not partners or endorsers; this is
+        an independent service.
+      </p>
+    </section>
+  );
+}
