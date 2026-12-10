@@ -577,3 +577,12 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
   .matrix .c-cell { width: 6.25rem; min-width: 5.75rem; } .matrix .c-cell * { white-space: normal; }
   .detail { max-width: calc(100vw - 5rem - 2px); }
 }
+
+/* ===== Claude handoff (app/components/ClaudeHandoff.tsx) ===== */
+.handoff { margin: 2rem 0; padding: 1.25rem 1.5rem; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--panel); display: grid; gap: 0.75rem; }
+.handoff h2 { margin: 0; font: 600 1.35rem/1.2 var(--font-serif); }
+.handoff p { margin: 0; max-width: 62ch; }
+.handoff-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.handoff-note { color: var(--muted); font-size: var(--text-sm); }
+.handoff-note code { overflow-wrap: anywhere; }
+/* ===== end Claude handoff ===== */

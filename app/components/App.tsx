@@ -16,6 +16,7 @@ import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./val
 import { LandingHero, LandingStory } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteHead } from "./SiteHead";
+import { ClaudeHandoff } from "./ClaudeHandoff";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -412,6 +413,7 @@ export function App() {
               "Size: " + (SIZES.find(([v]) => v === s.profile!.size)?.[1] ?? "Not sure yet"),
               clean(s.profile.services).length ? "Services: " + clean(s.profile.services).slice(0, 8).join(", ") : "",
             ].filter(Boolean)} onEdit={() => go("review")} />
+          <ClaudeHandoff profile={s.profile} rows={s.rows} />
         </>
       )}
       <footer className="site-foot">
