@@ -184,18 +184,18 @@ const own = (name: string, imprint: string, city: string | null = null, records:
 
 test("the Impressum gives company data and no people", async () => {
   const c = await own("Muster GmbH", IMPRINT, "Bonn", [record("Muster GmbH", "Bonn", { registeredAs: "HRB12345" })]);
-  expect(get(c, "Name in the Impressum")).toMatchObject({ value: "Muster GmbH, Bonn", source: expect.stringContaining("Stated by the company itself"), sourceUrl: "https://muster.example/impressum" });
+  expect(get(c, "Name in the imprint")).toMatchObject({ value: "Muster GmbH, Bonn", source: expect.stringContaining("Stated by the company itself"), sourceUrl: "https://muster.example/impressum" });
   expect(c.imprint).toEqual({ name: "Muster GmbH", postcode: "53111", town: "Bonn", registerCourt: "Bonn" });
-  expect(get(c, "Register number in the Impressum")).toMatchObject({ status: "ok", value: expect.stringMatching(/^HRB 12345, Amtsgericht Bonn\..*same number/) });
-  expect(get(c, "VAT number in the Impressum")?.value).toContain("DE123456789");
+  expect(get(c, "Register number in the imprint")).toMatchObject({ status: "ok", value: expect.stringMatching(/^HRB 12345, register court Bonn\..*same number/) });
+  expect(get(c, "VAT number in the imprint")?.value).toContain("DE123456789");
   expect(JSON.stringify(c)).not.toMatch(/Erika|Beispiel|123456"|erika@|0228/);
   const other = await own("Muster GmbH", IMPRINT, "Bonn", [record("Muster GmbH", "Bonn", { registeredAs: "HRB 999" })]);
-  expect(get(other, "Register number in the Impressum")).toMatchObject({ status: "unknown", value: expect.stringContaining("another number") });
+  expect(get(other, "Register number in the imprint")).toMatchObject({ status: "unknown", value: expect.stringContaining("another number") });
 });
 
 test("the Impressum completes a short name, also when the name is only in the footer", async () => {
   const c = await own("Muster", IMPRINT.replace("Muster GmbH\n", ""), null, [record("Muster GmbH", "Bonn"), record("Muster AG", "Kiel")], "© 2026 Muster GmbH");
-  expect(get(c, "Name in the Impressum")?.value).toBe("Muster GmbH, Bonn");
+  expect(get(c, "Name in the imprint")?.value).toBe("Muster GmbH, Bonn");
   expect(get(c, "Register entry")?.value).toContain("Muster GmbH, Bonn is listed as active");
 });
 
@@ -207,14 +207,14 @@ test.each([
   ["another city", "Muster GmbH", IMPRINT, "Kiel", "another city"],
 ])("an Impressum with %s is not used", async (_, name, imprint, city, text) => {
   const c = await own(name, imprint, city);
-  expect(get(c, "Impressum")).toMatchObject({ status: "unknown", value: expect.stringContaining(text) });
+  expect(get(c, "Imprint")).toMatchObject({ status: "unknown", value: expect.stringContaining(text) });
   expect(JSON.stringify(c)).not.toContain("12345,");
 });
 
 test("two register numbers are too many to choose from", async () => {
   const c = await own("Muster GmbH", `${IMPRINT}\nHRB 777`);
-  expect(get(c, "Name in the Impressum")).toBeDefined();
-  expect(get(c, "Register number in the Impressum")).toBeUndefined();
+  expect(get(c, "Name in the imprint")).toBeDefined();
+  expect(get(c, "Register number in the imprint")).toBeUndefined();
 });
 
 // ---------- Speed ----------
@@ -225,7 +225,7 @@ test("a slow source does not hold up the others and the result is not cached", a
   const started = Date.now();
   const c = await checkCompany({ name: "Muster GmbH", website: "muster.example" }, { fetchImpl: impl, readSite: () => new Promise(() => {}), awards: [], timeoutMs: 80, cache });
   expect(Date.now() - started).toBeLessThan(400);
-  expect(get(c, "Impressum")?.value).toContain("did not answer in time");
+  expect(get(c, "Imprint")?.value).toContain("did not answer in time");
   expect(get(c, "Register entry")?.status).toBe("ok");
   expect(cache.size).toBe(0);
 });

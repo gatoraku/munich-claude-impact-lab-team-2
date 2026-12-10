@@ -19,21 +19,21 @@
       "sourceUrl": "https://search.gleif.org/"
      },
      {
-      "label": "Name in the Impressum",
+      "label": "Name in the imprint",
       "value": "AWARE7 GmbH, Gelsenkirchen",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
       "sourceUrl": "https://a7.de/impressum/"
      },
      {
-      "label": "Register number in the Impressum",
-      "value": "HRB 14935, Amtsgericht Gelsenkirchen.",
+      "label": "Register number in the imprint",
+      "value": "HRB 14935, register court Gelsenkirchen.",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
       "sourceUrl": "https://a7.de/impressum/"
      },
      {
-      "label": "VAT number in the Impressum",
+      "label": "VAT number in the imprint",
       "value": "DE321457114. We have not checked whether it is valid.",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
@@ -3160,21 +3160,21 @@
       "sourceUrl": "https://search.gleif.org/"
      },
      {
-      "label": "Name in the Impressum",
+      "label": "Name in the imprint",
       "value": "Hallo Welt! GmbH, Regensburg",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
       "sourceUrl": "https://hallowelt.com/impressum/"
      },
      {
-      "label": "Register number in the Impressum",
-      "value": "HRB 10467, Amtsgericht Regensburg.",
+      "label": "Register number in the imprint",
+      "value": "HRB 10467, register court Regensburg.",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
       "sourceUrl": "https://hallowelt.com/impressum/"
      },
      {
-      "label": "VAT number in the Impressum",
+      "label": "VAT number in the imprint",
       "value": "DE253050833. We have not checked whether it is valid.",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
@@ -4658,21 +4658,21 @@
       "sourceUrl": "https://search.gleif.org/"
      },
      {
-      "label": "Name in the Impressum",
+      "label": "Name in the imprint",
       "value": "Datakustik GmbH, Gilching",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
       "sourceUrl": "https://www.datakustik.com/de/impressum"
      },
      {
-      "label": "Register number in the Impressum",
-      "value": "HRB 227024, Amtsgericht München.",
+      "label": "Register number in the imprint",
+      "value": "HRB 227024, register court München.",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
       "sourceUrl": "https://www.datakustik.com/de/impressum"
      },
      {
-      "label": "VAT number in the Impressum",
+      "label": "VAT number in the imprint",
       "value": "DE129322703. We have not checked whether it is valid.",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
@@ -6396,8 +6396,8 @@
       "sourceUrl": "https://search.gleif.org/"
      },
      {
-      "label": "Impressum",
-      "value": "Not matched: the website's Impressum states another city, so it may be a different company.",
+      "label": "Imprint",
+      "value": "Not matched: the website's imprint states another city, so it may be a different company.",
       "status": "unknown",
       "source": "Stated by the company itself, on its website",
       "sourceUrl": null
@@ -7963,14 +7963,14 @@
       "sourceUrl": "https://search.gleif.org/"
      },
      {
-      "label": "Name in the Impressum",
+      "label": "Name in the imprint",
       "value": "PlanQC GmbH, Garching b. München",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
       "sourceUrl": "https://planqc.eu/imprint"
      },
      {
-      "label": "Register number in the Impressum",
+      "label": "Register number in the imprint",
       "value": "HRB 276022.",
       "status": "ok",
       "source": "Stated by the company itself, on its website",
