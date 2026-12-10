@@ -188,3 +188,11 @@ describe("accessOf", () => {
     expect(noDirectWay("needs a call") && noDirectWay("partner only") && !noDirectWay("chance") && !noDirectWay("plannable")).toBe(true);
   });
 });
+
+test("a metalworker who wants a machine gets the general investment programmes to choose from", async () => {
+  let user = "";
+  const ask: AskJson = async (args) => { user = args.user; return args.schema.parse({ ids: [] }) as never; };
+  const metal = { companyName: "Muster Metallbau", website: null, summary: "", services: ["Railings", "Steel stairs"], technologies: [], city: "Feldkirchen bei München", country: "Germany", size: "unknown", references: [], certifications: [], languages: [], openQuestions: [] } as Profile;
+  await shortlistGrants(metal, grantData as Grant[], { ask, today, goal: { purpose: "Investment/equipment: a new CNC laser cutting machine", durationMonths: null } });
+  expect(user).toContain("fdb-bund-kfw-erp-foerderkredit-kmu |");
+});

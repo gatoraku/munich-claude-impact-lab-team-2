@@ -129,6 +129,7 @@ function detailsFrom(f: SiteFacts | null): Profile["details"] {
     f.employees && { topic: "Staff", detail: `${f.employees} (from the website)` },
     f.legalForm && { topic: "Legal form", detail: `${f.legalForm} (from the Impressum)` },
     (f.registerNumber || f.registerCourt) && { topic: "Register entry", detail: [f.registerNumber, f.registerCourt && `Amtsgericht ${f.registerCourt}`].filter(Boolean).join(", ") },
+    f.insurance && { topic: "Liability insurance", detail: `Stated in the Impressum: "${f.insurance}"` },
     f.funding.length && { topic: "Public funding mentioned on the website", detail: f.funding.slice(0, 2).join(" / ").slice(0, 300) },
   ].filter((x): x is { topic: string; detail: string } => !!x);
   return d.length ? d : undefined;

@@ -460,6 +460,7 @@ The user message gives a company profile, a list of funding programmes and how m
 - Funding open to any topic, such as tax relief or grants for research and development, or grants for digitalisation, often fits better than a themed call that only shares a few words.
 - Company age matters: founder and early-stage funding fits only young companies. If the age is unknown, do not assume the company is a startup.
 - Prefer grants over loans, guarantees and equity, unless the profile suggests a need for those.
+- For an investment such as a machine, few direct grants exist outside certain regions. Then general investment loans and guarantees of KfW or the state's own bank are good picks too.
 - Large EU research calls need a consortium. Pick them only when the topic is the company's core work.
 - Do not fill the list with near-identical variants of one programme.
 - Return fewer ids than asked for if the rest clearly do not fit. Copy ids exactly, only from the list.
@@ -497,7 +498,9 @@ export async function shortlistGrants(
   { ask = askJson, today = todayInBerlin(), limit = 5, goal, place, abroad }: { ask?: AskJson; today?: string; limit?: number; goal?: SearchGoal; place?: PlaceHints; abroad?: string } = {},
 ): Promise<Grant[]> {
   if (limit < 1) return [];
-  const candidates = rankGrants(profile, grants, today, { goal, place });
+  // Programmes found by the purpose alone come first: the word ranking misses the general investment programmes.
+  const byPurpose = goal?.purpose.trim() && !abroad ? matchGrants(goal.purpose, grants, { city: profile.city, country: profile.country, ...place }, { today, limit: 10 }).map((m) => m.grant) : [];
+  const candidates = [...new Set([...byPurpose, ...rankGrants(profile, grants, today, { goal, place })])].slice(0, CANDIDATES);
   if (!candidates.length) return [];
   const { ids } = await ask({
     schema: PickSchema,

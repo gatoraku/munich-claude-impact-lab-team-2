@@ -28,6 +28,9 @@ const WATCH_NAMES: Record<string, string> = {
   bik: "BIK, climate projects in industry", "bayvfp-digital": "BayVFP, joint digital research in Bavaria", life: "LIFE, EU environment projects", "ipcei-cic": "IPCEI-CIC, for cloud and edge infrastructure",
 };
 
+/** Only for some trades, so it is left out for all others. */
+const ONLY_FOR: Record<string, RegExp> = { "ipcei-cic": /data cent|hosting|\bcloud\b|edge comput|rechenzentr/i };
+
 const word = (c: StandardCheck) =>
   c.status === "fits" ? "Basics match" : c.status === "ask" ? "To confirm" : /^No open/.test(c.reason) ? "Not open" : /^We could not confirm/.test(c.reason) ? "None found" : "Does not fit";
 
@@ -45,6 +48,7 @@ export function overview(profile: Profile, goal: SearchGoal | undefined, checked
     checked,
     standard: standardCheck(profile, goal).map(card),
     watch: watchList().filter((w) => !w.regions.length || (state !== null && w.regions.includes(state)))
+      .filter((w) => ONLY_FOR[w.id]?.test(profile.services.join(" ")) ?? true)
       .map((w) => ({ id: w.id, name: WATCH_NAMES[w.id] ?? w.name, when: w.certainty === "no date published" ? "no date yet" : `aims for ${w.expected[0]!.toLowerCase()}${w.expected.slice(1)}`, link: w.source })),
   };
 }
