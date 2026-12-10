@@ -9,7 +9,8 @@ const MIN_BID_COUNTS = 8;
 const MIN_AWARDS_WITH_BIDS = 4; // and they must come from this many awards
 const MAX_LOTS = 5; // lots one procurement may add to the bid numbers
 const SUBJECT_MATCH = 0.12; // word overlap from which two contracts share a subject
-const LOOSE = 0.3; // when the net had to go below this, we tell the user
+const COMPOUND = 13; // letters from which a German word is a compound with one clear meaning
+const SPECIFIC_CPV = 0.3; // code similarity that can back up a single shared word
 /** Similarity needed at each widening step, strictest first. */
 const STEPS = [0.6, 0.5, 0.42, 0.35, 0.29, 0.24, 0.2];
 
@@ -67,7 +68,7 @@ function keysFor(awards: Award[]): (name: string) => string {
 
 /** Some buyers write "will not be published" where the winner's name belongs. */
 const NOT_A_NAME =
-  /veröffentlich|keine angabe|^(vertraulich|unbekannt|auftragnehmer|erfolgreicher bieter)$|^[^\p{L}]*$/iu;
+  /veröffentlich|keine angabe|^(vertraulich|unbekannt|auftragnehmer|erfolgreicher bieter|[a-z]{0,3}\d+)$|^[^\p{L}]*$/iu;
 
 // ---------- Index over all past awards (built once per awards array) ----------
 
@@ -80,11 +81,13 @@ interface Entry {
   winners: Map<string, { name: string; award: Award }>; // with the notice that names them, our evidence
   bidCounts: number[];
   words: Map<string, number>;
+  pairs: Set<string>;
   wordsLength: number;
   buyer: string;
 }
 
 interface Index {
+  isSubject: (word: string) => boolean; // says what a contract is about, not who buys it or how
   entries: Entry[];
   wordsIn: (text: string) => Map<string, number>;
   cpvWeight: (code: string) => number;
@@ -123,6 +126,63 @@ const longGeneric = [...GENERIC].filter((w) => w.length >= 5);
 const isGeneric = (w: string) =>
   GENERIC.has(w) || (longGeneric.some((g) => w.startsWith(g)) && longGeneric.some((g) => w.endsWith(g)));
 
+/**
+ * Words with a meaning, but one that fits too many different contracts ("data", "platform").
+ * They help to find similar awards, yet never justify naming a company as a competitor.
+ */
+const VAGUE_WORDS = `
+    management manager managed plattform platform portal infrastruktur infrastructure struktur architektur
+    cloud basiert webbasiert cloudbasiert web online internet app mobil client server saas enterprise business center
+    core data daten datenbank information informationen informationssystem managementsystem lizenz lizenzen
+    softwarelizenzen hardware technik technologie technology security sicher sicherheit schutz datensicherung prüfung
+    überprüfung analyse bewertung begleitung leitung steuerung erfassung detektion protokollierung monitoring monitor
+    konfiguration administration integration integriert integrator migration modernisierung transformation optimierung
+    erneuerung inbetriebnahme instandhaltung zugehörig schulung arbeit arbeitsplatz mitarbeiter mitarbeitende personal
+    kunde kunden experte experten anbieter partner fachlich wissenschaftlich konzeptionell gestützt automatisiert
+    optional multi universal control modul module komponente komponenten gerät geräte netz netze netzwerk verbindung
+    zugang standort strasse strassen schule schulen gesundheit energie verwaltung wirtschaft verkehr druck drucker
+    vertrieb video audio finanz finanzen dienst dienste stelle leitstelle level 1st 2nd 3rd roll out one point trend
+    application operation self intern international national zentrum ausbau gebiet programm förderprogramm strategie
+    wettbewerb europaweit beauftragung zulassung ausstellung erweitert beratend angebot laufzeit monat monate weiter
+    weitere weiteren unter damit verbunden drei zwei alle oder ist soll bzw dritte gegenstand zweck form massnahme
+    maßnahmen grundlage grundlagen grund vorhaben methode prozess prozesse wissen dokumentation kommunikation
+    vorbereitung besondere erforderlich gesamt einrichtung bezogen aktualisierung auswertung qualität einkauf markt
+    kompetenz performance suite agreement lifecycle produktion agentur auftritt konzept redaktion social hosting
+    secur neuausschreibung projektsteuerung betriebsführung datenerhebung managementberatung wirtschaftlich
+    wirtschaftliche abfallwirtschaftlich abfallwirtschaftliche energiewirtschaftlich energiewirtschaftliche next generation
+    cyber compliance micro transfer privat private premise anlage anlagen betrieblich ablösung ablösen anbindung
+    schnittstelle zwischen dokument dokumente modell mittel fokus programmierung programmi programmierleistungen
+    landesverwaltung stadtverwaltung austauschplattform datenaustauschplattform qualitätssicherung serviceportal
+    plattformbetrieb elektrotechnisch elektrotechnische elektronisch elektronische cybersicherheit content datenmanagement fachanwendung fachanwendungen fachverfahren verfahren cms media einem einen fortbildung dynamisch beitritt analytics
+`;
+// Word parts are not stemmed, so both forms are listed.
+const VAGUE = new Set([...wordsOf(VAGUE_WORDS), ...fold(VAGUE_WORDS).split(/\s+/)]);
+
+/** Short words with one clear meaning in IT: products and kinds of system. Longer compounds are clear by themselves. */
+const CLEAR = new Set(
+  wordsOf(`
+    sap s4hana 4hana hana oracle cisco citrix netapp veeam vmware atlassian jira confluence gitlab sonatype opentext
+    sharepoint openstack kubernetes linux drupal typo3 sophos jamf baramundi servicenow salesforce postgresql
+    erp crm dms ecm iam siem soc edr xdr mdm cafm gis geodaten lms wan sdwan vpn firewall chatbot chatbots voicebot
+    pentest pentests helpdesk desk website webseite intranet backup datenraum fuhrpark zeiterfassung tagespost
+    passwortmanager breitband glasfaser gigabit
+  `),
+);
+/** Compounds that hold two subject words and name the whole contract, so one is enough. */
+const NAMES_A_CONTRACT = new Set(
+  wordsOf(`
+    penetrationstest penetrationstests passwortmanager lernplattform lernmanagementsystem lernmanagementsoftware
+    datenschutzbeauftragter datenschutzbeauftragten medientechnik kassensystem zeiterfassung zeiterfassungssystem
+    prozessleittechnik gebäudeautomation gebäudeleittechnik netzwerksegmentierung netzwerkkomponenten netzleitsystem
+    multifunktionsgeräte breitbandausbau wirtschaftlichkeitslückenmodell patientenakte patientenportal
+    dokumentenmanagementsystem geoinformationssystem laborinformationssystem vergabemanagementsystem vergabeplattform
+    energiemanagementsystem workforcemanagement arbeitnehmerüberlassung aktendigitalisierung scandienstleistungen
+    identifizierungsverfahren sachbezugskarte fuhrparkmanagement webdienstleistungen portalentwicklung
+    fahrgastzählsystem virenschutzlösung telematikinfrastruktur abrechnungssystem
+  `),
+);
+const isClear = (w: string) => CLEAR.has(w) || w.length >= COMPOUND;
+
 /** German glues words together: "Bürgerchatbots" also counts as "chatbot" when past titles use that word. */
 function withParts(words: string[], known: Map<string, number>): string[] {
   const common = (w: string) => (known.get(w) ?? 0) >= 2 && !isGeneric(w);
@@ -160,8 +220,13 @@ function indexOf(awards: Award[]): Index {
   const wordCount = new Map<string, number>();
   const cpvCount = new Map<string, number>();
   const bump = (m: Map<string, number>, k: string) => m.set(k, (m.get(k) ?? 0) + 1);
+  const buyersOf = new Map<string, Map<string, number>>();
   for (const [award] of groups.values()) {
-    for (const w of new Set(wordsOf(award.title))) bump(wordCount, w);
+    for (const w of new Set(wordsOf(award.title))) {
+      bump(wordCount, w);
+      if (!buyersOf.has(w)) buyersOf.set(w, new Map());
+      bump(buyersOf.get(w)!, buyerKey(award.buyer));
+    }
     for (const c of new Set(award.cpv)) bump(cpvCount, c);
   }
 
@@ -173,6 +238,17 @@ function indexOf(awards: Award[]): Index {
     /^\d{2,3}0{5,6}$/.test(code)
       ? 0
       : Math.min(1, Math.max(0, Math.log(total / (cpvCount.get(code) ?? 1)) - 1) / 5);
+
+  // Words many buyers have in their names: places and kinds of institution.
+  const buyerWords = new Map<string, number>();
+  for (const buyer of new Set(awards.map((a) => a.buyer))) for (const w of new Set(wordsOf(buyer))) bump(buyerWords, w);
+  // A word that nearly always comes from one buyer is that buyer's house style, such as "ITDZ".
+  const isSubject = (word: string) => {
+    const n = wordCount.get(word) ?? 0;
+    const buyers = buyersOf.get(word);
+    const houseStyle = n >= 3 && buyers !== undefined && Math.max(...buyers.values()) >= 0.8 * n;
+    return word.length > 2 && !isGeneric(word) && !VAGUE.has(word) && (buyerWords.get(word) ?? 0) < 3 && !houseStyle;
+  };
 
   const wordsIn = (text: string) =>
     new Map(withParts(wordsOf(text), wordCount).map((w) => [w, wordWeight(w)]));
@@ -196,6 +272,7 @@ function indexOf(awards: Award[]): Index {
       winners,
       bidCounts: spread(group.flatMap((a) => a.bidCounts).filter((n) => n > 0)),
       words,
+      pairs: pairsIn(group[0].title),
       wordsLength: vectorLength(words),
       buyer: buyerKey(group[0].buyer),
     };
@@ -210,7 +287,7 @@ function indexOf(awards: Award[]): Index {
     });
   }
 
-  const index = { entries, wordsIn, cpvWeight, names };
+  const index = { entries, isSubject, wordsIn, cpvWeight, names };
   cache.set(awards, index);
   return index;
 }
@@ -248,13 +325,44 @@ function cpvSimilarity(a: string[], b: string[], weight: Index["cpvWeight"]): nu
   return 1 - (1 - first) * (1 - second);
 }
 
+/** Neighbouring words, generic ones skipped: "Microsoft 365 Lizenzen" gives "microsoft lizenz". */
+function pairsIn(title: string): Set<string> {
+  const words = wordsOf(title).filter((w) => !isGeneric(w));
+  return new Set(words.slice(1).map((w, i) => `${words[i]} ${w}`));
+}
+
+/**
+ * Naming a company needs more than a similar award. The award must share a subject word with the
+ * tender's title, and one of these must hold:
+ *  - a neighbouring word is the same too ("Citrix Lizenzen")
+ *  - a second subject word from the title is the same, or one from the description if the title
+ *    word is clear by itself ("Drupal", "SIEM")
+ *  - the word is clear by itself and the contracts share a specific procurement code
+ *  - the word is a compound that names the whole contract ("Penetrationstest")
+ */
+function isStrong(tender: { title: string[]; all: string[]; pairs: Set<string> }, entry: Entry, cpv: number): boolean {
+  const buyer = new Set(wordsOf(entry.award.buyer));
+  const inAward = (w: string) => entry.words.has(w) && !buyer.has(w);
+  const shared = tender.title.filter(inAward);
+  if (shared.length === 0) return false;
+  if (shared.some((w) => NAMES_A_CONTRACT.has(w))) return true;
+  const clear = shared.some(isClear);
+  if (clear && cpv >= SPECIFIC_CPV) return true;
+  if ([...tender.pairs].some((p) => entry.pairs.has(p) && p.split(" ").some((w) => shared.includes(w)))) return true;
+  const words = clear ? tender.all.filter(inAward) : shared;
+  // "Chatbot" inside "Bürgerchatbot" is the same word, not a second one.
+  return words.filter((w) => !words.some((o) => o !== w && o.includes(w))).length >= 2;
+}
+
 interface Similar {
   entry: Entry;
   score: number;
   sameSubject: boolean; // false when only procurement codes match
+  strong: boolean; // close enough to name the winner as a competitor
 }
 
-function findSimilar(tender: Tender, index: Index): Similar[] {
+/** `close` awards may name competitors. The wider `sample` only feeds the bid numbers. */
+function findSimilar(tender: Tender, index: Index): { close: Similar[]; sample: Similar[] } {
   const title = index.wordsIn(tender.title);
   const description = index.wordsIn(tender.descriptions.join(" "));
   // "Bonn" in a title names the buyer, not the subject.
@@ -265,6 +373,16 @@ function findSimilar(tender: Tender, index: Index): Similar[] {
   const titleLength = vectorLength(title);
   const descriptionLength = vectorLength(description);
   const buyer = buyerKey(tender.buyer);
+  // "ITDZ Berlin: OV RV Datenschleuse" is about what follows the buyer's own prefix.
+  const prefix = /^([^:]{1,40}):/.exec(tender.title)?.[1] ?? "";
+  const buyerWords = wordsOf(tender.buyer);
+  const housePrefix = new Set(wordsOf(prefix).some((w) => buyerWords.includes(w)) ? wordsOf(prefix) : []);
+  const titleSubjects = [...title.keys()].filter((w) => index.isSubject(w) && !housePrefix.has(w));
+  const subject = {
+    title: titleSubjects,
+    all: [...new Set([...titleSubjects, ...[...description.keys()].filter(index.isSubject)])],
+    pairs: pairsIn(tender.title),
+  };
 
   const scored: Similar[] = [];
   for (const entry of index.entries) {
@@ -276,17 +394,24 @@ function findSimilar(tender: Tender, index: Index): Similar[] {
     // The same buyer strengthens a match but never makes one.
     const base = text + 0.35 * cpv;
     const score = base + (entry.buyer === buyer && base > 0.1 ? 0.1 : 0);
-    if (score >= STEPS[STEPS.length - 1]) scored.push({ entry, score, sameSubject: text >= SUBJECT_MATCH });
+    if (score >= STEPS[STEPS.length - 1]) {
+      const strong = isStrong(subject, entry, cpv);
+      scored.push({ entry, score, sameSubject: text >= SUBJECT_MATCH, strong });
+    }
   }
   scored.sort((a, b) => b.score - a.score || b.entry.award.publishedAt.localeCompare(a.entry.award.publishedAt));
 
+  // When one award fits very well, weaker ones next to it only add noise.
+  const strong = scored.filter((s) => s.strong && s.entry.winners.size > 0);
+  const close = strong.filter((s) => s.score >= strong[0].score / 2).slice(0, MAX_SAMPLE);
   let sample: Similar[] = [];
   for (const step of STEPS) {
     sample = scored.filter((s) => s.sameSubject && s.score >= step);
-    if (sample.length >= MIN_SAMPLE) return sample.slice(0, MAX_SAMPLE);
+    if (sample.length >= MIN_SAMPLE) return { close, sample: sample.slice(0, MAX_SAMPLE) };
   }
   // Too few on the same subject: fill up with awards that only share specific codes.
-  return [...sample, ...scored.filter((s) => !s.sameSubject).slice(0, MIN_SAMPLE - sample.length)];
+  sample.push(...scored.filter((s) => !s.sameSubject).slice(0, MIN_SAMPLE - sample.length));
+  return { close, sample };
 }
 
 /** One notice with 41 lots would decide the median alone, so keep a few evenly spaced values of it. */
@@ -312,24 +437,23 @@ export function competitionFor(
   opts: { excludeCompany?: string } = {},
 ): Competition {
   const index = indexOf(awards);
-  const similar = findSimilar(tender, index);
+  const { close, sample } = findSimilar(tender, index);
 
-  const found = new Map<string, { relevance: number; sameSubject: boolean; wins: Award[] }>();
-  for (const s of similar) {
+  const found = new Map<string, { relevance: number; wins: Award[] }>();
+  for (const s of close) {
     // A framework with 60 winners says little about each of them, so they share its weight.
     const share = s.score / Math.sqrt(s.entry.winners.size);
     for (const [key, winner] of s.entry.winners) {
       if (opts.excludeCompany && isSameCompany(winner.name, opts.excludeCompany)) continue;
-      const c = found.get(key) ?? { relevance: 0, sameSubject: false, wins: [] };
+      const c = found.get(key) ?? { relevance: 0, wins: [] };
       c.relevance += share;
-      c.sameSubject ||= s.sameSubject;
-      c.wins.push(winner.award); // `similar` is sorted, so the best examples come first
+      c.wins.push(winner.award); // `close` is sorted, so the best examples come first
       found.set(key, c);
     }
   }
 
   const competitors = [...found]
-    .sort(([, a], [, b]) => Number(b.sameSubject) - Number(a.sameSubject) || b.relevance - a.relevance)
+    .sort(([, a], [, b]) => b.relevance - a.relevance)
     .slice(0, 5)
     .map(([key, c]): Competitor => ({
       ...index.names.get(key)!,
@@ -343,16 +467,16 @@ export function competitionFor(
       })),
     }));
 
-  const bids = similar.flatMap((s) => s.entry.bidCounts);
+  const bids = sample.flatMap((s) => s.entry.bidCounts);
   const enough =
     bids.length >= MIN_BID_COUNTS &&
-    similar.filter((s) => s.entry.bidCounts.length > 0).length >= MIN_AWARDS_WITH_BIDS;
+    sample.filter((s) => s.entry.bidCounts.length > 0).length >= MIN_AWARDS_WITH_BIDS;
   return {
     competitors,
     typicalBids: enough ? median(bids) : null,
     singleBidShare: enough ? bids.filter((n) => n === 1).length / bids.length : null,
-    similarAwards: similar.length,
-    basis: basisFor(similar),
+    similarAwards: sample.length,
+    basis: basisFor(competitors.length > 0 ? close.length : 0, sample.length, enough),
   };
 }
 
@@ -362,15 +486,13 @@ function differentTitles(wins: Award[]): Award[] {
   return wins.filter((_, i) => titles.indexOf(titles[i]) === i);
 }
 
-function basisFor(similar: Similar[]): string {
-  const n = similar.length;
-  if (n === 0) return "We found no past German IT award similar enough to this tender.";
-  const loose = similar.some((s) => !s.sameSubject || s.score < LOOSE);
-  return (
-    `Based on ${n} ${loose ? "loosely " : ""}similar past German IT ${n === 1 ? "award" : "awards"}, ` +
-    "chosen by shared subject words or specific procurement codes" +
-    (n < MIN_SAMPLE ? ", a small sample, so treat it as a rough hint." : ".")
-  );
+function basisFor(close: number, sample: number, hasBids: boolean): string {
+  const awards = (n: number) => `${n} past German IT ${n === 1 ? "award" : "awards"}`;
+  const winners =
+    close > 0
+      ? `The companies won ${close === 1 ? "a closely similar contract" : "closely similar contracts"} (based on ${awards(close)})`
+      : "We found no past winners of closely similar contracts";
+  return hasBids ? `${winners}; the bid numbers come from a wider sample of ${awards(sample)}.` : `${winners}.`;
 }
 
 // ---------- The user's chance ----------

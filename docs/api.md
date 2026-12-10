@@ -1,12 +1,15 @@
 # Backend guide for the front end
 
-Two calls, both `POST` with JSON. All types are in [`lib/types.ts`](../lib/types.ts), so import them in your components.
+Three calls, all `POST` with JSON. All types are in [`lib/types.ts`](../lib/types.ts), so import them in your components.
+
+The user gets a quick first look from public data, then a proper check once they tell us more.
 
 | Step | Call | Send | Get back |
 |---|---|---|---|
-| 1. Read the company | `/api/profile` | `{ "companyName": "Example GmbH", "url": "example.de" }`, or `"text"` with a description instead of `"url"` | `Profile` |
-| 2. Let the user correct it | none | | the edited `Profile` |
-| 3. Find tenders | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "run a cloud platform for a public authority", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
+| 1. First look, a few seconds, no Claude | `/api/first-look` | `{ "companyName": "Example GmbH", "purpose": "penetration testing", "durationMonths": 24 }`, optionally `"city"` | `FirstLook`: public facts about the company, up to 5 tenders, and `detailsNeeded` |
+| 2. Read the company | `/api/profile` | `{ "companyName": "Example GmbH", "url": "example.de" }`, or `"text"` with a description instead of `"url"` | `Profile` |
+| 3. Let the user correct it and answer `detailsNeeded` | none | | the `Profile`, with answers in `details: [{ "topic": "References", "detail": "..." }]` |
+| 4. Proper check | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "penetration testing", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
 
 **Ask the user for:**
 
@@ -17,6 +20,13 @@ Two calls, both `POST` with JSON. All types are in [`lib/types.ts`](../lib/types
 `goal` is optional. Without it, we match on the company profile alone.
 
 If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The message is written for users, so you can show it as it is.
+
+## What to show in the first look
+
+- **Call it a first look,** and show `note`. It is not a judgement on whether the company qualifies.
+- **Company facts:** `company.facts` with their source, and `company.manualChecks` as links. "unknown" is neutral, so don't colour it red.
+- **Tenders:** `view` is `strong` when the company has won similar contracts, otherwise `possible`. Show `reasons`.
+- **Next step:** turn `detailsNeeded` into a short form. `askedBy` says how many of the tenders ask for it.
 
 ## What to show for each match
 

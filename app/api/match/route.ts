@@ -13,6 +13,7 @@ const ProfileInput: z.ZodType<Profile> = z.object({
   city: short.nullable(), country: short.nullable(), size: z.enum(["micro", "small", "medium", "large", "unknown"]),
   references: z.array(z.object({ client: short, description: short, publicSector: z.boolean() })).max(60),
   certifications: texts, languages: texts, openQuestions: texts,
+  details: z.array(z.object({ topic: short, detail: short })).max(20).optional(),
 });
 
 const GoalInput = z.object({ purpose: z.string().trim().max(500), durationMonths: z.number().int().min(1).max(240).nullable() });

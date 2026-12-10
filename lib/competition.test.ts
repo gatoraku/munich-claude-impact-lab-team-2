@@ -63,7 +63,7 @@ describe("competitionFor", () => {
       award("Durchführung Penetrationstest", ["Pentest GmbH"]),
     ]);
     expect(c.competitors.map((x) => x.name)).toEqual(["Pentest GmbH"]);
-    expect(c.basis).toContain("1 ");
+    expect(c.basis).toContain("a closely similar contract");
   });
 
   test("counts a notice once, merges name variants, and groups split notices", () => {
@@ -116,16 +116,28 @@ describe("competitionFor", () => {
     expect(names).toEqual(["Bechtle", "Bechtle AG", "Bechtle GmbH", "NetApp Deutschland GmbH"]);
   });
 
-  test("winners on the same subject rank above winners that only share a code", () => {
-    const cpv = ["72212100"];
-    const filler = Array.from({ length: 400 }, (_, i) => award(`Thema${i}`, [`F${i} GmbH`]));
-    const c = competitionFor(tender("Bürgerchatbot", { cpv }), [
-      ...filler,
-      award("Verkehrsdaten", ["Traffic GmbH"], { cpv }),
-      award("Kartendienst", ["Traffic GmbH"], { cpv }),
-      award("Bürgerchatbot", ["Chatbot GmbH"]),
+  test("one ambiguous word, the buyer, or a framework prefix never names a company", () => {
+    const buyer = "IT-Dienstleistungszentrum Berlin";
+    const c = competitionFor(tender("ITDZ Berlin: OV RV Datenschleuse Detektion", { buyer, cpv: ["72212100"] }), [
+      award("ITDZ Berlin: OV RV Grafik, PPT, Text", ["Grafik GmbH"], { buyer }),
+      award("ITDZ Berlin: RV Wasser", ["Wasser GmbH"], { buyer, cpv: ["72212100"] }),
+      award("KI-basierte Detektion von Totästen", ["Wald GmbH"]),
+      award("Datenplattform", ["Daten GmbH"], { cpv: ["72212100"] }),
     ]);
-    expect(c.competitors.map((x) => x.name)).toEqual(["Chatbot GmbH", "Traffic GmbH"]);
+    expect(c.competitors).toEqual([]);
+    expect(c.basis).toContain("no past winners of closely similar contracts");
+  });
+
+  test("a subject word needs a second one, its neighbour, or a specific code", () => {
+    const names = (title: string, other: string, cpv = ["72000000"]) => {
+      const filler = Array.from({ length: 400 }, (_, i) => award(`Thema${i}`, [`F${i} GmbH`]));
+      const list = [...filler, award(other, ["X GmbH"], { cpv })];
+      return competitionFor(tender(title, { cpv }), list).competitors.length;
+    };
+    expect(names("Wartung Citrix Farm", "Citrix Schulung Verkehr")).toBe(0);
+    expect(names("Wartung Citrix Farm", "Citrix Schulung", ["72212100"])).toBe(1);
+    expect(names("Citrix Lizenzen 2027", "Verlängerung Citrix-Lizenzen")).toBe(1);
+    expect(names("Jira und Confluence", "Confluence sowie Jira Hosting")).toBe(1);
   });
 
   test("placeholders are not companies, and no match gives an honest empty answer", () => {

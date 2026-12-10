@@ -23,6 +23,8 @@ export interface Profile {
   languages: string[];
   /** Questions the website did not answer, in plain English. */
   openQuestions: string[];
+  /** Details the user added after the first look, e.g. {topic: "Yearly turnover", detail: "about 4 million euros"}. */
+  details?: { topic: string; detail: string }[];
 }
 
 /** What the user is looking for right now. Asked before every search. */
@@ -131,6 +133,7 @@ export interface TenderMatch {
   chance: Chance;
 }
 
+// API: POST /api/first-look {companyName, purpose, durationMonths} -> FirstLook (lib/first-look.ts), public data only
 // API: POST /api/profile {companyName?: string, url?: string, text?: string} -> Profile (url or text is required)
 // API: POST /api/match   {profile: Profile, goal?: SearchGoal}                -> {matches: TenderMatch[]}
 // Errors: any non-2xx returns {error: string}, safe to show to the user.
