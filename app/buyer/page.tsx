@@ -2,11 +2,11 @@
 // For public offices: check a tender before it goes out. Which rules may keep small companies away?
 import { useEffect, useRef, useState } from "react";
 import type { BuyerCheck, findOpenTenders } from "@/lib/buyer";
+import { buyerReport, COMPANIES_NOTE, EFFECT, EXPLORE_NOTE, SIZE } from "@/lib/buyer-report";
 import base from "../demo/demo.module.css";
 import css from "./buyer.module.css";
 
 type Found = ReturnType<typeof findOpenTenders>;
-const EFFECT = { high: "May keep out most small companies", medium: "May keep out some", low: "Small effect" } as const;
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
 export default function Buyer() {
@@ -20,6 +20,7 @@ export default function Buyer() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [leftOut, setLeftOut] = useState<string[]>([]); // quotes of the points the office does not want in its report
   const run = useRef(0);
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export default function Buyer() {
 
   async function check(body: unknown) {
     const id = ++run.current;
-    setBusy(true); setError(null); setResult(null); setFromSave(false);
+    setBusy(true); setError(null); setResult(null); setFromSave(false); setLeftOut([]);
     try {
       const res = await fetch("/api/buyer-check", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       const data = await res.json();
@@ -49,11 +50,19 @@ export default function Buyer() {
     try { await navigator.clipboard.writeText(text); setCopied(text); setTimeout(() => setCopied(null), 2000); } catch { setError("Copying did not work. Please select the text instead."); }
   }
 
+  function download(check: BuyerCheck) {
+    const date = new Date().toLocaleDateString("en-GB", { dateStyle: "long" });
+    const { filename, markdown } = buyerReport(check, check.hurdles.filter((h) => !leftOut.includes(h.quote)), date);
+    const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown" }));
+    Object.assign(document.createElement("a"), { href: url, download: filename }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   const market = result?.market;
   const winners = market ? market.winners.small + market.winners.medium + market.winners.large : 0;
 
   return (
-    <main className={base.page}>
+    <main className={`${base.page} ${css.sheet}`}>
       <header className={base.top}>
         <nav className={base.sides}><a href="/demo">For companies</a><a aria-current="page">For public offices</a><a className={base.phoneLink} href="/phone">On your phone</a></nav>
         <h1>Get more bids for your next tender.</h1>
@@ -83,7 +92,7 @@ export default function Buyer() {
       {saved && (
         <div className={base.examples}>
           <span>Saved examples:</span>
-          {saved.checks.map((c) => <button key={c.tender.id} type="button" onClick={() => { run.current++; setBusy(false); setError(null); setResult(c); setFromSave(true); }}>{c.tender.title.slice(0, 48)}{c.tender.title.length > 48 && "…"}</button>)}
+          {saved.checks.map((c) => <button key={c.tender.id} type="button" onClick={() => { run.current++; setBusy(false); setError(null); setResult(c); setFromSave(true); setLeftOut([]); }}>{c.tender.title.slice(0, 48)}{c.tender.title.length > 48 && "…"}</button>)}
         </div>
       )}
 
@@ -106,7 +115,7 @@ export default function Buyer() {
           <h3>{result.hurdles.length ? "Rules that may keep small companies away" : "We found no rule that clearly keeps small companies away."}</h3>
           <ol className={css.hurdles}>
             {result.hurdles.map((h) => (
-              <li key={h.quote}>
+              <li key={h.quote} data-left-out={leftOut.includes(h.quote)}>
                 <p className={css.effect} data-effect={h.effect}>{EFFECT[h.effect]}</p>
                 <h4>{h.requirement}</h4>
                 <q lang="de">{h.quote}</q>
@@ -116,6 +125,7 @@ export default function Buyer() {
                   <p><b>Fairer version:</b> {h.suggestion}</p>
                   <p lang="de">{h.wordingDe}</p>
                   <button type="button" onClick={() => copy(h.wordingDe)}>{copied === h.wordingDe ? "Copied" : "Copy the German draft"}</button>
+                  <label><input type="checkbox" checked={!leftOut.includes(h.quote)} onChange={() => setLeftOut(leftOut.includes(h.quote) ? leftOut.filter((q) => q !== h.quote) : [...leftOut, h.quote])} /> Put this in the report</label>
                 </div>
                 {h.law && <p className={base.note}><a href={h.law.url} target="_blank" rel="noreferrer">{h.law.name}</a>: {h.law.says}</p>}
               </li>
@@ -123,7 +133,26 @@ export default function Buyer() {
           </ol>
 
           {result.alreadyGood.length > 0 && <><h3>Already good for small companies</h3><ul className={css.good}>{result.alreadyGood.map((g) => <li key={g.quote}><b>{g.point}</b><q lang="de">{g.quote}</q></li>)}</ul></>}
+          {result.companies.length > 0 && (
+            <section className={css.companies}>
+              <h3>Who could bid?</h3>
+              <p className={base.note}>{COMPANIES_NOTE}</p>
+              <ul>
+                {result.companies.map((c) => (
+                  <li key={c.name}>
+                    <div><b>{c.name}</b><span>{[SIZE[c.size], c.city].filter(Boolean).join(", ")}</span></div>
+                    <div><a href={c.contract.url} target="_blank" rel="noreferrer" lang="de">{c.contract.title}</a><span>{c.contract.buyer}, {c.contract.publishedAt.slice(0, 4)}</span></div>
+                  </li>
+                ))}
+              </ul>
+              <p className={base.note}>{EXPLORE_NOTE}</p>
+            </section>
+          )}
           <p className={base.note}>{result.note}</p>
+          <div className={css.actions}>
+            <button type="button" className={base.ask} onClick={() => download(result)}>Download the report</button>
+            <button type="button" className={base.ask} onClick={() => window.print()}>Print</button>
+          </div>
         </article>
       )}
     </main>

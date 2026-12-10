@@ -20,4 +20,16 @@
 .fix { margin: 10px 0; padding: 14px 16px; border-radius: 10px; background: var(--tint); } .fix p:first-child { margin-top: 0; }
 .fix button { padding: 7px 14px; border: 1px solid var(--go); border-radius: 8px; background: #fff; color: var(--go); font-size: 14px; font-weight: 600; }
 .good { display: grid; gap: 10px; margin: 0; padding-left: 20px; } .good q { display: block; }
-@media (max-width: 700px) { .paste, .find li button { grid-template-columns: minmax(0, 1fr); } .find li button { gap: 2px; } }
+.fix label { display: inline-flex; gap: 6px; align-items: center; margin-left: 14px; font-size: 14px; }
+.companies ul { margin: 12px 0; padding: 0; list-style: none; }
+.companies li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 4px 20px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 15px; overflow-wrap: anywhere; }
+.companies span { display: block; color: var(--soft); font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; } .actions button + button { border: 1px solid var(--go); background: #fff; color: var(--go); }
+@media (max-width: 700px) { .paste, .find li button { grid-template-columns: minmax(0, 1fr); } .find li button { gap: 2px; } .companies li { grid-template-columns: minmax(0, 1fr); } .fix label { margin: 10px 0 0; } }
+/* On paper: only the result, without the points the office left out. */
+@media print {
+  .sheet.sheet { position: static; min-height: 0; padding: 0; background: none; }
+  .sheet > :not(.result), .actions, .fix button, .fix label, .hurdles li[data-left-out="true"] { display: none; }
+  .sheet .result { max-width: none; margin: 0; padding: 0; border: 0; }
+  .fix { border: 1px solid var(--line); } .numbers, .hurdles li, .companies li { break-inside: avoid; } .result h3 { break-after: avoid; }
+}
