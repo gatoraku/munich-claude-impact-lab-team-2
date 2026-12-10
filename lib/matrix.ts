@@ -186,9 +186,3 @@ export function sortRows(rows: MatrixRow[]): MatrixRow[] {
   const level = (r: MatrixRow) => LEVEL_RANK[r.fit] ?? LEVEL_RANK.unknown;
   return [...rows].sort((a, b) => group(a) - group(b) || work(a) - work(b) || level(a) - level(b) || (b.score ?? -1) - (a.score ?? -1));
 }
-
-/** The amount in a few words: the rate, or else the maximum, up to the first comma. Null when we know neither. */
-export function shortMoney(money: GrantMoney | null | undefined): string | null {
-  const text = money?.rate ?? money?.max;
-  return text ? text.split(/;|, (?!\d)|\. |\(/)[0]!.replace(/EUR ?/g, "€").trim() : null;
-}

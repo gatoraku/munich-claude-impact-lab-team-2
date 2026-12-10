@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { isRow } from "../app/components/validate";
 import grantData from "../data/grants.json";
-import { cellFromMarks, checkReport, expertCells, keywordRow, shortMoney, sortRows, statusCell, tenderRow, type MatrixRow } from "./matrix";
+import { cellFromMarks, checkReport, expertCells, keywordRow, sortRows, statusCell, tenderRow, type MatrixRow } from "./matrix";
+import { shortMoney } from "./short-money";
 import type { Grant, RequirementMark } from "./types";
 
 const mark = (requirement: string, status: RequirementMark["status"]): RequirementMark => ({ requirement, status, quote: "q", evidence: "e", mandatory: true });

@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { MatrixRow } from "@/lib/matrix";
+import { withAnswers, type Answers, type YesNo } from "@/lib/answers";
+import type { Overview } from "@/lib/standard-cards";
 import type { CompanySize, Profile, SearchGoal } from "@/lib/types";
 import { sampleProfile, sampleRows } from "./fixture";
 import { SAVED_EXAMPLES, SAVED_LABEL, type SavedExample } from "./saved/examples";
@@ -20,15 +22,13 @@ const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisat
 const SIZES: [CompanySize, string][] = [["unknown", "Not sure yet"], ["micro", "Micro: fewer than 10 people"], ["small", "Small: fewer than 50 people"], ["medium", "Medium: fewer than 250 people"], ["large", "Large: 250 people or more"]];
 const PREVIEW_COLS: [keyof MatrixRow["expert"], string][] = [["applicant", "Who"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"]];
 const YES_NO = [["no", "No"], ["yes", "Yes"], ["unsure", "Not sure"]] as const;
-type YesNo = "" | (typeof YES_NO)[number][0];
 
 interface Start { url: string; companyName: string; purpose: string; purposeText: string; duration: string; text: string }
-interface Answers { started: YesNo; group: YesNo; deMinimis: YesNo; deMinimisAmount: string }
-interface Saved { start: Start; profile: Profile | null; answers: Answers; rows: MatrixRow[] | null; notes: string[] }
+interface Saved { start: Start; profile: Profile | null; answers: Answers; rows: MatrixRow[] | null; notes: string[]; overview?: Overview | null }
 
 const EMPTY: Saved = {
   start: { url: "", companyName: "", purpose: "", purposeText: "", duration: "", text: "" },
-  profile: null, answers: { started: "", group: "", deMinimis: "", deMinimisAmount: "" }, rows: null, notes: [],
+  profile: null, answers: { started: "", group: "", deMinimis: "", deMinimisAmount: "" }, rows: null, notes: [], overview: null,
 };
 const STORE = "matrix-session";
 
@@ -104,7 +104,7 @@ export function App() {
   const showSaved = (ex: SavedExample) => {
     const [purpose, ...rest] = ex.goal.purpose.split(": ");
     setS((p) => ({
-      ...p, profile: ex.profile, rows: ex.rows, notes: ex.notes,
+      ...p, profile: ex.profile, rows: ex.rows, notes: ex.notes, overview: ex.overview ?? null,
       start: { ...p.start, url: ex.address, companyName: ex.profile.companyName, purpose: PURPOSES.includes(purpose) ? purpose : "", purposeText: PURPOSES.includes(purpose) ? rest.join(": ") : ex.goal.purpose, duration: ex.goal.durationMonths ? String(ex.goal.durationMonths) : "" },
     }));
     setSavedLabel(SAVED_LABEL);
@@ -149,7 +149,7 @@ export function App() {
         throw new Error("We could not read enough from that site. Please paste a short description of the company below.");
       }
       setSavedLabel("");
-      setS((p) => ({ ...p, profile, rows: null, notes: [] }));
+      setS((p) => ({ ...p, profile, rows: null, notes: [], overview: null }));
       setFilledProfile(profile);
       setBusy("");
       if (demo && params.get("stay") === "1") return; // demo only: hold the filled scanner for screenshots
@@ -173,31 +173,23 @@ export function App() {
     setError(""); setBusy("matrix");
     const signal = beginRequest(() => match());
     const a = s.answers;
-    const word = (v: YesNo) => (v === "yes" ? "Yes" : v === "no" ? "No" : "Not sure");
     const purpose = [start.purpose, start.purposeText.trim().slice(0, 500)].filter(Boolean).join(": ");
-    const asked = ["Purpose", "Project already started", "Partner or linked companies", "De-minimis aid in the last three years"];
     const lim = (v: string) => v.trim().slice(0, 2000);
     const profile: Profile = {
       ...s.profile, companyName: lim(s.profile.companyName), summary: lim(s.profile.summary),
       services: clean(s.profile.services).slice(0, 60), technologies: clean(s.profile.technologies).slice(0, 60), certifications: clean(s.profile.certifications).slice(0, 60),
       city: s.profile.city?.trim().slice(0, 2000) || null, country: s.profile.country?.trim().slice(0, 2000) || null,
-      details: [
-        ...(s.profile.details ?? []).filter((d) => !asked.includes(d.topic)),
-        { topic: asked[0], detail: purpose || "Not given" },
-        { topic: asked[1], detail: word(a.started) },
-        { topic: asked[2], detail: word(a.group) },
-        { topic: asked[3], detail: word(a.deMinimis) + (a.deMinimis === "yes" && a.deMinimisAmount.trim() ? ", about " + a.deMinimisAmount.trim() : "") },
-      ],
+      details: withAnswers(s.profile.details, a, purpose),
     };
     const months = parseInt(start.duration, 10);
     const goal: SearchGoal = { purpose, durationMonths: months >= 1 && months <= 240 ? months : null };
     try {
       if (JSON.stringify({ profile, goal }).length >= 60_000) throw new Error("The profile is too long. Shorten a field and try again.");
-      const res = demo ? (await wait(params.get("slow") === "1" ? 8000 : 3400), { rows: sampleRows, notes: ["Demo data: these rows are examples, not a real check."] }) : await post<{ rows: MatrixRow[]; notes: string[] }>("/api/matrix", { profile, goal }, signal);
+      const res = demo ? (await wait(params.get("slow") === "1" ? 8000 : 3400), { rows: sampleRows, notes: ["Demo data: these rows are examples, not a real check."], overview: null }) : await post<{ rows: MatrixRow[]; notes: string[]; overview?: Overview | null }>("/api/matrix", { profile, goal }, signal);
       if (signal.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
       validateMatrix(res);
       setSavedLabel("");
-      setS((p) => ({ ...p, profile, rows: res.rows, notes: res.notes }));
+      setS((p) => ({ ...p, profile, rows: res.rows, notes: res.notes, overview: res.overview ?? null }));
       go("matrix");
     } catch (err) {
       if ((err as Error).name === "AbortError") { setError(abortMessage()); return; }
@@ -430,7 +422,7 @@ export function App() {
       {screen === "matrix" && s.rows && s.profile && (
         <>
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
-          <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
+          <Matrix rows={s.rows} notes={s.notes} overview={s.overview} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
             profileLines={[
               s.profile.city ? "City: " + s.profile.city + (s.profile.country ? ", " + s.profile.country : "") : "",
               "Size: " + (SIZES.find(([v]) => v === s.profile!.size)?.[1] ?? "Not sure yet"),

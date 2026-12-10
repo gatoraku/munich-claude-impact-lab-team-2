@@ -1,6 +1,8 @@
 "use client";
 import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
+import type { Overview } from "@/lib/standard-cards";
+import { RowFacts, StandardStrip } from "./StandardStrip";
 import type { Cell, MatrixRow } from "@/lib/matrix";
 import { KEYWORD_HIT, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { langOf, licenceOf } from "./validate";
@@ -49,7 +51,7 @@ function ExpertCellView({ row, colKey, cell }: { row: MatrixRow; colKey: keyof M
   );
 }
 
-export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: { rows: MatrixRow[]; notes: string[]; company: string; purpose?: string; profileLines?: string[]; onEdit: () => void }) {
+export function Matrix({ rows, notes, overview, company, purpose, profileLines, onEdit }: { rows: MatrixRow[]; notes: string[]; overview?: Overview | null; company: string; purpose?: string; profileLines?: string[]; onEdit: () => void }) {
   const q = useSearchParams();
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { headingRef.current?.focus(); }, []);
@@ -153,6 +155,8 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
         </div>
       )}
 
+      <StandardStrip overview={overview} />
+
       <button type="button" className="filters-toggle" aria-expanded={filtersOpen} aria-controls="matrix-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
         {filtersOpen ? "▾" : "▸"} Filters
       </button>
@@ -205,6 +209,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
                         <span className="title">{r.title}</span>
                       </button>
                       <span className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</span>
+                      <RowFacts row={r} />
                       {r.warning && <span className="flag">Prepare now</span>}
                     </th>
                     <td className="c-fit">
@@ -241,6 +246,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
                 <span className="chev" aria-hidden="true">›</span><span className="title">{r.title}</span>
               </button>
               <p className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</p>
+              <RowFacts row={r} />
               <p><span className={"fit fit-" + r.fit}>{r.headline}</span> {r.score != null ? <span className="score num">{r.score} / 100</span> : <span className="score-none">No score yet</span>}</p>
               {!isOpen && <p className="card-marks">{cellsOf(r).map(([label, cell]) => <span key={label} className="card-mark"><StatusMark cell={cell} keyword={kw} /> {label}: {statusLabel(cell, kw)}</span>)}</p>}
               <div id={detail} hidden={!isOpen}>{isOpen && renderDetail(r, detail)}</div>

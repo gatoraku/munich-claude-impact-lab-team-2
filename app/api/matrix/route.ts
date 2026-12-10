@@ -5,6 +5,7 @@ import { matchGrants as keywordGrants } from "@/lib/grants";
 import { checkReport, grantRow, keywordRow, sortRows, tenderRow, type MatrixRow } from "@/lib/matrix";
 import { asSeller, matchGrants, matchProfile } from "@/lib/pipeline";
 import { readMatchRequest } from "@/lib/requests";
+import { overview } from "@/lib/standard-cards";
 import type { Grant } from "@/lib/types";
 
 export const maxDuration = 120;
@@ -26,6 +27,7 @@ export function POST(req: Request) {
     if (t.status === "fulfilled") rows.push(...t.value.matches.map((m) => tenderRow(m, profile, today)));
     else console.error(t.reason);
     const report = checkReport(g.status === "fulfilled" ? { ...g.value, rows: g.value.grants.length } : null, t.status === "fulfilled" ? { ...t.value, rows: t.value.matches.length } : null);
-    return { rows: sortRows(rows).map((r) => ({ ...r, title: englishName(r) })), ...report };
+    const { checked, notes, partial } = report;
+    return { rows: sortRows(rows).map((r) => ({ ...r, title: englishName(r) })), notes, partial, overview: overview(profile, goal, checked) };
   });
 }

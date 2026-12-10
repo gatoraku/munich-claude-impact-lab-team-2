@@ -146,8 +146,10 @@ function factsOf(profile: Profile, goal?: SearchGoal): Facts {
   const written = readNumber(answer("Yearly turnover"));
   const turnover = written !== null && written < 1000 ? null : written; // "4" may mean 4 million
   const linked = !links || /not sure|unsure|don't know/i.test(links) ? null : /^(no|none|nein|keine)\b/i.test(links) ? false : true;
-  const smallAlone = staff !== null && staff >= 50 ? false : staff === null || turnover === null || turnover > 10e6 ? null : true;
-  const smeAlone = staff !== null && staff >= 250 ? false : staff === null || turnover === null || turnover > 50e6 ? null : true;
+  // "Large" was picked or confirmed by the user and means 250 people or more. Smaller bands say nothing about turnover.
+  const large = profile.size === "large" && staff === null;
+  const smallAlone = large ? false : staff !== null && staff >= 50 ? false : staff === null || turnover === null || turnover > 10e6 ? null : true;
+  const smeAlone = large ? false : staff !== null && staff >= 250 ? false : staff === null || turnover === null || turnover > 50e6 ? null : true;
   return {
     state: homeState(profile),
     purposes: new Set(PURPOSES.filter(([, words]) => words.test(purpose)).map(([name]) => name)),

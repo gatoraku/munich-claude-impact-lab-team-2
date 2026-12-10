@@ -1,5 +1,6 @@
 // Checks every field the screens read, so a malformed API answer or saved session never reaches the UI.
 import { EXPERT_COLUMNS, KEYWORD_COLUMNS, type MatrixRow } from "@/lib/matrix";
+import type { Overview } from "@/lib/standard-cards";
 import type { Profile } from "@/lib/types";
 
 export const WRONG = "The answer looked wrong, please try again";
@@ -37,8 +38,16 @@ export function isRow(r: unknown): r is MatrixRow {
     && isCells(r.expert, EXPERT_COLUMNS) && isCells(r.keyword, KEYWORD_COLUMNS);
 }
 
-export function validateMatrix(data: unknown): asserts data is { rows: MatrixRow[]; notes: string[] } {
-  if (!isObj(data) || !Array.isArray(data.rows) || !isStrArr(data.notes) || !data.rows.every(isRow)) throw new Error(WRONG);
+/** The strip above the table. Missing in answers and saved results from before 10 Dec 2026, 14:00. */
+export function isOverview(o: unknown): o is Overview {
+  return isObj(o) && isStr(o.checked)
+    && Array.isArray(o.standard) && o.standard.every((c) => isObj(c) && [c.id, c.name, c.word, c.reason, c.link].every(isStr) && isStrOrNull(c.amount) && oneOf(c.status, ["fits", "ask", "does not fit"]))
+    && Array.isArray(o.watch) && o.watch.every((w) => isObj(w) && [w.id, w.name, w.when, w.link].every(isStr));
+}
+const noOverviewOrSound = (o: unknown) => o === undefined || o === null || isOverview(o);
+
+export function validateMatrix(data: unknown): asserts data is { rows: MatrixRow[]; notes: string[]; overview?: Overview | null } {
+  if (!isObj(data) || !noOverviewOrSound(data.overview) || !Array.isArray(data.rows) || !isStrArr(data.notes) || !data.rows.every(isRow)) throw new Error(WRONG);
 }
 
 // ---------- saved session (sessionStorage), versioned ----------
@@ -53,13 +62,13 @@ export function readSaved<T>(raw: string | null): T | null {
   let o: unknown;
   try { o = JSON.parse(raw); } catch { return null; }
   if (!isObj(o) || o.v !== SAVED_VERSION) return null;
-  const { start, answers, profile, rows, notes } = o;
+  const { start, answers, profile, rows, notes, overview } = o;
   const ok = isObj(start) && START_KEYS.every((k) => isStr(start[k]))
     && isObj(answers) && oneOf(answers.started, YES_NO) && oneOf(answers.group, YES_NO) && oneOf(answers.deMinimis, YES_NO) && isStr(answers.deMinimisAmount)
     && (profile === null || isProfile(profile))
     && (rows === null || (Array.isArray(rows) && rows.every(isRow)))
-    && isStrArr(notes);
-  return ok ? ({ start, answers, profile, rows, notes } as T) : null;
+    && isStrArr(notes) && noOverviewOrSound(overview);
+  return ok ? ({ start, answers, profile, rows, notes, overview: overview ?? null } as T) : null;
 }
 
 // ---------- per-record source details ----------
