@@ -5,8 +5,8 @@ import awardData from "../data/awards.json";
 import nationalData from "../data/tenders-national.json";
 import tenderData from "../data/tenders.json";
 import { askJson, UserError, type AskJson } from "./claude";
-import { companyKey, competitionFor } from "./competition";
-import { isPrivatePerson } from "./history";
+import { winnersOf } from "./buyer-fits";
+import { competitionFor } from "./competition";
 import { verifyQuotes } from "./match";
 import { pastContracts } from "./partners";
 import { searchSaved } from "./ted";
@@ -48,23 +48,12 @@ export interface BuyerCheck {
     /** This office's own contracts in our data. Null when there are fewer than 10 lots. */
     ownHistory: { lots: number; singleBidShare: number } | null;
   };
-  /** Who won the most similar past contracts, small and medium ones first. From public award notices, never from Claude. */
-  companies: Bidder[];
   note: string; // always show it
-}
-
-export interface Bidder {
-  name: string;
-  size: CompanySize; // what most of its award notices state
-  city: string | null;
-  contract: { title: string; buyer: string; publishedAt: string; url: string }; // the most similar one it won
 }
 
 const MAX_HURDLES = 8;
 const MIN_VALUE_EUR = 10_000; // some offices enter 1 or 1,000 because the form needs a number
 const MIN_OWN_LOTS = 10;
-const CLOSE_CONTRACTS = 15;
-const MAX_COMPANIES = 10;
 const GESETZE = "https://www.gesetze-im-internet.de/";
 /** Read on gesetze-im-internet.de on 10 December 2026. */
 const LAWS: Record<Exclude<LawTopic, "none">, Law> = {
@@ -139,34 +128,6 @@ function lawFor(h: { lawTopic: LawTopic; kind: HurdleKind; quote: string; minimu
   return h.lawTopic !== "none" && fits[h.lawTopic] ? LAWS[h.lawTopic] : null;
 }
 
-const NO_NAME = /ver(ö|oe)ffentlich|keine angabe|vertraulich|^(auftragnehmer|erfolgreicher bieter|n\.n\.|io\d+)$/i;
-const SIZES = ["micro", "small", "medium", "large"] as const;
-
-/** Winners of these contracts, once each, in the same order. Not people, and not an office that is listed as its own winner. */
-function winnersOf(contracts: Award[], all: Award[]): Bidder[] {
-  const found = new Map<string, Bidder>();
-  for (const { title, buyer, publishedAt, url, winners } of contracts) {
-    const office = companyKey(buyer);
-    for (const { name, city } of winners) {
-      const key = companyKey(name);
-      if (!key || found.has(key) || office.startsWith(key) || NO_NAME.test(name.trim()) || isPrivatePerson(name)) continue;
-      found.set(key, { name: name.replace(/^\s*Bieter \d+ - /i, ""), size: "unknown", city, contract: { title, buyer, publishedAt, url } });
-    }
-  }
-  // A single notice can state a wrong size, so take what most of a company's notices say, and the larger one if it is even.
-  const stated = new Map<string, CompanySize[]>();
-  for (const w of all.flatMap((a) => a.winners)) {
-    const key = companyKey(w.name);
-    if (found.has(key)) stated.set(key, [...(stated.get(key) ?? []), w.size]);
-  }
-  for (const [key, bidder] of found) {
-    const times = (size: CompanySize) => stated.get(key)!.filter((s) => s === size).length;
-    const most = Math.max(...SIZES.map(times));
-    if (most) bidder.size = SIZES.findLast((size) => times(size) === most)!;
-  }
-  return [...found.values()];
-}
-
 export async function checkTenderForBuyer(
   tender: Tender,
   { ask = askJson, awards = awardData as Award[] }: { ask?: AskJson; awards?: Award[] } = {},
@@ -194,12 +155,8 @@ export async function checkTenderForBuyer(
   // Our past contracts are IT only. A draft has no product codes, so Claude says what it is about.
   const comparable = tender.cpv.length > 0 || answer.isIt ? awards : [];
   const { typicalBids, singleBidShare } = competitionFor(tender, comparable);
-  const contracts = pastContracts(tender, [], "", comparable); // most similar first
-  const winners = winnersOf(contracts, awards);
+  const winners = winnersOf(pastContracts(tender, [], "", comparable), awards);
   const count = (...which: CompanySize[]) => winners.filter((w) => which.includes(w.size)).length;
-  // Only from the closest contracts: further down the list, the work is often another kind.
-  const close = new Set(contracts.slice(0, CLOSE_CONTRACTS).map((a) => a.url));
-  const LAST = { micro: 0, small: 0, medium: 0, large: 1, unknown: 2 };
   const own = tender.buyer ? awards.filter((a) => a.buyer.toLowerCase() === tender.buyer.toLowerCase()).flatMap((a) => a.bidCounts) : [];
 
   return {
@@ -212,7 +169,6 @@ export async function checkTenderForBuyer(
       winners: { small: count("micro", "small"), medium: count("medium"), large: count("large") },
       ownHistory: own.length >= MIN_OWN_LOTS ? { lots: own.length, singleBidShare: own.filter((n) => n === 1).length / own.length } : null,
     },
-    companies: winners.filter((w) => close.has(w.contract.url)).sort((a, b) => LAST[a.size] - LAST[b.size]).slice(0, MAX_COMPANIES),
     note: NOTE,
   };
 }
