@@ -9,7 +9,7 @@ Baseline, measured in this worktree after `bun install`:
 - `bun run typecheck`: pass, no errors.
 - `bun test --timeout 30000`: **508 pass, 0 fail**, 46 files.
 
-Screenshots (before): Chrome headless against the already-running server on `:3000` (same base commit; the sandbox refused a second listener on `:3405` with `EPERM`). Files in `/tmp/uxshots/`: `before-landing-1440.png`, `before-landing-390.png`, `before-matrix-1440.png`, `before-matrix-390.png`, `before-story-1440-tall.png`, `before-story-390-tall.png`. I looked at each one. After-shots for the steps I shipped are named `after-*` in the same folder.
+Screenshots: two rounds. Round one used Chrome `--window-size` against the server on `:3000`. Round two used CDP device emulation (`Emulation.setDeviceMetricsOverride`) against `:3000` for before and `:3405` for after, files `real390-*` and `real1440-*` in `/tmp/uxshots/`. Round two corrected round one: macOS Chrome has a 500px minimum window width, so the `--window-size=390` shots laid out at 500px and then cropped to 390px, which faked a clipping bug. At a true 390px the old headline already wrapped and `scrollWidth` was 390. I have kept both rounds and marked every claim that came only from round one as withdrawn below. Trust the `real*` files.
 
 ---
 
@@ -63,12 +63,12 @@ Net: two ideas enter the plan (steps 8 and 9), one is already shipped (dynamic i
 
 Contrast was computed, not eyeballed. Light tokens pass (`contrast.md`: every pair 4.5:1 or more). Story tokens also pass: gold `#F2C94C` on navy `#0E1A33` is 10.90:1, `#A8B6D4` on navy is 8.49:1, `#EAF0FB` on navy is 15.12:1, navy on gold is 10.07:1. So contrast is not the problem. Layout and length are.
 
-### P0 — Mobile overflow clips the headline and the handoff button
+### P1 — No horizontal-overflow guard (withdrawn as a visible bug, kept as a guard)
 
-- Seen in `before-landing-390.png`: "Win public contrac…" is cut at the right edge. The same clip hits `before-matrix-390.png`, where the handoff toggle shows only "H…" and the summary bar cuts "6 points to confi…".
-- Cause: the page has no horizontal-overflow guard, so any wide child (the graph stage in `Analysis`, the flex handoff row at `.handoff-bar-row` in `globals.css:849`) stretches the layout viewport and every other block clips with it.
-- Files: `app/globals.css` (guard plus wrap), and the graph width itself belongs to the Flow rework, so I only guard, I do not fix the graph.
-- Why first: a judge on a phone cannot read the promise. This is the demo.
+- Round one seemed to show the headline and the handoff button clipped at 390px. Round two withdrew that: at a true 390px, before and after both report `scrollWidth` 390 and the headline wraps. There was no visible mobile clipping bug.
+- What is still true: the page had no overflow guard, so one wide child from the graph rework could stretch the whole layout later. The guard costs four lines and prevents that class of failure.
+- Real visible gain from the same commit: at a true 390px the handoff toggle was squeezed into a narrow two-line button beside the text. After the wrap it takes its own full row (`real390-matrix-before.png` against `real390-matrix-after.png`).
+- Files: `app/globals.css`. The graph width itself belongs to the Flow rework, so I only guard.
 
 ### P1 — The hero form is a full page before the story starts
 
@@ -80,7 +80,7 @@ Wait — accuracy check on that guard: the optional fields are not required, so 
 
 ### P1 — Act 1 paper pile is noise on mobile and dead weight on desktop
 
-- Seen in both landing shots: five dark sheets fan across the hero, two are clipped by the card edge, and on 390px they sit behind the text and lower its readability. They carry placeholder titles only, so they teach nothing.
+- Seen in the tall 1440 shot: five dark sheets fan across the hero and two are clipped by the card edge. They carry placeholder titles only, so they teach nothing. At a true 390px they sit lower in the hero, so the harm there is extra height, not lost readability.
 - Files: `app/globals.css` (`.pile-sheet`, `.pile-bracket`). Hide the pile under 760px, keep the desktop fan, keep the reduced-motion still state.
 - This is the "outdated" tell: decorative cards behind a headline read as a template, not as this product.
 
@@ -114,7 +114,7 @@ Each step is about 15 to 30 minutes, ships alone, and names its check. Stop anyw
 
 | # | Step | Files | Change in one line | Guard | Verify at 1440 and 390 |
 |---|---|---|---|---|---|
-| 1 | Stop mobile clipping | `app/globals.css` | Add `overflow-x: clip` on `html, body`, allow the handoff row to wrap, and let the headline break words. | No text or colour changes, so no honesty or contrast effect. | **Shipped.** Headline fully visible at 390, handoff button fully visible, no sideways scroll. |
+| 1 | Overflow guard and handoff wrap | `app/globals.css` | Add `overflow-x: clip` on `html, body`, allow the handoff row to wrap, and let the headline break words. | No text or colour changes, so no honesty or contrast effect. | **Shipped.** At true 390 and 1440, `scrollWidth` equals the viewport and the handoff toggle gets its own row. The guard is defensive, not a fix for a visible bug. |
 | 2 | Collapse optional details by default | `app/components/App.tsx` | Start `optionalOpen` as `false`. | Privacy text stays reachable in one click and in the fine print. Nothing sent changes. | **Shipped.** Hero ends near the examples at both widths, story starts sooner. |
 | 3 | Quiet the paper pile on mobile | `app/globals.css` | Hide `.pile` under 760px, tighten hero padding there. | Pile is `aria-hidden` decoration, so nothing is lost for screen readers. | **Shipped.** 390 hero is text, field, example. Nothing behind the type. |
 | 4 | Fix independence line on navy | `app/components/max/Max.module.css` | Set `.indep` colour by context: muted on paper, `--story-ink-2` inside `.hero-pile`. | Text stays identical. Only contrast rises, 2.9:1 to 8.49:1. | Not shipped. Max is shared, owner to confirm. Check hero and the light screens both. |
