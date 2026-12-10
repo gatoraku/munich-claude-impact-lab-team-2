@@ -4,6 +4,10 @@
 
 Team 2 at the Claude Impact Lab Munich, 10 December 2026.
 
+<a href="https://grantmax.vercel.app"><img src="docs/images/poster.png" alt="GrantMax, Team 2 at the Claude Impact Lab. The QR code opens grantmax.vercel.app" width="300"></a>
+
+**Try it:** scan the code or open [grantmax.vercel.app](https://grantmax.vercel.app).
+
 ![Grants and tenders that may fit a company, with every point we checked](docs/images/matrix.png)
 
 ## Problem
