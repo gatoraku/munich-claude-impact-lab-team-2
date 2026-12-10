@@ -1,4 +1,5 @@
 import grantData from "@/data/grants.json";
+import { englishName } from "@/lib/english";
 import { respond } from "@/lib/http";
 import { matchGrants as keywordGrants } from "@/lib/grants";
 import { grantRow, sortRows, tenderRow, type MatrixRow } from "@/lib/matrix";
@@ -27,6 +28,6 @@ export function POST(req: Request) {
     }
     if (t.status === "fulfilled") rows.push(...t.value.matches.map((m) => tenderRow(m, profile, today)));
     else { console.error(t.reason); notes.push("Tenders could not be checked just now."); }
-    return { rows: sortRows(rows), notes };
+    return { rows: sortRows(rows).map((r) => ({ ...r, title: englishName(r) })), notes };
   });
 }

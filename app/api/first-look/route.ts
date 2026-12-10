@@ -2,6 +2,7 @@ import { z } from "zod";
 import { UserError } from "@/lib/claude";
 import { firstLook } from "@/lib/first-look";
 import { respond } from "@/lib/http";
+import { readCountry } from "@/lib/requests";
 
 export const maxDuration = 60;
 
@@ -18,6 +19,6 @@ export function POST(req: Request) {
   return respond(req, async (body) => {
     const input = Input.safeParse(body);
     if (!input.success) throw new UserError("Please enter the company name and what you are looking for.");
-    return firstLook(input.data);
+    return firstLook(input.data, { country: readCountry(body) });
   });
 }

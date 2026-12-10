@@ -3,10 +3,14 @@
 import { z } from "zod";
 import awardData from "../data/awards.json";
 import { askJson, type AskJson } from "./claude";
+import { similarAwards } from "./awards-en";
 import { competitionFor, companyKey, isSameCompany } from "./competition";
+import { awardsLike } from "./fields";
+import { abroadOf, countryOf, dataFor } from "./countries";
 import { isPrivatePerson } from "./history";
 import { verifyQuotes } from "./match";
 import type { PackInput } from "./pack";
+import { searchEnglish } from "./search-en";
 import { searchSaved } from "./ted";
 import type { Award, CompanySize, RequirementMark, Tender, TenderMatch } from "./types";
 
@@ -46,8 +50,8 @@ const MAX_PARTNERS = 6;
 const MAX_PROOF = 3;
 
 const NOTE =
-  "These companies won public contracts with similar titles. We have not asked them. We don't know whether they hold exactly what you lack or want to bid, and they may bid against you. " +
-  "Anyone whose references you rely on must normally do that part of the work. Joint bids between competitors can raise competition-law questions, so please check the tender documents and get legal advice first.";
+  "They won similar public contracts. We have not asked them. They may also bid themselves. " +
+  "Check the tender rules on joint bids, and get legal advice first.";
 
 const Schema = z.object({
   gaps: z.array(z.object({
@@ -85,10 +89,13 @@ const searchable = new WeakMap<Award[], Tender[]>();
 const asTenders = (awards: Award[]) => searchable.get(awards) ?? (searchable.set(awards, awards.map(asTender)), searchable.get(awards)!);
 
 /** Past contracts worth showing to Claude: close to the tender, to what the user wants, and to each open point. */
-export function pastContracts(tender: Tender, points: RequirementMark[], purpose: string, awards: Award[]): Award[] {
+export function pastContracts(tender: Tender, points: RequirementMark[], purpose: string, allAwards: Award[]): Award[] {
+  const abroad = abroadOf(tender.id);
+  const awards = abroad ? allAwards : awardsLike(tender, allAwards);
   const byId = new Map(awards.map((a) => [a.id, a]));
-  const similar = competitionFor(tender, awards).competitors.flatMap((c) => c.examples.map((e) => e.awardId));
-  const search = (text: string) => (text.trim() ? searchSaved(text, asTenders(awards), { limit: 30 }).map((h) => h.tender.id) : []);
+  const find = abroad ? searchEnglish : searchSaved;
+  const similar = abroad ? similarAwards(tender, awards).map((s) => s.award.id) : competitionFor(tender, awards).competitors.flatMap((c) => c.examples.map((e) => e.awardId));
+  const search = (text: string) => (text.trim() ? find(text, asTenders(awards), { limit: 30 }).map((h) => h.tender.id) : []);
   const lists = [similar, search(tender.title), search(purpose), ...points.map((p) => search(p.requirement))];
   const inTurn = Array.from({ length: 30 }, (_, i) => lists.flatMap((l) => l[i] ?? [])).flat();
   return [...new Set(inTurn)].flatMap((id) => byId.get(id) ?? []).slice(0, MAX_CANDIDATES);
@@ -96,11 +103,17 @@ export function pastContracts(tender: Tender, points: RequirementMark[], purpose
 
 export async function findPartners(
   { profile, goal, match }: PackInput & { match: Pick<TenderMatch, "tender" | "marks" | "competition"> },
-  { ask = askJson, awards = awardData as Award[] }: { ask?: AskJson; awards?: Award[] } = {},
+  deps: { ask?: AskJson; awards?: Award[] } = {},
 ): Promise<PartnersResponse> {
   const { tender } = match;
+  const { ask = askJson } = deps;
+  const country = countryOf(tender.id), abroad = abroadOf(tender.id);
+  const awards = deps.awards ?? (country === "DE" ? awardData as Award[] : (await dataFor(country)).awards);
   // The match comes back from the browser, so its quotes are checked again.
-  const points = verifyQuotes(match.marks, tender).filter((m) => m.status !== "met");
+  // What the user said is missing comes first. Open questions only count when nothing is missing, or they would fill all the places.
+  const unshown = verifyQuotes(match.marks, tender).filter((m) => m.status !== "met");
+  const missing = unshown.filter((m) => m.status === "missing");
+  const points = missing.length ? missing : unshown;
   if (!points.length) return { gaps: [], partners: [], note: "We found no open requirement in this notice that a partner could help with. Please check the official documents." };
 
   const contracts = pastContracts(tender, points, goal?.purpose ?? "", awards)
@@ -109,7 +122,7 @@ export async function findPartners(
 
   const answer = await ask({
     schema: Schema,
-    system: RULES,
+    system: abroad ? RULES.replace("a German public tender", `a public tender in ${abroad.name}`) : RULES,
     user: [
       `<tender>\n${asData(`Title: ${tender.title}\nBuyer: ${tender.buyer}\n${oneLine(tender.descriptions.join(" "), 1200)}`)}\n</tender>`,
       `<open_points>\n${asData(points.map((p, i) => `${i + 1}. ${p.requirement} | notice: "${p.quote}" | our check: ${p.evidence}`).join("\n"))}\n</open_points>`,
@@ -117,9 +130,11 @@ export async function findPartners(
     ].join("\n\n"),
     effort: "low",
     maxTokens: 6000,
+    timeoutMs: 9_000,
   });
 
-  const rivals = new Set(match.competition.competitors.filter((c) => c.wins > 1).map((c) => companyKey(c.name)));
+  // Abroad we only have a few weeks of awards, so one win is already a sign.
+  const rivals = new Set(match.competition.competitors.filter((c) => c.wins > (abroad ? 0 : 1)).map((c) => companyKey(c.name)));
   const partners = new Map<string, Partner>();
   const gaps = points.map((point, i): Gap => {
     const found = answer.gaps.find((g) => g.pointNumber === i + 1);

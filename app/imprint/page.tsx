@@ -1,30 +1,32 @@
-// Imprint and privacy note. Text follows docs/legal-read.md. Everything in a <Fill> is for the owner to fill;
-// nothing here is invented. Must be completed and checked by a lawyer before any public host.
+// Imprint and privacy note. Provider data from the owner; processors as the code on main uses them (Dec 2026).
+// Fields in a <Fill> still need the owner's input. The owner, a lawyer, reviewed the legal wording.
 import type { ReactNode } from "react";
+import { Page } from "../ui/Page";
+import css from "./imprint.module.css";
 
-export const metadata = { title: "Imprint — Funding and tender matrix" };
+export const metadata = { title: "Imprint and privacy · GrantMax" };
 
-const Fill = ({ children }: { children: ReactNode }) => <mark>[Owner: {children}]</mark>;
+const Fill = ({ children }: { children: ReactNode }) => <mark>[{children}]</mark>;
 
 export default function Imprint() {
   return (
-    <main className="page imprint">
-      <h1 className="page-title">Imprint</h1>
-      <p><strong>Draft.</strong> The owner fills the marked fields before any public launch. A lawyer should check this page.</p>
+    <Page>
+      <div className={css.text}>
+      <h1>Imprint</h1>
 
       <h2>Provider</h2>
       <p>Information under § 5 DDG and § 18(1) MStV.</p>
       <p>
-        <Fill>full name, or company name and legal form</Fill><br />
+        HUELSENBECK creative solutions GmbH<br />
         <Fill>street and number</Fill><br />
-        <Fill>postcode and town, country</Fill>
+        <Fill>postcode</Fill> Berlin, Germany
       </p>
-      <p>Represented by: <Fill>name of the representative, only for a company; otherwise delete this line</Fill></p>
+      <p>Represented by the managing director: <Fill>name</Fill></p>
       <p>Email: <Fill>email address</Fill></p>
-      <p>Register: <Fill>register court and number, or delete this line</Fill></p>
-      <p>VAT ID: <Fill>VAT ID, or delete this line</Fill></p>
-      <p>Built by Team 2 at the Claude Impact Lab Munich.</p>
-      <p>Independent service. Not affiliated with the European Union or any funding body. Results are a first reading, not advice. Only the funding body or the buyer decides whether a company can apply.</p>
+      <p>Register: Amtsgericht Braunschweig, HRB 209350</p>
+      <p>Responsible for content under § 18(2) MStV: the managing director, address as above.</p>
+      <p>GrantMax was built by Team 2 at the Claude Impact Lab Munich on 10 December 2026. The source code is open under the MIT licence.</p>
+      <p>Independent service. Not affiliated with the European Union, any government or any funding body. Results are a first reading, not legal or tax advice. Only the funding body or the buyer decides whether a company can apply or win.</p>
 
       <h2>Sources and licences</h2>
       <p>Programme and notice texts are shown word for word, with a link to the source. Our own summaries are marked as written by the model.</p>
@@ -36,29 +38,30 @@ export default function Imprint() {
       </ul>
 
       <h2 id="privacy">Privacy note</h2>
-      <p><strong>Who is responsible.</strong> The provider named above.</p>
+      <p><strong>Controller.</strong> The provider named above (Art. 4(7) GDPR).</p>
 
-      <p><strong>What leaves this page, and to whom.</strong></p>
+      <p><strong>What we process, and who receives it.</strong></p>
       <ul>
-        <li>The website address you enter goes from our server to the reader service Jina Reader, run by Elastic (<Fill>name and address of the Elastic company that runs Jina Reader</Fill>). It fetches the home page and up to four more pages of that site, including the Impressum.</li>
-        <li>The page text, the profile fields, your answers and the purpose go to the model provider: Anthropic (Claude API) (<Fill>contracting Anthropic entity</Fill>), or, when it is set up, OpenRouter and the model provider behind it.</li>
-        <li>On the demo page for partners, the company name also goes to GLEIF (company register data), TED and CORDIS (EU tender and project data).</li>
-        <li>Our host receives your IP address and request data: <Fill>name of the host and how long it keeps access logs</Fill>.</li>
+        <li><strong>Company check.</strong> The website address you enter goes to the reader service Jina Reader (r.jina.ai, run by Elastic). It fetches the home page and a few more pages of that site, including the Impressum. If it is not available, our server fetches them. The page text, the profile, your answers and what you are looking for go to our AI model provider, Anthropic Ireland, Limited (Claude API), under Anthropic&apos;s commercial terms and data processing addendum. Anthropic does not use this data to train its models.</li>
+        <li><strong>Public company data.</strong> The company name goes to GLEIF (company register data), TED and CORDIS (EU tender and project data) to show public facts.</li>
+        <li><strong>Published profiles and calls.</strong> If a company publishes its profile, or a public office publishes a call, we store what was entered on our server until it is removed with its key. The key stays in your browser (local storage).</li>
+        <li><strong>Hosting.</strong> Our host, Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, receives your IP address and request data. Vercel keeps runtime logs for one hour to 30 days, depending on the plan.</li>
       </ul>
 
-      <p><strong>Personal data.</strong> A company website can name people, for example the managing director in the Impressum, and a sole trader&apos;s whole site is about a person. We ask the model not to repeat names, email addresses or phone numbers in the profile. We do not remove them before the text is sent.</p>
+      <p><strong>Personal data on company websites.</strong> A website can name people, for example the managing director in the Impressum, and a sole trader&apos;s whole site is about a person. We ask the model not to repeat names, email addresses or phone numbers in the profile. We do not remove them before the text is sent.</p>
 
-      <p><strong>Purpose and legal basis.</strong> We use the data only to draft the company profile and to show possible grants and tenders. Legal basis: our and the company&apos;s legitimate interest in finding fitting public funding and tenders, Art. 6(1)(f) GDPR. <Fill>confirm the legal basis with a lawyer</Fill></p>
+      <p><strong>Purpose and legal basis.</strong> Company check: to draft the company profile and show possible grants and tenders; legitimate interest in finding fitting public funding and contracts, Art. 6(1)(f) GDPR. Published profiles and calls: at the request of the company or office that publishes them, Art. 6(1)(b) GDPR.</p>
 
-      <p><strong>Storage.</strong> Our code writes nothing to a database or file on our server. The profile stays in your browser tab (session storage) and is gone when you close the tab. We set no cookies. The providers keep data under their own terms: Anthropic does not use API data to train its models; OpenRouter says it does not keep prompts unless the account opts in. <Fill>retention periods of each provider, from their contracts</Fill></p>
+      <p><strong>Storage.</strong> The company check is kept in your browser tab only and is gone when you close it. We set no cookies.</p>
 
-      <p><strong>Outside the EU.</strong> Anthropic and OpenRouter are based in the United States. Safeguard: <Fill>EU-US Data Privacy Framework or standard contractual clauses, per provider</Fill>.</p>
+      <p><strong>Outside the EU.</strong> Anthropic, Vercel and the provider of Jina Reader may process data in the United States. Safeguard: the EU-US Data Privacy Framework or standard contractual clauses under the providers&apos; data processing terms.</p>
 
-      <p><strong>No automated decision.</strong> The results are a first reading. They have no legal effect, and the funding body or buyer decides.</p>
+      <p><strong>No automated decision.</strong> The results are a first reading. They have no legal effect (Art. 22 GDPR); the funding body or buyer decides.</p>
 
-      <p><strong>Your rights.</strong> You can ask for access, correction, deletion or restriction of your data, and object to its use (Art. 15 to 21 GDPR), by email to the address above. You can complain to a data protection authority (Art. 77 GDPR): <Fill>name of the competent authority</Fill>.</p>
+      <p><strong>Your rights.</strong> You can ask for access, correction, deletion or restriction of your data, data portability, and object to its use (Art. 15 to 21 GDPR), by email to the address above. You can complain to a data protection authority (Art. 77 GDPR), for example the Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59–61, 10555 Berlin.</p>
 
       <p><a href="/">Back to the start</a></p>
-    </main>
+      </div>
+    </Page>
   );
 }

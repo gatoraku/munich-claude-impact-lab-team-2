@@ -1,0 +1,49 @@
+[
+  {
+    "id": "example-call-1",
+    "title": "Penetration tests for web applications and the office network",
+    "office": "City of Musterstadt, IT office",
+    "stage": "market consultation",
+    "excerpt": "The City of Musterstadt plans to buy penetration tests of its web applications and its office network for 24 months: two external tests and one internal test a year, each with a report and an action plan. Before the tender we would like to know which companies offer such tests, and which proofs small companies can easily provide.",
+    "deadline": "2027-01-29",
+    "noticeUrl": null,
+    "official": false,
+    "tenderId": null,
+    "example": true,
+    "messages": [
+      {
+        "text": "References from private customers count the same as references from public ones.",
+        "at": "2026-12-10T09:30:00.000Z"
+      }
+    ],
+    "createdAt": "2026-12-10T09:00:00.000Z"
+  },
+  {
+    "id": "example-call-2",
+    "title": "Accessible website for the city library",
+    "office": "City of Beispielhausen, culture office",
+    "stage": "published tender",
+    "excerpt": "The Beispielhausen city library gets a new, accessible website with an events calendar and an online catalogue. The contract covers concept, design, build and two years of maintenance. It is split into two lots: lot 1 design and build, lot 2 maintenance and hosting. Joint bids are allowed.",
+    "deadline": "2027-02-15",
+    "noticeUrl": null,
+    "official": false,
+    "tenderId": null,
+    "example": true,
+    "messages": [],
+    "createdAt": "2026-12-10T09:00:00.000Z"
+  },
+  {
+    "id": "example-call-3",
+    "title": "Training on artificial intelligence for public staff",
+    "office": "District of Musterland, staff office",
+    "stage": "market consultation",
+    "excerpt": "The District of Musterland wants to train about 300 employees in the safe use of artificial intelligence, on site and online, in groups of at most 20 people. We ask the market: which formats have worked well, and what timing is possible for small providers?",
+    "deadline": "2027-01-20",
+    "noticeUrl": null,
+    "official": false,
+    "tenderId": null,
+    "example": true,
+    "messages": [],
+    "createdAt": "2026-12-10T09:00:00.000Z"
+  }
+]

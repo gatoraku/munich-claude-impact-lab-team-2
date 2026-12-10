@@ -1,5 +1,6 @@
 import awardData from "../data/awards.json";
 import { companyKey } from "./competition";
+import { pauseTed } from "./ted";
 import type { Award, Profile, Reference } from "./types";
 import { fetchSite } from "./website";
 
@@ -321,7 +322,7 @@ interface Imprint {
 
 const LEGAL_FORM_WORD = "(?:gGmbH|GmbH|AG|SE|KGaA|KG|OHG|UG|eG|e\\.\\s?V\\.|Aktiengesellschaft)(?:\\s*&\\s*Co\\.?\\s*(?:KGaA|KG|OHG))?";
 /** From here on an Impressum names insurers, agencies and the like, with towns of their own. */
-const OTHER_PARTIES = /haftpflicht|versicherer|streitbeilegung|streitschlichtung|umsetzung|konzeption|webdesign|webagentur|realisierung|hosting|aufsichtsbehörde|datenschutzbeauftragt/i;
+const OTHER_PARTIES = /haftpflicht|versicherer|streitbeilegung|streitschlichtung|umsetzung|konzeption|webdesign|webagentur|realisierung|hosting|aufsichtsbehörde|datenschutzbeauftragt|data protection officer|supervisory authority|liability insurance|dispute resolution/i;
 const segmentsOf = (line: string) => line.split(/[|·•,;:–—]|\s-\s/).map((s) => s.replace(/^\s*(?:©|\(c\)|copyright|\d{4}|die|der)\s+/gi, "").trim()).filter(Boolean);
 /** The value when a page states exactly one, so that we never pick between two. */
 const only = (values: string[]) => (new Set(values).size === 1 ? values[0] : null);
@@ -424,7 +425,7 @@ async function loadTed(name: string, fetchImpl: typeof fetch, signal: AbortSigna
 
   // One request only. When it fails, the next check of this company may try again.
   const res = await fetchImpl(TED_API, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal });
-  if (res.status === 429) memory.pausedUntil = Date.now() + TED_PAUSE_MS;
+  if (res.status === 429) { memory.pausedUntil = Date.now() + TED_PAUSE_MS; pauseTed(fetchImpl); } // the tender search and the history pause too
   const data = JSON.parse(await res.text()) as { notices?: Record<string, unknown>[]; totalNoticeCount?: number };
   if (!res.ok || !Array.isArray(data.notices)) throw new Error(`TED answered ${res.status}`);
   const wins = data.notices.map((n): Win => {
@@ -448,7 +449,8 @@ async function loadTed(name: string, fetchImpl: typeof fetch, signal: AbortSigna
 
 const sampleWins = (awards: Award[]): Win[] =>
   awards.flatMap((a) => a.winners.map((w) => ({
-    id: a.id, procedure: a.id, title: a.title, buyer: a.buyer, date: a.publishedAt, names: [w.name], places: w.city ? [w.city] : [], url: a.url,
+    // One procurement is often published as one notice per lot (one cloud tender has 39). They count once, as in lib/competition.ts.
+    id: a.id, procedure: `${a.buyer}|${a.title.replace(/\blos\s*\d+/gi, "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")}|${a.publishedAt}`, title: a.title, buyer: a.buyer, date: a.publishedAt, names: [w.name], places: w.city ? [w.city] : [], url: a.url,
   })));
 
 interface Judged { fact: CompanyFact; work: PublicWork["items"] }
@@ -479,10 +481,10 @@ function contractsFact(name: string, city: string | null, live: Loaded<TedAnswer
     return { kind: result.kind, work, fact: fact(value, "ok", { sourceUrl: contracts[0].url, examples }) };
   };
 
-  const saved = judge(sampleWins(awards), false, "TED, the EU tender journal (our saved sample of German IT awards)", "in our saved sample of German IT awards");
+  const saved = judge(sampleWins(awards), false, "TED, the EU tender journal (our saved sample of German awards)", "in our saved sample of German awards");
   if (!live || saved.kind === "found") return saved;
   if (live.value) return judge(live.value.wins, live.value.more, "TED, the EU tender journal", "published in the EU since late 2023, across all sectors");
-  return { work: [], fact: { ...saved.fact, value: `${failed(live)} Our saved sample of German IT awards does not list this company.`, source: "TED, the EU tender journal" } };
+  return { work: [], fact: { ...saved.fact, value: `${failed(live)} Our saved sample of German awards does not list this company.`, source: "TED, the EU tender journal" } };
 }
 
 // ---------- EU research projects ----------

@@ -13,10 +13,9 @@ import { validPages } from "./motion/scan";
 import SAVED_PREVIEWS from "./saved/previews.json";
 import { Button, SafeLink, setQuery } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
-import { HEAD_LINKS } from "./links";
 import { LandingHero, LandingStory } from "./Landing";
 import { Intro } from "./Intro";
-import { BRAND, TAGLINE } from "./max/brand";
+import { SiteHead } from "./SiteHead";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -217,15 +216,7 @@ export function App() {
   const stepIndex = screen === "matrix" ? 2 : screen === "review" ? 1 : 0;
   return (
     <main className="page">
-      <header className="site-head">
-        <a className="brand" href={demo ? "/?demo=1" : "/"}>
-          <span className="brand-stars"><Stars size={40} /></span>
-          <span>{BRAND}<small className="tagline">{TAGLINE}</small></span>
-        </a>
-        <nav className="head-links" aria-label="More">
-          {HEAD_LINKS.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-          <a href="/map">Database map</a>
-        </nav>
+      <SiteHead home={demo ? "/?demo=1" : "/"}>
         <div className="head-right">
           <ol className="steps" aria-label="Progress">
             {["Website", "Profile", "Matrix"].map((label, i) => (
@@ -236,7 +227,7 @@ export function App() {
           </ol>
           <p className="data-asof num">Data as of 10 Dec 2026</p>
         </div>
-      </header>
+      </SiteHead>
 
       <div className="live" aria-live="polite">
         {progress && (
@@ -332,7 +323,7 @@ export function App() {
         <section className="sources" aria-label="Sources we read">
           <h2 className="rule-title"><span>Sources we read</span></h2>
           <p className="sources-line">TED · Förderdatenbank of the federal government · EU Funding &amp; Tenders Portal · State development banks</p>
-          <p className="sources-line num">Data as of 10 Dec 2026 · 1,531 grants · 351 tenders</p>
+          <p className="sources-line num">Data as of 10 Dec 2026 · 1,531 grants · 1,786 tenders</p>
           <p className="sources-line">Independent service. Sources are not partners or endorsers.</p>
         </section>
         </div>

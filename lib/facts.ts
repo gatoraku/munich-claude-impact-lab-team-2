@@ -28,6 +28,12 @@ const facts = (factData as unknown as { programmes: Record<string, ProgrammeFact
 /** The curated facts for a grant, or null when we have none. */
 export const factsFor = (grantId: string): ProgrammeFacts | null => facts[grantId] ?? null;
 
+/** What our research says when a programme is not clearly open, for the top of its card. Null when open or not researched. */
+export const statusWarning = (grantId: string): string | null => {
+  const f = factsFor(grantId);
+  return f && f.status !== "open" && f.statusNote ? careful(f.statusNote) : null;
+};
+
 /** "Rate not stated on page" is a note for us, not something to show as an amount. */
 const known = (text: string) => (/\bnot (?:stated|confirmed)|\bn\/a\b|sources conflict/i.test(text) ? null : careful(text) || null);
 
@@ -38,3 +44,17 @@ export function moneyFor(grantId: string): GrantMoney | null {
   const [rate, max] = [known(f.fundingRate), known(f.maxAmount)];
   return rate || max ? { rate, max, confirmed: f.verified, checkedOn: f.checkedOn, sourceUrl: f.sourceUrl } : null;
 }
+
+/** "Tax credit · legal entitlement" for a programme that is a legal right, such as the Forschungszulage. Null for discretionary grants. */
+export function entitlementKind(grantId: string): string | null {
+  const f = factsFor(grantId);
+  if (f?.rights !== "entitlement") return null;
+  return `${/tax credit/i.test(f.fundingType) ? "Tax credit" : "Funding"} · legal entitlement`;
+}
+
+/**
+ * Process steps (registering on the BSFZ portal, submitting the claim) are never conditions, and a tax credit is
+ * paid out even without profit or income. Marks like that are dropped for entitlement programmes.
+ */
+const NOT_A_CONDITION = /\bBSFZ\b|regist|submit|\bAntrag\b|application (?:is |was |has been )?(?:filed|made|sent)|Einkünfte|earns? (?:an? )?(?:income|profit)|\bprofit|Gewinn/i;
+export const isProcessStep = (m: { requirement: string; quote: string }) => NOT_A_CONDITION.test(`${m.requirement} ${m.quote}`);

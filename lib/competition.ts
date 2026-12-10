@@ -1,3 +1,4 @@
+import { awardsIn, fieldOf, sameTrade } from "./fields";
 import type { Award, Chance, Competition, CompanySize, Competitor, RequirementMark, Tender } from "./types";
 
 // Who won contracts like this one, and what that says about the user's chance.
@@ -339,14 +340,15 @@ function pairsIn(title: string): Set<string> {
  *    word is clear by itself ("Drupal", "SIEM")
  *  - the word is clear by itself and the contracts share a specific procurement code
  *  - the word is a compound that names the whole contract ("Penetrationstest")
+ * Outside IT a long word such as "Unterhaltsreinigung" is in every other title, so there it never counts as clear by itself.
  */
-function isStrong(tender: { title: string[]; all: string[]; pairs: Set<string> }, entry: Entry, cpv: number): boolean {
+function isStrong(tender: { title: string[]; all: string[]; pairs: Set<string> }, entry: Entry, cpv: number, it: boolean): boolean {
   const buyer = new Set(wordsOf(entry.award.buyer));
   const inAward = (w: string) => entry.words.has(w) && !buyer.has(w);
   const shared = tender.title.filter(inAward);
   if (shared.length === 0) return false;
   if (shared.some((w) => NAMES_A_CONTRACT.has(w))) return true;
-  const clear = shared.some(isClear);
+  const clear = it && shared.some(isClear);
   if (clear && cpv >= SPECIFIC_CPV) return true;
   if ([...tender.pairs].some((p) => entry.pairs.has(p) && p.split(" ").some((w) => shared.includes(w)))) return true;
   const words = clear ? tender.all.filter(inAward) : shared;
@@ -362,7 +364,7 @@ interface Similar {
 }
 
 /** `close` awards may name competitors. The wider `sample` only feeds the bid numbers. */
-function findSimilar(tender: Tender, index: Index): { close: Similar[]; sample: Similar[] } {
+function findSimilar(tender: Tender, index: Index, it: boolean): { close: Similar[]; sample: Similar[] } {
   const title = index.wordsIn(tender.title);
   const description = index.wordsIn(tender.descriptions.join(" "));
   // "Bonn" in a title names the buyer, not the subject.
@@ -387,6 +389,7 @@ function findSimilar(tender: Tender, index: Index): { close: Similar[]; sample: 
   const scored: Similar[] = [];
   for (const entry of index.entries) {
     if (entry.award.id === tender.id) continue;
+    if (!it && !sameTrade(tender.cpv, entry.award.cpv)) continue;
     const text =
       overlap(title, titleLength, entry.words, entry.wordsLength) +
       0.5 * overlap(description, descriptionLength, entry.words, entry.wordsLength);
@@ -395,7 +398,7 @@ function findSimilar(tender: Tender, index: Index): { close: Similar[]; sample: 
     const base = text + 0.35 * cpv;
     const score = base + (entry.buyer === buyer && base > 0.1 ? 0.1 : 0);
     if (score >= STEPS[STEPS.length - 1]) {
-      const strong = isStrong(subject, entry, cpv);
+      const strong = isStrong(subject, entry, cpv, it);
       scored.push({ entry, score, sameSubject: text >= SUBJECT_MATCH, strong });
     }
   }
@@ -431,19 +434,18 @@ function median(numbers: number[]): number {
  * Past winners of contracts similar to this tender. They are evidence of who is active in
  * this field, not confirmed bidders.
  */
-/** Product and service codes our past awards cover: software, IT services, computers, telecoms equipment and networks. */
-const IT_CPV = /^(48|72|30[0-3]|32|642|643|5031|5032|5033|5161|7995)/;
-
 export function competitionFor(
   tender: Tender,
   awards: Award[],
   opts: { excludeCompany?: string } = {},
 ): Competition {
-  // Our past awards are IT contracts. For other trades they would name the wrong rivals and the wrong number of bids.
-  if (tender.cpv.length && !tender.cpv.some((c) => IT_CPV.test(c)))
-    return { competitors: [], typicalBids: null, singleBidShare: null, similarAwards: 0, basis: "We only have past IT contracts, so we can't compare this one." };
-  const index = indexOf(awards);
-  const { close, sample } = findSimilar(tender, index);
+  // Our past awards are German. Tenders of EU institutions draw bidders from all of Europe.
+  if (tender.id.startsWith("eu-tender-"))
+    return { competitors: [], typicalBids: null, singleBidShare: null, similarAwards: 0, basis: "We only have past German contracts, so we can't compare this EU tender." };
+  const field = fieldOf(tender.cpv);
+  const it = !field || field === "it" || field.startsWith("goods-");
+  const index = indexOf(awardsIn(field, awards));
+  const { close, sample } = findSimilar(tender, index, it);
 
   const found = new Map<string, { relevance: number; wins: Award[] }>();
   for (const s of close) {
@@ -482,7 +484,7 @@ export function competitionFor(
     typicalBids: enough ? median(bids) : null,
     singleBidShare: enough ? bids.filter((n) => n === 1).length / bids.length : null,
     similarAwards: sample.length,
-    basis: basisFor(competitors.length > 0 ? close.length : 0, sample.length, enough),
+    basis: basisFor(competitors.length > 0 ? close.length : 0, sample.length, enough, field === "it"),
   };
 }
 
@@ -492,8 +494,8 @@ function differentTitles(wins: Award[]): Award[] {
   return wins.filter((_, i) => titles.indexOf(titles[i]) === i);
 }
 
-function basisFor(close: number, sample: number, hasBids: boolean): string {
-  const awards = (n: number) => `${n} past German IT ${n === 1 ? "award" : "awards"}`;
+function basisFor(close: number, sample: number, hasBids: boolean, it: boolean): string {
+  const awards = (n: number) => `${n} past German ${it ? "IT " : ""}${n === 1 ? "award" : "awards"}`;
   const winners =
     close > 0
       ? `The companies won ${close === 1 ? "a closely similar contract" : "closely similar contracts"} (based on ${awards(close)})`
@@ -566,7 +568,7 @@ export function chanceFor(marks: RequirementMark[], score: number | null, compet
   return result(level, metReason, openReason, bidsReason(competition));
 }
 
-function bidsReason({ typicalBids: n, singleBidShare }: Competition): string {
+export function bidsReason({ typicalBids: n, singleBidShare }: Competition): string {
   if (n === null) return "We have too few similar past awards to say how many bids are usual.";
   // A median can fall between two numbers.
   const count = Number.isInteger(n) ? `${n}` : `${Math.floor(n)} to ${Math.ceil(n)}`;
