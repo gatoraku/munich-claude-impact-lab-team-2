@@ -22,7 +22,7 @@ export default function Imprint() {
         13507 Berlin, Germany
       </p>
       <p>Represented by the managing director: Christoph Hempel</p>
-      <p>Email: <Fill>email address</Fill></p>
+      <p>Email: <a href="mailto:christoph@huelsenbeck.io">christoph@huelsenbeck.io</a></p>
       <p>Register: Amtsgericht Braunschweig, HRB 209350</p>
       <p>Responsible for content under § 18(2) MStV: Christoph Hempel, address as above.</p>
       <p>GrantMax was built by Team 2 at the Claude Impact Lab Munich on 10 December 2026. The source code is open under the MIT licence.</p>
