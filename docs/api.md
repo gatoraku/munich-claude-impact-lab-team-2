@@ -18,7 +18,7 @@ Call `/api/match` and `/api/grants` at the same time, so each list appears as so
 
 **How complete the answer is.** Both answers also carry optional numbers: `checked` (looked at in detail), `weak` (left out because the work is about something else) and `notChecked` (failed or took too long). `partial: true` means something is missing; the server does not keep such an answer, so asking again tries again. `/api/match` adds `live: false` when the live search gave nothing in time and only saved tenders were used. Each `TenderMatch` may carry `timeLeft: { days, note }`, worked out by code, for example "8 days left, 5 required points open".
 
-**Time limits.** Picking tenders may take 4 seconds, then the search order decides. One check may take 9 seconds, then it counts as `notChecked`. A website has 4 seconds to answer.
+**Time limits.** Picking tenders may take 4 seconds, then the search order decides. One check may take 9 seconds, then it counts as `notChecked`. A website has 6 seconds to answer.
 
 **Ask the user five things on the start screen:**
 
