@@ -2,6 +2,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import type { AskJson } from "./claude";
+import { eligibilityFor } from "./eligibility";
 import { goalBlock, checkTender, shortlist, verifyQuotes } from "./match";
 import { scoreMatch } from "./score";
 import type { Profile, RequirementMark, Tender } from "./types";
@@ -159,9 +160,9 @@ describe("checkTender", () => {
   test("says so when there is nothing to check", async () => {
     const none = fake({ summary: "Good topic.", marks: [], tips: [] });
     const result = await checkTender(profile, tender("858326-2026"), none);
-    expect(result).toEqual({ summary: expect.stringMatching(/^Good topic\. .*official documents/), marks: [], tips: [] });
+    expect(result).toEqual({ summary: expect.stringMatching(/^Good topic\. .*official documents/), marks: [], tips: [], unproven: [] });
     const unproven = fake({ summary: "", marks: [mark("frei erfundene Anforderung an den Bieter")], tips: [tip(1, "a")] });
-    expect(await checkTender(profile, move, unproven)).toEqual({ summary: expect.stringContaining("could not confirm"), marks: [], tips: [] });
+    expect(await checkTender(profile, move, unproven)).toEqual({ summary: expect.stringContaining("could not confirm"), marks: [], tips: [], unproven: expect.any(Array) });
   });
 
   test("notice and profile cannot close their data block; the rules stay fixed", async () => {
@@ -181,4 +182,15 @@ test("the search goal reaches Claude as data, and is left out when empty", () =>
   expect(block.match(/<\/search_goal>/g)).toHaveLength(1);
   expect(goalBlock({ purpose: "  ", durationMonths: null })).toBe("");
   expect(goalBlock(undefined)).toBe("");
+});
+
+test("a missing must-have whose quote can't be proven never ends as 'looks eligible'", async () => {
+  const notice = tenders.find((t) => (t.selectionCriteria[0]?.split(/\s+/).length ?? 0) > 10)!;
+  const good = { requirement: "A", quote: notice.selectionCriteria[0].split(/\s+/).slice(0, 8).join(" "), mandatory: true, evidence: "stated", status: "met" as const };
+  const bad = { requirement: "B", quote: "this sentence is nowhere in the notice at all", mandatory: true, evidence: "none", status: "missing" as const };
+  const ask = (async () => ({ summary: "s", marks: [good, bad], tips: [] })) as unknown as Parameters<typeof checkTender>[2] extends infer O ? NonNullable<O> extends { ask?: infer A } ? A : never : never;
+  const { marks, unproven } = await checkTender({ companyName: "X" } as never, notice, { ask });
+  expect(marks.map((m) => m.requirement)).toEqual(["A"]);
+  expect(unproven.map((m) => [m.requirement, m.status])).toEqual([["B", "ask"]]);
+  expect(eligibilityFor([...marks, ...unproven]).level).toBe("possible");
 });

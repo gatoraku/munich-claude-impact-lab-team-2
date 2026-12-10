@@ -154,7 +154,7 @@ export async function checkTender(
   profile: Profile,
   tender: Tender,
   { ask = askJson, goal, kind = "tender" }: { ask?: AskJson; goal?: SearchGoal; kind?: "tender" | "grant" } = {},
-): Promise<{ summary: string; marks: RequirementMark[]; tips: Tip[] }> {
+): Promise<{ summary: string; marks: RequirementMark[]; tips: Tip[]; unproven: RequirementMark[] }> {
   const answer = await ask({
     schema: CheckSchema,
     system: kind === "grant" ? GRANT_RULES : CHECK_RULES,
@@ -170,13 +170,17 @@ export async function checkTender(
     return verifyQuotes([{ ...m, status }], tender)[0];
   });
   const marks = slots.filter((m) => m !== undefined);
+  // A required condition we could not prove is not shown, but it must still count as open. Otherwise the result looks too good.
+  const unproven = answer.marks.slice(0, MAX_MARKS)
+    .filter((m, i) => m.mandatory && !slots[i])
+    .map((m): RequirementMark => ({ ...m, status: "ask" }));
   const tips = answer.tips
     .filter(({ markNumber }) => ["missing", "ask"].includes(slots[markNumber - 1]?.status ?? ""))
     .slice(0, MAX_TIPS)
     .map(({ action, why, impact }) => ({ action, why, impact }));
 
   const note = marks.length ? "" : answer.marks.length ? NOTHING_VERIFIED : NO_REQUIREMENTS;
-  return { summary: [answer.summary.trim(), note].filter(Boolean).join(" "), marks, tips };
+  return { summary: [answer.summary.trim(), note].filter(Boolean).join(" "), marks, tips, unproven };
 }
 
 // ---------- 3. Verify quotes ----------
