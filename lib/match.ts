@@ -168,6 +168,7 @@ This notice is a funding programme or call, not a tender. Read "bid" as applicat
 - A condition about the planned project is "ask" unless the search goal or the profile answers it.
 - fit: judge whether a project with the stated goal could be funded here. If nothing is said about such a project, general programmes are "partial".
 - Never suggest "Eignungsleihe" or "Bietergemeinschaft". Useful tips are describing the project, finding a required partner, or applying before starting work.
+- Process steps such as registering or submitting are never requirements. A tax credit is paid out even without profit.
 - Give no legal or tax advice, and never promise that funding will be granted.`;
 
 /** The same rules for a notice from another country, without German terms. */

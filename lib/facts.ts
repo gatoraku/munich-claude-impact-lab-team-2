@@ -44,3 +44,17 @@ export function moneyFor(grantId: string): GrantMoney | null {
   const [rate, max] = [known(f.fundingRate), known(f.maxAmount)];
   return rate || max ? { rate, max, confirmed: f.verified, checkedOn: f.checkedOn, sourceUrl: f.sourceUrl } : null;
 }
+
+/** "Tax credit · legal entitlement" for a programme that is a legal right, such as the Forschungszulage. Null for discretionary grants. */
+export function entitlementKind(grantId: string): string | null {
+  const f = factsFor(grantId);
+  if (f?.rights !== "entitlement") return null;
+  return `${/tax credit/i.test(f.fundingType) ? "Tax credit" : "Funding"} · legal entitlement`;
+}
+
+/**
+ * Process steps (registering on the BSFZ portal, submitting the claim) are never conditions, and a tax credit is
+ * paid out even without profit or income. Marks like that are dropped for entitlement programmes.
+ */
+const NOT_A_CONDITION = /\bBSFZ\b|regist|submit|\bAntrag\b|application (?:is |was |has been )?(?:filed|made|sent)|Einkünfte|earns? (?:an? )?(?:income|profit)|\bprofit|Gewinn/i;
+export const isProcessStep = (m: { requirement: string; quote: string }) => NOT_A_CONDITION.test(`${m.requirement} ${m.quote}`);

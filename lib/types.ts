@@ -133,7 +133,7 @@ export type TopicFit = "strong" | "partial" | "weak";
 /** The plain answer to "can we apply?", worked out by code from the marks. Never a legal decision. */
 export interface Eligibility {
   level: "likely" | "possible" | "unlikely" | "unknown";
-  headline: string; // "Good possible fit", "Possible fit, some points open", "Probably not a fit yet", "We can't tell yet"
+  headline: string; // "Good possible fit", "Possible fit, some points open", "Probably not a fit yet", "Not checked yet", "We can't tell yet"
   reason: string;
   blocking: string[]; // required conditions the profile does not meet
   met: number;
@@ -173,6 +173,8 @@ export interface GrantMatch {
   tips: Tip[];
   warning: string | null; // e.g. applications are paused; show it at the top
   money?: GrantMoney | null; // how much it pays, for the programmes our team has researched
+  /** Set for a legal entitlement such as the Forschungszulage: "Tax credit · legal entitlement". Missing for discretionary grants. */
+  kind?: string;
 }
 
 /** Copied by the team as the source words it. Show "please confirm" when `confirmed` is false. */

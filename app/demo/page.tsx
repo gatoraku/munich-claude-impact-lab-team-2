@@ -18,7 +18,7 @@ import ui from "../ui/theme.module.css";
 import { Facts } from "./Facts";
 import css from "./find.module.css";
 import { Result } from "./Result";
-import { answered, call, clock, count, day, deadlineOf, fromOf, idOf, pointsOf, saveFile, titleOf, type Answers, type Extra, type Match } from "./shared";
+import { answered, call, clock, count, day, deadlineOf, fromOf, idOf, kindOf, pointsOf, saveFile, titleOf, type Answers, type Extra, type Match } from "./shared";
 import { Waiting } from "./Waiting";
 
 /** All but Germany are a test. Add a country here when lib/countries.ts has its data. */
@@ -275,7 +275,7 @@ function Row({ match, on, pick }: { match: Match; on: boolean; pick: () => void 
   return (
     <button type="button" className={`${ui.box} ${ui.pick} ${css.result}`} aria-pressed={on} onClick={pick}>
         <b>{titleOf(match)}</b>
-        <span className={css.meta}>{deadline ? day(deadline) : "See programme"} · {fromOf(match)}</span>
+        <span className={css.meta}>{kindOf(match) && <>{kindOf(match)} · </>}{deadline ? day(deadline) : "See programme"} · {fromOf(match)}</span>
         {points.length > 0 && (
           <span className={css.small}>
             <FitBar size="sm" points={points.map((m) => ({ status: m.status, label: m.requirement }))} />

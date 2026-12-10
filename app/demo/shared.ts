@@ -16,13 +16,15 @@ export interface Extra { history?: TenderHistory; partners?: PartnersResponse; c
 
 export const MARK = { met: { icon: CircleCheck, word: "You show this" }, ask: { icon: CircleHelp, word: "Open" }, missing: { icon: CircleX, word: "Missing" } } as const;
 export const LEVEL: Record<Eligibility["level"], { word: string; status?: MarkStatus }> = {
-  likely: { word: "Good possible fit", status: "met" }, possible: { word: "Possible fit, points open", status: "ask" }, unlikely: { word: "Points missing", status: "missing" }, unknown: { word: "Not enough information" },
+  likely: { word: "Good possible fit", status: "met" }, possible: { word: "Possible fit, points open", status: "ask" }, unlikely: { word: "Points missing", status: "missing" }, unknown: { word: "Not checked yet" },
 };
 
 export const isTender = (m: Match): m is TenderMatch => "tender" in m;
 export const idOf = (m: Match) => (isTender(m) ? m.tender.id : m.grant.id);
 export const titleOf = (m: Match) => (isTender(m) ? m.tender.title : m.grant.title);
 export const fromOf = (m: Match) => (isTender(m) ? m.tender.buyer : m.grant.funder);
+/** "Tax credit · legal entitlement", only for a programme that is a legal right. */
+export const kindOf = (m: Match) => (isTender(m) ? null : m.kind ?? null);
 export const urlOf = (m: Match) => (isTender(m) ? m.tender.url : m.grant.url);
 export const deadlineOf = (m: Match) => (isTender(m) ? m.tender.deadline : m.grant.deadline);
 /** What the fit bar shows: the required points, or all points if none is marked as required. */
