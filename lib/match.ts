@@ -38,6 +38,7 @@ The user message gives a company profile and how many tenders to pick. Pick from
 - Judge the actual work: does it match the company's services, technologies, references and size?
 - Reselling licences or hardware, construction and telecom network jobs fit only companies that do that. A trade fits only its own trade: an electrician does not paint.
 - For a craft or building firm, work near its own city comes first: far-away building sites fit only if nothing nearer does.
+- The profile lists its services with the most important first. Among tenders that fit equally well, the one that buys the most important service comes first.
 - If there is a search goal, what the user is looking for comes first; the company must still be able to deliver it.
 - A preferred duration is a preference, not a rule. Compare it with "months" when the tender states it, and prefer a close match.
 - Prefer tenders with "checkable: yes" (the notice lists requirements). Pick at most two with "checkable: no".
@@ -148,7 +149,7 @@ marks: the requirements that decide whether this company can bid, most decisive 
 - Use the selection criteria. Only if there are none, use requirements for the bidder stated in the descriptions. If there are none either, return empty marks and tips. Never invent requirements.
 - requirement: under 15 words, with the numbers from the notice.
 - quote: copied word for word from one place in the notice, about 6 to 15 words, just enough to prove this requirement. No "...", no joining of separate passages, no translation, no corrections, even of typos. Code rejects any quote that is not found.
-- Reference projects always get two marks, each with its own quote. First the kind of work and the kind of client the notice wants to see, such as "Has won window cleaning for a public client": "met" when the profile names such a contract or client, with that client as evidence. Then one mark for the rest: number, size, dates, language, completion; "ask" unless the profile proves all of it.
+- Reference projects: if the profile names a contract or client of the kind the notice wants, write two marks, each with its own quote. Mark 1 is "met" and says only the work and the kind of client, such as "Has won window cleaning for a public client", with that client as evidence. Mark 2 is "ask" and holds the rest: number, size, dates, language, completion. If the profile names no such contract or client, write one single "ask" mark.
 - Never write an unproven condition into a "met" mark. A won public contract proves the award, not that the work is finished. If the notice wants a completed project, say so in the evidence of the open mark: "Contracts won, completion not stated."
 - mandatory: true if a bidder without it is excluded (minimum requirement, "Mindestanforderung", "muss", "mindestens", "zwingend" or a required proof); false if it is optional or only earns points.
 - evidence: one sentence under 10 words naming the fact in the profile behind the status; if the profile is silent, say what is not stated.
@@ -218,7 +219,7 @@ export async function checkTender(
   // One slot per answer mark, so tips can still find theirs after unproven marks are dropped.
   const slots = answer.marks.slice(0, MAX_MARKS).map((m): RequirementMark | undefined => {
     // "met" without any evidence is a question, not a yes.
-    const status = m.status === "met" && !m.evidence.trim() ? "ask" : m.status;
+    const status = m.status === "met" && (!m.evidence.trim() || onlyWon(m)) ? "ask" : m.status;
     const proven = verifyQuotes([{ ...m, requirement: careful(m.requirement), evidence: careful(m.evidence), status }], tender)[0];
     return proven && againstFacts(againstSize(proven, profile.size), profile, today);
   });
@@ -237,6 +238,10 @@ export async function checkTender(
   const note = marks.length ? "" : answer.marks.length ? NOTHING_VERIFIED : NO_REQUIREMENTS;
   return { fit: answer.fit, summary: [careful(answer.summary), note].filter(Boolean).join(" "), marks, tips, unproven };
 }
+
+/** A won contract proves the award. It does not prove that the work is finished, how large it was or when it was done. */
+const onlyWon = (m: { requirement: string; evidence: string }) =>
+  /\bwon\b|\baward/i.test(m.evidence) && /\b(?:completed|finished|last \w+ (?:\w+ )?years|within \w+ years|20\d\d|person-?days)\b/i.test(m.requirement);
 
 // ---------- 3. Size limits ----------
 

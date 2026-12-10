@@ -270,3 +270,11 @@ describe("advice and fit rules from the expert review", () => {
     expect(calls[1].system).not.toMatch(/\b(25|35) ?%/); // the rates are not confirmed in data/programme-facts.json
   });
 });
+
+test("a won contract ticks the kind of work, never a completed project", async () => {
+  const quote = "im Durchschnitt mindestens 1.100.000 € netto entsprechen";
+  const won = (requirement: string) => ({ ...mark(quote), status: "met" as const, requirement, evidence: "Won a contract for a public client." });
+  const marks = [won("Has won this work for a public client"), won("Completed project for a public client"), won("Comparable projects 2023-2025")];
+  const result = await checkTender(profile, move, fake({ fit: "strong", summary: "s", marks, tips: [] }));
+  expect(result.marks.map((m) => m.status)).toEqual(["met", "ask", "ask"]);
+});

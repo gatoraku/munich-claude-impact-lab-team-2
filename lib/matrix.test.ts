@@ -56,9 +56,9 @@ test("a paused programme is 'ask' (prepare now), a closed one is 'missing'", () 
   expect(statusCell("2026-01-01", null, "2026-12-10").status).toBe("missing");
 });
 
-test("paused programmes sort last", () => {
+test("paused programmes sort last, and the score alone does not move a row", () => {
   const row = (id: string, score: number | null, warning: string | null) => ({ id, score, warning }) as MatrixRow;
-  expect(sortRows([row("zim", 90, "paused"), row("a", 40, null), row("b", 70, null)]).map((r) => r.id)).toEqual(["b", "a", "zim"]);
+  expect(sortRows([row("zim", 90, "paused"), row("a", 40, null), row("b", 70, null)]).map((r) => r.id)).toEqual(["a", "b", "zim"]);
 });
 
 test("a keyword-only grant row passes the check of the screen", () => {

@@ -178,11 +178,12 @@ export const hasGap = (r: Pick<MatrixRow, "fit" | "marks">) =>
 /**
  * A legal entitlement (Forschungszulage) first, then rows without a known gap, then what only works through a call or as a
  * partner, then rows with a known gap. Paused programmes last: worth preparing for, never on top. Inside each group the work
- * itself decides, then how many points are settled, then the score. Equal rows keep the order the pipeline gave them.
+ * itself decides, then how many points are settled. Equal rows keep the order the pipeline gave them, as in bestFirst
+ * (lib/pipeline.ts): Claude picked best first, and a score built on open points is too rough to overrule it.
  */
 export function sortRows(rows: MatrixRow[]): MatrixRow[] {
   const group = (r: MatrixRow) => (r.warning ? 9 : r.kind === "grant" && entitlementKind(r.id) ? 0 : hasGap(r) ? 3 : r.access && noDirectWay(r.access) ? 2 : 1);
   const work = (r: MatrixRow) => WORK_RANK[r.work ?? "partial"];
   const level = (r: MatrixRow) => LEVEL_RANK[r.fit] ?? LEVEL_RANK.unknown;
-  return [...rows].sort((a, b) => group(a) - group(b) || work(a) - work(b) || level(a) - level(b) || (b.score ?? -1) - (a.score ?? -1));
+  return [...rows].sort((a, b) => group(a) - group(b) || work(a) - work(b) || level(a) - level(b));
 }
