@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";
 
-export const MODEL = "claude-opus-5-5";
+export const MODEL = process.env.CLAUDE_MODEL ?? "claude-haiku-5-5"; // Haiku or Sonnet only: never Opus. Set CLAUDE_MODEL=claude-sonnet-5-5 for harder checks
 
 /** An error whose message is safe to show to the user. */
 export class UserError extends Error {}
@@ -25,7 +25,7 @@ export function getClient(): Anthropic {
 // One limit for a call including its retries. Matching makes two calls in a row and has 120 seconds in total.
 const CALL_MS = 50_000;
 
-export const askJson: AskJson = async ({ schema, system, user, effort = "low", maxTokens = 16000 }) => {
+const askClaude: AskJson = async ({ schema, system, user, effort = "low", maxTokens = 16000 }) => {
   const format = zodOutputFormat(schema);
   const signal = AbortSignal.timeout(CALL_MS);
   // Not messages.parse(): it throws on a cut-off answer before we can see why it stopped.
@@ -50,3 +50,7 @@ export const askJson: AskJson = async ({ schema, system, user, effort = "low", m
   console.error(`Claude gave no usable answer: stop_reason ${res.stop_reason}, ${res.usage.output_tokens} output tokens`);
   throw new UserError("Claude could not answer this one. Please try again.");
 };
+
+/** Claude by default. LLM_PROVIDER=openrouter sends the same questions to OpenRouter models instead. */
+export const askJson: AskJson = async (args) =>
+  process.env.LLM_PROVIDER === "openrouter" ? (await import("./openrouter")).askOpenRouter(args) : askClaude(args);

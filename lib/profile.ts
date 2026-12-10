@@ -2,7 +2,8 @@
 import { z } from "zod";
 import { askJson, UserError, type AskJson } from "./claude";
 import type { Profile } from "./types";
-import { fetchSite as fetchRealSite, normalizeUrl } from "./website";
+import { fetchSiteBest as fetchRealSite } from "./reader";
+import { normalizeUrl } from "./website";
 
 const MIN_SITE_CHARS = 300;
 const MIN_TEXT_CHARS = 30;
