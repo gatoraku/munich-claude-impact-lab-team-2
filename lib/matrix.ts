@@ -1,0 +1,134 @@
+// Turns Vahid's grant and tender matches into rows of one comparison table. Pure functions, no network, no model.
+// Two views of the same rows: "expert" (Christoph's criteria, docs/funding-logic.md) and "keyword" (works from the data alone).
+import type { CompanySize, GrantMatch, Profile, RequirementMark, TenderMatch } from "./types";
+import { homeState } from "./grants";
+
+export type CellStatus = "met" | "missing" | "ask" | "info";
+export interface Cell { status: CellStatus; note: string }
+
+export const EXPERT_COLUMNS = ["applicant", "purpose", "size", "region", "timing", "status"] as const;
+export const KEYWORD_COLUMNS = ["topic", "region", "size", "timing", "type"] as const;
+export type ExpertColumn = (typeof EXPERT_COLUMNS)[number];
+export type KeywordColumn = (typeof KEYWORD_COLUMNS)[number];
+
+export interface MatrixRow {
+  kind: "grant" | "tender";
+  id: string;
+  title: string;
+  org: string; // funder or buyer
+  level: "eu" | "federal" | "state" | null; // null for tenders
+  fundingTypes: string[];
+  deadline: string | null;
+  url: string;
+  source: string; // credit line, shown with the original text
+  original: string; // the programme or notice text, word for word
+  score: number | null;
+  fit: "likely" | "possible" | "unlikely" | "unknown";
+  headline: string;
+  summary: string; // written by the model, shown apart from the original
+  warning: string | null;
+  marks: RequirementMark[];
+  expert: Record<ExpertColumn, Cell>;
+  keyword: Record<KeywordColumn, Cell>;
+}
+
+// ---------- expert view: group Vahid's requirement marks under Christoph's criteria ----------
+
+/** Order matters: the first pattern that fits wins, anything else counts as "who may apply". */
+const BUCKETS: [Exclude<ExpertColumn, "status">, RegExp][] = [
+  ["size", /\b(sme|kmu|small|medium|micro|employees?|headcount|turnover|balance sheet|company size)\b/i],
+  ["timing", /\b(start(ed)?|begun|before|already|deadline|date|period|timing|retroactive)\b/i],
+  ["region", /\b(region|state|bavaria|bayern|location|seat|based in|registered|germany|german|country|member state)\b/i],
+  ["purpose", /\b(purpose|project|research|r&d|development|innovation|invest|topic|field|activity|digital|energy|training|consult)/i],
+  ["applicant", /./],
+];
+
+export function cellFromMarks(marks: RequirementMark[]): Cell {
+  const missing = marks.find((m) => m.status === "missing");
+  if (missing) return { status: "missing", note: missing.requirement + (missing.evidence ? " — " + missing.evidence : "") };
+  const ask = marks.find((m) => m.status === "ask");
+  if (ask) return { status: "ask", note: ask.requirement + " — to confirm" };
+  if (marks.length) return { status: "met", note: marks.map((m) => m.requirement).join("; ") };
+  return { status: "ask", note: "Not checked yet" };
+}
+
+export function expertCells(marks: RequirementMark[], status: Cell): Record<ExpertColumn, Cell> {
+  const grouped: Record<string, RequirementMark[]> = {};
+  for (const m of marks) {
+    const bucket = BUCKETS.find(([, re]) => re.test(m.requirement))![0];
+    (grouped[bucket] ??= []).push(m);
+  }
+  const cell = (c: Exclude<ExpertColumn, "status">) => cellFromMarks(grouped[c] ?? []);
+  return { applicant: cell("applicant"), purpose: cell("purpose"), size: cell("size"), region: cell("region"), timing: cell("timing"), status };
+}
+
+/** Open, paused or past. Christoph: paused programmes (ZIM) are "prepare now", never "apply now". */
+export function statusCell(deadline: string | null, warning: string | null, today: string): Cell {
+  if (warning) return { status: "ask", note: warning };
+  if (deadline && deadline < today) return { status: "missing", note: "Closed on " + deadline };
+  return { status: "met", note: deadline ? "Open until " + deadline : "Open, no fixed date" };
+}
+
+// ---------- keyword view: only data we hold ----------
+
+const SIZE_LABEL: Record<Exclude<CompanySize, "unknown">, string> = {
+  micro: "Kleinstunternehmen", small: "Kleines Unternehmen", medium: "Mittleres Unternehmen", large: "Großes Unternehmen",
+};
+
+function topicCell(score: number | null): Cell {
+  if (score === null) return { status: "ask", note: "The text lists no conditions we can check" };
+  return { status: score >= 60 ? "met" : score >= 30 ? "ask" : "missing", note: "Match score " + score };
+}
+
+function timingCell(deadline: string | null, warning: string | null, today: string): Cell {
+  if (warning) return { status: "ask", note: warning };
+  if (!deadline) return { status: "ask", note: "No fixed date, check the source" };
+  return deadline < today ? { status: "missing", note: "Closed on " + deadline } : { status: "met", note: "Until " + deadline };
+}
+
+export function grantRow(m: GrantMatch, profile: Profile, today: string): MatrixRow {
+  const g = m.grant;
+  const state = homeState(profile);
+  const regionOk = g.regions.length ? (state ? g.regions.includes(state) : null) : true;
+  const sizes = g.keywords.filter((k) => k.startsWith("Größe:")).map((k) => k.slice(6).trim());
+  const wanted = profile.size === "unknown" ? null : SIZE_LABEL[profile.size];
+  const size: Cell = !sizes.length ? { status: "ask", note: "No size stated" }
+    : !wanted ? { status: "ask", note: "Company size unknown" }
+    : sizes.includes(wanted) ? { status: "met", note: wanted } : { status: "missing", note: "Listed for: " + sizes.join(", ") };
+  return {
+    kind: "grant", id: g.id, title: g.title, org: g.funder, level: g.level, fundingTypes: g.fundingTypes, deadline: g.deadline,
+    url: g.url, source: g.source, original: [g.summary, g.requirements].filter(Boolean).join("\n\n"),
+    score: m.score, fit: m.eligibility.level, headline: m.eligibility.headline, summary: m.summary, warning: m.warning, marks: m.marks,
+    expert: expertCells(m.marks, statusCell(g.deadline, m.warning, today)),
+    keyword: {
+      topic: topicCell(m.score),
+      region: regionOk === null ? { status: "ask", note: "Company state unknown" } : regionOk ? { status: "met", note: g.regions.join(", ") || "Applies in all of " + g.level } : { status: "missing", note: "Only in " + g.regions.join(", ") },
+      size, timing: timingCell(g.deadline, m.warning, today),
+      type: { status: "info", note: g.fundingTypes.join(", ") || "other" },
+    },
+  };
+}
+
+export function tenderRow(m: TenderMatch, profile: Profile, today: string): MatrixRow {
+  const t = m.tender;
+  const sameCity = t.buyerCity && profile.city && t.buyerCity.toLowerCase() === profile.city.toLowerCase();
+  return {
+    kind: "tender", id: t.id, title: t.titleEn ?? t.title, org: t.buyer, level: null, fundingTypes: [], deadline: t.deadline,
+    url: t.url, source: "TED, Tenders Electronic Daily", original: t.descriptions.join("\n\n"),
+    score: m.score, fit: m.eligibility.level, headline: m.eligibility.headline, summary: m.summary, warning: null, marks: m.marks,
+    expert: expertCells(m.marks, statusCell(t.deadline, null, today)),
+    keyword: {
+      topic: topicCell(m.score),
+      region: sameCity ? { status: "met", note: "Buyer in " + t.buyerCity } : { status: "info", note: t.buyerCity ? "Buyer in " + t.buyerCity : "Buyer city not stated" },
+      size: { status: "ask", note: "Check the selection criteria" },
+      timing: timingCell(t.deadline, null, today),
+      type: { status: "info", note: "tender" },
+    },
+  };
+}
+
+/** Best first; paused programmes last, as in the pipeline (they are worth preparing for, never on top). */
+export function sortRows(rows: MatrixRow[]): MatrixRow[] {
+  const rank = (r: MatrixRow) => (r.warning ? -2 : (r.score ?? -1));
+  return [...rows].sort((a, b) => rank(b) - rank(a));
+}

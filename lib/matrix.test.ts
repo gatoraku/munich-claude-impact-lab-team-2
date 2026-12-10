@@ -1,0 +1,30 @@
+import { expect, test } from "bun:test";
+import { cellFromMarks, expertCells, sortRows, statusCell, type MatrixRow } from "./matrix";
+import type { RequirementMark } from "./types";
+
+const mark = (requirement: string, status: RequirementMark["status"]): RequirementMark => ({ requirement, status, quote: "q", evidence: "e", mandatory: true });
+
+test("one missing mark makes the cell missing, even next to a met one", () => {
+  expect(cellFromMarks([mark("SME status", "met"), mark("Fewer than 250 employees", "missing")]).status).toBe("missing");
+});
+
+test("no marks means 'not checked', never a pass", () => {
+  expect(cellFromMarks([]).status).toBe("ask");
+});
+
+test("marks land under the criterion they talk about", () => {
+  const cells = expertCells([mark("Seat in Bavaria", "met"), mark("Project not yet started", "ask"), mark("Is an SME", "met")], statusCell(null, null, "2026-12-10"));
+  expect(cells.region.status).toBe("met");
+  expect(cells.timing.status).toBe("ask");
+  expect(cells.size.status).toBe("met");
+});
+
+test("a paused programme is 'ask' (prepare now), a closed one is 'missing'", () => {
+  expect(statusCell(null, "Applications paused", "2026-12-10").status).toBe("ask");
+  expect(statusCell("2026-01-01", null, "2026-12-10").status).toBe("missing");
+});
+
+test("paused programmes sort last", () => {
+  const row = (id: string, score: number | null, warning: string | null) => ({ id, score, warning }) as MatrixRow;
+  expect(sortRows([row("zim", 90, "paused"), row("a", 40, null), row("b", 70, null)]).map((r) => r.id)).toEqual(["b", "a", "zim"]);
+});
