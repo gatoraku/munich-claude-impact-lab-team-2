@@ -65,7 +65,8 @@ const IMPRESSUM = /impressum|imprint|legal notice|registergericht|handelsregiste
 async function findImpressum(home: URL, deadline: AbortSignal): Promise<string[]> {
   const urls = ["/impressum", "/imprint", "/legal-notice", "/de/impressum"].map((p) => home.origin + p);
   const pages = await Promise.all(urls.map((u) => read(u, deadline).catch(() => "")));
-  const i = pages.findIndex((t) => t.length > 300 && IMPRESSUM.test(t));
+  // A 404 page of a menu-heavy site still mentions "Impressum" in its footer, so it must be refused first.
+  const i = pages.findIndex((t) => t.length > 300 && IMPRESSUM.test(t) && !/returned error 4\d\d|page not found|seite nicht gefunden/i.test(t.slice(0, 400)));
   return i < 0 ? [] : [`## ${urls[i]}\n${pages[i]}`];
 }
 

@@ -12,6 +12,10 @@ test("pages become plain short text with their address", () => {
   expect(p[0]!.excerpt).not.toContain("http");
   expect(p[1]!.excerpt).toContain("HRB 123");
 });
+test("reader header lines and skip links are dropped", () => {
+  const p = toPreview("## https://a.de/\nTitle: A\nURL Source: https://a.de/\nMarkdown Content:\nSkip to content\nHello world");
+  expect(p[0]!.excerpt).toBe("Hello world");
+});
 test("a non-http address and empty pages are dropped", () => {
   expect(toPreview("## javascript:alert(1)\nx")).toEqual([]);
   expect(toPreview("")).toEqual([]);

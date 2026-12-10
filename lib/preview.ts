@@ -3,6 +3,9 @@ export interface PreviewPage { url: string; title: string; excerpt: string; char
 
 const clean = (s: string) => s
   .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1") // links and images keep only their words
+  .replace(/^(Title|URL Source|Published Time|Markdown Content|Warning):.*$/gm, " ")
+  .replace(/Skip to content/gi, " ")
+  .replace(/\bImage \d+:\s*/g, "")
   .replace(/https?:\/\/\S+/g, "")
   .replace(/[#*_>`|]+/g, " ")
   .replace(/\s+/g, " ")
