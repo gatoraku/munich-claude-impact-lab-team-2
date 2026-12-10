@@ -69,3 +69,6 @@
 .hint { padding: 12px 16px; border-radius: 8px; background: var(--tint); }
 .urgent span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
 .money { display: grid; gap: 4px; padding: 14px 16px; border-radius: 10px; background: var(--tint); }
+.sides { display: flex; gap: 4px; margin-bottom: 18px; }
+.sides a { padding: 6px 14px; border-radius: 99px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.sides a[href]:hover { background: var(--tint); } .sides a[aria-current] { background: var(--ink); color: #fff; }

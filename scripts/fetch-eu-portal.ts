@@ -2,7 +2,7 @@
 //   - data/grants-cascade.json: cascade-funding calls (FSTP). EU-funded projects pass part of their budget on to
 //     startups and SMEs through their own open calls. These are small, fast grants, often EUR 10,000–200,000.
 //   - data/tenders-eu.json: tenders run by the Commission, its agencies and EU houses, many below the TED thresholds.
-// Run: bun scripts/fetch-eu-portal.ts (also under Node 22.18+). See docs/research/10-more-sources.md.
+// Run: bun scripts/fetch-eu-portal.ts (also under Node 22.18+). See docs/research/11-more-sources.md.
 // Contact details are cut from all texts, and the run stops if any are left.
 import { writeFile } from "node:fs/promises";
 import type { Grant, Tender } from "../lib/types";
