@@ -46,13 +46,15 @@ Screen 2, review: left two thirds hold the profile fields in sections (Company, 
 
 Screen 3, matrix: a summary bar with large plain numbers (possible fits, points to confirm, paused to prepare for, rows not checked), the company name and purpose, then the notes banner if there are notes. A sticky filter bar with five real dropdowns (view, type, level, fit, funding type) with visible labels, a Reset button and the count. A full-width table with a sticky header, rows at least 52px high, a score with a small bar, 28px marks (check, question mark, cross, dash, info value) each with symbol plus accessible name, the status column as a word, a Prepare now tag on paused programmes. The expanded row is the heart of the product: a check strip of the six expert criteria with symbol plus word and one verdict; a two column grid with the original programme or notice text on the left (serif, verbatim, source link and credit line) and the requirement marks on the right as a numbered list with status, word and quote; each quote is found in the text by indexOf and the phrase is tinted and carries the same number badge (split the string in React, never inject HTML); choosing a mark with a click, Enter or focus sets the active mark and scrolls to its phrase; if the quote is not in the text the mark says "quote not found in text"; below, our own summary under its own heading marked as written by the model; a status list (status, deadline, level, funding type, source). Under the table: the watch list and the Forschungszulage card side by side, then the recommendations block.
 
+Star meaning: the arc is a brand mark and a progress signal only. Lit stars mean steps done or work happening, never quality. Every use has a text label beside it and aria-hidden on the SVG. With prefers-reduced-motion all stars are lit and still; check this by setting the media query in devtools and say so in the critique.
+
 Where the stars appear (all of them carry meaning, none is wallpaper):
 1. Header mark on every screen, and the favicon (app/icon.svg, the arc in navy).
 2. Start screen showpiece, as above, and in the footer a row of seven small stars as a divider.
 3. The step indicator: three stars (Website, Profile, Matrix) that fill in the accent colour as the user moves forward, with the step name as text beside each (never stars alone).
 4. The waiting state while the site is read or the matrix is built: the seven stars of the arc light up one by one, about 600ms apart, looping, with the words of what is happening ("Reading the website", "Checking grants"). Under prefers-reduced-motion all seven are lit and still.
 5. Section dividers: a short row of three small stars in the rule line between the big sections of the matrix screen.
-6. A single small star as the bullet before "Possible fit" in the Fit column. Never a star rating: stars are never used to show how good a fit is, and nothing is scored in stars.
+6. (Removed after the Codex review: no star in the Fit column, so a star can never read as a rating.)
 
 Motion: screens fade and rise 8px in 160ms with ease-out, matrix rows stagger by 30ms the first time only, expanding is under 160ms, nothing else moves, all of it off under prefers-reduced-motion.
 
@@ -101,3 +103,19 @@ Muse (wonder) builds in its own worktree and may touch app/page.tsx, app/layout.
 - The star arc, its use in the favicon and loading state, and the footer line are not legally reviewed. Owner: Hugo, with Kiro or a lawyer, before any public host. If the verdict is no, the fallback is the single star and the three-star divider, a change in one component (app/components/Stars.tsx).
 - The Imprint page holds placeholder text. Owner: Hugo.
 - The research note on the EU emblem rules is from memory and was not checked against the official text. Owner: Hugo.
+
+## Round 1 Codex review (NO-GO on the first draft) and resolutions
+
+Codex judged the arc clear enough of the EU emblem only with the mitigations already in this spec, and required legal clearance before public hosting (kept, owner: Hugo). Its other points are folded in here:
+
+1. Build in passes, not one go. Pass 1: tokens, Stars, header and footer, start screen, saved examples. Pass 2: profile review and matrix with the expanded row and the eight functional fixes. Pass 3: loading visualisation. Push after each pass. Anything not finished at pass 3 is listed as open instead of rushed.
+2. Quote to phrase link: match after normalising whitespace and case and Unicode form. If the whole quote is missing, try its first 40 characters. If still missing, show "quote not found in text" and no tint. Quotes may be German, translated or partial, so never claim a match that was not found, and never inject HTML.
+3. No star in the Fit column (done above).
+4. Data freshness: show "Data as of <date>" only from a date the data actually carries; the saved examples carry 10 Dec 2026. No invented date.
+5. Response validation: reject a matrix answer whose rows, kinds, titles or cells are missing, with the retry message.
+6. Fonts: system stacks only, with Georgia as the safe serif; do not depend on Iowan being installed.
+7. Mobile: under 720px the table becomes stacked cards (one per programme, marks as a row of symbols with words); filters collapse behind one button; targets 44px.
+
+## Rules from Vahid (issue 35) that apply to our screens
+
+Many icons, always next to a word (inline SVG, no package). Real tabs for the views (expert and keyword view as a tablist with keyboard arrows). Very short texts, no paragraphs on the start and review screens. Neutral words: we are a public platform, so no winning slogans; the tagline is "Where companies and public offices meet." Link to /demo, /buyer and /phone from the header as plain links.
