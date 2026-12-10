@@ -14,10 +14,9 @@ const ICON = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke
 
 const EXPERT: [keyof MatrixRow["expert"], string][] = [["applicant", "Who may apply"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"], ["timing", "Timing"], ["status", "Status"]];
 const KEYWORD: [keyof MatrixRow["keyword"], string][] = [["topic", "Topic"], ["region", "Region"], ["size", "Size"], ["timing", "Timing"], ["type", "Funding type"]];
-const HINT_FOR: Partial<Record<keyof MatrixRow["expert"], keyof MatrixRow["keyword"]>> = { purpose: "topic", region: "region", size: "size", timing: "timing" };
 
 const FILTERS = {
-  type: [["all", "Grants and tenders"], ["grant", "Grants"], ["tender", "Tenders"]],
+  type: [["all", "All types"], ["grant", "Grants"], ["tender", "Tenders"]],
   level: [["all", "All levels"], ["eu", "EU"], ["federal", "Federal"], ["state", "State"]],
   fit: [["all", "Any fit"], ["fits", "Likely or possible fit"], ["likely", "Good possible fit"], ["possible", "Possible fit"], ["unlikely", "Probably not a fit"], ["unknown", "Can't tell yet"]],
 } as const;
@@ -38,18 +37,12 @@ const RECOMMENDATIONS: [string, string][] = [
 const DUE = "2026-12-31";
 const GLYPH: Record<string, string> = { met: "✓", ask: "?", missing: "✕", info: "i" };
 
-/** Expert cell. A still-open (ask, not checked) cell may carry a quiet keyword hint; verified cells never change. */
-function ExpertCellView({ row, colKey, cell }: { row: MatrixRow; colKey: keyof MatrixRow["expert"]; cell: Cell }) {
-  const hintKey = HINT_FOR[colKey];
-  const hint = cell.status === "ask" && cell.note === "Not checked yet" && hintKey ? row.keyword[hintKey] : null;
-  return (
-    <span className="cell-stack">
-      <StatusMark cell={cell} />
-      <span className="cell-word">{statusLabel(cell)}</span>
-      {hint && hint.status === "met" && <span className="keyword-hint" title={"Keyword view: " + hint.note}>keyword match, not checked</span>}
-    </span>
-  );
+function ExpertCellView({ cell }: { cell: Cell }) {
+  return <span className="cell-stack"><StatusMark cell={cell} /><span className="cell-word">{statusLabel(cell)}</span></span>;
 }
+
+/** "2026-12-29" as "29 Dec 2026". */
+const shortDate = (iso: string | null) => (iso ? new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "None given");
 
 export function Matrix({ rows, notes, overview, company, purpose, profileLines, onEdit }: { rows: MatrixRow[]; notes: string[]; overview?: Overview | null; company: string; purpose?: string; profileLines?: string[]; onEdit: () => void }) {
   const q = useSearchParams();
@@ -143,9 +136,9 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
 
       <div className="summary-bar" role="group" aria-label="Summary">
         <span><strong className="num">{fits}</strong> likely or possible fits</span>
-        <span><strong className="num">{confirm}</strong> points to confirm</span>
-        <span><strong className="num">{watch.length}</strong> paused, prepare now</span>
-        <span><strong className="num">{notChecked}</strong> not checked</span>
+        <span><strong className="num">{confirm}</strong> with points to confirm</span>
+        {watch.length > 0 && <span><strong className="num">{watch.length}</strong> paused, prepare now</span>}
+        {notChecked > 0 && <span><strong className="num">{notChecked}</strong> without checked points</span>}
       </div>
 
       {notes.length > 0 && (
@@ -178,10 +171,9 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       </form>
       </div>
       {level !== "all" && <p className="hint view-note">Level applies to grants. Tenders are hidden while a level is chosen.</p>}
-      <p className="hint view-note keyword-warning">
-        <StatusMark cell={{ status: "met", note: KEYWORD_HIT }} keyword /> <strong>{KEYWORD_HIT}:</strong> a hit from keywords only, never a verified pass.
-        {view === "expert" ? " Expert columns are grouped automatically; a dash means not checked yet." : " Switch to Expert check for what the model verified against the text."}
-      </p>
+      {kw && <p className="hint view-note keyword-warning">
+        <StatusMark cell={{ status: "met", note: KEYWORD_HIT }} keyword /> <strong>{KEYWORD_HIT}:</strong> a hit from keywords only, never a verified pass. Switch to Expert check for what the model verified against the text.
+      </p>}
       <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown</p>
 
       {rows.length === 0 ? <p className="empty-box">No results were returned for this profile.</p> : (
@@ -217,12 +209,12 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
                       {r.score != null ? <span className="score num">{r.score} / 100</span> : <span className="score-none">No score yet</span>}
                       <span className="scorebar" aria-hidden="true"><span style={{ width: (r.score ?? 0) + "%" }} /></span>
                     </td>
-                    {cellsOf(r).map(([label, cell, k]) => (
+                    {cellsOf(r).map(([label, cell]) => (
                       <td key={label} className="c-cell">
-                        {view === "expert" ? <ExpertCellView row={r} colKey={k as keyof MatrixRow["expert"]} cell={cell} /> : <span className="cell-stack"><StatusMark cell={cell} keyword /><span className="cell-word">{statusLabel(cell, true)}</span></span>}
+                        {view === "expert" ? <ExpertCellView cell={cell} /> : <span className="cell-stack"><StatusMark cell={cell} keyword /><span className="cell-word">{statusLabel(cell, true)}</span></span>}
                       </td>
                     ))}
-                    <td className="c-date num">{r.deadline ?? "None given"}</td>
+                    <td className="c-date num">{shortDate(r.deadline)}</td>
                   </tr>
                   <tr className="detail-row" hidden={!isOpen}>
                     <td colSpan={cols.length + 3} id={detail}>
@@ -359,7 +351,7 @@ function Detail({ r, cells, keyword, detailId }: { r: MatrixRow; cells: readonly
         <p>{r.summary || "No summary yet; this row was not checked by the model."}</p>
         <dl className="status-list">
           <div><dt>Status</dt><dd>{r.warning ? "Paused — prepare now" : "Open"}</dd></div>
-          <div><dt>Deadline</dt><dd className="num">{r.deadline ?? "None given"}</dd></div>
+          <div><dt>Deadline</dt><dd className="num">{shortDate(r.deadline)}</dd></div>
           <div><dt>Level</dt><dd>{r.level ? LEVEL[r.level] : "Tender"}</dd></div>
           <div><dt>Funding type</dt><dd>{r.fundingTypes.join(", ") || "Tender"}</dd></div>
           <div><dt>Source</dt><dd>{r.source}</dd></div>
