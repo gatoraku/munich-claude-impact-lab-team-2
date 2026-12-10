@@ -2,7 +2,7 @@
 .top { flex: none; padding-bottom: var(--s4); font-size: 28px; }
 .side, .side section, .groups, .groups > section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .side { gap: var(--s4); padding-bottom: var(--s5); } .side section, .groups > section { gap: var(--s3); } .groups { gap: var(--s5); } .side section { margin-top: var(--s2); }
-.side h3, .groups h3 { margin: 0; }
+.side h3, .groups h3 { margin: 0; } .side :focus-visible { outline-offset: -2px; }
 .screen section[aria-label="Result"] { padding: 0; border: 0; border-radius: 0; background: none; }
 .icons { display: flex; gap: var(--s2); align-items: center; justify-self: start; }
 .start { justify-self: start; }
