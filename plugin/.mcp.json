@@ -1,0 +1,1 @@
+{ "mcpServers": { "grantmax": { "type": "http", "url": "https://grantmax.vercel.app/api/mcp" } } }

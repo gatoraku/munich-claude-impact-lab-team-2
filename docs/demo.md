@@ -54,6 +54,7 @@ _For issue #89, 10 Dec 2026. Based on Christoph's draft. Live site: https://gran
 | "Is a question to the office really allowed?" | "Yes, it's a normal step in German procurement. The company sends it itself, before the deadline." |
 | "How do you stop fake offices?" | "New sign-ups are closed today. Next are verified office accounts." |
 | "Does the list of fitting companies treat bidders equally?" | "The tender stays open to everyone. The list only shows an office whether its rules are too narrow. A lawyer should check it before real use." |
+| "Why open source?" | "Public contracts are paid with public money, so the tool should be open too. A city or a chamber can run its own copy, and anyone can install our plugin in Claude Code." |
 | "Is this legal advice?" | "No. It's an estimate with sources." |
 | "Have real companies used it?" | Say only what is true: "Our funding expert tested it and found mistakes, and we fixed them today. Company tests are next." |
 

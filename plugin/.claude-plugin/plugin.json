@@ -1,0 +1,9 @@
+{
+  "name": "grantmax",
+  "version": "1.0.0",
+  "description": "Find German and EU tenders and grants for a small company, see what is missing, ask the office, and fill in the application.",
+  "author": { "name": "Team 2, Claude Impact Lab Munich" },
+  "homepage": "https://grantmax.vercel.app",
+  "repository": "https://github.com/gatoraku/munich-claude-impact-lab-team-2",
+  "license": "MIT"
+}

@@ -13,6 +13,8 @@ export interface AskPoint {
 }
 
 const squash = (s: string) => s.replace(/\s+/g, " ").trim();
+/** Is this really in the text? Ignores line breaks, capitals and the kind of quotation mark. */
+export const quotedIn = (quote: string, text: string) => bare(text).toLowerCase().includes(bare(quote).toLowerCase());
 const bare = (s: string) => squash(s).replace(/[„“”"]/g, "'").replace(/[.;,:]$/, "");
 /** A quote that starts in the middle of a sentence shows it. */
 const cited = (quote: string) => (/^\p{Ll}/u.test(squash(quote)) ? "… " : "") + bare(quote);

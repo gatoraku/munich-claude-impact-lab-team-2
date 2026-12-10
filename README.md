@@ -66,13 +66,19 @@ Our **connector** lets an AI app search our tenders and grants for you. Technica
 | App | Steps |
 |---|---|
 | 🟠 **Claude** (web and desktop) | Open **Settings**, then **Connectors**, then **Add custom connector**. Name it `GrantMax`, paste the address and save. In a team account, an owner may have to add it first |
-| ⌨️ **Claude Code** | Run the command below |
+| ⌨️ **Claude Code** | Install our plugin with the two commands below |
 | 🟢 **ChatGPT** | Turn on developer mode, then add the address as a new app without login |
 | 🧩 **Other MCP apps** | Add a remote server of the type "Streamable HTTP" with the address |
 
 ```bash
-claude mcp add --transport http grantmax https://grantmax.vercel.app/api/mcp
+claude plugin marketplace add gatoraku/munich-claude-impact-lab-team-2
 ```
+
+```bash
+claude plugin install grantmax@grantmax
+```
+
+The plugin brings the connector and the application helper together, straight from this repository.
 
 #### 2️⃣ Ask in your own words
 
@@ -81,6 +87,7 @@ Open a new chat and check that GrantMax is switched on. Then try:
 - 🔎 "Which public tenders fit a company that does penetration testing?"
 - 💶 "Which grants fit a bakery in Regensburg that wants to save energy?"
 - 📜 "What must a bidder prove for tender 826634-2026, and who won similar contracts?"
+- 🙋 "We have no project in English. Ask the office if there is another way."
 - 📝 "Help me apply for tender 826634-2026."
 
 It works in German and other languages too.
@@ -93,6 +100,7 @@ It works in German and other languages too.
 | 📄 `get_tender` | Reads one tender: proof, scoring, past winners |
 | 💶 `find_grants` | Finds grants, loans and EU calls for a plan |
 | 📄 `get_grant` | Reads one grant: who may apply, conditions, amounts |
+| 🙋 `ask_office` | Writes a question to the office about a rule in your way, in five languages. It accepts only quotes that are really in the notice |
 | 🧮 `check_application` | Checks your drafted texts against the facts you confirmed |
 | 🏢 `find_companies` | Finds companies on the platform |
 | 📢 `list_open_calls` | Lists tenders that offices published on the platform |
@@ -109,7 +117,7 @@ Claude suggests, checks and edits the texts for your application, one field at a
 - 🧮 **Checked by code:** we flag numbers and certificates you never confirmed, open gaps and texts that are too long.
 - 🧑‍⚖️ **You decide:** Claude never sends, signs or ticks a legal declaration.
 
-**Set up:** add the connector, then upload the [skill](https://grantmax.vercel.app/grantmax-application.zip) in Claude under Settings, Capabilities, Skills. In Claude Code, copy `skills/grantmax-application` to `~/.claude/skills/`.
+**Set up:** add the connector, then upload the [skill](https://grantmax.vercel.app/grantmax-application.zip) in Claude under Settings, Capabilities, Skills. In Claude Code, the plugin above already has it.
 
 ### ⚠️ What it can't do
 
@@ -146,6 +154,17 @@ Open <https://grantmax.vercel.app>.
 | 🔬 Amounts and status | 38 key programmes | Researched by our team |
 
 📅 Saved on 10 December 2026. Terms and credits: [`data/README.md`](data/README.md).
+
+## 💚 Why open source
+
+Public contracts are paid with public money. The tool that explains them should be open too.
+
+- 🔍 **Check us:** every rule we apply is in the code. We show the official sentence behind each point.
+- 🔌 **Use the parts:** the connector works in any MCP app, the plugin installs with two commands, and the office check can run on its own.
+- 🏙️ **Make it yours:** a city, a chamber of commerce or another country can run its own copy. Put your tenders and grants as JSON in `data/`, add a Claude API key, and start it. No database needed.
+- 🤝 **Improve it:** found a wrong result? Open an issue with the link to the notice.
+
+The code is MIT-licensed. The data keeps the licences of its sources, see [Data](#-data).
 
 ## 🚀 What's next
 
@@ -185,7 +204,7 @@ bun run dev
 | [`data/`](data/README.md) | All data as JSON, with sources and terms |
 | [`docs/`](docs/README.md) | API guide, funding logic and our research |
 | [`scripts/`](scripts) | Download the data and save the demo results |
-| [`skills/`](skills) | The skill that helps with application forms |
+| [`plugin/`](plugin) | The plugin for Claude Code: our connector and the skill that helps with application forms |
 
 ## 👥 Team
 
