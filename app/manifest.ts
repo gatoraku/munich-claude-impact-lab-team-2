@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Find public tenders and grants that may fit your company, and who you could win them with.",
     start_url: "/",
     display: "standalone",
-    background_color: "#12235a",
-    theme_color: "#12235a",
+    background_color: "#213F53",
+    theme_color: "#213F53",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },

@@ -1,4 +1,5 @@
 "use client";
+import { ArrowUp, CalendarClock, CircleHelp, Coins, Compass, FileText, Landmark } from "lucide-react";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { MatrixRow } from "@/lib/matrix";
 import { ClusterGraph, type ClusterNode } from "./motion/ClusterGraph";
@@ -94,19 +95,23 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
             nodes={view.nodes} ghosts={view.ghosts} backbone={view.backbone} hubs={view.hubLabels} companyName={company || "Your company"} tourIds={tourIds} litId={litId}
             totalItems={data.items.length} chipSync={chipSync}
             onSelect={setSelected}
-            caption={`All ${data.items.length.toLocaleString("en-GB")} saved programmes, by theme. Faded: not in your result. ${view.inGraph} of your ${rows.length} results are on this map. Saved ${data.built}.`}
+            caption={`${view.inGraph} of your ${rows.length} results, among ${data.items.length.toLocaleString("en-GB")} saved programmes. Faded dots are not in your result.`}
           />
           {tourRows.length > 0 && (
             <div className="match-stack" aria-label="Strongest matches Max lands on">
-              <p className="match-stack-head">Look here first</p>
+              <p className="match-stack-head"><Compass size={20} aria-hidden="true" />Look here first</p>
               <div className="match-stack-cards">
                 {tourRows.map((r, i) => (
                   <article key={r.id} className="match-card" style={{ "--stack-i": i } as CSSProperties}
                     onMouseEnter={() => onLit?.(r.id)} onMouseLeave={() => onLit?.(null)}>
-                    <p className="match-card-kind">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? ` · ${r.level}` : ""} · {r.org}</p>
+                    <p className="mc-top"><span className="mc-no">{i + 1}</span><span className="mc-tag">{r.kind === "grant" ? <Coins size={15} aria-hidden="true" /> : <FileText size={15} aria-hidden="true" />}{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? `, ${r.level}` : ""}</span></p>
                     <h3>{r.title}</h3>
-                    <p>{r.headline}</p>
-                    <p className="match-card-meta">{r.deadline ? `Deadline ${r.deadline}` : "No deadline given"} · <a href="#matrix-table">See it in the table</a></p>
+                    <ul className="mc-facts">
+                      <li><Landmark size={16} aria-hidden="true" />{r.org}</li>
+                      <li><CircleHelp size={16} aria-hidden="true" />{r.headline}</li>
+                      <li><CalendarClock size={16} aria-hidden="true" />{r.deadline ? `Deadline ${r.deadline}` : "No deadline given"}</li>
+                    </ul>
+                    <a className="mc-go" href="#matrix-table">See it in the table<ArrowUp size={16} aria-hidden="true" /></a>
                   </article>
                 ))}
               </div>

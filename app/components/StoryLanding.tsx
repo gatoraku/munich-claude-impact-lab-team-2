@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import { useInView } from "./motion/useInView";
 import { PreviewSample } from "./saved/PreviewSample";
 import { SAVED_EXAMPLES } from "./saved/examples";
-import { Analysis, LookingMap } from "./Analysis";
+import { Analysis } from "./Analysis";
 import { StatusMark } from "./ui";
 import { DataSources } from "./DataSources";
 import { WaysToUse } from "./WaysToUse";
+import { ArrowRight, BadgeCheck, Database, ExternalLink, FileSearch, Info, ListOrdered, Workflow, Globe, ListChecks, MapPin, PencilLine, Plug, Rocket, ScanText } from "lucide-react";
 import Max from "./max/Max";
-import { INDEPENDENCE } from "./max/brand";
+import css from "./StoryLanding.module.css";
 
 // The 7-act scroll: one continuous page that tells HOW THE PRODUCT WORKS and shows the real app
 // steps animating as you scroll. It re-sequences components that already exist (Intro-style pile,
@@ -29,7 +30,7 @@ const profileLines = [
 ].filter(Boolean);
 
 /** One act section: reveals on scroll, carries a small-caps label + heading, then its visual. */
-function Act({ n, label, heading, children, wide }: { n: number; label: string; heading: ReactNode; children: ReactNode; wide?: boolean }) {
+function Act({ n, label, heading, children, wide }: { n: number; label: ReactNode; heading: ReactNode; children: ReactNode; wide?: boolean }) {
   const [ref, inView] = useInView<HTMLElement>();
   return (
     <section ref={ref} className={"act act-" + n + (wide ? " act-wide" : "") + (inView ? " in-view" : "")} aria-labelledby={"act-" + n + "-h"}>
@@ -40,57 +41,82 @@ function Act({ n, label, heading, children, wide }: { n: number; label: string; 
   );
 }
 
-/** Act 1: the paper pile that pulls apart as you scroll (scanner-bracket hero, Flocta register). */
-function PaperHero({ children }: { children: ReactNode }) {
-  const [ref, inView] = useInView<HTMLElement>({ threshold: 0.05 });
-  // A compact pile behind the headline. Scroll-driven where supported (@supports animation-timeline),
-  // otherwise the useInView class fans them apart once. Reduced motion lands them in the final spread.
-  const sheets = [
-    { t: "Funding programme", x: -6, y: 2, r: -8, k: "pdf" },
-    { t: "Tender notice (PDF)", x: 16, y: -4, r: 5, k: "paper" },
-    { t: "Legal basis", x: 40, y: 1, r: -4, k: "paper" },
-    { t: "Bank export", x: 64, y: -3, r: 7, k: "clip" },
-    { t: "Call for proposals", x: 86, y: 3, r: -6, k: "form" },
-  ];
+// The hero's product moment, built from the saved kiutra.com run: one official sentence, checked
+// against the profile. One point is met, one stays open. Nothing here is invented.
+const grant = ex.rows.find((r) => r.title.startsWith("Eurostars")) ?? ex.rows[0];
+const shown = [grant.marks.find((m) => m.status === "met"), grant.marks.find((m) => m.status === "ask")].filter((m): m is NonNullable<typeof m> => !!m);
+const host = ex.address.replace("https://", "");
+
+function HeroMoment() {
   return (
-    <section ref={ref} className={"act act-1 hero-pile" + (inView ? " in-view" : "")} aria-labelledby="act-1-h">
-      <div className="pile" aria-hidden="true">
-        {sheets.map((s, i) => (
-          <span key={s.t} className={"pile-sheet pile-" + s.k} style={{ left: s.x + "%", top: "calc(50% + " + s.y + "rem)", ["--r" as string]: s.r + "deg", ["--i" as string]: i }}>
-            <b>{s.t}</b><i /><i /><i /><i />
-          </span>
-        ))}
-      </div>
-      <div className="hero-inner">{children}</div>
-    </section>
+    <figure className={css.moment} aria-label="Example: one requirement, checked against a company profile">
+      <div className={css.bar}><Globe size={16} aria-hidden="true" />{host}<span>Read by Claude</span></div>
+      <ul className={css.read} aria-label="What we read">
+        <li style={{ ["--i" as string]: 0 }}>{ex.profile.companyName}</li>
+        {ex.profile.city && <li style={{ ["--i" as string]: 1 }}>{ex.profile.city}</li>}
+        <li style={{ ["--i" as string]: 2 }}>Cryostats for quantum devices</li>
+      </ul>
+      <p className={css.link}><ScanText size={16} aria-hidden="true" /> checked against</p>
+      <p className={css.grant}>{grant.title}</p>
+      {shown.map((m, i) => (
+        <div key={m.requirement} className={css.check} style={{ ["--i" as string]: 3 + i * 2 }}>
+          <StatusMark cell={{ status: m.status, note: m.requirement } as Parameters<typeof StatusMark>[0]["cell"]} />
+          <p className={css.req}>{m.requirement}</p>
+          <blockquote className={css.quote} lang="de">&bdquo;{m.quote}&ldquo;</blockquote>
+          <p className={css.ev}><b>{m.status === "met" ? "Your profile: " : "Still open: "}</b>{m.evidence}</p>
+        </div>
+      ))}
+      <figcaption className={css.foot}>
+        <span>Saved example, 10 December 2026.</span>
+        <a href={grant.url} target="_blank" rel="noreferrer"><ExternalLink size={16} aria-hidden="true" /> Official source</a>
+      </figcaption>
+    </figure>
   );
 }
 
+const STEPS = [
+  { icon: FileSearch, title: "We read your website", text: "Claude reads your public pages and drafts a company profile." },
+  { icon: PencilLine, title: "You correct it", text: "Fix the draft and answer four short questions. Nothing is compared before that." },
+  { icon: ListChecks, title: "We check every point", text: "Each requirement sits next to your profile, with the official sentence and a link. Open points stay open." },
+];
+
 export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
   return (
-    <div className="story">
-      {/* ACT 1 — the pile pulls apart; the differentiated promise. The hero form lives here. */}
-      <PaperHero>{heroForm}</PaperHero>
+    <div className={"story " + css.root}>
+      <section className={css.hero} aria-label="Start">
+        <div className={css.heroGrid}>
+          <div className={css.heroForm + " hero-pile"}>
+            {heroForm}
+            <div className={css.intro}>
+              <p className={css.what}>GrantMax finds public grants and tenders for small companies. You see the official sentence behind every point.</p>
+              <ol className={css.flow} aria-label="How it works, in short">
+                <li><span><Globe size={20} aria-hidden="true" /></span><b>Your website</b></li>
+                <li><span><PencilLine size={20} aria-hidden="true" /></span><b>A profile you correct</b></li>
+                <li><span><ListChecks size={20} aria-hidden="true" /></span><b>Grants and tenders that fit</b><small>each with the official source</small></li>
+              </ol>
+            </div>
+            <ul className={css.facts} aria-label="At a glance">
+              <li><Database size={16} aria-hidden="true" /> 1,531 grants and 1,786 tenders from Germany and the EU</li>
+              <li><a href="#countries"><MapPin size={16} aria-hidden="true" /> UK, US and Canada in Claude (beta)</a></li>
+              <li><a href="#ways"><Plug size={16} aria-hidden="true" /> Also inside Claude</a></li>
+              <li><BadgeCheck size={16} aria-hidden="true" /> No login needed</li>
+            </ul>
+          </div>
+          <HeroMoment />
+        </div>
+      </section>
 
-      {/* ACT 2 — Max already read the database (Obsidian-style graph, searching). */}
-      <Act n={2} label="HOW IT WORKS" heading={<>Meet Max. He has the map.</>} wide>
-        <p className="act-lede">Grants and tenders from official sources, sorted by theme. Max searches them for you.</p>
-        <LookingMap company={ex.profile.companyName} services={ex.profile.services} />
-        <p className="act-honesty">Each dot is a saved grant or tender. Not a live count.</p>
-      </Act>
-
-      {/* ACT 4 — the read (saved Scanner loop). */}
-      <Act n={4} label="STEP 1" heading={<>We read it, out loud.</>} wide>
-        <p className="act-lede">Claude drafts your company profile from your website. You correct it before we compare anything.</p>
-        <PreviewSample />
-      </Act>
-
-      {/* ACT 5 — questions + recommendations (matrix preview, saved). */}
-      <Act n={5} label="STEP 2" heading={<>You confirm. Then we check.</>} wide>
-        <p className="act-lede">
-          Four short questions, then each requirement next to your profile. An open point never counts as a pass,
-          and the official sentence is one click away.
-        </p>
+      <Act n={5} label={<><Workflow size={14} aria-hidden="true" /> HOW IT WORKS</>} heading={<>Three steps. You stay in charge.</>} wide>
+        <ol className={css.steps}>
+          {STEPS.map(({ icon: I, title, text }, i) => (
+            <li key={title}>
+              <span className={css.icon}><I size={22} aria-hidden="true" /></span>
+              <small>Step {i + 1}</small>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ol>
         <div className="act5-grid">
           <dl className="act5-questions" aria-label="The four questions">
             <div><dt>1</dt><dd>What should be funded?</dd></div>
@@ -111,33 +137,24 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
             ))}
           </div>
         </div>
-        <p className="act-honesty">Saved example, 10 December 2026.</p>
+        <p className="act-honesty"><Info size={16} aria-hidden="true" /><span>Saved example, 10 December 2026. An open point never counts as a pass.</span></p>
       </Act>
 
-      {/* ACT 6 — Max pre-filters: lights the few that fit, dims the rest (ClusterGraph result). */}
-      <Act n={6} label="STEP 3" heading={<>The few that may fit, lit up.</>} wide>
-        <p className="act-lede">Max lights the best matches and dims the rest, so you know where to look first.</p>
+      <Act n={6} label={<><ListOrdered size={14} aria-hidden="true" /> YOUR RESULT</>} heading={<>The few that may fit, first.</>} wide>
+        <p className="act-lede">Max, our guide, puts the closest grants and tenders at the top, so you know where to look first.</p>
         <Analysis company={ex.profile.companyName} profileLines={profileLines} rows={ex.rows} />
-        <p className="act-honesty">Saved example, 10 December 2026. The colour shows similar words, not a rating.</p>
+        <p className="act-honesty"><Info size={16} aria-hidden="true" /><span>Saved example, 10 December 2026. The colour shows similar words, not a rating.</span></p>
       </Act>
 
-      {/* The breadth showcase: vivid data sources & countries. */}
       <DataSources />
       <WaysToUse />
 
-      {/* ACT 3 — hand to the user: the website field (repeated here as a call to action). */}
-      <Act n={3} label="TRY IT" heading={<>Give us your website. Try it yourself.</>}>
-        <p className="act-lede">We read your public pages as plain text. No login needed.</p>
-        <p className="act-tryit">
-          <a className="btn act-cta" href="#start-field">Enter your website</a>
-        </p>
-      </Act>
-
-      {/* ACT 7's copy is the pinned top bar (rendered by App once a result exists). Here, a closing line. */}
-      <section className="story-close">
-        <span className="story-close-max" aria-hidden="true"><Max pose="wave" look="pip" size={64} /></span>
-        <p className="story-close-line">Your results come with one button: Continue in Claude.</p>
-        <p className="story-close-indep">{INDEPENDENCE} Results are a first reading, not advice.</p>
+      <section className={css.close} aria-labelledby="close-h">
+        <p className={css.closeLabel}><Rocket size={14} aria-hidden="true" /> TRY IT</p>
+        <span aria-hidden="true"><Max pose="wave" look="pip" size={72} /></span>
+        <h2 id="close-h">Give us your website. Try it yourself.</h2>
+        <p>We read your public pages as plain text. No login needed.</p>
+        <a href="#start-field"><Globe size={18} aria-hidden="true" /> Enter your website <ArrowRight size={18} aria-hidden="true" /></a>
       </section>
     </div>
   );

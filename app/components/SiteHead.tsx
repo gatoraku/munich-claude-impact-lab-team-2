@@ -1,11 +1,11 @@
 "use client";
-import { Gauge, Landmark, Map, Megaphone, Search, UserPlus } from "lucide-react";
+import { Gauge, Landmark, Map, Search, UserPlus } from "lucide-react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { HEAD_LINKS } from "./links";
 import { Stars } from "./Stars";
 
-const ICONS = { "/": Search, "/score": Gauge, "/map": Map, "/calls": Megaphone, "/join": UserPlus, "/buyer": Landmark };
+const ICONS = { "/": Search, "/score": Gauge, "/map": Map, "/join": UserPlus, "/buyer": Landmark };
 
 /** The head of every page. `children` is a row of its own below, such as the steps on the start page. */
 export function SiteHead({ home = "/", children }: { home?: string; children?: ReactNode }) {

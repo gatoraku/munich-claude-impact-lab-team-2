@@ -1,0 +1,27 @@
+/* The map page: three numbers, one toolbar, quiet cards. */
+.intro { max-width: 60ch; margin: 0.25rem 0 1.25rem; color: var(--muted); font-size: 1.0625rem; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 0 0 0.75rem; padding: 0; list-style: none; }
+.stats li, .tools, .card { border: 1px solid #E0E5E8; border-radius: 14px; background: var(--panel); box-shadow: 0 1px 2px rgb(31 43 56 / .04), 0 8px 24px -18px rgb(31 43 56 / .25); }
+.stats li { display: flex; gap: 0.9rem; align-items: center; padding: 1rem 1.15rem; color: var(--muted); font-size: 0.9375rem; }
+.stats b { display: block; color: var(--ink); font: 650 1.625rem/1.1 var(--font-serif); font-variant-numeric: tabular-nums; }
+.badge { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+.tools { display: grid; gap: 1rem; margin: 0 0 1rem; padding: 1.15rem; }
+.filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+.filters label { display: grid; gap: 0.35rem; font-size: 0.875rem; font-weight: 600; }
+.filters label > span { display: flex; gap: 0.4rem; align-items: center; } .filters svg { color: var(--accent); }
+.filters input, .filters select { width: 100%; height: 48px; margin: 0; padding: 0 0.9rem; border: 1px solid #C9D2D8; border-radius: 10px; background: #FCFDFD; color: var(--ink); font: 400 1rem/1.2 var(--font-sans); }
+.filters select { appearance: none; padding-right: 2.4rem; background: #FCFDFD url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235A6673' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0.9rem center; }
+.who { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0; padding-top: 1rem; border-top: 1px solid #E8ECEE; color: var(--muted); font-size: 0.9375rem; }
+.who b { color: var(--ink); }
+.chip { display: inline-flex; gap: 0.45rem; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid #D3DEE5; border-radius: 99px; background: var(--panel); color: var(--accent); font: 600 0.9375rem/1 var(--font-sans); cursor: pointer; }
+.chip:hover { background: var(--accent-soft); } .chip:focus-visible { outline: none; box-shadow: var(--focus); }
+.card { margin-top: 1rem; padding: 1.25rem 1.4rem; } .card h2 { display: flex; gap: 0.55rem; align-items: center; margin: 0 0 0.75rem; } .card h2 svg { color: var(--accent); }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1.5rem; padding: 0.75rem 0; border-top: 1px solid #E8ECEE; } .list li:first-child { border-top: 0; }
+.list small { grid-column: 1; margin: 0; color: var(--muted); font-size: 0.875rem; } .list time { grid-column: 2; grid-row: 1; color: var(--muted); font-size: 0.9375rem; white-space: nowrap; }
+.credit { margin: 1rem 0 0; color: var(--muted); font-size: 0.875rem; }
+@media (max-width: 700px) {
+  .stats { gap: 0.5rem; } .stats li { flex-direction: column; gap: 0.4rem; align-items: flex-start; padding: 0.8rem; font-size: 0.8125rem; } .stats b { font-size: 1.375rem; } .badge { width: 34px; height: 34px; border-radius: 10px; }
+  .filters { grid-template-columns: 1fr 1fr; } .filters label:first-child { grid-column: 1 / -1; }
+  .list li { grid-template-columns: minmax(0, 1fr); } .list time { grid-column: 1; grid-row: auto; }
+}

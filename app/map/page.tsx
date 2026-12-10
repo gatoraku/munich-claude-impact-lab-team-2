@@ -4,7 +4,8 @@ import { SiteHead } from "../components/SiteHead";
 import { useEffect, useMemo, useState } from "react";
 import { DatabaseMap, type MapProgramme } from "../components/motion/DatabaseMap";
 import { readMatrixCompany, type CompanyMarker } from "../components/motion/companyMarker";
-import { Landmark, Search, Tag } from "lucide-react";
+import { Building2, CalendarClock, Coins, FileText, Landmark, Megaphone, Search, Tag, X } from "lucide-react";
+import css from "./map.module.css";
 import { Icon } from "../ui/Icon";
 
 interface GraphItem { id: string; t: string; k: string; f: string; d: string; u: string; ty?: string; h: number[] }
@@ -17,6 +18,7 @@ interface GraphFile {
   companies: GraphCompany[];
 }
 
+const day = (iso: string) => (/^\d{4}-\d{2}-\d{2}/.test(iso) ? new Date(iso.slice(0, 10) + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : iso);
 const KIND_LABEL: Record<string, string> = { g: "Grant", t: "Tender", c: "EU cascade call" };
 const safeUrl = (u: string) => (/^https?:\/\//i.test(u.trim()) ? u.trim() : null);
 
@@ -122,56 +124,45 @@ export default function MapPage() {
       <SiteHead />
 
       <h1 className="page-title">Database map</h1>
-      <p style={{ color: "var(--ink-2)", maxWidth: "65ch" }}>
-        Snapshot of 10 Dec 2026. Programmes and tenders grouped by theme and place. One dot stands for one programme at one hub it is linked to, so a programme can appear at several hubs. Not a live count.
-      </p>
+      <p className={css.intro}>Every dot is a grant or a tender. They are grouped by theme and by place.</p>
       {data && (
-        <p style={{ fontVariantNumeric: "tabular-nums" }}>
-          In the snapshot (built {data.built}): {data.counts.grants.toLocaleString("en-GB")} grants, {data.counts.cascade} cascade calls, {data.counts.tenders} tenders on this map.
-          {" "}<a href="/data/graph-credit.txt">Data credit</a>
-        </p>
+        <ul className={css.stats}>
+          <li><span className={css.badge}><Coins size={20} aria-hidden="true" /></span><span><b>{data.counts.grants.toLocaleString("en-GB")}</b>grants</span></li>
+          <li><span className={css.badge}><FileText size={20} aria-hidden="true" /></span><span><b>{data.counts.tenders.toLocaleString("en-GB")}</b>tenders on this map</span></li>
+          <li><span className={css.badge}><Megaphone size={20} aria-hidden="true" /></span><span><b>{data.counts.cascade}</b>calls from EU projects</span></li>
+        </ul>
       )}
       {error && <p role="alert">{error}</p>}
       {!data && !error && <p role="status">Loading the map data…</p>}
 
       {data && (
         <>
-          <form style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "end", margin: "16px 0" }} onSubmit={(e) => e.preventDefault()}>
-            <label style={{ display: "grid", gap: 4 }}><span><Icon of={Tag} size={16} /> Theme</span>
-              <select value={theme} onChange={(e) => setTheme(e.target.value)} style={{ fontSize: 16, padding: "8px" }}>
-                <option value="all">All themes</option>
-                {themeHubs.map((h) => <option key={h.index} value={h.index}>{h.label}</option>)}
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: 4 }}><span><Icon of={Landmark} size={16} /> Kind</span>
-              <select value={kind} onChange={(e) => setKind(e.target.value)} style={{ fontSize: 16, padding: "8px" }}>
-                <option value="all">All kinds</option>
-                <option value="g">Grant</option>
-                <option value="t">Tender</option>
-                <option value="c">EU cascade call</option>
-              </select>
-            </label>
-            <label style={{ display: "grid", gap: 4 }}><span><Icon of={Search} size={16} /> Search by title</span>
-              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} style={{ fontSize: 16, padding: "8px" }} placeholder="Title words" />
-            </label>
+          <form className={css.tools} onSubmit={(e) => e.preventDefault()}>
+            <div className={css.filters}>
+              <label><span><Icon of={Search} size={16} />Search</span>
+                <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Words in the title" />
+              </label>
+              <label><span><Icon of={Tag} size={16} />Theme</span>
+                <select value={theme} onChange={(e) => setTheme(e.target.value)}>
+                  <option value="all">All themes</option>
+                  {themeHubs.map((h) => <option key={h.index} value={h.index}>{h.label}</option>)}
+                </select>
+              </label>
+              <label><span><Icon of={Landmark} size={16} />Kind</span>
+                <select value={kind} onChange={(e) => setKind(e.target.value)}>
+                  <option value="all">All kinds</option>
+                  <option value="g">Grant</option>
+                  <option value="t">Tender</option>
+                  <option value="c">EU project call</option>
+                </select>
+              </label>
+            </div>
+            {company
+              ? <p className={css.who}><b>{company.name}</b> {matchedIds.size} matches. Their themes are green. <button type="button" className={css.chip} onClick={() => setCompany(null)}><X size={16} aria-hidden="true" />Clear</button></p>
+              : <p className={css.who}>Show matches for an example {data.companies.map((c) => (
+                <button key={c.name} type="button" className={css.chip} onClick={() => setCompany({ name: c.name, ids: c.matches.map((m) => m.id) })}><Building2 size={16} aria-hidden="true" />{c.name}</button>
+              ))}</p>}
           </form>
-
-          {!company && (
-            <p style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-              Demo companies:
-              {data.companies.map((c) => (
-                <button key={c.name} type="button" className="btn btn-quiet" onClick={() => setCompany({ name: c.name, ids: c.matches.map((m) => m.id) })}>
-                  {c.name} (demo company)
-                </button>
-              ))}
-            </p>
-          )}
-          {company && (
-            <p>
-              Company marker: <strong>{company.name}</strong> — {matchedIds.size} matched programmes, their themes are highlighted in green.
-              {" "}<button type="button" className="btn btn-quiet" onClick={() => setCompany(null)}>Clear marker</button>
-            </p>
-          )}
 
           <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
             <DatabaseMap
@@ -185,11 +176,11 @@ export default function MapPage() {
           </div>
 
           {selected && (
-            <aside aria-label="Programme details" style={{ border: "1px solid var(--line)", borderRadius: "var(--r-md)", background: "var(--surface)", padding: 16, marginTop: 16 }}>
-              <h2 style={{ fontFamily: "var(--font-serif)", marginTop: 0 }}>{selected.t}</h2>
+            <aside aria-label="Programme details" className={css.card}>
+              <h2>{selected.t}</h2>
               <p>Funder: {selected.f}</p>
               <p>Kind: {KIND_LABEL[selected.k] ?? selected.k}{selected.ty ? ` (${selected.ty})` : ""}</p>
-              <p>Deadline: {selected.d || "No fixed date in the snapshot"}</p>
+              <p>Deadline: {selected.d ? day(selected.d) : "No fixed date in the snapshot"}</p>
               <p>Hubs: {hubsOf(selected).join(", ") || "None in the snapshot"}</p>
               {safeUrl(selected.u)
                 ? <p><a href={safeUrl(selected.u)!} target="_blank" rel="noreferrer noopener">Open the programme page</a></p>
@@ -198,20 +189,20 @@ export default function MapPage() {
             </aside>
           )}
 
-          <section aria-labelledby="top-ten" style={{ marginTop: 24 }}>
-            <h2 id="top-ten" style={{ fontFamily: "var(--font-serif)" }}>Next deadlines in this selection (text list)</h2>
-            <ol>
+          <section aria-labelledby="top-ten" className={css.card}>
+            <h2 id="top-ten"><CalendarClock size={20} aria-hidden="true" />Next deadlines</h2>
+            <ol className={css.list}>
               {topTen.map((it) => (
-                <li key={it.id} style={{ marginBottom: 6 }}>
-                  {safeUrl(it.u)
-                    ? <a href={safeUrl(it.u)!} target="_blank" rel="noreferrer noopener">{it.t}</a>
-                    : it.t}
-                  {" — "}{it.f}{it.d ? ` — deadline ${it.d}` : " — no fixed date"}
+                <li key={it.id}>
+                  {safeUrl(it.u) ? <a href={safeUrl(it.u)!} target="_blank" rel="noreferrer noopener">{it.t}</a> : <span>{it.t}</span>}
+                  <time>{it.d ? day(it.d) : "No fixed date"}</time>
+                  <small>{it.f}</small>
                 </li>
               ))}
             </ol>
             {topTen.length === 0 && <p>No programmes match these filters.</p>}
           </section>
+          <p className={css.credit}>Saved on 10 December 2026, not a live count. <a href="/data/graph-credit.txt">Data credit</a></p>
         </>
       )}
 
