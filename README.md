@@ -28,7 +28,9 @@ Public tenders are open to every company. In practice, many small ones never tak
 
 ### For public offices
 
-An office checks a tender **before** publishing it: which rules may keep small companies away, a fairer version in German and, for some rules, a related law.
+An office checks a tender **before** publishing it: which rules may keep small companies away, a fairer version in German and, for some rules, a related law. It can download the result as a report.
+
+**Best fits:** the office also sees which companies may fit. First those that joined and are interested, then past winners of similar contracts.
 
 ![The same tender, checked from the public office's side](docs/images/public-office.png)
 

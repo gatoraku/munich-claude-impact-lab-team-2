@@ -10,14 +10,30 @@
 .find li button:hover { background: var(--tint); }
 .find li b, .find li span { overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; } .find li span { color: var(--soft); }
 .paste { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; max-width: 900px; } .wide, .paste > p { grid-column: 1 / -1; } .paste > p { margin: 0; } .paste > button { justify-self: start; }
-.result { max-width: 900px; margin-top: 22px; }
-.summary { font-size: 18px; }
-.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; margin: 22px 0; padding: 18px 0; border-block: 1px solid var(--line); }
-.numbers dt { font-size: 32px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .numbers dd { margin: 4px 0 0; color: var(--soft); font-size: 14px; }
-.hurdles { display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
-.hurdles h4 { margin: 4px 0; font-size: 17px; } .hurdles p { margin: 6px 0; } .hurdles q, .good q { color: var(--soft); font-size: 14px; overflow-wrap: anywhere; }
-.effect { font-size: 13px; font-weight: 700; } .effect[data-effect="high"] { color: var(--stop); } .effect[data-effect="medium"] { color: var(--open); } .effect[data-effect="low"] { color: var(--soft); }
-.fix { margin: 10px 0; padding: 14px 16px; border-radius: 10px; background: var(--tint); } .fix p:first-child { margin-top: 0; }
-.fix button { padding: 7px 14px; border: 1px solid var(--go); border-radius: 8px; background: #fff; color: var(--go); font-size: 14px; font-weight: 600; }
-.good { display: grid; gap: 10px; margin: 0; padding-left: 20px; } .good q { display: block; }
+.pair { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; max-width: 1280px; margin-top: 22px; }
+.pair details { margin: 10px 0; } .pair summary { color: var(--go); font-size: 14px; font-weight: 600; cursor: pointer; } .pair q { color: var(--soft); font-size: 14px; overflow-wrap: anywhere; }
+.summary { font-size: 18px; } .sheet .jump { display: none; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px; margin: 18px 0; padding: 16px 0; border-block: 1px solid var(--line); } .numbers:empty { display: none; }
+.numbers dt { font-size: 28px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .numbers dd { margin: 4px 0 0; color: var(--soft); font-size: 14px; }
+.hurdles { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.hurdles h4 { margin: 4px 0; font-size: 17px; } .hurdles p { margin: 6px 0; }
+.effect, .fitLevel { font-size: 13px; font-weight: 700; } .effect[data-effect="high"] { color: var(--stop); } .effect[data-effect="medium"], .fitLevel { color: var(--open); } .effect[data-effect="low"] { color: var(--soft); } .fitLevel[data-good="true"] { color: var(--go); }
+.hurdles .fix { margin: 10px 0; padding: 12px 14px; border-radius: 10px; background: var(--tint); }
+.row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; } .row label { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+.row button { padding: 7px 14px; border: 1px solid var(--go); border-radius: 8px; background: #fff; color: var(--go); font-size: 14px; font-weight: 600; }
+.good { display: grid; gap: 8px; margin: 8px 0; padding-left: 20px; font-size: 14px; } .good q { display: block; }
+.companies { margin: 8px 0; padding: 0; list-style: none; }
+.companies li { padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; overflow-wrap: anywhere; } .companies p { margin: 3px 0; } .companies small { color: var(--soft); }
+.companies em { margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: #fff3d6; color: #6d4700; font-size: 12px; font-style: normal; font-weight: 600; }
+.companies dl { display: grid; gap: 10px; margin: 8px 0 0; } .companies dt { font-size: 14px; font-weight: 600; } .companies dd { margin: 2px 0 0; font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; } .actions button + button { border: 1px solid var(--go); background: #fff; color: var(--go); }
+@media (max-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr); } .sheet .jump { display: block; } }
 @media (max-width: 700px) { .paste, .find li button { grid-template-columns: minmax(0, 1fr); } .find li button { gap: 2px; } }
+@media screen { .hurdles[data-all="false"] li[data-more="true"] { display: none; } }
+/* On paper: only the results, without the points the office left out. */
+@media print {
+  .sheet.sheet { position: static; min-height: 0; padding: 0; background: none; }
+  .sheet > :not(.pair), .actions, .row, .sheet .jump, .pair article > button, .hurdles li[data-left-out="true"] { display: none; }
+  .pair { display: block; margin: 0; } .pair > article { margin: 0 0 24px; padding: 0; border: 0; } .pair summary { color: inherit; list-style: none; }
+  .hurdles .fix { border: 1px solid var(--line); } .numbers, .hurdles li, .companies li { break-inside: avoid; } .pair h3 { break-after: avoid; }
+}

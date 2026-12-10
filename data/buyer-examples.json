@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-10T10:48:17.913Z",
+ "savedAt": "2026-12-10T11:06:11.341Z",
  "checks": [
   {
    "tender": {
@@ -10,92 +10,80 @@
     "estimatedValueEur": null,
     "url": "https://ted.europa.eu/en/notice/-/detail/826634-2026"
    },
-   "summary": "The tender is moderately open: insurance and deadline are reasonable, but the turnover minimum and three tightly defined references narrow the field for small penetration-testing firms. Loosening the reference rules on client sector and language/location would help most.",
+   "summary": "Moderately open; references need public or finance clients and specific language and place combinations.",
    "hurdles": [
     {
-     "requirement": "Three references, each for public sector or finance clients only",
+     "requirement": "References only from public sector or finance clients",
      "quote": "für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde",
      "kind": "references",
-     "effect": "high",
-     "why": "Small specialist testers who mainly serve industry, healthcare or mid-sized private clients cannot meet three sector-specific references.",
-     "suggestion": "Accept comparable security tests for clients from any sector, or require the public or finance sector for only one of the three references.",
-     "wordingDe": "Referenzen aus anderen Branchen werden anerkannt, sofern die Leistung fachlich vergleichbar ist; lediglich [..] Referenz muss für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld erbracht worden sein.",
-     "law": {
-      "name": "§ 46 (3) no. 1 VgV",
-      "says": "Offices may ask for references from the last three years at most. They may accept older ones where that is needed for enough competition.",
-      "url": "https://www.gesetze-im-internet.de/vgv_2016/__46.html"
-     },
-     "turnoverTimesValue": null
-    },
-    {
-     "requirement": "Yearly turnover from comparable services at least 250,000 euros net",
-     "quote": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen.",
-     "kind": "turnover",
      "effect": "medium",
-     "why": "Small pentest teams of a few experts may stay below this turnover from comparable services alone.",
-     "suggestion": "Lower the minimum in line with the expected yearly call-off volume, or count total IT security turnover, and allow joint bids to combine turnover.",
-     "wordingDe": "Der durchschnittliche jährliche Umsatz für vergleichbare Leistungen muss mindestens [..] Euro (netto) betragen; bei Bietergemeinschaften werden die Umsätze der Mitglieder zusammengerechnet.",
-     "law": {
-      "name": "§ 45 (2) VgV",
-      "says": "A minimum yearly turnover may be more than twice the estimated contract value only for special risks, and the office has to give its reasons.",
-      "url": "https://www.gesetze-im-internet.de/vgv_2016/__45.html"
-     },
+     "why": "Keeps out testers with only private industry clients.",
+     "suggestion": "Accept comparable penetration tests for any client with similar security needs.",
+     "wordingDe": "Als Referenz gilt ein abgeschlossenes Vertragsverhältnis, das fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, unabhängig vom Sektor des Auftraggebers.",
+     "law": null,
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Reference 1 performed in Germany and in German language",
-     "quote": "die Leistung sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde",
+     "requirement": "Reference 2 must be done in the EU in English",
+     "quote": "als auch in englischer Sprache erbracht wurde",
      "kind": "references",
      "effect": "medium",
-     "why": "Capable firms with work elsewhere in the EU or in German-speaking neighbour countries are excluded.",
-     "suggestion": "If German-language work is needed, require German only and accept work done anywhere in the EU.",
-     "wordingDe": "Die Leistung des Referenzprojekts 1 muss in deutscher Sprache erbracht worden sein; der Ort der Leistungserbringung innerhalb der Europäischen Union ist unerheblich.",
-     "law": {
-      "name": "§ 46 (3) no. 1 VgV",
-      "says": "Offices may ask for references from the last three years at most. They may accept older ones where that is needed for enough competition.",
-      "url": "https://www.gesetze-im-internet.de/vgv_2016/__46.html"
-     },
+     "why": "Keeps out firms working only for German-speaking clients.",
+     "suggestion": "Accept proof of English skills of the staff instead of an English-language project.",
+     "wordingDe": "Der Bieter weist nach, dass das eingesetzte Personal die Leistung in englischer Sprache erbringen kann, etwa durch eine Referenz oder Sprachnachweise.",
+     "law": null,
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Reference 2 performed in the EU and in English",
-     "quote": "die Leistung sowohl innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde",
-     "kind": "references",
-     "effect": "medium",
-     "why": "German small firms working only with German clients may have no English-language public or finance project.",
-     "suggestion": "Accept proof of English capability by other means, such as English test reports or staff language skills, instead of a separate English reference.",
-     "wordingDe": "Alternativ zu einer englischsprachigen Referenz kann die Fähigkeit zur Leistungserbringung in englischer Sprache durch [..] nachgewiesen werden.",
-     "law": {
-      "name": "§ 46 (3) no. 1 VgV",
-      "says": "Offices may ask for references from the last three years at most. They may accept older ones where that is needed for enough competition.",
-      "url": "https://www.gesetze-im-internet.de/vgv_2016/__46.html"
-     },
-     "turnoverTimesValue": null
-    },
-    {
-     "requirement": "References only from the last 3 years",
+     "requirement": "Three references, all from the last 3 years",
      "quote": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht.",
      "kind": "references",
-     "effect": "low",
-     "why": "Small firms with few but suitable public projects may have older matching references.",
-     "suggestion": "Accept references from the last five years, since testing methods remain comparable for this purpose.",
-     "wordingDe": "Es werden Referenzprojekte berücksichtigt, die innerhalb der letzten [..] Jahre erbracht wurden.",
+     "effect": "medium",
+     "why": "Keeps out firms with fewer recent public-sector projects.",
+     "suggestion": "Accept references from the last 5 years.",
+     "wordingDe": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten [..] Jahre erbracht.",
      "law": {
       "name": "§ 46 (3) no. 1 VgV",
-      "says": "Offices may ask for references from the last three years at most. They may accept older ones where that is needed for enough competition.",
+      "says": "References from the last three years at most. Older ones may count to ensure enough competition.",
       "url": "https://www.gesetze-im-internet.de/vgv_2016/__46.html"
+     },
+     "turnoverTimesValue": null
+    },
+    {
+     "requirement": "Reference 1 must be done in Germany in German",
+     "quote": "sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde",
+     "kind": "references",
+     "effect": "low",
+     "why": "Keeps out capable firms with work mainly abroad.",
+     "suggestion": "Accept projects anywhere in the EU if German language skills are shown.",
+     "wordingDe": "Die Leistung wurde innerhalb der Europäischen Union erbracht, und der Bieter weist nach, dass er die Leistung in deutscher Sprache erbringen kann.",
+     "law": null,
+     "turnoverTimesValue": null
+    },
+    {
+     "requirement": "Yearly comparable turnover at least 250,000 EUR",
+     "quote": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen.",
+     "kind": "turnover",
+     "effect": "low",
+     "why": "May keep out very small specialist testing firms.",
+     "suggestion": "Set a lower amount or use the average of the last three years.",
+     "wordingDe": "Der durchschnittliche jährliche Umsatz für vergleichbare Leistungen in den letzten drei Geschäftsjahren muss mindestens [..] € (netto) betragen.",
+     "law": {
+      "name": "§ 45 (2) VgV",
+      "says": "At most twice the estimated contract value. More only for special risks, with reasons.",
+      "url": "https://www.gesetze-im-internet.de/vgv_2016/__45.html"
      },
      "turnoverTimesValue": null
     }
    ],
    "alreadyGood": [
     {
-     "point": "Small minimum project size per reference makes short engagements count.",
+     "point": "Small minimum project size per reference",
      "quote": "Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben."
     },
     {
-     "point": "Insurance can be shown by self-declaration and either type of liability policy.",
-     "quote": "über eine ausreichende Berufshaftpflichtversicherung oder Betriebshaftpflichtversicherung"
+     "point": "Self-declarations accepted as proof",
+     "quote": "Eigenerklärung gemäß Nummer 1 Vordruck 11078 II (s. C2) zum Umsatz"
     }
    ],
    "market": {
@@ -104,14 +92,14 @@
     "winners": {
      "small": 7,
      "medium": 8,
-     "large": 18
+     "large": 20
     },
     "ownHistory": {
      "lots": 81,
      "singleBidShare": 0.3950617283950617
     }
    },
-   "note": "This is a suggestion, not legal advice, and not a finding that a rule is unlawful. The office knows why it needs a rule and decides. The law shown applies to EU-wide tenders for goods and services; smaller tenders follow other rules. Numbers come from our sample of past German IT contracts."
+   "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws apply to EU-wide tenders. Smaller tenders and utility companies follow other rules. Numbers: our sample of past IT contracts."
   },
   {
    "tender": {
@@ -122,56 +110,52 @@
     "estimatedValueEur": 850000,
     "url": "https://ted.europa.eu/en/notice/-/detail/857653-2026"
    },
-   "summary": "The tender is fairly closed to small companies, mainly because it requires an average of at least 50 employees, with high insurance sums and no lots adding to this. Removing or clearly lowering the 50-employee minimum, or letting joint bidders add up their staff, would help most.",
+   "summary": "Limited openness: a minimum of 50 staff and high insurance sums exclude many small firms.",
    "hurdles": [
     {
-     "requirement": "Minimum average of 50 employees over the last 3 years",
+     "requirement": "At least 50 employees on yearly average",
      "quote": "Eine Unterschreitung der jahresdurchschnittlichen Mitarbeiterzahl von 50 Mitarbeitenden führt dazu",
      "kind": "staff",
      "effect": "high",
-     "why": "Small, specialised AI development firms with fewer than 50 staff but strong expertise are excluded outright.",
-     "suggestion": "Drop the head-count minimum or lower it clearly, and let joint bidders and subcontractors add up their staff. Ask instead for a named team with the required skills.",
-     "wordingDe": "Eine Mindestzahl an Beschäftigten wird nicht gefordert; alternativ genügt eine jahresdurchschnittliche Zahl von [..] Mitarbeitenden, wobei die Beschäftigten aller Mitglieder einer Bewerbergemeinschaft und benannter Nachunternehmer zusammengerechnet werden.",
+     "why": "Small software firms with fewer than 50 staff are excluded.",
+     "suggestion": "Ask for a lower staff number or a named team suited to the project.",
+     "wordingDe": "Der Bewerber muss nachweisen, dass ihm für die Auftragsausführung mindestens [..] qualifizierte Mitarbeitende zur Verfügung stehen, wobei Mitarbeitende von Mitgliedern der Bewerbergemeinschaft und Nachunternehmern berücksichtigt werden.",
      "law": null,
      "turnoverTimesValue": null
     },
     {
-     "requirement": "Liability insurance of EUR 3,000,000 each for personal, property and financial damage",
+     "requirement": "Liability insurance EUR 3,000,000 each for three damage types",
      "quote": "3.000.000,00 € für Personenschäden, • 3.000.000,00 € für Sachschäden sowie",
      "kind": "insurance",
      "effect": "medium",
-     "why": "Smaller software firms often hold lower cover, especially for financial losses, and may not want to raise it before winning.",
-     "suggestion": "Set the sums in line with the real risk of software work, and accept a binding insurer statement that the cover will be in place by the time the contract starts.",
-     "wordingDe": "Es genügt die Erklärung eines Versicherers, im Auftragsfall spätestens zum Vertragsbeginn eine Betriebshaftpflichtversicherung mit Deckungssummen von je [..] € abzuschließen.",
+     "why": "Small firms with standard lower cover may be kept out.",
+     "suggestion": "Set sums suited to the risk and accept a commitment to get cover by contract start.",
+     "wordingDe": "Der Bewerber weist eine Betriebshaftpflichtversicherung mit Deckungssummen von je [..] € für Personen-, Sach- und Vermögensschäden nach oder erklärt verbindlich, diese bis zum Vertragsbeginn abzuschließen.",
      "law": null,
      "turnoverTimesValue": null
     }
    ],
    "alreadyGood": [
     {
-     "point": "No minimum turnover is required.",
+     "point": "No minimum turnover required",
      "quote": "Ein Mindestumsatz wird nicht gefordert."
     },
     {
-     "point": "Joint bids and subcontractors are expected and allowed.",
-     "quote": "Der Bewerber/das Mitglied der Bewerbergemeinschaft/der Nachunternehmer erklärt"
-    },
-    {
-     "point": "Bidders can rely on other companies' capacities for suitability.",
-     "quote": "deren Kapazitäten im Zusammenhang mit der Erbringung des Eignungsnachweises in Anspruch genommen werden"
+     "point": "Joint bids by bidder groups allowed",
+     "quote": "des Bewerbers/ des Mitgliedes der Bewerbergemeinschaft/des Nachunternehmers"
     }
    ],
    "market": {
     "typicalBids": 2,
     "singleBidShare": 0.2222222222222222,
     "winners": {
-     "small": 8,
-     "medium": 7,
-     "large": 17
+     "small": 6,
+     "medium": 8,
+     "large": 19
     },
     "ownHistory": null
    },
-   "note": "This is a suggestion, not legal advice, and not a finding that a rule is unlawful. The office knows why it needs a rule and decides. The law shown applies to EU-wide tenders for goods and services; smaller tenders follow other rules. Numbers come from our sample of past German IT contracts."
+   "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws apply to EU-wide tenders. Smaller tenders and utility companies follow other rules. Numbers: our sample of past IT contracts."
   }
  ]
 }
