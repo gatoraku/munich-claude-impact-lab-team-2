@@ -285,6 +285,9 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
 
 function Detail({ r, cells, keyword, detailId }: { r: MatrixRow; cells: readonly (readonly [string, Cell, string])[]; keyword: boolean; detailId: string }) {
   const [active, setActive] = useState(0);
+  // English first: a German original opens on a click, as the proof behind our points.
+  const german = langOf(r) === "de";
+  const [original, setOriginal] = useState(!german);
   const ranges = r.marks.map((m) => (m.quote ? findQuote(r.original, m.quote) : null));
   const segments: { text: string; mark?: number }[] = [];
   const found = ranges.map((range, i) => range ? { ...range, i } : null).filter(Boolean).sort((a, b) => a!.start - b!.start) as { start: number; end: number; i: number }[];
@@ -301,7 +304,7 @@ function Detail({ r, cells, keyword, detailId }: { r: MatrixRow; cells: readonly
   const choose = (i: number) => {
     setActive(i);
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (ranges[i]) setTimeout(() => document.getElementById(detailId + "-phrase-" + i)?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }), 0);
+    if (original && ranges[i]) setTimeout(() => document.getElementById(detailId + "-phrase-" + i)?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }), 0);
   };
   const licence = licenceOf(r), lang = langOf(r);
   const verdict = r.marks.some((m) => m.status === "missing") ? "A required point is not met." : r.marks.some((m) => m.status === "ask") ? "Some points still need confirming." : r.marks.length ? "All checked points are met." : "No requirements verified.";
@@ -317,12 +320,13 @@ function Detail({ r, cells, keyword, detailId }: { r: MatrixRow; cells: readonly
       </div>
       <section>
         <h3>Original programme text</h3>
-        <p className="muted small">Word for word from the source.</p>
-        <blockquote className="original" lang={lang}>
+        <p className="muted small">Word for word from the source{german ? ", in German" : ""}.</p>
+        {german && <button type="button" className="btn btn-quiet" aria-expanded={original} onClick={() => setOriginal(!original)}>{original ? "Hide" : "Show"} the German original</button>}
+        {original && <blockquote className="original" lang={lang}>
           {segments.map((s, i) => s.mark === undefined
             ? <Fragment key={i}>{s.text}</Fragment>
             : <mark key={i} id={detailId + "-phrase-" + s.mark} className={"phrase" + (active === s.mark ? " phrase-on" : "")}>{s.text}<sup className="phrase-badge">{s.mark + 1}</sup></mark>)}
-        </blockquote>
+        </blockquote>}
         <p className="credit">
           Source: <SafeLink href={r.url}>{r.source || "the source page"}</SafeLink> ·{" "}
           {licence ? <>Licence: <SafeLink href={licence.href} showHost={false}>{licence.label}</SafeLink></> : "See the source page for the terms."}
@@ -339,7 +343,7 @@ function Detail({ r, cells, keyword, detailId }: { r: MatrixRow; cells: readonly
                   <StatusMark cell={{ status: m.status, note: m.requirement }} />
                   <span><strong>{m.requirement}</strong>{m.mandatory ? " (required)" : ""} — {m.status === "met" ? "Met" : m.status === "missing" ? "Not met" : "To confirm"}</span>
                 </button>
-                {m.quote && <p className="quote">“<span lang={lang}>{m.quote}</span>”</p>}
+                {original && m.quote && <p className="quote">“<span lang={lang}>{m.quote}</span>”</p>}
                 {m.evidence && <p className="muted small">{m.evidence}</p>}
               </li>
             ))}

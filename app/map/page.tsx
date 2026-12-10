@@ -1,4 +1,5 @@
 "use client";
+import { SiteHead } from "../components/SiteHead";
 import { useEffect, useMemo, useState } from "react";
 import { DatabaseMap, type MapProgramme } from "../components/motion/DatabaseMap";
 import { readMatrixCompany, type CompanyMarker } from "../components/motion/companyMarker";
@@ -115,14 +116,9 @@ export default function MapPage() {
 
   return (
     <main className="page">
-      <header className="site-head">
-        <a className="brand" href="/">Funding and tender matrix</a>
-        <ol className="steps" aria-label="Progress">
-          {["Website", "Profile", "Matrix"].map((label) => <li key={label}>{label}</li>)}
-        </ol>
-      </header>
+      <SiteHead />
 
-      <h1 style={{ fontFamily: "var(--font-serif)" }}>Database map</h1>
+      <h1 className="page-title">Database map</h1>
       <p style={{ color: "var(--ink-2)", maxWidth: "65ch" }}>
         Programmes and tenders in Karolina&apos;s snapshot of 10 Dec 2026, grouped by theme and place. One dot stands for one programme at one hub it is linked to, so a programme can appear at several hubs. Not a live count.
       </p>

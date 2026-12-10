@@ -16,6 +16,10 @@ The user gets a quick first look from public data, then a proper check once they
 
 Call `/api/match` and `/api/grants` at the same time, so each list appears as soon as it is ready.
 
+**How complete the answer is.** Both answers also carry optional numbers: `checked` (looked at in detail), `weak` (left out because the work is about something else) and `notChecked` (failed or took too long). `partial: true` means something is missing; the server does not keep such an answer, so asking again tries again. `/api/match` adds `live: false` when the live search gave nothing in time and only saved tenders were used. Each `TenderMatch` may carry `timeLeft: { days, note }`, worked out by code, for example "8 days left, 5 required points open".
+
+**Time limits.** Picking tenders may take 4 seconds, then the search order decides. One check may take 9 seconds, then it counts as `notChecked`. A website has 6 seconds to answer.
+
 **Ask the user five things on the start screen:**
 
 | # | Question | Field | Required |
@@ -31,6 +35,34 @@ Call `/api/match` and `/api/grants` at the same time, so each list appears as so
 `goal` is optional. Without it, we match on the company profile alone.
 
 If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The message is written for users, so you can show it as it is.
+
+## Germany, the United Kingdom, the USA or Canada (beta)
+
+Send `"country": "UK"`, `"US"` or `"CA"` with `/api/first-look`, `/api/match` and `/api/grants`. Without it, or with `"DE"`, everything works as before. Use the same country in all three calls. The other calls need nothing new: they see the country from the tender or grant you send.
+
+| What | Outside Germany |
+|---|---|
+| `country`, `note`, `credit` | Come with the first look, matches and grants. Always show `note` and `credit`. The licence asks for the credit line |
+| `live` | Always `false`, because these tenders are a saved list. `checked`, `weak`, `notChecked`, `partial`, `timeLeft` and the time limits work as for Germany |
+| `tender.estimatedValue` | `{ "amount": 120000, "currency": "GBP" }` or `null`. Format it with its own currency. `estimatedValueEur` is always `null`, so never print a euro sign |
+| `grant.level` | Can also be `"national"` |
+| `detailsNeeded[].unit` | `"GBP"` instead of `"EUR"` |
+| `standard`, `watchList`, `recommendations` | Always empty. Hide these blocks |
+| `/api/history` | Always an empty list with a `note` |
+| `/api/coach` | `draft.language` is `"en"`, and `draft.german` holds the English text too. Show one text without a language switch |
+| Message to a partner | `german` and `english` are the same English text |
+
+**USA and Canada only:**
+
+| What | Meaning |
+|---|---|
+| `warning` on a tender, in the first look and in matches | Only certain companies may bid, such as small US firms or suppliers on a list. Show it at the top of the card. The same point is the first entry in `marks`, with the quote. For companies from other countries these tenders come last |
+| `tender.estimatedValue` | Always missing. Show "not stated" |
+| Grants in Canada | Always empty. Show `note`, which explains why |
+
+An unknown country gives a 422. To empty the results when the user switches, call again with the new country. Saved examples are for Germany only.
+
+**Add a country:** put its files in `data/` with ids that start with its code, such as `us-`, and add one entry to `COUNTRIES` in `lib/countries.ts`.
 
 ## What to show in the first look
 
@@ -78,7 +110,7 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 ## Who won it last time
 
-`POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts for the same service by the same buyer, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
+`POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts by the same buyer that look similar, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
 
 ## Partner finder
 
@@ -92,6 +124,59 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 Say "companies with a matching public record", not "partners who are available".
 
+## Company profiles
+
+| Call | What it does |
+|---|---|
+| `GET /api/companies` | All published profiles, newest first, then our invented examples (`example: true`) |
+| `POST /api/companies` | Publishes a profile: `name`, `website`, `city`, `size`, `services`, `about`, `interests`, `references`, `certificates`, `openToPartners`, and `mayPublish: true`. Returns `{ company, key }` |
+| `DELETE /api/companies` | Removes it again, with `{ id, key }` |
+
+Profiles are public and written by the companies themselves, so show "not checked by us". Email addresses and phone numbers are refused. A company name can be used once only: a second profile with the same name gets "A company with this name has already joined."
+
+Keep `key` in the browser. It is the only proof that a request comes from this company, and the calls below need it.
+
+## Calls: where both sides meet
+
+An office publishes a call. Companies say "interested". The office sees who, and answers everyone at once. There are no accounts: the office gets a `key` when it publishes, and a company uses the `key` of its profile. Types `Call`, `CallMessage`, `CallStage` and `InterestedCompany` are in [`lib/calls.ts`](../lib/calls.ts).
+
+| Call | Who | Send | Get back |
+|---|---|---|---|
+| `GET /api/calls` | everyone | | `{ calls: Call[] }`, newest first, then three invented ones (`example: true`) |
+| `POST /api/calls` | office | `{ "tenderId", "mayPublish": true }`, or `{ "title", "office", "stage", "text", "deadline", "noticeUrl", "mayPublish": true }` | `{ call, key }` |
+| `DELETE /api/calls` | office | `{ "id", "key" }` | `{ "removed": true }` |
+| `POST /api/calls/interested` | office | `{ "id", "key" }` | `{ companies: InterestedCompany[], "order": "A to Z" }` |
+| `POST /api/calls/message` | office | `{ "id", "key", "text" }`, 10 to 600 characters | `{ messages }`, all answers, oldest first |
+| `POST /api/interest` | company | `{ "callId", "companyId", "companyKey", "question" }`, `question` is optional, up to 200 characters | `{ "interested": true }` |
+| `DELETE /api/interest` | company | `{ "callId", "companyId", "companyKey" }` | `{ "interested": false }` |
+| `POST /api/interest/mine` | company | `{ "companyId", "companyKey" }` | `{ "callIds": [...] }` |
+
+- `stage` is `"market consultation"` or `"published tender"`. `text` needs at least 200 characters. `deadline` is `YYYY-MM-DD` or `null`, `noticeUrl` an `https://` link or `null`.
+- With `tenderId` (from `GET /api/buyer-check?q=`), title, office, deadline and link come from the official notice, and `official` is true. Each tender can be published once.
+- **Nobody is checked, on any call.** `official` only says that the text comes from an official notice. It does not say who published the call here: anyone can publish a notice from our data, and then sees who is interested and can answer as the office. So every call needs a note about the publisher, also the official ones. Checking offices needs accounts, which we do not have yet.
+- `tenderId` is the notice in our data, or `null`. Use it to link a tender card to its call.
+- **Who is interested is only for the office.** `GET /api/calls` never says who or how many, because that would tell bidders how much competition to expect.
+- **The list is from A to Z,** never by fit. On `/buyer`, mark a company in `joined` as interested when its `id` is in this list.
+- **A question goes to the office only. The answer goes to everyone,** without the company's name, and cannot be changed later. So all companies have the same information.
+- Email addresses and phone numbers are refused in the office name, the question and the answer. Contact and bids go through `noticeUrl`.
+- A company cannot be interested in an invented call. It needs a published profile first.
+
+### What the screen needs
+
+| Where | Text |
+|---|---|
+| `/buyer`, after the check | Button "Publish on the platform" |
+| Publish form | "Market consultation" / "Published tender", "Deadline", "Link to official notice", checkbox "We may publish this" |
+| After publishing | "Published. Keep this code." Show `key` once and save it in the browser |
+| List of calls (company side) | Heading "Open calls". Labels: "Official text. Publisher not checked." when `official`, otherwise "Not checked by us". "Example" when `example` |
+| Call card | Button "I am interested", field "Question to the office", note "The office sees your profile." |
+| After the click | "Interest sent to the office", button "Withdraw" |
+| No profile yet | "Publish your profile first" with a link to `/join` |
+| Answers on the card | Heading "Answers from the office", note "Everyone sees the same answer." |
+| Office, own call | Heading "Interested companies", note "A to Z. Not checked.", empty: "Nobody yet." |
+| Office, answer | Field "Answer for everyone", button "Answer all companies" |
+| `/buyer`, joined list | Badge "Interested in this tender" |
+
 ## Buyer check, for public offices
 
 `POST /api/buyer-check` with `{ "tenderId" }`, or `{ "title", "text", "estimatedValueEur" }` for a draft. It takes about 7 seconds. `GET /api/buyer-check?q=cloud` finds open tenders to try, and also returns saved `examples`.
@@ -99,10 +184,20 @@ Say "companies with a matching public record", not "partners who are available".
 | Field | What to show |
 |---|---|
 | `summary` | How open the tender is to small companies, in two sentences |
-| `hurdles` | Up to 5 rules that may keep small companies away, with the `quote`, a fairer `suggestion`, a German draft (`wordingDe`) and the `law` |
+| `hurdles` | Up to 8 rules that may keep small companies away, with the `quote`, a fairer `suggestion`, a German draft (`wordingDe`) and the `law` |
 | `alreadyGood` | What already helps small companies |
 | `market` | Bids and winners in similar past contracts, and the office's own history. Any part may be null |
 | `note` | Always show it: this is a suggestion, not a finding that a rule is unlawful |
+
+### Best fits
+
+`POST /api/buyer-fits` takes the same body and finds companies that may fit. It takes about 5 seconds and is never cached, so a company that just joined shows up.
+
+| Field | What to show |
+|---|---|
+| `joined` | Real companies first, then examples, each from A to Z; never by fit. `level` can differ between two runs, so show the counts of `fits` and `open` instead. Companies that joined and are interested: what fits, with the tender's `quote` and the company's own line (`wrote`), and what is still open. Mark `example: true` as "Example" |
+| `notAsked` | Companies that won similar contracts, from public award notices. A past winner stays here even if a profile uses its name. Say that nobody asked them |
+| `problem` | A message when Claude could not check the joined companies, otherwise null |
 
 ## Application coach
 
@@ -138,4 +233,4 @@ bun run dev
 
 `bun run data` refreshes the tenders and past awards, and `bun run data:grants` the grants. Neither needs a key.
 
-Put screens in `app/` and `components/`. The logic lives in `lib/`.
+Put screens in `app/`. The logic lives in `lib/`.

@@ -49,6 +49,8 @@ export interface Tender {
   selectionCriteria: string[]; // what bidders must prove; may be empty
   awardCriteria: string[];
   estimatedValueEur: number | null;
+  /** Only for countries that do not use the euro. Never convert it or show it as euros. */
+  estimatedValue?: { amount: number; currency: string } | null;
   durationMonths?: number | null; // contract length without extensions; null or absent when not stated
   url: string;
 }
@@ -58,7 +60,7 @@ export interface Grant {
   id: string; // "fdb-..." (German programmes) or "eu-..." (EU calls)
   title: string;
   funder: string;
-  level: "eu" | "federal" | "state";
+  level: "eu" | "federal" | "state" | "national"; // "national": outside Germany
   regions: string[]; // German states it applies to; empty means everywhere the level covers
   fundingTypes: string[]; // "grant", "loan", "guarantee", "equity", "other"
   summary: string;
@@ -131,7 +133,7 @@ export type TopicFit = "strong" | "partial" | "weak";
 /** The plain answer to "can we apply?", worked out by code from the marks. Never a legal decision. */
 export interface Eligibility {
   level: "likely" | "possible" | "unlikely" | "unknown";
-  headline: string; // "Good possible fit", "Possible fit, some points open", "Probably not a fit yet", "We can't tell yet"
+  headline: string; // "Good possible fit", "Possible fit, some points open", "Probably not a fit yet", "Not checked yet", "We can't tell yet"
   reason: string;
   blocking: string[]; // required conditions the profile does not meet
   met: number;
@@ -149,6 +151,15 @@ export interface TenderMatch {
   tips: Tip[];
   competition: Competition;
   chance: Chance;
+  /** Worked out by code from the deadline and the marks. Missing in older saved results. */
+  timeLeft?: TimeLeft;
+  /** Only certain companies may bid, such as US small businesses. Show it at the top. Outside Germany only. */
+  warning?: string;
+}
+
+export interface TimeLeft {
+  days: number; // whole days until the deadline, 0 on the last day
+  note: string; // at most 8 words, such as "8 days left, 5 required points open"
 }
 
 /** One funding programme or EU call, checked against the profile. */
@@ -162,6 +173,8 @@ export interface GrantMatch {
   tips: Tip[];
   warning: string | null; // e.g. applications are paused; show it at the top
   money?: GrantMoney | null; // how much it pays, for the programmes our team has researched
+  /** Set for a legal entitlement such as the Forschungszulage: "Tax credit · legal entitlement". Missing for discretionary grants. */
+  kind?: string;
 }
 
 /** Copied by the team as the source words it. Show "please confirm" when `confirmed` is false. */
@@ -178,8 +191,25 @@ export interface GrantMoney {
 // API: POST /api/match   {profile: Profile, goal?: SearchGoal}                -> {matches: TenderMatch[]}
 // API: POST /api/grants  {profile: Profile, goal?: SearchGoal}                -> {grants: GrantMatch[]}
 // Errors: any non-2xx returns {error: string}, safe to show to the user.
-export interface MatchResponse { matches: TenderMatch[] }
-export interface GrantsResponse {
+// first-look, match and grants also take an optional `country` ("DE" by default), see lib/countries.ts.
+/** Sent only for countries other than Germany. Show `note` and `credit`. */
+export interface AbroadInfo {
+  country?: string;
+  note?: string; // beta, and a hint on rules for foreign companies
+  credit?: string; // the licence asks for it
+}
+/** How complete an answer is. All optional, so saved results stay valid. */
+export interface CheckStatus {
+  checked?: number; // how many we looked at in detail
+  weak?: number; // of those, left out because the work is about something else
+  notChecked?: number; // of those, failed or took too long
+  partial?: boolean; // true when something is missing from this answer; the server does not keep such an answer
+}
+export interface MatchResponse extends CheckStatus, AbroadInfo {
+  matches: TenderMatch[];
+  live?: boolean; // false when the live search gave nothing in time and only saved tenders were used
+}
+export interface GrantsResponse extends CheckStatus, AbroadInfo {
   grants: GrantMatch[];
   /** Four programmes our funding expert checks for every company, whatever the match says. */
   standard: StandardCheck[];

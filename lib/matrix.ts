@@ -2,6 +2,7 @@
 // Two views of the same rows: "expert" (Christoph's criteria, docs/funding-logic.md) and "keyword" (works from the data alone).
 import type { CompanySize, GrantMatch, Profile, RequirementMark, TenderMatch } from "./types";
 import { homeState } from "./grants";
+import { entitlementKind } from "./facts";
 
 export type CellStatus = "met" | "missing" | "ask" | "info";
 export interface Cell { status: CellStatus; note: string }
@@ -78,8 +79,8 @@ const SIZE_LABEL: Record<Exclude<CompanySize, "unknown">, string> = {
   micro: "Kleinstunternehmen", small: "Kleines Unternehmen", medium: "Mittleres Unternehmen", large: "Großes Unternehmen",
 };
 
-function topicCell(score: number | null): Cell {
-  if (score === null) return { status: "ask", note: "The text lists no conditions we can check" };
+function topicCell(score: number | null, marks: RequirementMark[]): Cell {
+  if (score === null) return { status: "ask", note: marks.length ? "Too many points are still open" : "The text lists no conditions we can check" };
   return { status: score >= 60 ? "met" : score >= 30 ? "ask" : "missing", note: "Match score " + score };
 }
 
@@ -99,12 +100,12 @@ export function grantRow(m: GrantMatch, profile: Profile, today: string): Matrix
     : !wanted ? { status: "ask", note: "Company size unknown" }
     : sizes.includes(wanted) ? { status: "met", note: wanted } : { status: "missing", note: "Listed for: " + sizes.join(", ") };
   return {
-    kind: "grant", id: g.id, title: g.title, org: g.funder, level: g.level, fundingTypes: g.fundingTypes, deadline: g.deadline,
+    kind: "grant", id: g.id, title: g.title, org: g.funder, level: g.level === "national" ? "federal" : g.level, fundingTypes: g.fundingTypes, deadline: g.deadline,
     url: g.url, source: g.source, original: [g.summary, g.description, g.requirements].filter(Boolean).join("\n\n"),
     score: m.score, fit: m.eligibility.level, headline: m.eligibility.headline, summary: m.summary, warning: m.warning, marks: m.marks,
     expert: expertCells(m.marks, statusCell(g.deadline, m.warning, today)),
     keyword: {
-      topic: topicCell(m.score),
+      topic: topicCell(m.score, m.marks),
       region: regionOk === null ? { status: "ask", note: "Company state unknown" } : regionOk ? { status: "met", note: g.regions.join(", ") || "Applies in all of " + g.level } : { status: "missing", note: "Only in " + g.regions.join(", ") },
       size, timing: timingCell(g.deadline, m.warning, today),
       type: { status: "info", note: g.fundingTypes.join(", ") || "other" },
@@ -116,14 +117,14 @@ export function tenderRow(m: TenderMatch, profile: Profile, today: string): Matr
   const t = m.tender;
   const sameCity = t.buyerCity && profile.city && t.buyerCity.toLowerCase() === profile.city.toLowerCase();
   return {
-    kind: "tender", id: t.id, title: t.titleEn ?? t.title, org: t.buyer, level: null, fundingTypes: [], deadline: t.deadline,
+    kind: "tender", id: t.id, title: t.title, org: t.buyer, level: null, fundingTypes: [], deadline: t.deadline,
     url: t.url, source: "TED, Tenders Electronic Daily",
     // The notice text plus what bidders must prove and how bids are judged, so the quotes on the marks can be found in it.
     original: [...t.descriptions, ...(t.selectionCriteria.length ? ["Selection criteria:", ...t.selectionCriteria] : []), ...(t.awardCriteria.length ? ["Award criteria:", ...t.awardCriteria] : [])].join("\n\n"),
     score: m.score, fit: m.eligibility.level, headline: m.eligibility.headline, summary: m.summary, warning: null, marks: m.marks,
     expert: expertCells(m.marks, statusCell(t.deadline, null, today)),
     keyword: {
-      topic: topicCell(m.score),
+      topic: topicCell(m.score, m.marks),
       region: sameCity ? { status: "met", note: "Buyer in " + t.buyerCity } : { status: "info", note: t.buyerCity ? "Buyer in " + t.buyerCity : "Buyer city not stated" },
       size: { status: "ask", note: "Check the selection criteria" },
       timing: timingCell(t.deadline, null, today),
@@ -132,8 +133,13 @@ export function tenderRow(m: TenderMatch, profile: Profile, today: string): Matr
   };
 }
 
-/** Best first; paused programmes last, as in the pipeline (they are worth preparing for, never on top). */
+const FIT_RANK: Record<MatrixRow["fit"], number> = { likely: 0, possible: 1, unknown: 2, unlikely: 3 };
+
+/**
+ * A legal entitlement (Forschungszulage) first, then the best fit, then the score. Paused programmes last, as in the
+ * pipeline (they are worth preparing for, never on top). Grants with mostly open points have no score, so the fit decides first.
+ */
 export function sortRows(rows: MatrixRow[]): MatrixRow[] {
-  const rank = (r: MatrixRow) => (r.warning ? -2 : (r.score ?? -1));
-  return [...rows].sort((a, b) => rank(b) - rank(a));
+  const rank = (r: MatrixRow) => (r.warning ? 9 : r.kind === "grant" && entitlementKind(r.id) ? -1 : FIT_RANK[r.fit] ?? FIT_RANK.unknown);
+  return [...rows].sort((a, b) => rank(a) - rank(b) || (b.score ?? -1) - (a.score ?? -1));
 }

@@ -62,5 +62,5 @@ test("licence only for the Förderdatenbank, host and language per record", () =
 });
 
 test("header links point at the three pages from main", () => {
-  expect(HEAD_LINKS.map(([p]) => p)).toEqual(["/demo", "/buyer", "/phone"]);
+  expect(HEAD_LINKS.map(([p]) => p)).toEqual(["/", "/map", "/calls", "/join", "/buyer"]);
 });

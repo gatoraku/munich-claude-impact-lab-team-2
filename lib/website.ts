@@ -7,7 +7,7 @@ import { BlockList, isIP } from "node:net";
 import type { Readable } from "node:stream";
 import { UserError } from "./claude";
 
-const BUDGET_MS = 8_000;
+const BUDGET_MS = 6_000; // the home page must arrive in this time; slower subpages are left out
 const MAX_REDIRECTS = 4;
 const MAX_BYTES = 1_500_000;
 const MAX_PAGE_CHARS = 12_000;

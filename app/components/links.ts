@@ -1,2 +1,2 @@
-// Header links. The pages arrive with main (Vahid's demo, buyer and phone views); links.test.ts pins the paths.
-export const HEAD_LINKS = [["/demo", "Demo"], ["/buyer", "For public offices"], ["/phone", "Phone view"]] as const;
+// Header links, the same on every page.
+export const HEAD_LINKS = [["/", "Find funding"], ["/map", "Database map"], ["/calls", "Open calls"], ["/join", "Join"], ["/buyer", "For public offices"]] as const;

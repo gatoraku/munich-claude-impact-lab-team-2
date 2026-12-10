@@ -18,7 +18,8 @@ test("ZIM is paused and the Forschungszulage is an entitlement", () => {
 
 test("shows amounts, and never a note such as 'not stated' in their place", () => {
   expect(moneyFor("fdb-land-bayern-digitalbonus")).toMatchObject({ rate: "Up to 50%", max: "Standard EUR 7,500; Plus EUR 30,000", confirmed: true });
-  expect(moneyFor("fdb-bund-bmbf-kmu-innovativ-ikt-30771")).toBeNull();
+  expect(moneyFor("fdb-bund-bmbf-kmu-innovativ-ikt-30771")).toMatchObject({ rate: expect.stringContaining("50%"), max: null, confirmed: true });
+  expect(moneyFor("fdb-bund-bmbf-eurostars-3")).toMatchObject({ max: expect.stringContaining("500,000"), confirmed: true });
   expect(moneyFor("no-such-grant")).toBeNull();
   const shown = Object.keys(factData.programmes).flatMap((id) => { const m = moneyFor(id); return m ? [m.rate, m.max] : []; });
   expect(shown.filter((s) => s && /not stated|not confirmed|n\/a|eligible/i.test(s))).toEqual([]);
