@@ -122,12 +122,13 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .notes { padding: 0.625rem 1rem; margin: 0 0 1rem; background: var(--ask-bg); border-radius: var(--r-md); font-size: var(--text-sm); color: #5c3d00; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; padding: 0.875rem 1rem 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
 .field-inline { margin-bottom: 0.875rem; min-width: 10rem; flex: 1 1 10rem; }
+.field-inline:first-child { flex-basis: 17rem; }
 .field-inline > span { font-weight: 500; color: var(--ink-2); font-size: var(--text-xs); }
 .count { font-size: var(--text-sm); color: var(--ink-2); margin: 0.75rem 0 0.5rem; }
 
 .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
 .matrix { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.matrix thead th { position: sticky; top: 0; background: var(--surface); text-align: left; font-size: var(--text-xs); font-weight: 600; color: var(--ink-2); padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.matrix thead th { background: var(--surface); text-align: left; font-size: var(--text-xs); font-weight: 600; color: var(--ink-2); padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .matrix td, .matrix tbody th { padding: 0.625rem 0.75rem; border-bottom: 1px solid var(--line-2); vertical-align: top; text-align: left; font-weight: 400; }
 .matrix tbody tr.row:hover { background: #fbfaf8; }
 .matrix tr.is-open { background: var(--accent-soft); }
