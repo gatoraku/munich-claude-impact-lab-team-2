@@ -194,7 +194,7 @@ export default function MapPage() {
               {safeUrl(selected.u)
                 ? <p><a href={safeUrl(selected.u)!} target="_blank" rel="noreferrer noopener">Open the programme page</a></p>
                 : <p>Link not available as a web address.</p>}
-              <button type="button" onClick={() => setSelected(null)} style={{ padding: "8px 12px", minHeight: 44, cursor: "pointer" }}>Close details</button>
+              <button type="button" className="btn btn-quiet" onClick={() => setSelected(null)}>Close details</button>
             </aside>
           )}
 

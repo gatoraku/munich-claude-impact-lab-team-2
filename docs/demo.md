@@ -7,7 +7,7 @@ _For issue #89, 10 Dec 2026. Based on Christoph's draft. Live site: https://gran
 ## ✅ Before you go on stage
 
 - [ ] Tab 1: https://grantmax.vercel.app, start page (load it once, so the intro has already played)
-- [ ] Tab 2: **Saved result** for aware7.de, with the Bundesbank row already open
+- [ ] Tab 2: **See result** under aware7.de, with the Bundesbank row already open
 - [ ] Tab 3: https://grantmax.vercel.app/buyer?tender=826634-2026#rules
 - [ ] Tab 4: Claude with GrantMax, with the answer to this already on screen: "For tender 826634-2026 we have no project in English. Can we ask the office if there is another way? Show me the question in German."
 - [ ] The same pages on localhost and a recording, in case the wifi fails

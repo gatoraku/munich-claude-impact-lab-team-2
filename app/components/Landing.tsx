@@ -1,4 +1,4 @@
-import { Globe } from "lucide-react";
+import { Globe, ListChecks, Target } from "lucide-react";
 import type { Ref } from "react";
 import { SAVED_EXAMPLES } from "./saved/examples";
 import { StatusMark } from "./ui";
@@ -29,7 +29,7 @@ export function LandingStory() {
   return (
     <section className="lp-story" aria-label="How it works">
       <article className="lp-step">
-        <h2><span className="lp-n num">1</span> Read</h2>
+        <h2><span className="lp-n num">1</span> <Globe size={20} aria-hidden="true" /> Read</h2>
         <p>We read your home page and a few pages such as the imprint, as plain text.</p>
         <div className="lp-visual" aria-label={"Example: what was read from " + ex.address.replace("https://", "")} role="img">
           <div className="lp-lines" aria-hidden="true"><i /><i /><i className="s" /><i /><i className="s" /></div>
@@ -37,7 +37,7 @@ export function LandingStory() {
         </div>
       </article>
       <article className="lp-step">
-        <h2><span className="lp-n num">2</span> Check</h2>
+        <h2><span className="lp-n num">2</span> <ListChecks size={20} aria-hidden="true" /> Check</h2>
         <p>You correct the drafted profile before anything is compared.</p>
         <dl className="lp-visual lp-slots" aria-label="Example profile">
           <div><dt>Company</dt><dd>{p.companyName}</dd></div>
@@ -46,7 +46,7 @@ export function LandingStory() {
         </dl>
       </article>
       <article className="lp-step">
-        <h2><span className="lp-n num">3</span> Match</h2>
+        <h2><span className="lp-n num">3</span> <Target size={20} aria-hidden="true" /> Match</h2>
         <p>Each programme&rsquo;s requirements next to your profile, with a link to the original.</p>
         <div className="lp-visual lp-mini" aria-label="Example matrix">
           {[...ex.rows].sort((a, b) => met(b) - met(a)).slice(0, 3).map((r) => (

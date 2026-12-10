@@ -132,7 +132,7 @@ Claude suggests, checks and edits the texts for your application, one field at a
 
 Open <https://grantmax.vercel.app>.
 
-1. 🖱️ Click **Saved result** under aware7.de, a small IT security company.
+1. 🖱️ Click **See result** under aware7.de, a small IT security company.
 2. ✅ Open the Bundesbank tender and see each point we checked, then **Show the German original**.
 3. 🙋 Scroll to **Ask the office** and pick "One reference in English".
 4. 🏛️ Click **See the office's side**: the same tender, and which of its rules keep small companies away.

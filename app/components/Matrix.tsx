@@ -174,7 +174,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       {kw && <p className="hint view-note keyword-warning">
         <StatusMark cell={{ status: "met", note: KEYWORD_HIT }} keyword /> <strong>{KEYWORD_HIT}:</strong> a hit from keywords only, never a verified pass. Switch to Checked by AI for what the model verified against the text.
       </p>}
-      <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown, the best from 3,317 grants and tenders</p>
+      <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown</p>
 
       {rows.length === 0 ? <p className="empty-box">No results were returned for this profile.</p> : (
       <>

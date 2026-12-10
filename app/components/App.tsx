@@ -20,7 +20,7 @@ import { Intro } from "./Intro";
 import { SiteFoot } from "./SiteFoot";
 import { SiteHead } from "./SiteHead";
 import { ClaudeHandoff } from "./ClaudeHandoff";
-import { ArrowLeft, ArrowRight, Building2, Clock, ListChecks, Lock, MapPin, ShieldCheck, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, ChevronRight, Clock, Eye, FileText, Globe, ListChecks, Lock, MapPin, ShieldCheck, Trash2, X } from "lucide-react";
 import { Icon } from "../ui/Icon";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
@@ -218,7 +218,7 @@ export function App() {
       <SiteHead home={demo ? "/?demo=1" : "/"}>
         <div className="head-right">
           <ol className="steps" aria-label="Progress">
-            {["Website", "Profile", "Matrix"].map((label, i) => (
+            {["Website", "Profile", "Results"].map((label, i) => (
               <li key={label} aria-current={i === stepIndex ? "step" : undefined} className={i <= stepIndex ? "step-lit" : "step-dim"}>
                 <Star size={12} /><span className="sr-only">Step {i + 1} of 3, </span>{label}
               </li>
@@ -270,17 +270,17 @@ export function App() {
                 {SAVED_EXAMPLES.map((ex) => (
                   <li key={ex.id} className="example">
                     <button type="button" className="chip" onClick={() => fillExample(ex)} aria-label={"Fill in " + ex.address.replace("https://", "")}>{ex.address.replace("https://", "")}</button>
-                    <button type="button" className="link-btn example-saved" onClick={() => showSaved(ex)} aria-label={"Saved result for " + ex.address.replace("https://", "")}>Saved result</button>
+                    <button type="button" className="btn btn-quiet example-saved" onClick={() => showSaved(ex)} aria-label={"See result. Saved result for " + ex.address.replace("https://", "")}><Icon of={Eye} size={16} /> See result</button>
                   </li>
                 ))}
               </ul>
             </div>
           )}
           <button type="button" className="link-btn mode-switch" onClick={() => { setAskText(!askText); setError(""); }}>
-            {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
+            <Icon of={askText ? Globe : FileText} /> {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
           </button>
           <button type="button" className="disclosure-btn" aria-expanded={optionalOpen} aria-controls="optional-fields" onClick={() => setOptionalOpen(!optionalOpen)}>
-            {optionalOpen ? "▾" : "▸"} Optional details
+            <Icon of={ChevronRight} /> Optional details
           </button>
           <div id="optional-fields" hidden={!optionalOpen}>
           <label className="field">
