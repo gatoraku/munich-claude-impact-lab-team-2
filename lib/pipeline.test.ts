@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import examples from "../data/examples.json";
 import type { AskJson } from "./claude";
 import { once } from "./http";
-import { matchProfile, timeLeftFor } from "./pipeline";
+import { checkableFirst, matchProfile, timeLeftFor } from "./pipeline";
 import type { Profile, RequirementMark, Tender } from "./types";
 
 const profile = (examples as unknown as { profile: Profile }[])[0]!.profile;
@@ -106,5 +106,13 @@ describe("saved answers", () => {
     await complete();
     await new Promise((r) => setTimeout(r, 0));
     expect(await complete()).toEqual({ partial: false, run: 1 });
+  });
+});
+
+describe("checkableFirst", () => {
+  test("results without requirements come after checkable ones, and the order inside each group stays", () => {
+    const row = (id: string, marks: number) => ({ id, marks: Array(marks).fill(0) });
+    expect(checkableFirst([row("a", 0), row("b", 2), row("c", 0), row("d", 1)]).map((r) => r.id)).toEqual(["b", "d", "a", "c"]);
+    expect(checkableFirst([row("a", 0), row("c", 0)]).map((r) => r.id)).toEqual(["a", "c"]);
   });
 });

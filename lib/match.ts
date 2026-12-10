@@ -131,6 +131,8 @@ fit: whether the work itself suits the company and its search goal, leaving form
   "partial": a substantial part fits, or it is close to what the company does.
   "weak": the main work is something else, such as another product or platform, or it does not serve the search goal.
   If the profile names no services, fit is at most "partial", and the summary says we know too little about the company.
+  "partial" needs real overlap in the work itself. The same industry, technology or a shared word is not enough: writing studies or guidelines about a technology is different work from building products with it.
+  Regular deliveries or on-site work in another region are "weak" for a small local business such as a shop, a practice or a craft firm.
 
 summary: one sentence, or two if there is a search goal, under 35 words in total, on how well the company fits the work and what decides it. If there is a search goal, say whether this tender serves it and whether its length fits. Do not give a score or count requirements. If the notice states a deadline fewer than 10 days after today, say that time is short. If the notice says price alone decides, say so.
 
@@ -147,6 +149,7 @@ marks: the requirements that decide whether this company can bid, most decisive 
   "met": the profile clearly shows it, including any numbers. Similar or likely is not enough.
   "missing": the profile shows the company does not have it or clearly falls short.
   "ask": the profile says nothing or not enough to decide. Not being mentioned on a website is "ask", never "missing".
+- "size" in the profile is a headcount band: micro is under 10 people, small under 50, medium under 250, large 250 or more. Use it only for what it proves. "large" fails a limit of fewer than 250 people and any rule for small and medium-sized companies only ("KMU"). It does not prove 400 or 500 people, so a limit of 400 or 500 stays "ask". A smaller band meets a pure headcount limit, but says nothing about turnover or owners. "unknown" proves nothing.
 
 tips: the one concrete action that would most improve this bid. None if every mark is "met".
 - markNumber: the position in marks (first is 1) of the "missing" or "ask" item it addresses.
@@ -208,7 +211,8 @@ export async function checkTender(
   const slots = answer.marks.slice(0, MAX_MARKS).map((m): RequirementMark | undefined => {
     // "met" without any evidence is a question, not a yes.
     const status = m.status === "met" && !m.evidence.trim() ? "ask" : m.status;
-    return verifyQuotes([{ ...m, requirement: careful(m.requirement), evidence: careful(m.evidence), status }], tender)[0];
+    const proven = verifyQuotes([{ ...m, requirement: careful(m.requirement), evidence: careful(m.evidence), status }], tender)[0];
+    return proven && againstSize(proven, profile.size);
   });
   const marks = slots.filter((m) => m !== undefined);
   // A required condition we could not prove is not shown, but it must still count as open. Otherwise the result looks too good.
@@ -224,7 +228,24 @@ export async function checkTender(
   return { fit: answer.fit, summary: [careful(answer.summary), note].filter(Boolean).join(" "), marks, tips, unproven };
 }
 
-// ---------- 3. Verify quotes ----------
+// ---------- 3. Size limits ----------
+
+const STAFF_LIMIT = /\b(weniger als|unter|höchstens|maximal|bis zu|nicht mehr als|fewer than|less than|under|up to|at most|no more than)\s+(\d{1,3}(?:\.\d{3})*)\s+(?:Beschäftigte|Mitarbeiter|Mitarbeitende|Personen|staff|employees|people)/i;
+
+/**
+ * An open staff limit that the profile's size clearly breaks becomes "missing". Only the notice's own words count.
+ * "large" means 250 people or more and nothing else: it breaks "fewer than 250", but not "fewer than 400".
+ */
+export function againstSize(mark: RequirementMark, size: Profile["size"]): RequirementMark {
+  if (size !== "large" || mark.status !== "ask") return mark;
+  const [, word = "", number = ""] = STAFF_LIMIT.exec(mark.quote) ?? [];
+  const limit = Number(number.replace(/\./g, ""));
+  const strict = /weniger|unter|fewer|less|under/i.test(word); // "fewer than 250" excludes 250 itself, "up to 250" does not
+  if (!number || !(strict ? limit <= 250 : limit < 250)) return mark;
+  return { ...mark, status: "missing", evidence: "Your profile says 250 people or more." };
+}
+
+// ---------- 4. Verify quotes ----------
 
 const MIN_QUOTE_CHARS = 15;
 const MIN_QUOTE_WORDS = 3;
