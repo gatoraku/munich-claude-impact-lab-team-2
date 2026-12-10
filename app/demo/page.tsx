@@ -183,6 +183,13 @@ export default function Demo() {
                 <p className={css.level} data-level={current.eligibility.level}>{current.eligibility.headline}</p>
                 <h2>{isTender(current) ? current.tender.title : current.grant.title}</h2>
                 <p className={css.meta}>{isTender(current) ? current.tender.buyer : current.grant.funder} · <a href={isTender(current) ? current.tender.url : current.grant.url} target="_blank" rel="noreferrer">Official page</a></p>
+                {!isTender(current) && current.money && (
+                  <p className={css.money}>
+                    {current.money.rate && <span><b>Pays:</b> {current.money.rate}</span>}
+                    {current.money.max && <span><b>Amount:</b> {current.money.max}</span>}
+                    <small><a href={current.money.sourceUrl} target="_blank" rel="noreferrer">Source</a>, checked {day(current.money.checkedOn)}{!current.money.confirmed && ". Partly from secondary sources, please confirm."}</small>
+                  </p>
+                )}
                 <p>{current.summary}</p>
 
                 {current.marks.length > 0 && <h3>What they ask for</h3>}

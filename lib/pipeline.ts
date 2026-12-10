@@ -1,10 +1,13 @@
 import awardData from "../data/awards.json";
+import cascadeData from "../data/grants-cascade.json";
 import grantData from "../data/grants.json";
 import nationalData from "../data/tenders-national.json";
+import euTenderData from "../data/tenders-eu.json";
 import tenderData from "../data/tenders.json";
 import { UserError } from "./claude";
 import { chanceFor, competitionFor } from "./competition";
 import { eligibilityFor } from "./eligibility";
+import { moneyFor } from "./facts";
 import { recommendations, standardCheck, watchList } from "./funding";
 import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
 import { checkTender, shortlist } from "./match";
@@ -12,8 +15,8 @@ import { scoreMatch } from "./score";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
 import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, RequirementMark, SearchGoal, Tender, TenderMatch, TopicFit } from "./types";
 
-const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[])];
-const grants = grantData as Grant[];
+const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[]), ...(euTenderData as Tender[])];
+const grants = [...(grantData as Grant[]), ...(cascadeData as Grant[])];
 const awards = awardData as Award[];
 
 const MAX_CANDIDATES = 80;
@@ -81,7 +84,7 @@ export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5
   const results = await Promise.allSettled(picked.map(async (grant): Promise<GrantMatch> => {
     const { fit, summary, marks, tips, unproven } = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
     const { score, eligibility } = judge(marks, unproven);
-    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant) };
+    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant), money: moneyFor(grant.id) };
   }));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");

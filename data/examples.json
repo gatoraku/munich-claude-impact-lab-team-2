@@ -1623,7 +1623,8 @@
        "impact": "high"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": null
     },
     {
      "grant": {
@@ -1728,7 +1729,8 @@
        "impact": "high"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": null
     },
     {
      "grant": {
@@ -1827,7 +1829,8 @@
        "impact": "high"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": null
     },
     {
      "grant": {
@@ -1922,7 +1925,8 @@
        "impact": "medium"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": null
     },
     {
      "grant": {
@@ -2011,7 +2015,14 @@
        "impact": "medium"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": {
+      "rate": "25% of fundable R&D costs; 35% for SMEs on application (rate per secondary sources)",
+      "max": "Assessment base up to EUR 12M/year for expenses from 1 Jan 2026 (max credit EUR 3M, SMEs EUR 4.2M)",
+      "confirmed": false,
+      "checkedOn": "2026-12-10",
+      "sourceUrl": "https://www.bescheinigung-forschungszulage.de/steuerliches-investitionssofortprogramm"
+     }
     }
    ],
    "standard": [
@@ -3857,7 +3868,8 @@
        "impact": "high"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": null
     },
     {
      "grant": {
@@ -3956,7 +3968,8 @@
        "impact": "medium"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": null
     },
     {
      "grant": {
@@ -4054,7 +4067,14 @@
        "impact": "high"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": {
+      "rate": "Typically 25-50% (by risk and company size)",
+      "max": null,
+      "confirmed": false,
+      "checkedOn": "2026-12-10",
+      "sourceUrl": "https://www.bayern-innovativ.de/en/geschaeftsfelder/projekttraeger/project-sponsor-bavaria/bavarian-technology-promotion-program-plus-baytp/funding-conditions/"
+     }
     },
     {
      "grant": {
@@ -4143,7 +4163,14 @@
        "impact": "medium"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": {
+      "rate": "25% of fundable R&D costs; 35% for SMEs on application (rate per secondary sources)",
+      "max": "Assessment base up to EUR 12M/year for expenses from 1 Jan 2026 (max credit EUR 3M, SMEs EUR 4.2M)",
+      "confirmed": false,
+      "checkedOn": "2026-12-10",
+      "sourceUrl": "https://www.bescheinigung-forschungszulage.de/steuerliches-investitionssofortprogramm"
+     }
     },
     {
      "grant": {
@@ -4199,7 +4226,14 @@
      "summary": "Digitalbonus Bayern is a general digitisation funding programme; a Regensburg SME could apply, but the notice says nothing about intranet projects. It does not serve the intranet search goal directly, and no duration is stated. The notice lists no requirements we can check, so please read the official documents.",
      "marks": [],
      "tips": [],
-     "warning": null
+     "warning": null,
+     "money": {
+      "rate": "Up to 50%",
+      "max": "Standard EUR 7,500; Plus EUR 30,000",
+      "confirmed": true,
+      "checkedOn": "2026-12-10",
+      "sourceUrl": "https://www.digitalbonus.bayern/foerderprogramm/"
+     }
     }
    ],
    "standard": [
@@ -5466,7 +5500,8 @@
        "impact": "high"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": null
     },
     {
      "grant": {
@@ -5570,7 +5605,14 @@
        "impact": "high"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": {
+      "rate": "50% (per programme brochures)",
+      "max": "approx. EUR 16,575 per project (brochure figure)",
+      "confirmed": false,
+      "checkedOn": "2026-12-10",
+      "sourceUrl": "https://www.ptj.de/projektfoerderung/wipano"
+     }
     },
     {
      "grant": {
@@ -5652,7 +5694,14 @@
        "impact": "medium"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": {
+      "rate": "25% of fundable R&D costs; 35% for SMEs on application (rate per secondary sources)",
+      "max": "Assessment base up to EUR 12M/year for expenses from 1 Jan 2026 (max credit EUR 3M, SMEs EUR 4.2M)",
+      "confirmed": false,
+      "checkedOn": "2026-12-10",
+      "sourceUrl": "https://www.bescheinigung-forschungszulage.de/steuerliches-investitionssofortprogramm"
+     }
     },
     {
      "grant": {
@@ -5750,7 +5799,14 @@
        "impact": "high"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": {
+      "rate": "Typically 25-50% (by risk and company size)",
+      "max": null,
+      "confirmed": false,
+      "checkedOn": "2026-12-10",
+      "sourceUrl": "https://www.bayern-innovativ.de/en/geschaeftsfelder/projekttraeger/project-sponsor-bavaria/bavarian-technology-promotion-program-plus-baytp/funding-conditions/"
+     }
     },
     {
      "grant": {
@@ -5848,7 +5904,8 @@
        "impact": "high"
       }
      ],
-     "warning": null
+     "warning": null,
+     "money": null
     }
    ],
    "standard": [

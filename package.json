@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "data": "bun scripts/fetch-ted.ts && bun scripts/fetch-oev.ts",
-    "data:grants": "bun scripts/fetch-grants.ts",
+    "data:grants": "bun scripts/fetch-grants.ts && bun scripts/fetch-eu-portal.ts",
     "data:examples": "bun scripts/save-examples.ts"
   },
   "dependencies": {
