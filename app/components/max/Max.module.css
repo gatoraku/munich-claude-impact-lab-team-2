@@ -1,0 +1,110 @@
+/* Max: transform and opacity only. Loops are mascot "loader" motion; one-shots stay under 900ms.
+   Sizes in em scale with the mascot (font-size = width / 10). */
+
+.max {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  aspect-ratio: 200 / 220;
+  perspective: 40em;
+  vertical-align: bottom;
+  pointer-events: none;
+  user-select: none;
+}
+.max svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.float, .rig { position: absolute; inset: 0; transform-style: preserve-3d; }
+.back { transform: translateZ(-1em); }
+.face { transform: translateZ(1.2em); backface-visibility: hidden; }
+.limb, .lantern { transform-box: view-box; }
+.eye, .shadow, .dot, .mark { transform-box: fill-box; transform-origin: center; }
+
+/* idle (also the base for every pose) */
+.float { animation: breathe 3.2s ease-in-out infinite alternate; }
+.rig { animation: sway 6s ease-in-out infinite alternate; }
+.shadow { animation: shade 3.2s ease-in-out infinite alternate; }
+.eye { animation: blink 4.2s infinite; }
+@keyframes breathe { to { transform: translateY(-2.5%); } }
+@keyframes sway { from { transform: rotateY(-14deg); } to { transform: rotateY(14deg); } }
+@keyframes shade { to { transform: scale(0.93); opacity: 0.8; } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+
+/* run: turned toward the right, leaning in, legs and arms in opposite phase */
+.run .float { animation: bob 0.22s ease-in-out infinite alternate; }
+.run .rig { transform: rotateY(24deg) rotateZ(7deg); animation: none; }
+.run .shadow { animation: none; }
+.run .legL, .run .armR { animation: swing 0.44s ease-in-out infinite alternate; }
+.run .legR, .run .armL { animation: swing 0.44s ease-in-out infinite alternate-reverse; }
+.run .pupils { transform: translateX(3px); }
+.puff.run .float { animation: hop 0.44s cubic-bezier(0.3, 0, 0.5, 1) infinite alternate; }
+@keyframes bob { to { transform: translateY(-5%); } }
+@keyframes swing { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes hop { from { transform: translateY(0) scale(1.04, 0.95); } to { transform: translateY(-14%) scale(0.98, 1.03); } }
+
+/* read: lamp held out to the right, sweeping a soft cone of light */
+.read .rig { animation: none; transform: rotateY(16deg); }
+.read .armR { transform: rotate(var(--read)); }
+.read .lantern { transform: rotate(calc(var(--read) * -1)); animation: sweep 2.4s ease-in-out infinite alternate; }
+.read .pupils { transform: translate(3px, 1px); }
+.cone { opacity: 0.75; animation: shine 2.4s ease-in-out infinite alternate; }
+@keyframes sweep {
+  from { transform: rotate(calc(var(--read) * -1 - 18deg)); }
+  to { transform: rotate(calc(var(--read) * -1 + 18deg)); }
+}
+@keyframes shine { from { opacity: 0.5; } to { opacity: 0.9; } }
+
+/* think: looking up, three dots */
+.think .rig { animation: none; transform: rotateY(-10deg) rotateZ(-4deg); }
+.think .pupils { transform: translate(2px, -4px); }
+.dot { animation: dot 1.4s ease-in-out infinite both; }
+@keyframes dot { 0%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+/* happy: one jump with a spin in Y, then idle breathing */
+.happy .float { animation: jump 0.8s cubic-bezier(0.23, 1, 0.32, 1) both, breathe 3.2s ease-in-out 0.8s infinite alternate; }
+.happy .rig { animation: spin 0.8s cubic-bezier(0.23, 1, 0.32, 1) both; }
+.happy .shadow { animation: lift 0.8s cubic-bezier(0.23, 1, 0.32, 1) both; }
+.happy .armL { transform: rotate(var(--wave)); }
+@keyframes jump {
+  15% { transform: translateY(2%) scale(1.06, 0.92); }
+  50% { transform: translateY(-22%) scale(0.97, 1.04); }
+  85% { transform: translateY(0) scale(1.04, 0.96); }
+  100% { transform: none; }
+}
+@keyframes spin { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
+@keyframes lift { 50% { transform: scale(0.6); opacity: 0.5; } }
+
+/* oops: small shake, then a puzzled tilt */
+.oops .rig { transform: rotateZ(-7deg); animation: shake 0.45s cubic-bezier(0.23, 1, 0.32, 1) both; }
+.mark { animation: appear 0.3s cubic-bezier(0.23, 1, 0.32, 1) 0.2s both; }
+@keyframes shake {
+  0% { transform: none; }
+  25% { transform: rotateZ(-10deg); }
+  50% { transform: rotateZ(4deg); }
+  75% { transform: rotateZ(-9deg); }
+  100% { transform: rotateZ(-7deg); }
+}
+@keyframes appear { from { opacity: 0; transform: scale(0.96) translateY(4px); } }
+
+/* wave: left arm up, two waves and a rest */
+.wave .armL { transform: rotate(var(--wave)); animation: waveArm 2.6s ease-in-out infinite; }
+@keyframes waveArm {
+  0%, 50%, 100% { transform: rotate(var(--wave)); }
+  10%, 30% { transform: rotate(calc(var(--wave) + 18deg)); }
+  20%, 40% { transform: rotate(calc(var(--wave) - 12deg)); }
+}
+
+/* still: one pose, nothing moves */
+.still, .still * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .max, .max * { animation: none !important; }
+}
+
+/* RunAcross */
+.line { position: relative; overflow: clip; overflow-clip-margin: 0.5em; }
+.track { position: absolute; inset: 0; animation: across var(--dur) cubic-bezier(0.4, 0, 0.6, 1) both; }
+.runner { position: absolute; bottom: 0; right: 100%; }
+.line > .runner { right: 0; }
+@keyframes across { to { transform: translateX(100%); } }
+
+/* MaxScene */
+.scene { display: flex; align-items: flex-end; gap: clamp(8px, 2vw, 24px); }
+.scene > :last-child { flex: 1; min-width: 0; }
