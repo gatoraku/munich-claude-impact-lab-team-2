@@ -1,6 +1,6 @@
-# Win public contracts you can't win alone
+# Where companies and public offices meet
 
-**We show small companies which public tenders and grants may fit, what is missing, and who has a public record of it.**
+**An open platform for public tenders and grants. Companies see what may fit. Public offices find companies that fit.**
 
 Team 2 at the Claude Impact Lab Munich, 10 December 2026. Working title: _Second Opinion_ (not final).
 
@@ -8,7 +8,7 @@ Team 2 at the Claude Impact Lab Munich, 10 December 2026. Working title: _Second
 
 ## Problem
 
-Small companies miss public contracts and grants they could win:
+Public tenders are open to every company. In practice, many small ones never take part:
 
 - **Finding and checking takes too long.** The rules sit in long German documents.
 - **One missing reference is enough to drop out,** and nobody tells you who could fill the gap.
@@ -19,23 +19,26 @@ Small companies miss public contracts and grants they could win:
 ### For companies
 
 1. **Enter your company** and what you are looking for.
-2. **See what fits:** open tenders and grants, usually in about 12 seconds. For the programmes we researched, also how much a grant pays.
+2. **See what may fit:** open tenders and grants, usually in less than a minute. For the programmes we researched, also how much a grant pays.
 3. **See what is missing:** each requirement with the official sentence behind it. Answer yes or no, and the result changes.
 4. **See who won before,** and how many bids there were.
-5. **See who you could win it with:** companies that won similar public contracts, with links to the official notices.
-6. **Improve and apply:** a coach suggests what to do first, and you can download an application pack.
+5. **Find possible partners:** companies that won similar public contracts, with links to the official notices. Draft a first message to them in German.
+6. **Improve and apply:** a coach suggests what to do first. Save the deadline in your calendar and download an application pack.
+7. **Publish your profile** at `/join` and say what interests you, so that public offices can find you.
 
 ### For public offices
 
-An office checks a tender **before** publishing it: which rules may keep small companies away, a fairer version in German, and the law behind it.
+An office checks a tender **before** publishing it: which rules may keep small companies away, a fairer version in German and, for some rules, a related law.
 
 ![The same tender, checked from the public office's side](docs/images/public-office.png)
 
 ### What it can't do
 
 - It gives an estimate, not legal advice. Only the buyer or funding body decides.
-- We haven't asked the companies we show. They may bid themselves.
-- Tenders are German ones and those of EU institutions. Other countries' tenders and national grants are not covered yet.
+- We haven't asked the companies we show from public records. They may bid themselves.
+- Profiles are written by the companies. We don't check them. There is no login or database yet: profiles are kept in a file on the machine that runs the app.
+- Saved German tenders and past winners are IT only. The live search covers other fields, but only tenders on TED.
+- Tenders and grants of other EU countries are not covered yet.
 
 ## Demo
 
@@ -48,7 +51,7 @@ Everything is live, without slides. Start the app as described in [Run it](#run-
 
 **On a phone:** open <http://localhost:3000/phone> to use the app inside a phone. Once the site is online, Safari's **Add to Home Screen** puts it on an iPhone with its own icon.
 
-Saved results work without wifi and without an API key. "Check live" runs the real check.
+Saved results work without wifi and without an API key. For partners and the coach, use the Bundesbank tender. "Check live" runs the real check.
 
 ## How we built it with Claude
 
@@ -60,18 +63,18 @@ Saved results work without wifi and without an API key. "Check live" runs the re
 
 | What | How much | Source |
 |---|---|---|
-| Grants | 1,309 German programmes, 222 open EU calls, 54 calls run by EU-funded projects | Förderdatenbank, EU Funding & Tenders Portal |
-| Open tenders | 351 German ones plus live search, and 101 of EU institutions | TED, oeffentlichevergabe.de, EU Funding & Tenders Portal |
-| Past winners | 5,000 award notices for German IT contracts | TED |
+| Grants and other funding | 1,309 programmes for companies from the German funding database, 222 open EU calls, 54 open or upcoming calls run by EU-funded projects | Förderdatenbank, EU Funding & Tenders Portal |
+| Open tenders | 349 German IT tenders plus live search, and 101 from the EU portal, almost all of EU institutions | TED, oeffentlichevergabe.de, EU Funding & Tenders Portal |
+| Past winners | About 5,000 award notices for German contracts with an IT part. About 4,550 name the winner | TED |
 | Grant amounts and status | 38 key programmes | Researched by our team |
 
 Saved on 10 December 2026. Terms and credits are in [`data/README.md`](data/README.md).
 
 ## What's next
 
-From a search tool to a place where small companies win public contracts **together**:
+From a demo to a public platform:
 
-1. **Companies join,** so others can find and contact them. Today we only show public records.
+1. **Accounts and a database,** so that profiles are kept and checked, and both sides can contact each other.
 2. **Teams report whether they won and why.** Public data names winners, not the reasons others lost.
 3. **Public offices learn from results:** do fairer rules really bring more bids?
 4. **More of Europe,** starting with other countries' tenders.
@@ -94,13 +97,13 @@ bun run dev
 | `bun run typecheck` | Checks the types |
 | `bun run data` | Refreshes tenders and past winners |
 | `bun run data:grants` | Refreshes grants and the EU sources |
-| `bun run data:examples` | Saves the demo results again. Needs the API key |
+| `bun run data:examples` | Saves all demo results again. Needs the API key. For one company: `bun scripts/save-examples.ts <website>` |
 
 ## Find your way around
 
 | Folder | What is in it |
 |---|---|
-| [`app/`](app) | The pages (`/demo`, `/buyer`, `/phone`) and the API |
+| [`app/`](app) | The pages (`/demo`, `/join`, `/buyer`, `/phone`) and the API |
 | [`lib/`](lib/README.md) | The logic, one file per job, with tests next to it |
 | [`data/`](data/README.md) | All data as JSON, with sources and terms |
 | [`docs/`](docs/README.md) | API guide, funding logic and our research |
