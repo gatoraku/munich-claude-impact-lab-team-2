@@ -247,7 +247,7 @@ function Tender({ match, history, partners, working, findHistory, findPartners }
     <>
       <h3>Who won before?</h3>
       {history?.rounds.map((r) => (
-        <p key={r.id} className={css.round}><b>{r.winners.join(", ") || "Name not published"}</b>{r.bids.length > 0 && <> won against a field of {r.bids.join(", ")} {r.bids.length === 1 && r.bids[0] === 1 ? "bid" : "bids"}</>}, {day(r.publishedAt)}. <a href={r.url} target="_blank" rel="noreferrer">Official notice</a></p>
+        <p key={r.id} className={css.round}><b>{r.winners.join(", ") || "Name not published"}</b>{r.bids.length > 0 && <>, {r.bids.join(", ")} {r.bids.length === 1 && r.bids[0] === 1 ? "bid" : "bids"} received</>}, {day(r.publishedAt)}<br /><a href={r.url} target="_blank" rel="noreferrer">{r.title}</a></p>
       ))}
       {history && <p className={css.note}>{history.note}</p>}
       {!history && <button type="button" className={css.ask} disabled={working[`history ${id}`]} onClick={findHistory}>{working[`history ${id}`] ? "Searching past contracts…" : "Find earlier rounds of this tender"}</button>}
