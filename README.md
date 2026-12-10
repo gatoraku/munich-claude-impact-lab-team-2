@@ -1,8 +1,108 @@
-# Munich | Claude Impact Lab – Team 2
+# Win public contracts you can't win alone
 
-> Working title: **Second Opinion** (not final)
+**We show small companies which public tenders and grants may fit, what is missing, and who has a public record of it.**
 
-Built on **Thursday, 10 December 2026** at the Claude Impact Lab, KI-Campus Tucherpark, Munich.
+Team 2 at the Claude Impact Lab Munich, 10 December 2026. Working title: _Second Opinion_ (not final).
+
+![Earlier winners of a tender, and companies that won similar contracts](docs/images/partners.png)
+
+## Problem
+
+Small companies miss public contracts and grants they could win:
+
+- **Finding and checking takes too long.** The rules sit in long German documents.
+- **One missing reference is enough to drop out,** and nobody tells you who could fill the gap.
+- **Public offices lose too.** In our sample of German IT contracts, 35% of lots with a known number of bids got only one.
+
+## What we built
+
+### For companies
+
+1. **Enter your company** and what you are looking for.
+2. **See what fits:** open tenders and grants, usually in about 12 seconds. For the programmes we researched, also how much a grant pays.
+3. **See what is missing:** each requirement with the official sentence behind it. Answer yes or no, and the result changes.
+4. **See who won before,** and how many bids there were.
+5. **See who you could win it with:** companies that won similar public contracts, with links to the official notices.
+6. **Improve and apply:** a coach suggests what to do first, and you can download an application pack.
+
+### For public offices
+
+An office checks a tender **before** publishing it: which rules may keep small companies away, a fairer version in German, and the law behind it.
+
+![The same tender, checked from the public office's side](docs/images/public-office.png)
+
+### What it can't do
+
+- It gives an estimate, not legal advice. Only the buyer or funding body decides.
+- We haven't asked the companies we show. They may bid themselves.
+- Tenders are German ones and those of EU institutions. Other countries' tenders and national grants are not covered yet.
+
+## Demo
+
+Everything is live, without slides. Start the app as described in [Run it](#run-it), then open <http://localhost:3000/demo>.
+
+1. Click **AWARE7 GmbH**, a security company looking for penetration-testing contracts.
+2. Open the Bundesbank tender at the top. See what it asks for and who won before.
+3. Answer **No** to the English-language reference. Companies with a public record of similar work appear.
+4. Switch to **For public offices** and open the same tender from the other side.
+
+Saved results work without wifi and without an API key. "Check live" runs the real check.
+
+## How we built it with Claude
+
+- **Claude Code** wrote the code, with several agents building separate parts at the same time and others reviewing them.
+- **Claude Opus 5.5** reads the company's website, picks fitting tenders and grants, and compares the requirements.
+- **Plain code does what must be exact.** It drops every quote that isn't in the official text, works out the result, and adds company names and links from official notices.
+
+## Data
+
+| What | How much | Source |
+|---|---|---|
+| Grants | 1,309 German programmes, 222 open EU calls, 54 calls run by EU-funded projects | Förderdatenbank, EU Funding & Tenders Portal |
+| Open tenders | 351 German ones plus live search, and 101 of EU institutions | TED, oeffentlichevergabe.de, EU Funding & Tenders Portal |
+| Past winners | 5,000 award notices for German IT contracts | TED |
+| Grant amounts and status | 38 key programmes | Researched by our team |
+
+Saved on 10 December 2026. Terms and credits are in [`data/README.md`](data/README.md).
+
+## What's next
+
+From a search tool to a place where small companies win public contracts **together**:
+
+1. **Companies join,** so others can find and contact them. Today we only show public records.
+2. **Teams report whether they won and why.** Public data names winners, not the reasons others lost.
+3. **Public offices learn from results:** do fairer rules really bring more bids?
+4. **More of Europe,** starting with other countries' tenders.
+
+## Run it
+
+You need [Bun](https://bun.sh). There is no database to set up: the data is in `data/`.
+
+```bash
+git clone https://github.com/gatoraku/munich-claude-impact-lab-team-2.git
+cd munich-claude-impact-lab-team-2
+cp .env.example .env   # add your Claude API key for live checks, never commit it
+bun install
+bun run dev
+```
+
+| Command | What it does |
+|---|---|
+| `bun test` | Runs the tests |
+| `bun run typecheck` | Checks the types |
+| `bun run data` | Refreshes tenders and past winners |
+| `bun run data:grants` | Refreshes grants and the EU sources |
+| `bun run data:examples` | Saves the demo results again. Needs the API key |
+
+## Find your way around
+
+| Folder | What is in it |
+|---|---|
+| [`app/`](app) | The pages (`/demo`, `/buyer`) and the API |
+| [`lib/`](lib/README.md) | The logic, one file per job, with tests next to it |
+| [`data/`](data/README.md) | All data as JSON, with sources and terms |
+| [`docs/`](docs/README.md) | API guide, funding logic and our research |
+| [`scripts/`](scripts) | Download the data and save the demo results |
 
 ## Team
 
@@ -13,91 +113,6 @@ Built on **Thursday, 10 December 2026** at the Claude Impact Lab, KI-Campus Tuch
 | Hugo | Generalist / AI transformation |
 | Karolina | _tbd_ |
 
-## Problem
+## Licence
 
-Small and mid-sized companies miss public tenders and grants they could win, because finding and checking them takes too long.
-
-## What we built
-
-**One company profile, matched against public tenders and grants in Germany and the EU.** The backend runs. The screens are in progress.
-
-1. **Tell us about you:** company name, what you are looking for, website, city, and for how long.
-2. **First look, in seconds:** public facts about the company, open tenders and grants that may fit, and who won similar contracts before. It uses public data only.
-3. **A few questions** the website can't answer, such as what the money should pay for and whether the project has started.
-4. **How well do you fit?** Claude compares each requirement with your profile and quotes the official text. Code checks that every quote is real, then works out the score and one answer: good possible fit, some points open, probably not yet, or we can't tell.
-5. **Who won last time?** For tenders bought before, see the earlier winner and how many bids there were.
-6. **Who could you win it with?** For each requirement you can't show alone, see companies that won similar public contracts, with links to the official notices.
-7. **Application coach:** Claude suggests what to put first, what to improve and how you compare with past winners, and drafts the opening paragraph in German and English.
-8. **Application pack:** export the requirements, a to-do list and open questions as a Markdown file.
-
-| Data | Amount | Source |
-|---|---|---|
-| Grants | 1,309 German programmes and 222 open EU calls | Förderdatenbank, EU Funding & Tenders Portal |
-| Open tenders | 351 saved, plus live search | TED, oeffentlichevergabe.de |
-| More EU funding and tenders | 54 open calls run by EU-funded projects (cascade funding); 101 open tenders of EU institutions | EU Funding & Tenders Portal |
-| Past winners | 5,000 award notices | TED |
-| Curated grant facts | Status, funding rate, maximum amount and next deadline for 38 key programmes | Team research, [`data/README.md`](data/README.md) |
-
-Numbers are from 10 December 2026. Sources and terms are in [`data/README.md`](data/README.md).
-
-**What it can't do:** it gives an estimate, not a legal decision. Only the buyer or funding body decides, and some requirements are only in the tender documents.
-
-**For public offices:** the same engine works from the other side. At `/buyer`, an office checks a tender before publishing it: which rules may keep small companies away, a fairer version in German, and the law behind it. In our sample of German IT contracts, 35% of lots with a known number of bids got only one.
-
-## Demo
-
-No slides, everything live. Run `bun install` and `bun --bun next dev`, then open <http://localhost:3000/demo>:
-
-1. Enter **AWARE7 GmbH**, a security company with "penetration testing" as its goal.
-2. See the Bundesbank's penetration-testing contract at the top, with each requirement and the official sentence behind it.
-3. See who won it last time. Answer "No" to the English-language reference, and companies with a public record of similar work appear.
-
-4. Switch to **For public offices** and open the same Bundesbank tender from the buyer's side.
-
-The results of three companies and two tenders are saved in `data/`, so the demo also works without wifi.
-
-## How we built it with Claude
-
-- **Claude Code** wrote the backend, with several agents building separate parts at the same time.
-- **Claude Opus 5.5**, through the Claude API, reads the company website, picks fitting tenders and grants, and checks their requirements.
-- **Plain code** does everything that must be exact: checking quotes, scores, eligibility and past winners.
-
-## What's next
-
-From a search tool to a platform where small companies win public contracts **together**:
-
-1. **Companies join,** so others can find them as partners. Today we only show public records and ask nobody.
-2. **Teams report whether they won and why.** Public data shows winners, but not why others lost.
-3. **Public offices learn from results.** The check for buyers exists; next, offices see whether fairer rules really bring more bids.
-
-## Run it locally
-
-You need [Bun](https://bun.sh). There is no database to set up, because the data is in `data/`.
-
-```bash
-git clone https://github.com/gatoraku/munich-claude-impact-lab-team-2.git
-cd munich-claude-impact-lab-team-2
-cp .env.example .env   # add your Claude API key, never commit it
-bun install
-bun run dev
-```
-
-Try the first look in a second terminal. It needs no API key:
-
-```bash
-curl -X POST localhost:3000/api/first-look -H 'content-type: application/json' \
-  -d '{"companyName":"AWARE7 GmbH","website":"aware7.com","purpose":"penetration testing","durationMonths":24}'
-```
-
-| Command | What it does |
-|---|---|
-| `bun test` | Runs the tests |
-| `bun run data` | Refreshes tenders and past winners |
-| `bun run data:grants` | Refreshes the grants, plus the EU cascade calls and EU-institution tenders |
-| `bun run data:examples` | Saves the example companies for the demo |
-
-The API is described in [`docs/api.md`](docs/api.md).
-
-## License
-
-[MIT](LICENSE). All code in this repository was written on the day of the event by Team 2. The licence covers our code, not the data.
+[MIT](LICENSE). All code was written on the day of the event by Team 2. The licence covers our code, not the data.

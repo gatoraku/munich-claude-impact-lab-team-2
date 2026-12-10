@@ -1,6 +1,6 @@
 # Research Prompts
 
-Ready-to-paste prompts for Claude (with web search or deep research on). Each one stands alone. Ordered by priority, so start at the top. Background: [ideation.md](ideation.md).
+Ready-to-paste prompts for Claude (with web search or deep research on). Each one stands alone. Ordered by priority, so start at the top. Background: [ideation.md](../ideation.md).
 
 **Suggested split:** 1 + 3 data/backend · 2 policy-engine/rules · 4 + 7 Fördermittel expert (as a fact-check) · 5 + 6 front end / profile step · 8 after the demo works.
 

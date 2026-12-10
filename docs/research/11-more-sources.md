@@ -1,4 +1,4 @@
-# 10 – More grant and tender sources (beyond what we use today)
+# 11 – More grant and tender sources (beyond what we use today)
 
 Researched and tested 10 Dec 2026. **TESTED** means the request below was run today and returned data. Already in use and not repeated here: Förderdatenbank (via CorrelAID), the EU Funding & Tenders search API for grant calls, TED, oeffentlichevergabe.de, CORDIS (see [01-data-sources.md](01-data-sources.md)).
 

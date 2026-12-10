@@ -11,6 +11,8 @@ The repo's MIT licence covers our code, **not** the files in this folder. Fetche
 | `tenders-national.json` | [oeffentlichevergabe.de](https://oeffentlichevergabe.de/ui/de/publicationPolicy) | CC0 |
 | Town and postcode table in `lib/places.ts` | [GeoNames](https://www.geonames.org) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
+`examples.json` and `buyer-examples.json` are results we saved with our own app for the demo. They quote the sources above.
+
 ## Curated files (written by the team, read through `lib/facts.ts`)
 
 They fill gaps in `grants.json` and never change it. They are keyed by `Grant.id`, so they keep working after a new download as long as the ids stay the same; `lib/facts.test.ts` fails when an id goes missing.
