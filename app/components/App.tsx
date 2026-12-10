@@ -14,6 +14,8 @@ import SAVED_PREVIEWS from "./saved/previews.json";
 import { Button, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
 import { HEAD_LINKS } from "./links";
+import { LandingHero, LandingStory } from "./Landing";
+import { BRAND, TAGLINE } from "./max/brand";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -218,11 +220,11 @@ export function App() {
       <header className="site-head">
         <a className="brand" href={demo ? "/?demo=1" : "/"}>
           <span className="brand-stars"><Stars size={40} /></span>
-          <span>Funding and tender matrix<small className="tagline">Where companies and public offices meet.</small></span>
+          <span>{BRAND}<small className="tagline">{TAGLINE}</small></span>
         </a>
         <nav className="head-links" aria-label="More">
           {HEAD_LINKS.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
-          <span className="head-link-disabled" aria-disabled="true">Database map — coming from the data team</span>
+          <a href="/map">Database map</a>
         </nav>
         <div className="head-right">
           <ol className="steps" aria-label="Progress">
@@ -251,6 +253,8 @@ export function App() {
       {(busy as string) === "matrix" && <Loading stage="B" seconds={seconds} />}
 
       {screen === "start" && !busy && !filledProfile && (
+        <>
+        <LandingHero />
         <div className="start-grid">
         <form className="start-form" onSubmit={readSite}>
           <div className="start-arc-mobile"><Stars size={160} /></div>
@@ -348,11 +352,7 @@ export function App() {
             ))}
           </div>
         </aside>
-        <section className="three-steps" aria-label="How it works">
-          {[["Read the site", "The home page and a few pages such as the imprint, as plain text."], ["Check the profile", "You correct the drafted profile before anything is compared."], ["See the matrix", "Each programme's requirements next to your profile, with a link to the original."]].map(([t, d], i) => (
-            <div key={t} className="three-step"><Star size={14} /><p><strong>{i + 1}. {t}</strong><span>{d}</span></p></div>
-          ))}
-        </section>
+        <LandingStory />
         <section className="sources" aria-label="Sources we read">
           <h2 className="rule-title"><span>Sources we read</span></h2>
           <p className="sources-line">TED · Förderdatenbank of the federal government · EU Funding &amp; Tenders Portal · State development banks</p>
@@ -360,6 +360,7 @@ export function App() {
           <p className="sources-line">Independent service. Sources are not partners or endorsers.</p>
         </section>
         </div>
+        </>
       )}
 
       {screen === "review" && (busy as string) !== "matrix" && s.profile && (() => {
