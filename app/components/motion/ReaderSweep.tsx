@@ -15,20 +15,17 @@ export interface ReaderSweepProps {
 export function ReaderSweep({ text, phrases, active = true, caption }: ReaderSweepProps) {
   const parts: ReactNode[] = [];
   let rest = text;
-  let used = 0;
   phrases.forEach((phrase, pi) => {
     if (!phrase.text) return;
     const idx = rest.indexOf(phrase.text);
     if (idx < 0) return; // Not in the text: no tint, no claim.
     if (idx > 0) parts.push(rest.slice(0, idx));
-    const delay = text.length ? ((used + idx) / text.length) * 1.2 : 0;
     parts.push(
-      <mark key={pi} style={{ animationDelay: `${delay}s` }} title={phrase.label}>
+      <mark key={pi} title={phrase.label}>
         {phrase.text}<span className={styles.badge} aria-hidden="true">{pi + 1}</span>
         {phrase.label ? <span className="sr-only"> ({phrase.label})</span> : null}
       </mark>,
     );
-    used += idx + phrase.text.length;
     rest = rest.slice(idx + phrase.text.length);
   });
   parts.push(rest);

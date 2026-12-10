@@ -14,9 +14,10 @@ export interface StarProgressProps {
 }
 
 /**
- * The open seven-star arc as progress. Lit means a step done or work happening, never quality.
- * Under prefers-reduced-motion callers should use the still version; the animated cycle also
- * freezes to all-lit via the CSS-independent `data-still` path when the user prefers reduced motion.
+ * The open seven-star arc as an activity indicator. Lit means work happening, never quality
+ * and never a step count: the animated cycle is frames, not progress. The label is plain
+ * text, not a live region, so the 600ms cycle never announces. Under reduced motion the
+ * animated version freezes with all seven stars lit and still.
  */
 export function StarProgress({ lit = 7, label, animated = false, width = 220 }: StarProgressProps) {
   const [cycle, setCycle] = useState(1);
@@ -45,9 +46,8 @@ export function StarProgress({ lit = 7, label, animated = false, width = 220 }: 
             stroke="var(--accent)" strokeWidth="1.2" opacity={i < shown ? 1 : 0.45} />
         ))}
       </svg>
-      <span className={styles.starLabel} role="status" aria-live="polite">
-        {label}{animated && !reduced ? ` — step ${shown} of 7` : ""}
-      </span>
+      {/* Plain text only: no live region and no ordinal, so the cycle never announces or invents a step. */}
+      <span className={styles.starLabel}>{label}</span>
     </div>
   );
 }

@@ -17,7 +17,11 @@ function fmt(ms: number) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-/** Honest working state: a real elapsed clock and named steps. No percent, no invented counts. */
+/**
+ * Honest working state: a real elapsed clock and named steps. No percent, no invented counts.
+ * The visible clock ticks every second but is hidden from assistive tech; the only live
+ * region holds the current step name, so it announces when the step changes and never per tick.
+ */
 export function WorkingStatus({ steps, current, startedAt, label = "Working" }: WorkingStatusProps) {
   const [start] = useState(() => startedAt ?? Date.now());
   const [now, setNow] = useState(() => Date.now());
@@ -28,9 +32,12 @@ export function WorkingStatus({ steps, current, startedAt, label = "Working" }: 
   const stepName = steps[Math.min(Math.max(current, 0), steps.length - 1)] ?? label;
   return (
     <section className={styles.card} aria-label={label}>
-      <p role="status" aria-live="polite" style={{ margin: 0 }}>
-        {label} for <span className={styles.clock}>{fmt(now - start)}</span>
-        <span className={styles.muted}> — {stepName}</span>
+      <p style={{ margin: 0 }}>
+        <span aria-hidden="true">
+          {label} for <span className={styles.clock}>{fmt(now - start)}</span>
+          <span className={styles.muted}> — {stepName}</span>
+        </span>
+        <span className="sr-only" role="status" aria-live="polite">{label}: {stepName}</span>
       </p>
       <ol className={styles.steps}>
         {steps.map((step, i) => {

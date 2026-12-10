@@ -11,17 +11,17 @@ export interface DatabaseMapProps {
   /** Themes the company profile matches; their dots are marked and the company marker lands by the first. */
   matchedThemes?: string[];
   companyLabel?: string;
-  /** Cap on dots drawn, sampled evenly so the map stays fast. Default 400. */
+  /** Requested cap on dots drawn. The effective cap is always clamped to 0-400. Default 400. */
   maxDots?: number;
   caption?: string;
 }
 
-const W = 800, H = 420;
+const W = 800, H = 460, TOP = 48;
 function hubPos(i: number, n: number) {
   const cols = Math.ceil(Math.sqrt(n * (W / H)));
   const rows = Math.ceil(n / cols);
   const col = i % cols, row = Math.floor(i / cols);
-  return { x: ((col + 0.5) / cols) * W, y: ((row + 0.5) / rows) * H, cols, rows };
+  return { x: ((col + 0.5) / cols) * W, y: TOP + ((row + 0.5) / rows) * (H - TOP), cols, rows };
 }
 /** Deterministic scatter (golden angle), so server and client render the same dots. */
 function dotPos(hub: { x: number; y: number }, j: number, spread: number) {
@@ -32,11 +32,14 @@ function dotPos(hub: { x: number; y: number }, j: number, spread: number) {
 /** Dependency-free SVG map. Dots are a sample from the supplied items, not a live or current programme count. */
 export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLabel = "Your company", maxDots = 400, caption }: DatabaseMapProps) {
   const [selected, setSelected] = useState<string | null>(null);
+  // Hard ceiling: no caller can render more than 400 dots, whatever maxDots says.
+  const limit = Math.min(400, Math.max(0, Math.floor(maxDots) || 0));
   const dots = useMemo(() => {
-    if (programmes.length <= maxDots) return programmes;
-    const step = programmes.length / maxDots;
-    return Array.from({ length: maxDots }, (_, i) => programmes[Math.floor(i * step)]);
-  }, [programmes, maxDots]);
+    if (programmes.length <= limit) return programmes;
+    if (limit === 0) return [];
+    const step = programmes.length / limit;
+    return Array.from({ length: limit }, (_, i) => programmes[Math.floor(i * step)]);
+  }, [programmes, limit]);
   const byTheme = useMemo(() => {
     const m = new Map<string, MapProgramme[]>();
     for (const p of dots) (m.get(p.theme) ?? m.set(p.theme, []).get(p.theme)!).push(p);
@@ -56,10 +59,14 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
               const pos = dotPos(hub, j, spread);
               const matched = matchedThemes.includes(p.theme);
               const show = () => setSelected(`${p.title} — ${p.theme}`);
+              // role="button" must behave like one: Tab reaches each dot, Enter or Space activates it.
+              const onKeyDown = (e: React.KeyboardEvent) => {
+                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); }
+              };
               return (
                 <circle key={p.id} className={`${styles.dot} ${matched ? styles.dotMatched : ""}`}
                   cx={pos.x} cy={pos.y} r="4" tabIndex={0} role="button"
-                  aria-label={p.title} onFocus={show} onMouseEnter={show} onClick={show}>
+                  aria-label={p.title} onFocus={show} onMouseEnter={show} onClick={show} onKeyDown={onKeyDown}>
                   <title>{p.title}</title>
                 </circle>
               );
@@ -67,11 +74,12 @@ export function DatabaseMap({ programmes, themes, matchedThemes = [], companyLab
           </g>
         ))}
         {firstMatch ? (() => {
-          const starY = Math.max(26, firstMatch.y - spread - 22);
+          // Clear band above the hub label: company text, then the navy star, then the theme label, no overlap.
+          const starY = firstMatch.y - spread - 30;
           return (
             <g aria-label={companyLabel}>
               <polygon className={styles.company} points={starPoints(firstMatch.x, starY, 10)} />
-              <text className={styles.hubLabel} x={firstMatch.x} y={Math.max(12, starY - 16)} textAnchor="middle">{companyLabel}</text>
+              <text className={styles.hubLabel} x={firstMatch.x} y={starY - 16} textAnchor="middle">{companyLabel}</text>
             </g>
           );
         })() : null}

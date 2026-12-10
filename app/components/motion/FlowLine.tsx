@@ -8,7 +8,7 @@ export interface FlowLineProps {
   active?: boolean;
 }
 
-/** Two labelled ends joined by a dotted moving line. Dots show "in progress" only; they are not a count. */
+/** Two labelled ends joined by a dotted line that pulses in opacity. Dots show "in progress" only; they are not a count. */
 export function FlowLine({ from, to, verb, active = true }: FlowLineProps) {
   const label = `${from} to ${to}: ${verb}`;
   return (
