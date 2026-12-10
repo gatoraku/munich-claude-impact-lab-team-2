@@ -34,7 +34,7 @@ describe("partnerMessage", () => {
     expect(german).toContain("Angebotsfrist: 29. Dezember 2026");
     expect(german).toContain("„… in englischer Sprache erbracht“");
     expect(german).toContain("[Ihre Telefonnummer]");
-    expect(english).toContain("We lack this reference:\nA test in English");
+    expect(english).toContain("We cannot show this alone:\nA test in English");
     expect(english).toContain("[your name]");
   });
 
