@@ -3,8 +3,8 @@ import { askJson, type AskJson } from "./claude";
 import type { Profile, RequirementMark, SearchGoal, Tender, Tip, TopicFit } from "./types";
 
 const DAY = 86_400_000;
-const MAX_MARKS = 8;
-const MAX_TIPS = 4;
+const MAX_MARKS = 5; // short answers are fast answers: most of the waiting time is Claude writing
+const MAX_TIPS = 2; // the application coach gives the full list
 
 // ---------- Shared helpers ----------
 
@@ -115,27 +115,27 @@ fit: whether the work itself suits the company and its search goal, leaving form
   "partial": a substantial part fits, or it is close to what the company does.
   "weak": the main work is something else, such as another product or platform, or it does not serve the search goal.
 
-summary: one or two sentences on how well the company fits the work and what decides it. If there is a search goal, say whether this tender serves it and whether its length fits. Do not give a score or count requirements.
+summary: one sentence, or two if there is a search goal, under 35 words in total, on how well the company fits the work and what decides it. If there is a search goal, say whether this tender serves it and whether its length fits. Do not give a score or count requirements.
 
 marks: the requirements that decide whether this company can bid, most decisive first, at most ${MAX_MARKS}.
 - Pick concrete, checkable ones: references (number, size, age), turnover, staff and qualifications, certificates, insurance, languages, security clearance, technical experience.
 - Leave out formal declarations every bidder signs (no exclusion grounds, taxes and social security paid, no insolvency, sanctions, minimum wage, register extracts), unless the notice asks for nothing else; then list at most two.
 - Use the selection criteria. Only if there are none, use requirements for the bidder stated in the descriptions. If there are none either, return empty marks and tips. Never invent requirements.
-- requirement: under 20 words, with the numbers from the notice.
-- quote: copied word for word from one place in the notice, about 6 to 25 words, proving this requirement. No "...", no joining of separate passages, no translation, no corrections, even of typos. Code rejects any quote that is not found.
+- requirement: under 15 words, with the numbers from the notice.
+- quote: copied word for word from one place in the notice, about 6 to 15 words, just enough to prove this requirement. No "...", no joining of separate passages, no translation, no corrections, even of typos. Code rejects any quote that is not found.
 - mandatory: true if a bidder without it is excluded (minimum requirement, "Mindestanforderung", "muss", "mindestens", "zwingend" or a required proof); false if it is optional or only earns points.
-- evidence: one short sentence naming the fact in the profile behind the status; if the profile is silent, say what is not stated.
+- evidence: one sentence under 15 words naming the fact in the profile behind the status; if the profile is silent, say what is not stated.
 - status:
   "met": the profile clearly shows it, including any numbers. Similar or likely is not enough.
   "missing": the profile shows the company does not have it or clearly falls short.
   "ask": the profile says nothing or not enough to decide. Not being mentioned on a website is "ask", never "missing".
 
-tips: 2 to ${MAX_TIPS} concrete actions that would improve this bid, most useful first. None if every mark is "met".
+tips: the ${MAX_TIPS} concrete actions that would improve this bid, most useful first. None if every mark is "met".
 - markNumber: the position in marks (first is 1) of the "missing" or "ask" item it addresses.
 - action: one specific step under 25 words, such as adding a reference of the required size to the profile, getting a named certificate, or finding a partner.
 - A gap in references, staff or turnover can often be closed by relying on another company's capacity ("Eignungsleihe") or bidding together ("Bietergemeinschaft"). Explain the German term briefly.
 - For "ask" items, suggest confirming and documenting the fact if it is true. Never suggest inventing or exaggerating experience.
-- why: one short sentence.`;
+- why: under 12 words.`;
 
 const GRANT_RULES = `${CHECK_RULES}
 

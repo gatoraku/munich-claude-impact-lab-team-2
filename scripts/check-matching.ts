@@ -16,7 +16,7 @@ const COMPANIES = [
   { companyName: "DataKustik GmbH", url: "datakustik.com", purpose: "noise mapping software" },
 ];
 const MAX_SECONDS = 60;
-const MAX_MARKS = 8; // lib/match.ts looks at no more than this many
+const MAX_MARKS = 5; // lib/match.ts looks at no more than this many
 /** USD per million tokens, from platform.claude.com/docs/en/about-claude/pricing on 10 December 2026. Fast mode costs double. */
 const PRICES: Record<string, { input: number; cacheWrite: number; cacheRead: number; output: number }> = {
   "claude-opus-5-5": { input: 4, cacheWrite: 5, cacheRead: 0.2, output: 20 },

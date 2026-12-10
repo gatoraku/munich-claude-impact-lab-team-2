@@ -152,9 +152,9 @@ describe("checkTender", () => {
   test("caps the lists and turns 'met' without evidence into 'ask'", async () => {
     const { ask } = fake({ fit: "partial", summary: "s", marks: Array(12).fill({ ...turnover, status: "met", evidence: " " }), tips: Array(6).fill(tip(1, "a")) });
     const result = await checkTender(profile, move, { ask });
-    expect(result.marks).toHaveLength(8);
+    expect(result.marks).toHaveLength(5);
     expect(result.marks[0].status).toBe("ask");
-    expect(result.tips).toHaveLength(4);
+    expect(result.tips).toHaveLength(2);
   });
 
   test("says so when there is nothing to check", async () => {

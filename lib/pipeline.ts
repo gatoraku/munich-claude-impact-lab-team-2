@@ -45,12 +45,17 @@ const openGrants = grants.filter((g) => !grantWarning(g) && !pausedUrls.has(g.ur
 
 const SPARE = 2; // checked on top, because weak fits are dropped afterwards
 
+/** The first look has just asked TED, so its answer is usually cached. Otherwise our saved tenders are enough. */
+const TED_WAIT_MS = 1000;
+const liveTenders = (profile: Profile) =>
+  Promise.race([searchTenders(profile).catch(() => []), new Promise<Tender[]>((done) => setTimeout(done, TED_WAIT_MS, []))]);
+
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
 export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5): Promise<MatchResponse> {
   // What the user is looking for leads the live search, before the company's general services.
   const wanted = goal?.purpose.trim() ? { ...profile, services: [goal.purpose, ...profile.services] } : profile;
   // Live results first; the saved copy keeps working when TED is slow or down.
-  const all = oncePerTitle(mergeTenders(await searchTenders(wanted), tenders));
+  const all = oncePerTitle(mergeTenders(await liveTenders(wanted), tenders));
   const picked = await shortlist(profile, candidates(wanted, all), { limit: limit + SPARE, goal });
   const results = await Promise.allSettled(picked.map(async (tender): Promise<TenderMatch> => {
     const { fit, summary, marks, tips, unproven } = await checkTender(profile, tender, { goal });

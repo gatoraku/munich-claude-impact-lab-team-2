@@ -13,10 +13,13 @@ const ProfileInput: z.ZodType<Profile> = z.object({
   details: z.array(z.object({ topic: short, detail: short })).max(20).optional(),
 });
 
+const MAX_PROFILE_CHARS = 20_000;
+
 const GoalInput = z.object({ purpose: z.string().trim().max(500), durationMonths: z.number().int().min(1).max(240).nullable() });
 
 export function readMatchRequest(body: unknown): { profile: Profile; goal?: SearchGoal } {
   const input = z.object({ profile: ProfileInput, goal: GoalInput.optional() }).safeParse(body);
   if (!input.success) throw new UserError("The company profile or search goal is incomplete.");
+  if (JSON.stringify(input.data.profile).length > MAX_PROFILE_CHARS) throw new UserError("The company profile is too long. Please shorten it.");
   return input.data;
 }

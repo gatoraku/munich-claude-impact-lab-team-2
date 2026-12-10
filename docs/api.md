@@ -63,6 +63,18 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 - **Credit:** `grant.source`. Show programme texts word for word, separate from Claude's explanations (see [`data/README.md`](../data/README.md)).
 - Hide keywords that start with `Bereich:`, `Branche:` or `Größe:`. They are database labels.
 
+## Make it feel fast
+
+| Step | Typical time |
+|---|---|
+| `/api/first-look` | 2 to 3 seconds |
+| `/api/profile` | 5 to 6 seconds |
+| `/api/match` and `/api/grants`, side by side | 5 to 6 seconds |
+
+- **Start early:** send `/api/profile` together with `/api/first-look`. The same request is answered only once and kept for 30 minutes, so asking again later is instant and free.
+- **Don't wait for both lists:** show tenders and grants each as soon as they arrive.
+- **Demo companies:** `/api/examples` has their full results, with no waiting.
+
 ## Who won it last time
 
 `POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts for the same service by the same buyer, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.

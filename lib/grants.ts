@@ -3,7 +3,7 @@ import { askJson, type AskJson } from "./claude";
 import { fold, stateOf, type PlaceHints } from "./places";
 import type { CompanySize, Grant, Profile, SearchGoal, Tender } from "./types";
 
-const CANDIDATES = 60;
+const CANDIDATES = 40; // a shorter list is read faster
 
 // ---------- 1. Where the company is ----------
 
@@ -29,6 +29,8 @@ const NOT_OPEN_NOW = new Set([
   "fdb-land-hessen-gum-zuschuss-digitalisierungsmassnahmen", // https://www.wibank.de/wibank/digital-zuschuss
   "fdb-land-thueringen-digitalbonus", // https://www.aufbaubank.de/Foerderprogramme/Digitalbonus-Thueringen
   "fdb-land-bayern-verbundforschungsprogramm-bayvfp-digitalisierung", // last cut-off 16 April 2026, bayern-innovativ.de
+  "fdb-bund-bmwi-bik-modul1-2", // last call closed on 6 December 2026
+  "fdb-eu-verordnung-umwelt-und-klimapolitik-life", // 2026 calls closed in September
 ]);
 
 function open(grant: Grant, state: string | null, today: string): boolean {
@@ -144,7 +146,7 @@ const SPECIAL: Record<string, RegExp> = {
 const anySubject = (grant: Grant) => labelled(grant, "Bereich").includes("Forschung & Innovation (themenoffen)");
 const founders = topics.find((t) => t.names.includes("existenzgruend"))!;
 /** Places kept for grants open to any subject and any company age, such as ZIM and the Forschungszulage. Themed programmes would crowd them out. */
-const OPEN_PLACES = 16;
+const OPEN_PLACES = 12;
 const forAnyone = (grant: Grant) => anySubject(grant) && grant.fundingTypes.includes("grant") && !mentions(fold(`${grant.title} ${grant.keywords.join(" . ")}`), founders);
 
 function fitFactor(grant: Grant, profile: Profile, about: string): number {
@@ -431,9 +433,9 @@ const grantLine = (g: Grant) =>
     `where: ${g.regions.join(", ") || (g.level === "eu" ? "EU" : "all of Germany")}`,
     `type: ${g.fundingTypes.join(", ")}`,
     `deadline: ${g.deadline ?? (oneLine(g.deadlineNote, 100) || "not stated")}`,
-    oneLine(g.summary || g.description, 300),
-    `keywords: ${oneLine(g.keywords.join(", "), 300)}`,
-    `conditions: ${oneLine(g.requirements, 300) || "not stated"}`,
+    oneLine(g.summary || g.description, 250),
+    `keywords: ${oneLine(g.keywords.join(", "), 120)}`,
+    `conditions: ${oneLine(g.requirements, 200) || "not stated"}`,
   ].join(" | ");
 
 function goalBlock(goal?: SearchGoal): string {
