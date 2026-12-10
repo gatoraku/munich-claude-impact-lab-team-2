@@ -1051,3 +1051,25 @@ html { scroll-padding-top: 6rem; }
 .company-strip strong { display: inline-flex; align-items: center; gap: 0.5rem; margin-right: 0.5rem; font: 600 var(--text-h3)/1.3 var(--font-serif); color: var(--ink); }
 .company-strip span { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.875rem; }
 .company-strip svg { flex: none; color: var(--accent); }
+
+/* Results page: more air, rounded boxes, fewer repeated words. */
+.matrix-screen .matrix-head { margin: 0.5rem 0 1.25rem; }
+.matrix-screen .summary-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1rem; border: 0; background: none; }
+.matrix-screen .summary-bar > span { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1.1rem; border: 1px solid #DEE5E9; border-radius: 14px; background: #fff; font-size: 0.9375rem; }
+.matrix-screen .summary-bar strong { margin: 0; font-size: 1.375rem; line-height: 1; } .matrix-screen .summary-bar svg { color: var(--accent); }
+.matrix-screen .notes { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.75rem 1.1rem; border-radius: 14px; } .matrix-screen .notes svg { flex: none; margin-top: 0.1rem; } .matrix-screen .notes ul { padding: 0; list-style: none; }
+.matrix-screen .filters { gap: 0.75rem; padding: 1rem 1.1rem; border-color: #DEE5E9; border-radius: 14px; }
+.matrix-screen .count { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; margin: 1rem 0 0.75rem; }
+.mark-key { display: inline-flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-left: auto; color: var(--muted); font-size: 0.8125rem; } .mark-key > span { display: inline-flex; align-items: center; gap: 0.35rem; }
+.matrix-screen .table-wrap { border: 1px solid #DEE5E9; border-radius: 14px; background: #fff; }
+.matrix-screen .matrix tbody td, .matrix-screen .matrix tbody th { padding-top: 1.05rem; padding-bottom: 1.05rem; }
+.matrix-screen .matrix tbody tr.row .c-cell { vertical-align: middle; } .matrix-screen .matrix tbody tr.row .c-fit, .matrix-screen .matrix tbody tr.row .c-date { vertical-align: middle; }
+.matrix-screen .matrix tr.row .cell-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.matrix-screen .analysis { margin-top: 3rem; }
+.analysis-steps { gap: 0.9rem; border: 0; background: none; margin-top: 1.5rem; }
+.analysis-steps li, .analysis-steps li:first-child { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.15rem 0.65rem; padding: 0.9rem 1.1rem; border: 1px solid #DEE5E9; border-radius: 14px; background: #fff; } .analysis-steps svg { color: var(--accent); } .analysis-steps li > span { grid-column: 2; }
+.matrix-screen .below { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0.9rem; margin-top: 1.5rem; }
+.matrix-screen .below .card { padding: 1.1rem 1.25rem; border: 1px solid #DEE5E9; border-radius: 14px; } .matrix-screen .below h2, .matrix-screen .recs summary { display: flex; align-items: center; gap: 0.5rem; } .matrix-screen .below h2 svg, .matrix-screen .recs summary svg { flex: none; color: var(--accent); }
+.matrix-screen .recs { margin-top: 0.9rem; padding: 0.9rem 1.25rem; border: 1px solid #DEE5E9; border-radius: 14px; background: #fff; }
+@media (max-width: 560px) { .matrix-screen .below { grid-template-columns: minmax(0, 1fr); } .mark-key { margin-left: 0; } }
+.prog-card > p:has(.fit) { margin-top: 0.7rem; } .prog-card { border-radius: 14px; }

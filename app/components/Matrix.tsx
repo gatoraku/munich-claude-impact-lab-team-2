@@ -8,7 +8,7 @@ import type { Cell, MatrixRow } from "@/lib/matrix";
 import { KEYWORD_HIT, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { langOf, licenceOf } from "./validate";
 import { Star } from "./Stars";
-import { CalendarClock, Copy, Download, ExternalLink, Gauge, Hourglass, Languages, Pencil, SearchCheck, SlidersHorizontal, TextSearch } from "lucide-react";
+import { CalendarClock, Copy, Download, ExternalLink, Gauge, Hourglass, Languages, Pencil, SearchCheck, SlidersHorizontal, TextSearch, CircleHelp, Info, Lightbulb } from "lucide-react";
 import { Icon } from "../ui/Icon";
 import { findQuote } from "./quote";
 import { exportFileName, matrixToMarkdown } from "@/lib/export";
@@ -45,6 +45,11 @@ function ExpertCellView({ cell }: { cell: Cell }) {
 
 /** "2026-12-29" as "29 Dec 2026". */
 const shortDate = (iso: string | null) => (iso ? new Date(iso + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "None given");
+
+/** "Bundesministerium für … (BMFTR)" reads as "BMFTR"; the full name stays as a tooltip and in the detail. */
+const shortOrg = (org: string) => org.match(/\(([A-ZÄÖÜ]{3,8})\)/)?.[1] ?? org;
+/** The marks beside it already show the open points. */
+const shortFit = (headline: string) => headline.replace(", some points open", "");
 
 export function Matrix({ rows, notes, overview, company, purpose, profileLines, onEdit }: { rows: MatrixRow[]; notes: string[]; overview?: Overview | null; company: string; purpose?: string; profileLines?: string[]; onEdit: () => void }) {
   const q = useSearchParams();
@@ -137,15 +142,15 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       <p className={"export-status" + (exportOk ? "" : " export-failed")} role="status" aria-live="polite">{exported && <><span aria-hidden="true">{exportOk ? "✓ " : "✕ "}</span>{exported}</>}</p>
 
       <div className="summary-bar" role="group" aria-label="Summary">
-        <span><strong className="num">{fits}</strong> likely or possible fits</span>
-        <span><strong className="num">{confirm}</strong> with points to confirm</span>
+        <span><Icon of={SearchCheck} size={20} /><strong className="num">{fits}</strong> possible fits</span>
+        <span><Icon of={CircleHelp} size={20} /><strong className="num">{confirm}</strong> with open points</span>
         {watch.length > 0 && <span><strong className="num">{watch.length}</strong> paused, prepare now</span>}
         {notChecked > 0 && <span><strong className="num">{notChecked}</strong> without checked points</span>}
       </div>
 
       {notes.length > 0 && (
         <div className="notes" role="status">
-          <p><strong>Please note</strong></p>
+          <Icon of={Info} size={18} />
           <ul>{notes.map((n) => <li key={n}>{n}</li>)}</ul>
         </div>
       )}
@@ -176,7 +181,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       {kw && <p className="hint view-note keyword-warning">
         <StatusMark cell={{ status: "met", note: KEYWORD_HIT }} keyword /> <strong>{KEYWORD_HIT}:</strong> a hit from keywords only, never a verified pass. Switch to Checked by AI for what the model verified against the text.
       </p>}
-      <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown</p>
+      <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown{!kw && <span className="mark-key"><span><StatusMark cell={{ status: "met", note: "Met" }} /> Met</span><span><StatusMark cell={{ status: "ask", note: "To confirm" }} /> To confirm</span><span>– Not checked</span></span>}</p>
 
       {rows.length === 0 ? <p className="empty-box">No results were returned for this profile.</p> : (
       <>
@@ -202,12 +207,12 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
                         <span className="chev" aria-hidden="true">›</span>
                         <span className="title">{r.title}</span>
                       </button>
-                      <span className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</span>
+                      <span className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · <span title={r.org}>{shortOrg(r.org)}</span></span>
                       <RowFacts row={r} />
                       {r.warning && <span className="flag"><Icon of={Hourglass} size={14} /> Prepare now</span>}
                     </th>
                     <td className="c-fit">
-                      <span className={"fit fit-" + r.fit}>{r.headline}</span>
+                      <span className={"fit fit-" + r.fit}>{shortFit(r.headline)}</span>
                       {r.score != null && <><span className="score num">{r.score} / 100</span><span className="scorebar" aria-hidden="true"><span style={{ width: r.score + "%" }} /></span></>}
                     </td>
                     {cellsOf(r).map(([label, cell]) => (
@@ -238,9 +243,9 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
               <button type="button" className="row-toggle" aria-expanded={isOpen} aria-controls={detail} onClick={() => setOpen(isOpen ? null : key)}>
                 <span className="chev" aria-hidden="true">›</span><span className="title">{r.title}</span>
               </button>
-              <p className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</p>
+              <p className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · <span title={r.org}>{shortOrg(r.org)}</span></p>
               <RowFacts row={r} />
-              <p><span className={"fit fit-" + r.fit}>{r.headline}</span> {r.score != null && <span className="score num">{r.score} / 100</span>}</p>
+              <p><span className={"fit fit-" + r.fit}>{shortFit(r.headline)}</span> {r.score != null && <span className="score num">{r.score} / 100</span>}</p>
               <p className="card-deadline"><Icon of={CalendarClock} size={16} /> Deadline: {shortDate(r.deadline)}</p>
               {!isOpen && <p className="card-marks">{cellsOf(r).map(([label, cell]) => <span key={label} className="card-mark"><StatusMark cell={cell} keyword={kw} /> {label}: {statusLabel(cell, kw)}</span>)}</p>}
               <div id={detail} hidden={!isOpen}>{isOpen && renderDetail(r, detail)}</div>
@@ -256,10 +261,10 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       <div className="star-divider" aria-hidden="true"><Star size={12} /><Star size={12} /><Star size={12} /></div>
 
       <div className="below">
+        {watch.length > 0 && (
         <section className="card" aria-labelledby="watch">
           <h2 id="watch"><Icon of={Hourglass} /> Watch list: prepare now</h2>
-          {watch.length === 0 ? <p className="muted">No paused programmes in these results.</p> : (
-            <ul className="watch">
+                      <ul className="watch">
               {watch.map((r) => (
                 <li key={r.id}>
                   <SafeLink href={r.url}>{r.title}</SafeLink>
@@ -267,18 +272,17 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
                 </li>
               ))}
             </ul>
-          )}
         </section>
+        )}
         <section className="card card-urgent" aria-labelledby="fz">
-          <h2 id="fz">Forschungszulage for 2022: claim by 31 December 2026</h2>
-          <p>If the company did research and development in financial year 2022, it can still claim the research allowance for that year. The claim must reach the tax office by 31 December 2026{daysLeft > 0 ? <>, in <span className="num">{daysLeft}</span> days</> : ""}.</p>
-          <p>A tax adviser makes the claim. We do not give tax advice.</p>
-          <p><SafeLink href="https://www.bescheinigung-forschungszulage.de/">Official Forschungszulage site (BSFZ)</SafeLink></p>
+          <h2 id="fz"><Icon of={CalendarClock} /> R&amp;D in 2022? Claim by 31 December 2026</h2>
+          <p>The research allowance (Forschungszulage) for 2022 can still be claimed{daysLeft > 0 ? <>, for <span className="num">{daysLeft}</span> more days</> : null}. A tax adviser makes the claim.</p>
+          <p><SafeLink href="https://www.bescheinigung-forschungszulage.de/">Official site</SafeLink></p>
         </section>
       </div>
 
       <details className="recs">
-        <summary>Eleven ways to open up more funding</summary>
+        <summary><Icon of={Lightbulb} /> Eleven more ways to find funding</summary>
         <ol>{RECOMMENDATIONS.map(([t, d]) => <li key={t}><strong>{t}.</strong> {d}</li>)}</ol>
       </details>
     </div>
