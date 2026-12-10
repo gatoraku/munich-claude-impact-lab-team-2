@@ -1073,3 +1073,28 @@ html { scroll-padding-top: 6rem; }
 .matrix-screen .recs { margin-top: 0.9rem; padding: 0.9rem 1.25rem; border: 1px solid #DEE5E9; border-radius: 14px; background: #fff; }
 @media (max-width: 560px) { .matrix-screen .below { grid-template-columns: minmax(0, 1fr); } .mark-key { margin-left: 0; } }
 .prog-card > p:has(.fit) { margin-top: 0.7rem; } .prog-card { border-radius: 14px; }
+
+/* From Hugo's build/story-modern, in our colours. */
+.hero-sample-shimmer { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%) 0 0 / 200% 100%; animation: shot-shimmer 1.4s linear infinite; transition: top 360ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes shot-shimmer { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+.act5-mrow { transform: translateY(calc(var(--i) * -6px)) translateX(calc(var(--i) * 10px)) rotate(calc(var(--i) * 1.1deg)) scale(calc(1 - var(--i) * 0.02)); transition: opacity 520ms ease-out, transform 560ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ds-globe { display: block; width: min(26rem, 100%); height: auto; margin: 0 auto 1.5rem; }
+.ds-globe-grid * { fill: none; stroke: #C6D3DA; stroke-width: 1; }
+.ds-globe-arc { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ds.in-view .ds-globe-arc { animation: ds-arc-grow 900ms cubic-bezier(0.23, 1, 0.32, 1) forwards; animation-delay: calc(360ms + var(--i) * 110ms); }
+@keyframes ds-arc-grow { to { stroke-dashoffset: 0; } }
+.ds-globe-pt { fill: var(--accent); } .ds-globe-beta { fill: #8FA9B8; } .ds-globe-hub { fill: #fff; stroke: var(--accent); stroke-width: 2.5; }
+.ds-globe text { font: 600 9px var(--font-sans); fill: var(--ink); }
+/* What Max does while you wait. */
+.look-note { display: grid; gap: 0.6rem; margin-top: 1rem; } .look-note p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; } .look-note svg { color: var(--accent); flex: none; } .look-note p > span { color: var(--muted); font-size: 0.875rem; }
+.look-note i { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 600 0.8125rem var(--font-sans); } .look-note small { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .hero-sample-shimmer { display: none; } .ds-globe-arc, .ds.in-view .ds-globe-arc { stroke-dashoffset: 0; animation: none; } .act5-mrow { transform: none; transition: none; } }
+/* One slim header line on every page. */
+.site-head .tagline { display: none; }
+@media (min-width: 821px) {
+  .site-head, .page > .site-head { position: relative; align-items: center; min-height: 56px; padding: 0.35rem 0; border-bottom: 0; }
+  .page > .site-head { position: sticky; margin-bottom: 1.25rem; }
+  .site-head::after { content: ""; position: absolute; bottom: 0; left: -50vw; right: -50vw; height: 1px; background: var(--line); }
+  .site-head .head-links a { min-height: 38px; padding: 0 0.75rem; }
+  .page:has(> .story) > .site-head, .page:has(.hero-pile) > .site-head { margin-bottom: 0; }
+}

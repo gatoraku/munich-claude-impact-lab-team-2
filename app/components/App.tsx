@@ -24,7 +24,7 @@ import { SiteHead } from "./SiteHead";
 import { ClaudeHandoffBar } from "./ClaudeHandoff";
 import { AskMax } from "./AskMax";
 import { StoryLanding } from "./StoryLanding";
-import { ArrowLeft, ArrowRight, BookOpen, Building2, ChevronRight, Hammer, Snowflake, Volume2, CircleHelp, Eye, FileText, Globe, Lightbulb, ListChecks, Lock, MapPin, ShieldCheck, Trash2, BadgeCheck, ChevronDown, Database, Plug, PencilLine } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Building2, ChevronRight, Hammer, Snowflake, Volume2, CircleHelp, Eye, FileText, Globe, Lightbulb, ListChecks, Lock, MapPin, ShieldCheck, Trash2, BadgeCheck, ChevronDown, Database, Plug, PencilLine, Search } from "lucide-react";
 import { Icon } from "../ui/Icon";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
@@ -271,7 +271,7 @@ export function App() {
                 <span>Website address</span>
                 <input type="text" required maxLength={500} inputMode="url" autoComplete="off" autoCapitalize="none" spellCheck={false} placeholder="example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
               </label>
-              <Button type="submit" busy={(busy as string) === "profile"} className="hero-btn">Read the website</Button>
+              <Button type="submit" busy={(busy as string) === "profile"} className="hero-btn"><Search size={20} aria-hidden="true" /> Read the website</Button>
             </div>
           ) : (
             <label className="field">
@@ -410,9 +410,9 @@ export function App() {
               </div>
               <div className="q">
                 <h3 className="q-title"><QNumber n={1} />What should be funded?</h3>
-                <label className="field"><span>Purpose</span>
-                  <select value={start.purpose} onChange={(e) => setStart({ purpose: e.target.value })} required>
-                    <option value="">Choose a purpose</option>
+                <label className="field"><span>Purpose <small>optional</small></span>
+                  <select value={start.purpose} onChange={(e) => setStart({ purpose: e.target.value })}>
+                    <option value="">Not sure yet</option>
                     {PURPOSES.map((p) => <option key={p}>{p}</option>)}
                   </select>
                 </label>

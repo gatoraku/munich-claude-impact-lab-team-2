@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUp, Building2, MapPin, Wrench, Database, ListChecks, ScanText, UserRoundCheck, CalendarClock, CircleHelp, Coins, Compass, FileText, Landmark } from "lucide-react";
+import { ArrowUp, Search, Tag, Building2, MapPin, Wrench, Database, ListChecks, ScanText, UserRoundCheck, CalendarClock, CircleHelp, Coins, Compass, FileText, Landmark } from "lucide-react";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { MatrixRow } from "@/lib/matrix";
 import { FlowGraph } from "./motion/FlowGraph";
@@ -134,7 +134,13 @@ export function LookingMap({ company, services }: { company?: string; services?:
     <div className="analysis-looking">
       <p className="load-caption">Where we are looking</p>
       <FlowGraph {...view} company={company ?? stored?.company ?? "Your company"} mode="searching" />
-      {!company && <p className="analysis-note">Max looks through {data.items.length.toLocaleString("en-GB")} saved programmes while the real check runs. This picture doesn’t show the progress.{matched.length > 0 && ` Themes close to your services: ${matched.join(", ")}.`}</p>}
+      {!company && (
+        <div className="look-note">
+          <p><Search size={18} aria-hidden="true" /><b>Max is searching the database.</b></p>
+          {matched.length > 0 && <p><span>Close to your services</span>{matched.map((m) => <i key={m}><Tag size={14} aria-hidden="true" />{m}</i>)}</p>}
+          <small>The picture is not a progress bar.</small>
+        </div>
+      )}
     </div>
   );
 }

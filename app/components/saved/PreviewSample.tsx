@@ -55,9 +55,13 @@ export function PreviewSample() {
         <div className="hero-sample-shot" style={{ aspectRatio: `1 / ${Math.min(ratio, 1.1)}` }}>
           <img src={shot.image} alt="" className="hero-sample-img" />
           {!reduced && (
+            <>
+            {/* The part not read yet shimmers. It follows the same sweep as the text. */}
+            <div className="hero-sample-shimmer" style={{ top: `calc(${(sweep * 100).toFixed(1)}%)` }} />
             <div className="hero-sample-lamp" style={{ top: `calc(${(sweep * 100).toFixed(1)}% - 1.1rem)` }}>
               <span className="hero-sample-lamp-stars"><Stars size={22} /></span>
             </div>
+            </>
           )}
         </div>
         <div className="hero-sample-text">
