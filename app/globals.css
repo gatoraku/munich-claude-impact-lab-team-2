@@ -851,7 +851,11 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 .handoff-bar-toggle { margin-left: auto; color: var(--story-gold); border-color: var(--story-gold); background: transparent; }
 .handoff-bar-panel { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 220ms ease-out, opacity 220ms ease-out; }
 .handoff-bar-panel.open { max-height: 40rem; opacity: 1; }
-.handoff-bar-panel .handoff { margin: 0 1.1rem 1.1rem; }
+.handoff-bar-panel .handoff { margin: 0 1.1rem 1.1rem; background: transparent; border: none; color: var(--story-ink); }
+.handoff-bar-panel .handoff h2 { color: var(--story-ink); }
+.handoff-bar-panel .handoff p { color: var(--story-ink-2); }
+.handoff-bar-panel .handoff .handoff-note { color: var(--story-ink-2); }
+.handoff-bar-panel .handoff .handoff-note code { color: var(--story-ink); }
 
 /* ===== Reduced motion: static stacked final state for the whole story ===== */
 @media (prefers-reduced-motion: reduce) {
