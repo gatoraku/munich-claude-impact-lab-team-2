@@ -1,0 +1,49 @@
+# Funding logic – how an expert checks a grant
+
+> **DRAFT** – written from the team discussion on 10 Dec 2026. To be completed and confirmed by our Fördermittel expert (funding consultant since 2009, former lawyer). Items marked **[open]** need their input.
+
+This is the rule set the matching should follow. It is the expert's working method, turned into steps the product can implement.
+
+## The core idea: a grant is a legal question
+
+Funding programmes are law: a statute (e.g. FZulG for the Forschungszulage), an ordinance (*Verordnung*) or a funding guideline (*Förderrichtlinie*). Whether a company gets money is a question of **subsumption**: does *what the company wants funded* fall under the programme's rule?
+
+Consequences for the product:
+
+- **The company profile alone is not enough.** It tells us whether the company is *allowed to apply*, not whether a *specific project* is fundable.
+- **The purpose (*Förderzweck* / *Vorhaben*) is decisive.** Grants are always for a specific purpose: R&D, investment, consulting, hiring, market entry, digitalisation, energy efficiency … The same company can fit one programme and not another depending on what it wants to do.
+- **Competition is mostly irrelevant for grants.** The office checks the application against the rule, not against other applicants. Exception: competitive calls with a fixed budget and ranking (e.g. EIC Accelerator, many EU calls). → "Who else applied" is a tender feature, not a grant feature.
+
+## The check, step by step
+
+| # | Question | Source | Can the website answer it? |
+|---|---|---|---|
+| 1 | **Who is the company?** Size (EU SME definition, incl. partner/linked companies), legal form (some programmes need non-profit/NGO status), seat/federal state, age, not an *undertaking in difficulty* | Profile | Partly (Impressum, About). Size and group structure: ask |
+| 2 | **What does it want funded?** The project/purpose, in its own words | User | Only as a guess ("you seem to do R&D in X") → user must confirm |
+| 3 | **Does the purpose fall under the programme rule?** Match purpose to the programme's *Fördergegenstand* | Programme text | – |
+| 4 | **Entitlement or discretion?** *Anspruch* (legal right, e.g. Forschungszulage) vs. *Ermessen* (no right; depends on budget and the authority's decision) | Programme | – |
+| 5 | **Is the programme open right now?** Budgets run out; programmes are stopped at short notice (ZIM: application stop July 2026 after too many applications) | Programme status | – |
+| 6 | **State-aid limits:** de-minimis cap €300,000 per 3 years (whole group), AGVO/GBER, cumulation with other aid | User | No → ask |
+| 7 | **Timing:** project must usually **not have started** before applying (*vorzeitiger Maßnahmebeginn*); deadlines | User / programme | No → ask |
+
+Steps 1 + 2 are inputs. Steps 3–7 are the engine.
+
+## What this means for the user flow
+
+1. **Website → profile** (step 1, with confidence). No extra input needed for a first look.
+2. **"What do you want funding for?"** – one short question, ideally pre-filled with 2–3 suggestions derived from the website, plus free text. **This is the one question we must ask**; without it, results are only "programmes this company may apply to", not "programmes that fit your project".
+3. **Results** per programme: fit on eligibility (step 1), fit on purpose (step 3), *Anspruch*/*Ermessen* label, status (open / paused / upcoming), deadline, and the blocking checks (steps 6–7) as "before you apply".
+
+## Expert knowledge to add **[open]**
+
+- [ ] The expert's question list for a first client conversation (what exactly is asked, in which order)
+- [ ] Typical purposes (*Förderzwecke*) as a fixed list for the UI, mapped to programme types
+- [ ] The prompts the expert uses today to find possible programmes
+- [ ] Rules of thumb: which programmes almost every SME should check (e.g. Forschungszulage, regional investment grants, consulting grants)
+- [ ] Common mistakes that kill an application (see also `research/07-application-checklist.md`)
+- [ ] For tenders (*Vergaberecht*): which eligibility criteria (*Eignungskriterien*) matter most for small IT companies
+
+## Related
+
+- Research: `research/02-data-model.md` (database), `research/04-forschungszulage.md`, `research/07-application-checklist.md`, `research/08-legal-guardrails.md`
+- Product scope and the tenders + grants direction: GitHub issue #3
