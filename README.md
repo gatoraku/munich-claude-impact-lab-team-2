@@ -53,15 +53,49 @@
 
 ### 💬 Inside Claude and ChatGPT
 
-Ask in your own words: "Which public tenders fit a company that does penetration testing?"
+Our **connector** lets an AI app search our tenders and grants for you. Technically it is an **MCP server**: MCP is the open standard that AI apps use to connect to tools and data.
 
-| App | How to connect |
+🔌 **Address:** `https://grantmax.vercel.app/api/mcp` · no login, no key
+
+#### 1️⃣ Connect it once
+
+| App | Steps |
 |---|---|
-| 🟠 Claude | Settings, Connectors, Add custom connector, paste `https://grantmax.vercel.app/api/mcp` |
-| 🟢 ChatGPT | Turn on developer mode, then add the address as a new app without login |
-| ⌨️ Claude Code | `claude mcp add --transport http grantmax https://grantmax.vercel.app/api/mcp` |
+| 🟠 **Claude** (web and desktop) | Open **Settings**, then **Connectors**, then **Add custom connector**. Name it `GrantMax`, paste the address and save. In a team account, an owner may have to add it first |
+| ⌨️ **Claude Code** | Run the command below |
+| 🟢 **ChatGPT** | Turn on developer mode, then add the address as a new app without login |
+| 🧩 **Other MCP apps** | Add a remote server of the type "Streamable HTTP" with the address |
 
-🔒 It only reads public data. It can't publish or send anything.
+```bash
+claude mcp add --transport http grantmax https://grantmax.vercel.app/api/mcp
+```
+
+#### 2️⃣ Ask in your own words
+
+Open a new chat and check that GrantMax is switched on. Then try:
+
+- 🔎 "Which public tenders fit a company that does penetration testing?"
+- 💶 "Which grants fit a bakery in Regensburg that wants to save energy?"
+- 📜 "What must a bidder prove for tender 826634-2026, and who won similar contracts?"
+- 📝 "Help me apply for tender 826634-2026."
+
+It works in German and other languages too.
+
+#### 3️⃣ What Claude can use
+
+| Tool | What it does |
+|---|---|
+| 🔎 `find_tenders` | Finds open public tenders for a kind of work |
+| 📄 `get_tender` | Reads one tender: proof, scoring, past winners |
+| 💶 `find_grants` | Finds grants, loans and EU calls for a plan |
+| 📄 `get_grant` | Reads one grant: who may apply, conditions, amounts |
+| 🧮 `check_application` | Checks your drafted texts against the facts you confirmed |
+| 🏢 `find_companies` | Finds companies on the platform |
+| 📢 `list_open_calls` | Lists tenders that offices published on the platform |
+
+🔒 **It only reads.** It can't publish, send or submit anything. The code is in [`lib/mcp.ts`](lib/mcp.ts).
+
+🛠️ **Run it yourself:** start the app as in [Run it](#️-run-it) and use `http://localhost:3000/api/mcp`.
 
 ### 📝 Help with the application form
 
