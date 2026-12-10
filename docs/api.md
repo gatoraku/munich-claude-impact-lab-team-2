@@ -121,7 +121,8 @@ An office publishes a call. Companies say "interested". The office sees who, and
 
 - `stage` is `"market consultation"` or `"published tender"`. `text` needs at least 200 characters. `deadline` is `YYYY-MM-DD` or `null`, `noticeUrl` an `https://` link or `null`.
 - With `tenderId` (from `GET /api/buyer-check?q=`), title, office, deadline and link come from the official notice, and `official` is true. Each tender can be published once.
-- **Nobody is checked.** `official` only says where the facts come from, not who published the call. Show "Not checked by us" on every call where `official` is false.
+- **Nobody is checked, on any call.** `official` only says that the text comes from an official notice. It does not say who published the call here: anyone can publish a notice from our data, and then sees who is interested and can answer as the office. So every call needs a note about the publisher, also the official ones. Checking offices needs accounts, which we do not have yet.
+- `tenderId` is the notice in our data, or `null`. Use it to link a tender card to its call.
 - **Who is interested is only for the office.** `GET /api/calls` never says who or how many, because that would tell bidders how much competition to expect.
 - **The list is from A to Z,** never by fit. On `/buyer`, mark a company in `joined` as interested when its `id` is in this list.
 - **A question goes to the office only. The answer goes to everyone,** without the company's name, and cannot be changed later. So all companies have the same information.
@@ -135,7 +136,7 @@ An office publishes a call. Companies say "interested". The office sees who, and
 | `/buyer`, after the check | Button "Publish on the platform" |
 | Publish form | "Market consultation" / "Published tender", "Deadline", "Link to official notice", checkbox "We may publish this" |
 | After publishing | "Published. Keep this code." Show `key` once and save it in the browser |
-| List of calls (company side) | Heading "Open calls", labels "Official notice" or "Not checked by us", "Example" |
+| List of calls (company side) | Heading "Open calls". Labels: "Official text. Publisher not checked." when `official`, otherwise "Not checked by us". "Example" when `example` |
 | Call card | Button "I am interested", field "Question to the office", note "The office sees your profile." |
 | After the click | "Interest sent to the office", button "Withdraw" |
 | No profile yet | "Publish your profile first" with a link to `/join` |
