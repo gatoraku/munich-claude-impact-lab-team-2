@@ -9,6 +9,7 @@ const Input = z.object({
   companyName: z.string().trim().min(2).max(200),
   purpose: z.string().trim().min(3).max(500),
   durationMonths: z.number().int().min(1).max(240).nullable(),
+  website: z.string().trim().max(300).nullish(),
   city: z.string().trim().max(100).nullish(),
   vatId: z.string().trim().max(20).nullish(),
 });

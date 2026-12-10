@@ -158,7 +158,7 @@ describe("checkTender", () => {
   test("says so when there is nothing to check", async () => {
     const none = fake({ summary: "Good topic.", marks: [], tips: [] });
     const result = await checkTender(profile, tender("858326-2026"), none);
-    expect(result).toEqual({ summary: expect.stringMatching(/^Good topic\. .*tender documents/), marks: [], tips: [] });
+    expect(result).toEqual({ summary: expect.stringMatching(/^Good topic\. .*official documents/), marks: [], tips: [] });
     const unproven = fake({ summary: "", marks: [mark("frei erfundene Anforderung an den Bieter")], tips: [tip(1, "a")] });
     expect(await checkTender(profile, move, unproven)).toEqual({ summary: expect.stringContaining("could not confirm"), marks: [], tips: [] });
   });

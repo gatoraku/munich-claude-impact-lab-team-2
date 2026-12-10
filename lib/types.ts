@@ -133,9 +133,21 @@ export interface TenderMatch {
   chance: Chance;
 }
 
+/** One funding programme or EU call, checked against the profile. */
+export interface GrantMatch {
+  grant: Grant;
+  score: number | null; // 0..100, null when the programme lists no conditions we can check
+  summary: string;
+  marks: RequirementMark[];
+  tips: Tip[];
+  warning: string | null; // e.g. applications are paused; show it at the top
+}
+
 // API: POST /api/first-look {companyName, purpose, durationMonths} -> FirstLook (lib/first-look.ts), public data only
 // API: POST /api/profile {companyName?: string, url?: string, text?: string} -> Profile (url or text is required)
 // API: POST /api/match   {profile: Profile, goal?: SearchGoal}                -> {matches: TenderMatch[]}
+// API: POST /api/grants  {profile: Profile, goal?: SearchGoal}                -> {grants: GrantMatch[]}
 // Errors: any non-2xx returns {error: string}, safe to show to the user.
 export interface MatchResponse { matches: TenderMatch[] }
+export interface GrantsResponse { grants: GrantMatch[] }
 export interface ApiError { error: string }

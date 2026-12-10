@@ -310,3 +310,14 @@ export function grantAsTender(grant: Grant): Tender {
     url: grant.url,
   };
 }
+
+/** Programmes the database still lists as open although applications are paused. Checked by hand on 10 December 2026. */
+const PAUSED = [
+  {
+    title: /zentrale[ns]? innovationsprogramms? mittelstand|\bZIM\b/i,
+    warning: "ZIM has not accepted applications since 7 July 2026, except for some international calls. The ministry aims to reopen in early 2027.",
+    // Source: https://www.ihk.de/regensburg/fachthemen/innovation/aktuelles-innovation/antragsstopp-fuer-zentrales-innovationsprogramm-mittelstand-7110608
+  },
+];
+
+export const grantWarning = (grant: Pick<Grant, "title">): string | null => PAUSED.find((p) => p.title.test(grant.title))?.warning ?? null;

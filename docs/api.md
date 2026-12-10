@@ -1,15 +1,18 @@
 # Backend guide for the front end
 
-Three calls, all `POST` with JSON. All types are in [`lib/types.ts`](../lib/types.ts), so import them in your components.
+Four calls, all `POST` with JSON. All types are in [`lib/types.ts`](../lib/types.ts), so import them in your components.
 
 The user gets a quick first look from public data, then a proper check once they tell us more.
 
 | Step | Call | Send | Get back |
 |---|---|---|---|
-| 1. First look, a few seconds, no Claude | `/api/first-look` | `{ "companyName": "Example GmbH", "purpose": "penetration testing", "durationMonths": 24 }`, optionally `"city"` | `FirstLook`: public facts about the company, up to 5 tenders, and `detailsNeeded` |
+| 1. First look, a few seconds, no Claude | `/api/first-look` | `{ "companyName": "Example GmbH", "purpose": "penetration testing", "durationMonths": 24 }`, optionally `"city"` and `"website"` | `FirstLook`: public facts about the company, up to 5 tenders, up to 5 grants, and `detailsNeeded` |
 | 2. Read the company | `/api/profile` | `{ "companyName": "Example GmbH", "url": "example.de" }`, or `"text"` with a description instead of `"url"` | `Profile` |
 | 3. Let the user correct it and answer `detailsNeeded` | none | | the `Profile`, with answers in `details: [{ "topic": "References", "detail": "..." }]` |
-| 4. Proper check | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "penetration testing", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
+| 4. Proper check, tenders | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "penetration testing", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
+| 4. Proper check, grants | `/api/grants` | the same as `/api/match` | `{ "grants": GrantMatch[] }`, best first, up to 5 |
+
+Call `/api/match` and `/api/grants` at the same time, so each list appears as soon as it is ready.
 
 **Ask the user for:**
 
@@ -26,7 +29,8 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 - **Call it a first look,** and show `note`. It is not a judgement on whether the company qualifies.
 - **Company facts:** `company.facts` with their source, and `company.manualChecks` as links. "unknown" is neutral, so don't colour it red.
 - **Tenders:** `view` is `strong` when the company has won similar contracts, otherwise `possible`. Show `reasons`.
-- **Next step:** turn `detailsNeeded` into a short form. `askedBy` says how many of the tenders ask for it.
+- **Grants:** `grants[].grant`, with `warning` at the top when there is one.
+- **Next step:** turn `detailsNeeded` into a short form. Each question has an `input` type, `options` or a `unit`, and a `why` line. Let the user skip any of them. `askedBy` says how many of the shown tenders ask for it.
 
 ## What to show for each match
 
@@ -36,6 +40,14 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 - **Improve your profile:** `tips`, with `impact` high, medium or low
 - **Competition:** `competition.competitors` with real past wins, `typicalBids`, `singleBidShare`, and `basis`, which explains the numbers
 - **Your chance:** `chance.level` and `chance.reasons`
+
+## What to show for each grant
+
+- **Grant:** `grant.title`, `grant.funder`, `grant.deadline` or `grant.deadlineNote`, and a link to `grant.url`
+- **Warning:** `warning` at the top, for example when applications are paused
+- **Fit:** `score`, `summary`, `marks` and `tips`, as for tenders. There is no competition or chance, because that data doesn't exist for grants.
+- **Credit:** `grant.source`. Show programme texts word for word, separate from Claude's explanations (see [`data/README.md`](../data/README.md)).
+- Hide keywords that start with `Bereich:`, `Branche:` or `Größe:`. They are database labels.
 
 ## Wording that keeps us honest
 
@@ -51,6 +63,6 @@ bun install
 bun run dev
 ```
 
-`bun run data` refreshes the open tenders and past awards from TED. It needs no key.
+`bun run data` refreshes the tenders and past awards, and `bun run data:grants` the grants. Neither needs a key.
 
 Put screens in `app/` and `components/`. The logic lives in `lib/`.

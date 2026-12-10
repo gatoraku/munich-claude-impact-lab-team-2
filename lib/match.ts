@@ -131,8 +131,16 @@ tips: 2 to ${MAX_TIPS} concrete actions that would improve this bid, most useful
 - For "ask" items, suggest confirming and documenting the fact if it is true. Never suggest inventing or exaggerating experience.
 - why: one short sentence.`;
 
-const NO_REQUIREMENTS = "The notice lists no requirements we can check; they are in the tender documents.";
-const NOTHING_VERIFIED = "We could not confirm any requirement word for word in the notice, so please check the tender documents.";
+const GRANT_RULES = `${CHECK_RULES}
+
+This notice is a funding programme or call, not a tender. Read "bid" as application and "bidder" as applicant.
+- The decisive marks are who may apply and for what: company size, age, legal form, sector, location, kind of project, partners, own contribution, and whether the project may already have started.
+- A condition about the planned project is "ask" unless the search goal or the profile answers it.
+- Never suggest "Eignungsleihe" or "Bietergemeinschaft". Useful tips are describing the project, finding a required partner, or applying before starting work.
+- Give no legal or tax advice, and never promise that funding will be granted.`;
+
+const NO_REQUIREMENTS = "The notice lists no requirements we can check, so please read the official documents.";
+const NOTHING_VERIFIED = "We could not confirm any requirement word for word in the notice, so please read the official documents.";
 
 function noticeBlock(t: Tender): string {
   const list = (items: string[]) => items.map((x) => `- ${x}`).join("\n") || "(none)";
@@ -145,11 +153,11 @@ function noticeBlock(t: Tender): string {
 export async function checkTender(
   profile: Profile,
   tender: Tender,
-  { ask = askJson, goal }: { ask?: AskJson; goal?: SearchGoal } = {},
+  { ask = askJson, goal, kind = "tender" }: { ask?: AskJson; goal?: SearchGoal; kind?: "tender" | "grant" } = {},
 ): Promise<{ summary: string; marks: RequirementMark[]; tips: Tip[] }> {
   const answer = await ask({
     schema: CheckSchema,
-    system: CHECK_RULES,
+    system: kind === "grant" ? GRANT_RULES : CHECK_RULES,
     user: `${noticeBlock(tender)}\n\n${profileBlock(profile)}${goalBlock(goal)}\n\nCheck this company against this notice.`,
     effort: "low",
     maxTokens: 8000,
