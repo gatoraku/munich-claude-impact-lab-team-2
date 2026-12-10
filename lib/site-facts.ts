@@ -111,4 +111,10 @@ export function factLines(f: SiteFacts): string[] {
   return [
     f.postcode && `Seat: ${f.postcode} ${f.town ?? ""}${f.state ? ` (${f.state})` : ""}`.trim(),
     f.legalForm && `Legal form: ${f.legalForm}`,
-    (f.registerNumbe
+    (f.registerNumber || f.registerCourt) && `Register entry: ${[f.registerNumber, f.registerCourt && `register court ${f.registerCourt}`].filter(Boolean).join(", ")}`,
+    f.foundedYear && `Founded: ${f.foundedYear}`,
+    f.employees && `Headcount stated on the site: ${f.employees}`,
+    ...f.certifications.map((c) => `Certificate named: ${c.name}. Context: "${c.context}"`),
+    ...f.funding.map((s) => `Public funding mentioned: "${s}"`),
+  ].filter((x): x is string => !!x);
+}
