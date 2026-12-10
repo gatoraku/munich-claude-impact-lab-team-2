@@ -1,5 +1,5 @@
 "use client";
-import { Globe, Plug } from "lucide-react";
+import { Database, FileText, Gavel, Globe, HandCoins, History, Info, MapPin, Plug, type LucideIcon } from "lucide-react";
 import { useInView } from "./motion/useInView";
 
 // The countries and sources we cover. The numbers are counted in data/ and public/data.
@@ -50,24 +50,25 @@ const COUNTRIES: Country[] = [
 ];
 
 // Counted in data/ on 10 Dec 2026, all countries together.
-const STATS: { value: string; label: string }[] = [
-  { value: "5,033", label: "public tenders" },
-  { value: "1,866", label: "grants and calls" },
-  { value: "23,414", label: "past contracts" },
-  { value: "4 + EU", label: "countries" },
+const STATS: { value: string; label: string; icon: LucideIcon }[] = [
+  { value: "5,033", label: "public tenders", icon: Gavel },
+  { value: "1,866", label: "grants and calls", icon: HandCoins },
+  { value: "23,414", label: "past contracts", icon: History },
+  { value: "4 + EU", label: "countries", icon: MapPin },
 ];
 
 export function DataSources() {
   const [ref, inView] = useInView<HTMLElement>();
   return (
     <section ref={ref} className={"ds" + (inView ? " in-view" : "")} id="countries" aria-labelledby="ds-head">
-      <p className="ds-kicker">WHERE WE LOOK</p>
+      <p className="ds-kicker"><Database size={14} aria-hidden="true" /> WHERE WE LOOK</p>
       <h2 id="ds-head" className="ds-head">Grants and public tenders, across borders.</h2>
       <p className="ds-sub">We cover Germany, the EU, the United Kingdom, the United States and Canada, from official sources.</p>
 
       <ul className="ds-stats" aria-label="What is in the snapshot">
         {STATS.map((s, i) => (
           <li key={s.label} style={{ ["--i" as string]: i }}>
+            <s.icon size={22} aria-hidden="true" />
             <span className="ds-stat-value num">{s.value}</span>
             <span className="ds-stat-label">{s.label}</span>
           </li>
@@ -87,6 +88,7 @@ export function DataSources() {
             <ul className="ds-sources">
               {c.sources.map((s) => (
                 <li key={s.name} className="ds-source">
+                  <FileText size={14} aria-hidden="true" />
                   <span className="ds-source-name">{s.name}</span>
                   {s.note && <span className="ds-source-note">{s.note}</span>}
                 </li>
@@ -96,7 +98,7 @@ export function DataSources() {
         ))}
       </ul>
 
-      <p className="ds-note">Saved on 10 December 2026, not a live count. The UK, the US and Canada are a beta: they work through our Claude connector, not in the search on this website. Sources are not partners or endorsers.</p>
+      <p className="ds-note"><Info size={16} aria-hidden="true" /><span>Saved on 10 December 2026, not a live count. The UK, the US and Canada are a beta: they work through our Claude connector, not in the search on this website. Sources are not partners or endorsers.</span></p>
     </section>
   );
 }
