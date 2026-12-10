@@ -541,6 +541,10 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .hero-sample-lamp { position: absolute; left: 0; right: 0; height: 2.2rem; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(31, 63, 143, 0.14) 45%, rgba(31, 63, 143, 0.14) 55%, transparent); transition: top 360ms cubic-bezier(0.23, 1, 0.32, 1); }
 .hero-sample-lamp::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; transform: translateY(-50%); background: var(--accent); box-shadow: 0 0 14px 3px rgba(31, 63, 143, 0.35); }
 .hero-sample-lamp-stars { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); color: var(--accent); }
+/* image-generation-loader shimmer: the region under the lamp (not yet read) gets a faint diagonal
+   sheen that moves, reading as "working here now". Tracks the lamp's `top`; clears above it. */
+.hero-sample-shimmer { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; background-image: linear-gradient(100deg, transparent 30%, rgba(31, 63, 143, 0.1) 48%, rgba(242, 201, 76, 0.1) 52%, transparent 70%); background-size: 200% 100%; animation: shot-shimmer 1.4s linear infinite; transition: top 360ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes shot-shimmer { from { background-position: 150% 0; } to { background-position: -150% 0; } }
 .hero-sample-text { padding: 0.9rem 1rem; max-height: 14rem; overflow: hidden; }
 .hero-sample-url { margin: 0 0 0.35rem; font-family: var(--font-mono); font-size: var(--text-meta); color: var(--muted); }
 .hero-sample-para { margin: 0; font-family: var(--font-serif); font-size: 0.875rem; line-height: 1.6; }
@@ -551,6 +555,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-sample-lamp { transition: none; }
+  .hero-sample-shimmer { animation: none; display: none; }
 }
 
 /* Landing: calm three-step strip above the sources; the programmatically focused heading shows no ring. */
@@ -754,33 +759,39 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 .act-6 .analysis { padding: 1.25rem 1.5rem; }
 .act-6 .analysis h2, .act-6 .analysis-companyline strong { color: var(--ink); }
 
-/* ACT 1 — the paper pile (scanner-bracket hero). */
+/* ACT 1 — the paper pile (scroll-morph hero, 21st.dev rebuilt; scanner-bracket cue). */
 .hero-pile { position: relative; padding-top: 5.5rem; padding-bottom: 5rem; overflow: hidden; }
 .hero-pile .hero-inner { position: relative; z-index: 2; }
-.pile { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+/* The pile is confined to a band BEHIND THE HEADLINE only. It is centred on the hero column and
+   capped in height, so sheets can never drift down over the form/examples (the old 1440px bug). */
+.pile-zone {
+  position: absolute; left: 50%; top: 4.5rem; transform: translateX(-50%);
+  width: min(72rem, 100%); height: 15.5rem; z-index: 1; pointer-events: none;
+}
+.pile { position: absolute; inset: 0; }
 .pile-sheet {
-  position: absolute; width: clamp(140px, 17vw, 220px); aspect-ratio: 3 / 4;
+  position: absolute; width: clamp(116px, 12vw, 168px); aspect-ratio: 3 / 4;
   background: var(--story-panel); border: 1px solid var(--story-line); border-radius: var(--r-md);
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); padding: 0.7rem; display: grid; align-content: start; gap: 0.4rem;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35); padding: 0.6rem; display: grid; align-content: start; gap: 0.35rem;
   transform: rotate(var(--r));
-  opacity: 0.85; transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 900ms ease-out;
+  opacity: 0.7; transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 900ms ease-out;
   transition-delay: calc(var(--i) * 60ms);
 }
 /* Stacked and faded at rest (each sheet pulled toward the middle index); fans out once in view. */
 .hero-pile:not(.in-view) .pile-sheet {
-  transform: translateX(calc((2 - var(--i)) * 22%)) scale(0.92) rotate(calc(var(--r) * 0.4));
-  opacity: 0.45;
+  transform: translateX(calc((2 - var(--i)) * 42%)) translateY(6%) scale(0.9) rotate(calc(var(--r) * 0.3));
+  opacity: 0.32;
 }
-.hero-pile.in-view .pile-sheet { transform: rotate(var(--r)); opacity: 0.85; }
-.pile-sheet b { font: 650 0.78rem/1.2 var(--font-serif); color: var(--story-ink); }
-.pile-sheet i { display: block; height: 0.38rem; border-radius: 2px; background: var(--story-line); }
+.hero-pile.in-view .pile-sheet { transform: rotate(var(--r)); opacity: 0.7; }
+.pile-sheet b { font: 650 0.72rem/1.2 var(--font-serif); color: var(--story-ink); }
+.pile-sheet i { display: block; height: 0.34rem; border-radius: 2px; background: var(--story-line); }
 .pile-sheet i:nth-child(odd) { width: 84%; }
-.pile-pdf::before { content: "PDF"; justify-self: start; font: 700 0.6rem var(--font-sans); background: var(--story-gold-soft); color: var(--story-gold); padding: 0.1rem 0.4rem; border-radius: 2px; }
-.pile-clip i:first-of-type { height: 0.8rem; background: var(--story-blue); opacity: 0.8; }
-/* The scanner bracket framing the headline (Flocta cue), in gold. */
+.pile-pdf::before { content: "PDF"; justify-self: start; font: 700 0.58rem var(--font-sans); background: var(--story-gold-soft); color: var(--story-gold); padding: 0.1rem 0.4rem; border-radius: 2px; }
+.pile-clip i:first-of-type { height: 0.7rem; background: var(--story-blue); opacity: 0.8; }
+/* The scanner bracket framing the headline (Flocta cue), in gold, centred in the pile zone. */
 .pile-bracket {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: min(42rem, 86vw); height: 15rem; border: 2px solid var(--story-gold); border-radius: 10px;
+  width: min(40rem, 86%); height: 12rem; border: 2px solid var(--story-gold); border-radius: 10px;
   opacity: 0; transition: opacity 700ms ease-out 400ms; pointer-events: none;
 }
 .pile-bracket::before, .pile-bracket::after {
@@ -788,7 +799,37 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 }
 .pile-bracket::before { left: -3px; top: -3px; border-right: 0; border-bottom: 0; }
 .pile-bracket::after { right: -3px; bottom: -3px; border-left: 0; border-top: 0; }
-.hero-pile.in-view .pile-bracket { opacity: 0.55; }
+.hero-pile.in-view .pile-bracket { opacity: 0.5; }
+
+/* Scroll-morph progressive enhancement: where animation-timeline is supported, the pile fans
+   apart tied to scroll position (not just once), then settles. Falls back to the in-view class. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pile-sheet {
+      animation: pile-morph linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@keyframes pile-morph {
+  from { transform: translateX(calc((2 - var(--i)) * 42%)) translateY(6%) scale(0.9) rotate(calc(var(--r) * 0.3)); opacity: 0.32; }
+  to { transform: rotate(var(--r)); opacity: 0.7; }
+}
+
+/* background-cubes-grid (aceternity, rebuilt): a faint navy grid that drifts behind the hero. */
+.story-grid {
+  position: absolute; inset: -2px; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--story-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--story-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.16;
+  -webkit-mask-image: radial-gradient(130% 90% at 50% 0%, #000 35%, transparent 78%);
+  mask-image: radial-gradient(130% 90% at 50% 0%, #000 35%, transparent 78%);
+  animation: grid-drift 32s linear infinite;
+}
+@keyframes grid-drift { from { background-position: 0 0, 0 0; } to { background-position: 48px 48px, 48px 48px; } }
 /* The hero form on the dark band: make the fields legible, keep gold accents. */
 .hero-pile .lp-title { color: var(--story-ink); }
 .hero-pile .lp-sentence { color: var(--story-ink-2); }
@@ -812,13 +853,26 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 .act5-questions dt { flex: none; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 700 var(--text-sm) var(--font-sans); }
 .act5-questions dd { margin: 0; color: var(--ink); font-size: var(--text-sm); }
 .act5-matrix { display: grid; gap: 0.5rem; }
-.act5-mrow { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 0.45rem 0.7rem; opacity: 0; transform: translateX(12px); transition: opacity 500ms ease-out, transform 500ms ease-out; transition-delay: calc(var(--i) * 90ms); }
+/* agent-suggest-card-stack (cult-ui, rebuilt): the strongest matches enter as a shallow fanned
+   stack (offset + slight rotate, deepest last) and settle into a clean readable list. Honest:
+   the order is "requirements met", already sorted; the final state is a plain list, not a ranking badge. */
+.act5-mrow { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); padding: 0.45rem 0.7rem; box-shadow: 0 1px 4px rgba(20, 33, 61, 0.08); opacity: 0; transform: translateY(calc(var(--i) * -6px)) translateX(calc(var(--i) * 10px)) rotate(calc(var(--i) * 1.1deg)) scale(calc(1 - var(--i) * 0.02)); transition: opacity 520ms ease-out, transform 560ms cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i) * 90ms); }
 .act-5.in-view .act5-mrow { opacity: 1; transform: none; }
 .act5-mtitle { font-size: var(--text-meta); line-height: 1.3; min-width: 0; color: var(--ink); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .act5-marks { display: flex; gap: 0.35rem; flex: none; }
 @media (max-width: 760px) { .act5-grid { grid-template-columns: 1fr; } }
 
 /* ===== Data sources & countries showcase (Funnel constellation, navy+gold) ===== */
+/* Flat SVG "globe" arc motif (aceternity 3d-globe, rebuilt): regions joined to the search hub. */
+.ds-globe { display: block; width: min(30rem, 100%); height: auto; margin: 0 auto 1.75rem; opacity: 0; transform: translateY(14px); transition: opacity 700ms ease-out 180ms, transform 700ms cubic-bezier(0.2,0.7,0.2,1) 180ms; }
+.ds.in-view .ds-globe { opacity: 1; transform: none; }
+.ds-globe-grid ellipse, .ds-globe-grid line, .ds-globe-grid path { fill: none; stroke: var(--story-line); stroke-width: 1; opacity: 0.55; }
+.ds-globe-arc { fill: none; stroke: var(--story-gold); stroke-width: 1.4; opacity: 0.85; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ds.in-view .ds-globe-arc { animation: ds-arc-grow 900ms cubic-bezier(0.23,1,0.32,1) forwards; animation-delay: calc(360ms + var(--i) * 110ms); }
+@keyframes ds-arc-grow { to { stroke-dashoffset: 0; } }
+.ds-globe-pt { fill: var(--story-gold); }
+.ds-globe-beta { fill: var(--story-ink-2); }
+.ds-globe-hub { fill: var(--story-blue); stroke: var(--story-gold); stroke-width: 1.5; }
 .ds-stats { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0 0 2.25rem; padding: 0; }
 .ds-stats li { background: var(--story-panel); border: 1px solid var(--story-line); border-radius: var(--r-lg); padding: 1rem 1.1rem; text-align: center; }
 .ds-stat-value { display: block; font: 800 clamp(1.6rem, 3.5vw, 2.4rem)/1 var(--font-sans); color: var(--story-gold); }
@@ -841,6 +895,16 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 /* ===== Closing line of the story ===== */
 .story-close { text-align: center; }
 .story-close-max { display: inline-flex; }
+/* libraries.dev "mood orb" (rebuilt): a soft glow aura behind Max in a happy/thinking state.
+   Decoration only — never a ring of stars, never an EU emblem; a radial halo, gold+blue, breathing. */
+.max-orb { position: relative; }
+.max-orb::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 150%; aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, var(--story-gold-soft) 0%, rgba(91, 143, 214, 0.14) 45%, transparent 70%);
+}
+.max-orb-happy::before { animation: orb-breathe 3.2s ease-in-out infinite; }
+@keyframes orb-breathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.85; } 50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; } }
 .story-close-line { color: var(--story-ink); font-size: var(--text-h3); max-width: 44ch; margin: 0.5rem auto; }
 .story-close-indep { color: var(--story-ink-2); font-size: var(--text-meta); max-width: 60ch; }
 
@@ -862,8 +926,12 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
   .act .act-label, .act .act-heading, .act .act-body,
   .ds-kicker, .ds-head, .ds-sub, .ds-stats, .ds-grid, .ds-note,
   .act5-mrow { opacity: 1; transform: none; transition: none; }
-  .pile-sheet { transition: none; opacity: 0.85; }
-  .pile-bracket { opacity: 0.55; transition: none; }
+  .pile-sheet { transition: none; animation: none; transform: rotate(var(--r)); opacity: 0.7; }
+  .pile-bracket { opacity: 0.5; transition: none; }
+  .story-grid { animation: none; }
+  .ds-globe { opacity: 1; transform: none; transition: none; }
+  .ds-globe-arc, .ds.in-view .ds-globe-arc { stroke-dashoffset: 0; animation: none; }
+  .max-orb-happy::before { animation: none; }
   .handoff-bar-panel { transition: none; }
 }
 /* ===== end landing story ===== */

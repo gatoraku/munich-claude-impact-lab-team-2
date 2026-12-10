@@ -39,27 +39,35 @@ function Act({ n, label, heading, children, wide }: { n: number; label: string; 
   );
 }
 
-/** Act 1: the paper pile that pulls apart as you scroll (scanner-bracket hero, Flocta register). */
+/** Act 1: the paper pile that morphs apart as you scroll (scroll-morph-hero, 21st.dev, rebuilt).
+ *  The pile is constrained to a band BEHIND THE HEADLINE only — it never sits over the form or
+ *  examples (the old bug). A subtle animated navy grid (background-cubes-grid, aceternity, rebuilt)
+ *  sits furthest back. */
 function PaperHero({ children }: { children: ReactNode }) {
   const [ref, inView] = useInView<HTMLElement>({ threshold: 0.05 });
-  // A compact pile behind the headline. Scroll-driven where supported (@supports animation-timeline),
-  // otherwise the useInView class fans them apart once. Reduced motion lands them in the final spread.
+  // A compact pile fanning out across the headline band only. Positions are within `.pile-zone`,
+  // which is height-capped behind the headline, so sheets can never reach the form below.
+  // Scroll-driven where supported (@supports animation-timeline), otherwise the useInView class
+  // fans them apart once. Reduced motion lands them in the final spread.
   const sheets = [
-    { t: "Funding programme", x: -6, y: 2, r: -8, k: "pdf" },
-    { t: "Tender notice (PDF)", x: 16, y: -4, r: 5, k: "paper" },
-    { t: "Law & eligibility", x: 40, y: 1, r: -4, k: "paper" },
-    { t: "Bank export", x: 64, y: -3, r: 7, k: "clip" },
-    { t: "Call for proposals", x: 86, y: 3, r: -6, k: "form" },
+    { t: "Funding programme", x: -4, y: 8, r: -8, k: "pdf" },
+    { t: "Tender notice (PDF)", x: 14, y: -8, r: 5, k: "paper" },
+    { t: "Law & eligibility", x: 38, y: 12, r: -4, k: "paper" },
+    { t: "Bank export", x: 62, y: -6, r: 7, k: "clip" },
+    { t: "Call for proposals", x: 83, y: 6, r: -6, k: "form" },
   ];
   return (
     <section ref={ref} className={"act act-1 hero-pile" + (inView ? " in-view" : "")} aria-labelledby="act-1-h">
-      <div className="pile" aria-hidden="true">
-        {sheets.map((s, i) => (
-          <span key={s.t} className={"pile-sheet pile-" + s.k} style={{ left: s.x + "%", top: "calc(50% + " + s.y + "rem)", ["--r" as string]: s.r + "deg", ["--i" as string]: i }}>
-            <b>{s.t}</b><i /><i /><i /><i />
-          </span>
-        ))}
-        <span className="pile-bracket" />
+      <span className="story-grid" aria-hidden="true" />
+      <div className="pile-zone" aria-hidden="true">
+        <div className="pile">
+          {sheets.map((s, i) => (
+            <span key={s.t} className={"pile-sheet pile-" + s.k} style={{ left: s.x + "%", top: s.y + "%", ["--r" as string]: s.r + "deg", ["--i" as string]: i }}>
+              <b>{s.t}</b><i /><i /><i /><i />
+            </span>
+          ))}
+          <span className="pile-bracket" />
+        </div>
       </div>
       <div className="hero-inner">{children}</div>
     </section>
@@ -135,7 +143,7 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
 
       {/* ACT 7's copy is the pinned top bar (rendered by App once a result exists). Here, a closing line. */}
       <section className="story-close">
-        <span className="story-close-max" aria-hidden="true"><Max pose="wave" look="pip" size={64} /></span>
+        <span className="story-close-max max-orb max-orb-happy" aria-hidden="true"><Max pose="happy" look="pip" size={64} /></span>
         <p className="story-close-line">When you have results, a bar at the top offers to take Max to Claude &mdash; you don&rsquo;t have to stay here.</p>
         <p className="story-close-indep">{INDEPENDENCE} Results are a first reading, not advice.</p>
       </section>

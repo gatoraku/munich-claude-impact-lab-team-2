@@ -56,18 +56,28 @@
 .legendNote { color: var(--muted); max-width: 78ch; margin: 0.2rem 0 0; }
 .caption { font-size: var(--text-meta); color: var(--muted); max-width: 78ch; font-family: var(--font-sans); margin-top: 0.4rem; }
 
-/* status pill: the one place that narrates searching -> selecting -> narrowing -> done */
-.statusPill { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; padding: 0.45rem 0.9rem; background: var(--ink); color: var(--panel); border-radius: 999px; font-size: var(--text-meta); font-family: var(--font-sans); max-width: 100%; }
-.statusDot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #FFD23F; flex: none; box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.25); }
+/* status pill: the one place that narrates searching -> selecting -> narrowing -> done.
+   Rebuilt as a cult-ui "dynamic island": it morphs (background + ring + dot) as the phase changes,
+   with a one-shot scale settle on each change. Still a plain text pill — the words are the signal. */
+.statusPill { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.6rem; padding: 0.45rem 0.95rem; background: var(--ink); color: var(--panel); border-radius: 999px; font-size: var(--text-meta); font-family: var(--font-sans); max-width: 100%; box-shadow: 0 2px 10px rgba(20, 33, 61, 0.18); transition: background-color 420ms ease, box-shadow 420ms ease, padding 420ms ease; animation: island-settle 420ms cubic-bezier(0.23, 1, 0.32, 1); }
+.statusText { min-width: 0; }
+/* the three island states: searching (gold, live), selecting (gold, working), done (blue, settled) */
+.island_searching { background: var(--ink); }
+.island_selecting { background: #1A2A4D; }
+.island_done { background: var(--accent); box-shadow: 0 2px 14px rgba(31, 63, 143, 0.35); }
+.statusDot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #FFD23F; flex: none; box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.25); transition: background-color 420ms ease, box-shadow 420ms ease; }
+.island_done .statusDot { background: #FFD23F; box-shadow: 0 0 0 3px rgba(255, 210, 63, 0.4); }
 .statusWorking { background-image: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%); background-size: 220% 100%; animation: shimmer 1.4s linear infinite; }
 .statusWorking .statusDot { animation: pulse 1.1s ease-in-out infinite; }
 @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes island-settle { 0% { transform: scale(0.96); } 60% { transform: scale(1.015); } 100% { transform: scale(1); } }
 .companyGlow { animation: pulse 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
 
 @media (prefers-reduced-motion: reduce) {
   .maxWrap { transition: none; }
   .grow { animation: none; stroke-dashoffset: 0; }
   .node, .backbone { transition: none; }
+  .statusPill { animation: none; transition: none; }
   .statusWorking, .statusWorking .statusDot, .companyGlow { animation: none; }
 }

@@ -55,9 +55,15 @@ export function PreviewSample() {
         <div className="hero-sample-shot" style={{ aspectRatio: `1 / ${Math.min(ratio, 1.1)}` }}>
           <img src={shot.image} alt="" className="hero-sample-img" />
           {!reduced && (
-            <div className="hero-sample-lamp" style={{ top: `calc(${(sweep * 100).toFixed(1)}% - 1.1rem)` }}>
-              <span className="hero-sample-lamp-stars"><Stars size={22} /></span>
-            </div>
+            <>
+              {/* image-generation-loader (aceternity, rebuilt): the not-yet-read region below the
+                  lamp shimmers as "being read now". Honest — it tracks the same sweep as the chunks,
+                  never a fake progress bar; it sits under the lamp and clears as the lamp descends. */}
+              <div className="hero-sample-shimmer" style={{ top: `calc(${(sweep * 100).toFixed(1)}%)` }} aria-hidden="true" />
+              <div className="hero-sample-lamp" style={{ top: `calc(${(sweep * 100).toFixed(1)}% - 1.1rem)` }}>
+                <span className="hero-sample-lamp-stars"><Stars size={22} /></span>
+              </div>
+            </>
           )}
         </div>
         <div className="hero-sample-text">

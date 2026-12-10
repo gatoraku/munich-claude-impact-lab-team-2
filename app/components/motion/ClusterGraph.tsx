@@ -221,6 +221,8 @@ export function ClusterGraph({ nodes, ghosts = [], backbone = [], hubs, companyN
     : phase === "fade" ? "Narrowing to your result — the rest fade, not rejected"
     : `Done — ${matchedSet.size} in your result, shown in blue; the rest were searched and are not in this result`;
   const working = !still && (mode === "searching" || phase === "select" || phase === "fade");
+  // dynamic-island phase for the status pill (cult-ui, rebuilt): searching -> selecting -> done.
+  const islandPhase = mode === "searching" ? "searching" : phase === "rest" || phase === "select" ? "selecting" : phase === "fade" ? "selecting" : "done";
 
   return (
     <div>
@@ -236,8 +238,9 @@ export function ClusterGraph({ nodes, ghosts = [], backbone = [], hubs, companyN
           <button type="button" onClick={full}>Open full screen</button>
         </span>
       </div>
-      <p className={`${styles.statusPill} ${working ? styles.statusWorking : ""}`} role="status" aria-live="polite">
-        <span className={styles.statusDot} aria-hidden="true" />{statusText}
+      <p className={`${styles.statusPill} ${styles["island_" + islandPhase]} ${working ? styles.statusWorking : ""}`} role="status" aria-live="polite" data-phase={islandPhase}>
+        <span className={styles.statusDot} aria-hidden="true" />
+        <span className={styles.statusText}>{statusText}</span>
       </p>
       <div ref={stageRef} className={styles.stage} tabIndex={0} role="application"
         aria-label={mode === "result" ? "Cluster graph of the funding database with your matched programmes" : "Cluster graph of the funding database while we search"}
