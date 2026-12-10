@@ -90,8 +90,8 @@ export default function Buyer() {
       if (signal.aborted) return;
       setFits(next);
       const added = before ? all.filter((c) => !before.some((b) => b.id === c.id)) : [];
-      const fitting = added.filter((c) => next.joined.some((j) => j.id === c.id));
-      if (added.length) setNews(fitting.length ? `${fitting.map((c) => c.name).join(", ")} just joined.` : "New company checked. No clear fit.");
+      // A company that fits shows up in the list as "Joined just now".
+      if (added.length) setNews(added.some((c) => next.joined.some((j) => j.id === c.id)) ? null : "New company, no clear fit.");
     } catch (e) {
       if (!signal.aborted) setFitsError((e as Error).message);
     } finally {
@@ -192,7 +192,7 @@ export default function Buyer() {
                   <div aria-live="polite">
                     {news && <p className={ui.done}><Icon of={UserPlus} />{news}</p>}
                     {(fitsError ?? fits?.problem) && <Failed text={(fitsError ?? fits?.problem)!} again={() => findFits(chosen.body, current.current!.signal)} />}
-                    {looking && (fits ? <p className={ui.busy}><Icon of={LoaderCircle} />The list changed. We look again. <Clock /></p> : <Waiting steps={["Read the profiles", "Compare with your tender", "Check past contracts"]} />)}
+                    {looking && (fits ? <p className={ui.busy}><Icon of={LoaderCircle} />Someone joined. We look again. <Clock /></p> : <Waiting steps={["Read the profiles", "Compare with your tender", "Check past contracts"]} />)}
                     {fits && <Fits fits={fits} fresh={fresh} />}
                   </div>
                 ) },

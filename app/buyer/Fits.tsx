@@ -31,11 +31,12 @@ export function Fits({ fits, fresh }: { fits: BestFits; fresh: Set<string> }) {
               <li key={c.id}>
                 <button type="button" data-fresh={fresh.has(c.id)} onClick={() => setJoined(c)}>
                   <span className={css.text}>
-                    <b>{c.name}</b>
+                    <b className={css.name}>{c.name}</b>
                     {fresh.has(c.id) && <strong><Icon of={UserPlus} />Joined just now</strong>}
+                    <span>{LEVEL[c.level]}</span>
                     <span>{checked(c)}</span>
                   </span>
-                  <span className={css.level}><FitBar size="sm" points={points(c)} />{LEVEL[c.level]}</span>
+                  <FitBar size="sm" points={points(c)} />
                   <Icon of={ChevronRight} />
                 </button>
               </li>
