@@ -19,3 +19,17 @@ export function answerDetails(a: Answers, purpose: string): { topic: string; det
 const ANSWERED = new Set(["Purpose", "Project start", "Linked companies", "Earlier public funding", "Project already started", "Partner or linked companies", "Group and partner companies", "De-minimis aid in the last three years"]);
 export const withAnswers = (details: { topic: string; detail: string }[] | undefined, a: Answers, purpose: string) =>
   [...(details ?? []).filter((d) => !ANSWERED.has(d.topic)), ...answerDetails(a, purpose)];
+
+/** The other way round: the answers inside a saved profile, so "Edit the profile" shows them again. Reads the older topic names too. */
+export function answersFrom(details: { topic: string; detail: string }[] | undefined): Answers {
+  const find = (...topics: string[]) => (details ?? []).find((d) => topics.includes(d.topic))?.detail ?? "";
+  // "Not sure" also begins with "No", so match whole words.
+  const yesNo = (v: string): YesNo => (/^yes\b/i.test(v) ? "yes" : /^no\b/i.test(v) ? "no" : v ? "unsure" : "");
+  const aid = find("Earlier public funding", "De-minimis aid in the last three years");
+  return {
+    started: yesNo(find("Project start", "Project already started")),
+    group: yesNo(find("Linked companies", "Partner or linked companies", "Group and partner companies")),
+    deMinimis: yesNo(aid),
+    deMinimisAmount: aid.match(/^yes, about (.+)$/i)?.[1] ?? "",
+  };
+}

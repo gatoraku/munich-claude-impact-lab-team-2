@@ -7,6 +7,22 @@ import { claudeChatUrl, handoffPrompt, MCP_ADDRESS } from "@/lib/claude-handoff"
 import { Icon } from "../ui/Icon";
 import css from "./ClaudeHandoff.module.css";
 
+/** The bar above the results. The button works at once; "How it works" opens the rest. */
+export function ClaudeHandoffBar({ profile, rows }: { profile: Profile; rows: MatrixRow[] }) {
+  const [open, setOpen] = useState(false);
+  const prompt = handoffPrompt(profile, rows, new Date().toISOString().slice(0, 10));
+  return (
+    <div className="handoff-bar" role="region" aria-label="Continue in Claude">
+      <div className="handoff-bar-row">
+        <p className="handoff-bar-line"><Icon of={MessagesSquare} size={18} /> Write the application with Claude</p>
+        <a className="btn handoff-bar-go" href={claudeChatUrl(prompt)} target="_blank" rel="noopener noreferrer">Continue in Claude <Icon of={ExternalLink} size={16} /><span className="sr-only"> (opens claude.ai in a new tab)</span></a>
+        <button type="button" className="btn btn-quiet handoff-bar-toggle" aria-expanded={open} aria-controls="handoff-bar-panel" onClick={() => setOpen((v) => !v)}>{open ? "Hide" : "How it works"}</button>
+      </div>
+      <div id="handoff-bar-panel" hidden={!open}><ClaudeHandoff profile={profile} rows={rows} /></div>
+    </div>
+  );
+}
+
 /** After the matrix: open a Claude chat that already knows the company and the best fits, and can read the details through our connector. */
 export function ClaudeHandoff({ profile, rows }: { profile: Profile; rows: MatrixRow[] }) {
   const [copied, setCopied] = useState(false);

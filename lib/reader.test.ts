@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { fetchSiteBest, pickPages, readSite, tidy } from "./reader";
+import { fetchSiteBest, pickPages, readScreenshotUncached, readSite, tidy } from "./reader";
 
 const home = new URL("https://example.de/");
 
@@ -35,4 +35,11 @@ test("picks reference and certificate pages too", () => {
 test("tidy drops menu lines and link targets but keeps badge alt text", () => {
   const md = "[Home](https://x.de/) | [Über uns](https://x.de/about)\nWir prüfen [Webseiten](https://x.de/web) auf Lücken.\n![ISO 27001 zertifiziert](https://x.de/badge.png)";
   expect(tidy(md)).toBe("Wir prüfen Webseiten auf Lücken.\nISO 27001 zertifiziert");
+});
+
+test("the screenshot refuses the same private and IP-literal hosts before any request", async () => {
+  await expect(readScreenshotUncached("http://127.0.0.1")).rejects.toThrow();
+  await expect(readScreenshotUncached("https://[::1]/")).rejects.toThrow();
+  await expect(readScreenshotUncached("http://10.0.0.5")).rejects.toThrow();
+  await expect(readScreenshotUncached("not a url")).rejects.toThrow();
 });

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import type { MatrixRow } from "@/lib/matrix";
-import { withAnswers, type Answers, type YesNo } from "@/lib/answers";
+import { answersFrom, withAnswers, type Answers, type YesNo } from "@/lib/answers";
 import type { Overview } from "@/lib/standard-cards";
 import type { CompanySize, Profile, SearchGoal } from "@/lib/types";
 import { sampleProfile, sampleRows } from "./fixture";
@@ -11,16 +11,20 @@ import { Matrix } from "./Matrix";
 import { Star, Stars } from "./Stars";
 import { Loading } from "./Loading";
 import type { PreviewPage } from "@/lib/preview";
+import type { Screenshot } from "@/lib/reader";
 import { validPages } from "./motion/scan";
 import SAVED_PREVIEWS from "./saved/previews.json";
-import { Button, SafeLink, setQuery } from "./ui";
+import SAVED_SHOTS from "./saved/shots.json";
+import { Button, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
-import { Coverage, LandingHero, LandingStory } from "./Landing";
+import { LandingHero } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteFoot } from "./SiteFoot";
 import { SiteHead } from "./SiteHead";
-import { ClaudeHandoff } from "./ClaudeHandoff";
-import { Lock, Trash2 } from "lucide-react";
+import { ClaudeHandoffBar } from "./ClaudeHandoff";
+import { StoryLanding } from "./StoryLanding";
+import { ArrowLeft, ArrowRight, Building2, ChevronRight, Clock, Eye, FileText, Globe, ListChecks, Lock, MapPin, ShieldCheck, Trash2, X } from "lucide-react";
+import { Icon } from "../ui/Icon";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -60,6 +64,13 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const host = (u: string) => { try { return new URL(/^https?:\/\//i.test(u.trim()) ? u.trim() : "https://" + u.trim()).hostname.replace(/^www\./, ""); } catch { return ""; } };
 // Demo and offline: the real pages read from the saved examples on 10 Dec 2026.
 const savedPreview = (u: string) => validPages({ pages: Object.entries(SAVED_PREVIEWS).find(([k]) => host(k) === host(u))?.[1] });
+// Demo and offline: a saved real picture of the home page, labelled as saved, never claimed as live.
+const savedShot = (u: string): Screenshot | null => validShot((SAVED_SHOTS as Record<string, Screenshot>)[Object.keys(SAVED_SHOTS).find((k) => host(k) === host(u)) ?? ""]);
+// Trust boundary: a screenshot is only shown when it is a data-URL image with sane dimensions.
+const validShot = (r: unknown): Screenshot | null => {
+  const s = r as Screenshot | null;
+  return s && typeof s.image === "string" && /^data:image\//.test(s.image) && typeof s.width === "number" && typeof s.height === "number" ? s : null;
+};
 const lines = (s: string) => s.split("\n");
 const clean = (a: string[]) => a.map((x) => x.trim()).filter(Boolean);
 
@@ -77,6 +88,7 @@ export function App() {
   const [optionalOpen, setOptionalOpen] = useState(false);
   const [filledProfile, setFilledProfile] = useState<Profile | null>(null);
   const [pages, setPages] = useState<PreviewPage[] | null | undefined>(undefined);
+  const [shot, setShot] = useState<Screenshot | null | undefined>(undefined);
   const abortRef = useRef<AbortController | null>(null);
   const retryRef = useRef<(() => void) | null>(null);
   const timedOutRef = useRef(false);
@@ -106,10 +118,13 @@ export function App() {
   const go = (next: string) => { setError(""); setQuery({ step: next === "start" ? null : next }, true); window.scrollTo(0, 0); };
   const fillExample = (ex: SavedExample) => { setAskText(false); setSavedLabel(""); setStart({ url: ex.address, companyName: ex.profile.companyName }); };
   const showSaved = (ex: SavedExample) => {
-    const [purpose, ...rest] = ex.goal.purpose.split(": ");
+    const [rawPurpose, ...rest] = ex.goal.purpose.split(": ");
+    const norm = (v: string) => v.toLowerCase().replace(/&/g, "and").replace(/\//g, "or").replace(/\s+/g, " ").trim();
+    const purpose = PURPOSES.find((p) => norm(p) === norm(rawPurpose)) ?? "";
     setS((p) => ({
       ...p, profile: ex.profile, rows: ex.rows, notes: ex.notes, overview: ex.overview ?? null,
-      start: { ...p.start, url: ex.address, companyName: ex.profile.companyName, purpose: PURPOSES.includes(purpose) ? purpose : "", purposeText: PURPOSES.includes(purpose) ? rest.join(": ") : ex.goal.purpose, duration: ex.goal.durationMonths ? String(ex.goal.durationMonths) : "" },
+      answers: answersFrom(ex.profile.details),
+      start: { ...p.start, url: ex.address, companyName: ex.profile.companyName, purpose, purposeText: purpose ? rest.join(": ") : ex.goal.purpose, duration: ex.goal.durationMonths ? String(ex.goal.durationMonths) : "" },
     }));
     setSavedLabel(SAVED_LABEL);
     go("matrix");
@@ -137,10 +152,17 @@ export function App() {
     // The pages being read, sent at the same time as the profile call; usually back first. Failure is silent: the plain loading list stays.
     const url = start.url.trim();
     setPages(askText || !url ? null : undefined);
+    setShot(askText || !url ? null : undefined);
     if (!askText && url) {
       const mine = (r: PreviewPage[] | null) => { if (!signal.aborted && abortRef.current?.signal === signal) setPages(r); };
-      if (demo) wait(1500).then(() => mine(savedPreview(url)));
-      else post<unknown>("/api/preview", { url }, signal).then((r) => mine(validPages(r)), () => mine(null));
+      const mineShot = (r: Screenshot | null) => { if (!signal.aborted && abortRef.current?.signal === signal) setShot(r); };
+      if (demo) {
+        wait(1500).then(() => mine(savedPreview(url)));
+        wait(1200).then(() => mineShot(savedShot(url)));
+      } else {
+        post<unknown>("/api/preview", { url }, signal).then((r) => mine(validPages(r)), () => mine(null));
+        post<Screenshot>("/api/preview/screenshot", { url }, signal).then((r) => mineShot(validShot(r)), () => mineShot(null));
+      }
     }
     const saved = SAVED_EXAMPLES.find((ex) => host(ex.address) === host(url));
     try {
@@ -214,7 +236,7 @@ export function App() {
       <SiteHead home={demo ? "/?demo=1" : "/"}>
         <div className="head-right">
           <ol className="steps" aria-label="Progress">
-            {["Website", "Profile", "Matrix"].map((label, i) => (
+            {["Website", "Profile", "Results"].map((label, i) => (
               <li key={label} aria-current={i === stepIndex ? "step" : undefined} className={i <= stepIndex ? "step-lit" : "step-dim"}>
                 <Star size={12} /><span className="sr-only">Step {i + 1} of 3, </span>{label}
               </li>
@@ -226,8 +248,8 @@ export function App() {
 
       <div className="live" aria-live="polite">
         {progress && (
-          <p className="progress"><span>{progress} <span className="num">{seconds} s</span></span>
-            <span className="progress-actions"><button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}>Cancel</button>
+          <p className="progress"><span>{progress} <span className="num"><Icon of={Clock} size={16} /> {seconds} s</span></span>
+            <span className="progress-actions"><button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}><Icon of={X} size={16} /> Cancel</button>
               <small className="progress-note">Cancel stops waiting; the check may still finish on the server.</small></span></p>
         )}
         {error && (
@@ -235,15 +257,16 @@ export function App() {
         )}
       </div>
 
-      {((busy as string) === "profile" || filledProfile) && <Loading stage="A" address={start.url} seconds={seconds} filled={filledProfile} pages={pages} />}
+      {((busy as string) === "profile" || filledProfile) && <Loading stage="A" address={start.url} seconds={seconds} filled={filledProfile} pages={pages} shot={shot} />}
       {(busy as string) === "matrix" && <Loading stage="B" seconds={seconds} />}
 
       {screen === "start" && !busy && !filledProfile && (
         <>
         <Intro />
+        <StoryLanding heroForm={
+        <>
         <LandingHero headingRef={headingRef} />
-        <div className="start-grid">
-        <form className="start-form" onSubmit={readSite}>
+        <form className="start-form" id="start-field" onSubmit={readSite}>
           {!askText ? (
             <div className="hero-field">
               <label className="field hero-label">
@@ -266,17 +289,17 @@ export function App() {
                 {SAVED_EXAMPLES.map((ex) => (
                   <li key={ex.id} className="example">
                     <button type="button" className="chip" onClick={() => fillExample(ex)} aria-label={"Fill in " + ex.address.replace("https://", "")}>{ex.address.replace("https://", "")}</button>
-                    <button type="button" className="link-btn example-saved" onClick={() => showSaved(ex)} aria-label={"Saved result for " + ex.address.replace("https://", "")}>Saved result</button>
+                    <button type="button" className="btn btn-quiet example-saved" onClick={() => showSaved(ex)} aria-label={"See result. Saved result for " + ex.address.replace("https://", "")}><Icon of={Eye} size={16} /> See result</button>
                   </li>
                 ))}
               </ul>
             </div>
           )}
           <button type="button" className="link-btn mode-switch" onClick={() => { setAskText(!askText); setError(""); }}>
-            {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
+            <Icon of={askText ? Globe : FileText} /> {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
           </button>
           <button type="button" className="disclosure-btn" aria-expanded={optionalOpen} aria-controls="optional-fields" onClick={() => setOptionalOpen(!optionalOpen)}>
-            {optionalOpen ? "▾" : "▸"} Optional details
+            <Icon of={ChevronRight} /> Optional details
           </button>
           <div id="optional-fields" hidden={!optionalOpen}>
           <label className="field">
@@ -314,9 +337,8 @@ export function App() {
             </ul>
             <button type="button" className="link-btn clear-data" onClick={clearData}><Trash2 size={16} aria-hidden="true" /> Clear data in this tab</button>
         </aside>
-        <LandingStory />
-        <Coverage />
-        </div>
+        </>
+        } />
         </>
       )}
 
@@ -330,22 +352,22 @@ export function App() {
           <p className="profile-count num">{readCount} of 8 fields read · {8 - readCount} empty · Source: {prof.website ? <SafeLink href={prof.website}>the website</SafeLink> : "your description"}</p>
           <div className="review-grid">
             <div className="review-fields">
-              <section aria-labelledby="rv-company"><h2 id="rv-company" className="rule-title"><span>Company</span></h2>
+              <section aria-labelledby="rv-company"><h2 id="rv-company" className="rule-title"><span><Icon of={Building2} /> Company</span></h2>
                 <label className="field"><span>Company name</span><input maxLength={2000} value={prof.companyName} onChange={(e) => setProfile({ companyName: e.target.value })} /></label>
                 <label className="field"><span>Summary</span><textarea rows={4} maxLength={2000} value={prof.summary} onChange={(e) => setProfile({ summary: e.target.value })} /></label>
               </section>
-              <section aria-labelledby="rv-what"><h2 id="rv-what" className="rule-title"><span>What it does</span></h2>
+              <section aria-labelledby="rv-what"><h2 id="rv-what" className="rule-title"><span><Icon of={ListChecks} /> What it does</span></h2>
                 <label className="field"><span>Services <small>one per line, at most 60</small></span><textarea rows={4} value={prof.services.join("\n")} onChange={(e) => setProfile({ services: lines(e.target.value).slice(0, 60) })} /></label>
                 <label className="field"><span>Technologies <small>one per line, at most 60</small></span><textarea rows={3} value={prof.technologies.join("\n")} onChange={(e) => setProfile({ technologies: lines(e.target.value).slice(0, 60) })} /></label>
               </section>
-              <section aria-labelledby="rv-where"><h2 id="rv-where" className="rule-title"><span>Where</span></h2>
+              <section aria-labelledby="rv-where"><h2 id="rv-where" className="rule-title"><span><Icon of={MapPin} /> Where</span></h2>
                 <div className="row2">
                   <label className="field"><span>City</span><input maxLength={2000} autoComplete="address-level2" value={prof.city ?? ""} onChange={(e) => setProfile({ city: e.target.value })} /></label>
                   <label className="field"><span>Country</span><input maxLength={2000} autoComplete="country-name" value={prof.country ?? ""} onChange={(e) => setProfile({ country: e.target.value })} /></label>
                 </div>
                 {!prof.city?.trim() && <p className="hint">No city: region checks show a question mark.</p>}
               </section>
-              <section aria-labelledby="rv-cert"><h2 id="rv-cert" className="rule-title"><span>Certifications</span></h2>
+              <section aria-labelledby="rv-cert"><h2 id="rv-cert" className="rule-title"><span><Icon of={ShieldCheck} /> Certifications</span></h2>
                 <label className="field"><span>Certifications <small>one per line, at most 60</small></span><textarea rows={2} value={prof.certifications.join("\n")} onChange={(e) => setProfile({ certifications: lines(e.target.value).slice(0, 60) })} /></label>
               </section>
             </div>
@@ -378,7 +400,7 @@ export function App() {
               )}
               {prof.openQuestions.length > 0 && (
                 <section className="open-q" aria-labelledby="openq">
-                  <h3 id="openq">Still open</h3>
+                  <h3 id="openq">Good to know before applying</h3>
                   <ul>{prof.openQuestions.map((q) => <li key={q}>{q}</li>)}</ul>
                 </section>
               )}
@@ -386,8 +408,8 @@ export function App() {
           </div>
           <div className="sticky-bar">
             <span className="sticky-note">Fields, answers and purpose go to {PROVIDER}. No confidential details.</span>
-            <button type="button" className="btn btn-quiet" onClick={() => go("start")}>Back</button>
-            <Button type="submit" busy={(busy as string) === "matrix"}>Approve and match</Button>
+            <button type="button" className="btn btn-quiet" onClick={() => go("start")}><Icon of={ArrowLeft} /> Back</button>
+            <Button type="submit" busy={(busy as string) === "matrix"}>Find fits <Icon of={ArrowRight} /></Button>
           </div>
         </form>
         );
@@ -395,6 +417,7 @@ export function App() {
 
       {screen === "matrix" && s.rows && s.profile && (
         <>
+          <ClaudeHandoffBar profile={s.profile} rows={s.rows} />
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
           <Matrix rows={s.rows} notes={s.notes} overview={s.overview} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
             profileLines={[
@@ -402,7 +425,6 @@ export function App() {
               "Size: " + (SIZES.find(([v]) => v === s.profile!.size)?.[1] ?? "Not sure yet"),
               clean(s.profile.services).length ? "Services: " + clean(s.profile.services).slice(0, 8).join(", ") : "",
             ].filter(Boolean)} onEdit={() => go("review")} />
-          <ClaudeHandoff profile={s.profile} rows={s.rows} />
         </>
       )}
       <SiteFoot />

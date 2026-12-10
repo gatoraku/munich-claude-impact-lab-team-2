@@ -40,10 +40,12 @@
 4. 📜 **See the proof:** the official sentence, in the original language, one click away.
 5. 🙋 **Ask the office:** a rule is in your way? Bidders may ask the office before the deadline. Pick the rule, and GrantMax writes the question in German, with a fairer version where we have checked the tender. You can also read it in English, French, Italian or Spanish. You send it yourself.
 6. 🎯 **Score your application:** paste your draft at [`/score`](https://grantmax.vercel.app/score), like a CV check. You get a score against the official requirements, what each fix adds, and sentences to fill in. It is not a winning chance.
-7. 💬 **Continue in Claude:** one click opens a Claude chat with your company and the best fits already written in.
+7. 💬 **Continue in Claude:** the button above your results opens a Claude chat with your company and the best fits already written in.
 8. 📥 **Take it with you:** copy or download the result with the next steps.
 
 ![A rule is in the way: GrantMax writes the question to the office](docs/images/ask-office.png)
+
+🕸️ **See how we searched:** below the table, a graph shows 2,043 saved programmes by theme, with your fits in blue. Max, our star, shows you where to look first.
 
 🗺️ The [map](https://grantmax.vercel.app/map) shows programmes and tenders by theme and place.
 
@@ -132,7 +134,7 @@ Claude suggests, checks and edits the texts for your application, one field at a
 
 Open <https://grantmax.vercel.app>.
 
-1. 🖱️ Click **Saved result** under aware7.de, a small IT security company.
+1. 🖱️ Click **See result** under aware7.de, a small IT security company.
 2. ✅ Open the Bundesbank tender and see each point we checked, then **Show the German original**.
 3. 🙋 Scroll to **Ask the office** and pick "One reference in English".
 4. 🏛️ Click **See the office's side**: the same tender, and which of its rules keep small companies away.
@@ -142,10 +144,14 @@ Open <https://grantmax.vercel.app>.
 
 - 👩‍💻 **Claude Code** wrote the code: several agents built separate parts at the same time, others reviewed them.
 - 📖 **Claude Sonnet 5.5** reads the website, picks fitting tenders and grants, and compares the requirements.
-- 🏷️ **Claude Haiku 5.5** gave the German tenders and grants their short English names.
+- 🏷️ **Claude Haiku 5.5** picks the tenders worth a closer look, and gave the German tenders and grants their short English names.
 - 🧮 **Plain code does what must be exact:** it drops every quote that isn't in the official text, works out the result, and adds names and links from official notices.
 
 ## 📊 Data
+
+🌍 **5,033 public tenders, 1,866 grants and calls, and 23,414 past contracts** from Germany, the EU, the UK, the US and Canada.
+
+**Germany and the EU**, on the website and in the connector:
 
 | What | How much | Source |
 |---|---|---|
@@ -153,6 +159,14 @@ Open <https://grantmax.vercel.app>.
 | 📄 Open tenders | 1,685 German ones from all fields, 101 from the EU portal, plus live search | TED, oeffentlichevergabe.de, EU Funding & Tenders Portal |
 | 🏅 Past winners | About 13,900 German award notices since 2025 | TED |
 | 🔬 Amounts and status | 38 key programmes | Researched by our team |
+
+**Beta, in the connector and the API only:**
+
+| Country | Grants | Open tenders | Source |
+|---|---|---|---|
+| 🇬🇧 United Kingdom | 168 | 1,569 | Find a Tender, Contracts Finder, GOV.UK |
+| 🇺🇸 United States | 167 | 1,000 | SAM.gov, Grants.gov, USAspending.gov |
+| 🇨🇦 Canada | – | 678 | CanadaBuys |
 
 📅 Saved on 10 December 2026. Terms and credits: [`data/README.md`](data/README.md).
 

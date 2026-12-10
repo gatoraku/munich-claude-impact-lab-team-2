@@ -3,16 +3,16 @@ import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react
 import { useSearchParams } from "next/navigation";
 import type { Overview } from "@/lib/standard-cards";
 import { RowFacts, StandardStrip } from "./StandardStrip";
-import { Gauge } from "lucide-react";
 import { AskOffice } from "./AskOffice";
 import type { Cell, MatrixRow } from "@/lib/matrix";
 import { KEYWORD_HIT, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { langOf, licenceOf } from "./validate";
 import { Star } from "./Stars";
+import { CalendarClock, Copy, Download, ExternalLink, Gauge, Hourglass, Languages, Pencil, SearchCheck, SlidersHorizontal, TextSearch } from "lucide-react";
+import { Icon } from "../ui/Icon";
 import { findQuote } from "./quote";
 import { exportFileName, matrixToMarkdown } from "@/lib/export";
-
-const ICON = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: false } as const;
+import { Analysis } from "./Analysis";
 
 const EXPERT: [keyof MatrixRow["expert"], string][] = [["applicant", "Who may apply"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"], ["timing", "Timing"], ["status", "Status"]];
 const KEYWORD: [keyof MatrixRow["keyword"], string][] = [["topic", "Topic"], ["region", "Region"], ["size", "Size"], ["timing", "Timing"], ["type", "Funding type"]];
@@ -60,15 +60,17 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
   const funding = fundingTypes.includes(q.get("funding") ?? "") ? q.get("funding")! : "all";
   const set = (k: string, v: string, dflt: string) => setQuery({ [k]: v === dflt ? null : v });
   const [open, setOpen] = useState<string | null>(null);
+  const [litId, setLitId] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [exported, setExported] = useState("");
+  const [exportOk, setExportOk] = useState(true);
 
   // Export everything we have, never only the filtered rows.
   const exportDoc = () => {
     const today = new Date().toLocaleDateString("sv-SE"); // local yyyy-mm-dd
     return { today, md: matrixToMarkdown({ companyName: company, purpose: purpose ?? "", rows, notes, today, profileLines }) };
   };
-  const say = (msg: string) => { setExported(msg); setTimeout(() => setExported((m) => (m === msg ? "" : m)), 5000); };
+  const say = (msg: string, ok = true) => { setExportOk(ok); setExported(msg); setTimeout(() => setExported((m) => (m === msg ? "" : m)), 5000); };
   async function copyMarkdown() {
     const { md } = exportDoc();
     try {
@@ -80,7 +82,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       document.body.appendChild(ta); ta.select();
       const ok = document.execCommand("copy");
       ta.remove();
-      if (!ok) { say("Copying was blocked by the browser. Use Download .md instead."); return; }
+      if (!ok) { say("Copying was blocked by the browser. Use Download instead.", false); return; }
     }
     say("Copied as Markdown. All " + rows.length + " rows, not only the filtered ones.");
   }
@@ -124,17 +126,15 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
         </div>
         <div className="head-actions">
           <button type="button" className="btn btn-quiet" onClick={copyMarkdown}>
-            <svg {...ICON}><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
-            Copy as Markdown
+            <Icon of={Copy} /> Copy
           </button>
           <button type="button" className="btn btn-quiet" onClick={downloadMarkdown}>
-            <svg {...ICON}><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M4 21h16" /></svg>
-            Download .md
+            <Icon of={Download} /> Download
           </button>
-          <button type="button" className="btn btn-quiet" onClick={onEdit}>Edit the profile</button>
+          <button type="button" className="btn btn-quiet" onClick={onEdit}><Icon of={Pencil} /> Edit the profile</button>
         </div>
       </div>
-      <p className="export-status" role="status" aria-live="polite">{exported && <><span aria-hidden="true">✓ </span>{exported}</>}</p>
+      <p className={"export-status" + (exportOk ? "" : " export-failed")} role="status" aria-live="polite">{exported && <><span aria-hidden="true">{exportOk ? "✓ " : "✕ "}</span>{exported}</>}</p>
 
       <div className="summary-bar" role="group" aria-label="Summary">
         <span><strong className="num">{fits}</strong> likely or possible fits</span>
@@ -153,7 +153,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       <StandardStrip overview={overview} />
 
       <button type="button" className="filters-toggle" aria-expanded={filtersOpen} aria-controls="matrix-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
-        {filtersOpen ? "▾" : "▸"} Filters
+        <Icon of={SlidersHorizontal} /> Filters
       </button>
       <div id="matrix-filters" className="filters-sticky" hidden={false}>
       <form className={"filters" + (filtersOpen ? " filters-open" : "")} aria-label="Filter the table" onSubmit={(e) => e.preventDefault()}>
@@ -161,7 +161,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
           {(["expert", "keyword"] as const).map((v) => (
             <button key={v} type="button" role="tab" id={"tab-" + v} aria-selected={view === v} tabIndex={view === v ? 0 : -1}
               className={"tab" + (view === v ? " tab-on" : "")} onClick={() => set("view", v, "expert")}>
-              {v === "expert" ? "✓ Expert check" : "⌕ Keywords only"}
+              {v === "expert" ? <><Icon of={SearchCheck} /> Checked by AI</> : <><Icon of={TextSearch} /> Keyword search</>}
             </button>
           ))}
         </div>
@@ -174,20 +174,20 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       </div>
       {level !== "all" && <p className="hint view-note">Level applies to grants. Tenders are hidden while a level is chosen.</p>}
       {kw && <p className="hint view-note keyword-warning">
-        <StatusMark cell={{ status: "met", note: KEYWORD_HIT }} keyword /> <strong>{KEYWORD_HIT}:</strong> a hit from keywords only, never a verified pass. Switch to Expert check for what the model verified against the text.
+        <StatusMark cell={{ status: "met", note: KEYWORD_HIT }} keyword /> <strong>{KEYWORD_HIT}:</strong> a hit from keywords only, never a verified pass. Switch to Checked by AI for what the model verified against the text.
       </p>}
       <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown</p>
 
       {rows.length === 0 ? <p className="empty-box">No results were returned for this profile.</p> : (
       <>
-      <div className="table-wrap">
+      <div className="table-wrap" id="matrix-table">
         <table className="matrix">
           <thead>
             <tr>
               <th scope="col" className="c-prog">Programme or notice</th>
               <th scope="col" className="c-fit">Fit</th>
               {cols.map(([k, label]) => <th scope="col" key={k} className="c-cell">{label}</th>)}
-              <th scope="col" className="c-date">Deadline</th>
+              <th scope="col" className="c-date"><Icon of={CalendarClock} size={16} /> Deadline</th>
             </tr>
           </thead>
           <tbody>
@@ -196,7 +196,7 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
               const key = r.kind + ":" + r.id, isOpen = open === key, detail = "detail-" + r.kind + "-" + r.id.replace(/[^a-zA-Z0-9-]/g, "");
               return (
                 <Fragment key={key}>
-                  <tr className={"row" + (isOpen ? " is-open" : "") + (r.warning ? " is-paused" : "")} style={{ animationDelay: (ri * 30) + "ms" }}>
+                  <tr className={"row" + (isOpen ? " is-open" : "") + (r.warning ? " is-paused" : "")} style={{ animationDelay: (ri * 30) + "ms" }} onMouseEnter={() => setLitId(r.id)} onMouseLeave={() => setLitId(null)} onFocus={() => setLitId(r.id)} onBlur={() => setLitId(null)}>
                     <th scope="row" className="c-prog">
                       <button type="button" className="row-toggle" aria-expanded={isOpen} aria-controls={detail} onClick={() => setOpen(isOpen ? null : key)}>
                         <span className="chev" aria-hidden="true">›</span>
@@ -204,12 +204,11 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
                       </button>
                       <span className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</span>
                       <RowFacts row={r} />
-                      {r.warning && <span className="flag">Prepare now</span>}
+                      {r.warning && <span className="flag"><Icon of={Hourglass} size={14} /> Prepare now</span>}
                     </th>
                     <td className="c-fit">
                       <span className={"fit fit-" + r.fit}>{r.headline}</span>
-                      {r.score != null ? <span className="score num">{r.score} / 100</span> : <span className="score-none">No score yet</span>}
-                      <span className="scorebar" aria-hidden="true"><span style={{ width: (r.score ?? 0) + "%" }} /></span>
+                      {r.score != null && <><span className="score num">{r.score} / 100</span><span className="scorebar" aria-hidden="true"><span style={{ width: r.score + "%" }} /></span></>}
                     </td>
                     {cellsOf(r).map(([label, cell]) => (
                       <td key={label} className="c-cell">
@@ -235,13 +234,14 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
         {shown.map((r) => {
           const key = r.kind + ":" + r.id, isOpen = open === key, detail = "card-" + r.kind + "-" + r.id.replace(/[^a-zA-Z0-9-]/g, "");
           return (
-            <article key={key} className="prog-card">
+            <article key={key} className="prog-card" onMouseEnter={() => setLitId(r.id)} onMouseLeave={() => setLitId(null)} onFocus={() => setLitId(r.id)} onBlur={() => setLitId(null)}>
               <button type="button" className="row-toggle" aria-expanded={isOpen} aria-controls={detail} onClick={() => setOpen(isOpen ? null : key)}>
                 <span className="chev" aria-hidden="true">›</span><span className="title">{r.title}</span>
               </button>
               <p className="meta">{r.kind === "grant" ? "Grant" : "Tender"}{r.level ? " · " + LEVEL[r.level] : ""} · {r.org}</p>
               <RowFacts row={r} />
-              <p><span className={"fit fit-" + r.fit}>{r.headline}</span> {r.score != null ? <span className="score num">{r.score} / 100</span> : <span className="score-none">No score yet</span>}</p>
+              <p><span className={"fit fit-" + r.fit}>{r.headline}</span> {r.score != null && <span className="score num">{r.score} / 100</span>}</p>
+              <p className="card-deadline"><Icon of={CalendarClock} size={16} /> Deadline: {shortDate(r.deadline)}</p>
               {!isOpen && <p className="card-marks">{cellsOf(r).map(([label, cell]) => <span key={label} className="card-mark"><StatusMark cell={cell} keyword={kw} /> {label}: {statusLabel(cell, kw)}</span>)}</p>}
               <div id={detail} hidden={!isOpen}>{isOpen && renderDetail(r, detail)}</div>
             </article>
@@ -251,11 +251,13 @@ export function Matrix({ rows, notes, overview, company, purpose, profileLines, 
       </>
       )}
 
+      {rows.length > 0 && <Analysis company={company} profileLines={profileLines} rows={rows} litId={litId} onLit={setLitId} />}
+
       <div className="star-divider" aria-hidden="true"><Star size={12} /><Star size={12} /><Star size={12} /></div>
 
       <div className="below">
         <section className="card" aria-labelledby="watch">
-          <h2 id="watch">Watch list: prepare now</h2>
+          <h2 id="watch"><Icon of={Hourglass} /> Watch list: prepare now</h2>
           {watch.length === 0 ? <p className="muted">No paused programmes in these results.</p> : (
             <ul className="watch">
               {watch.map((r) => (
@@ -312,7 +314,7 @@ function Detail({ r, company, cells, keyword, detailId }: { r: MatrixRow; compan
   return (
     <div className="detail">
       {r.warning && <p className="warn"><strong>Prepare now, do not apply yet.</strong> {r.warning}</p>}
-      <div className="check-strip" role="group" aria-label={keyword ? "Keywords only" : "Expert check"}>
+      <div className="check-strip" role="group" aria-label={keyword ? "Keyword search" : "Checked by AI"}>
         {cells.map(([label, c]) => (
           <span key={label} className="check-cell"><StatusMark cell={c} keyword={keyword} /><span>{label}: {statusLabel(c, keyword)}</span></span>
         ))}
@@ -321,14 +323,14 @@ function Detail({ r, company, cells, keyword, detailId }: { r: MatrixRow; compan
       <section>
         <h3>Original programme text</h3>
         <p className="muted small">Word for word from the source{german ? ", in German" : ""}.</p>
-        {german && <button type="button" className="btn btn-quiet" aria-expanded={original} onClick={() => setOriginal(!original)}>{original ? "Hide" : "Show"} the German original</button>}
+        {german && <button type="button" className="btn btn-quiet" aria-expanded={original} onClick={() => setOriginal(!original)}><Icon of={Languages} /> {original ? "Hide" : "Show"} the German original</button>}
         {original && <blockquote className="original" lang={lang}>
           {segments.map((s, i) => s.mark === undefined
             ? <Fragment key={i}>{s.text}</Fragment>
             : <mark key={i} id={detailId + "-phrase-" + s.mark} className={"phrase" + (active === s.mark ? " phrase-on" : "")}>{s.text}<sup className="phrase-badge">{s.mark + 1}</sup></mark>)}
         </blockquote>}
         <p className="credit">
-          Source: <SafeLink href={r.url}>{r.source || "the source page"}</SafeLink> ·{" "}
+          <Icon of={ExternalLink} size={16} /> Source: <SafeLink href={r.url}>{r.source || "the source page"}</SafeLink> ·{" "}
           {licence ? <>Licence: <SafeLink href={licence.href} showHost={false}>{licence.label}</SafeLink></> : "See the source page for the terms."}
         </p>
       </section>

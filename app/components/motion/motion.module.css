@@ -41,6 +41,13 @@
 .hub { fill: var(--ink); }
 .hubLabel { font-size: 11px; fill: var(--ink); font-family: var(--font-sans); }
 .company { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.dotHighlight { stroke: var(--ink); stroke-width: 1.5; opacity: 1; }
+.hlLine { stroke: var(--accent); }
+.hl-likely { stroke-width: 2.5; opacity: .9; }
+.hl-possible { stroke-width: 1.75; opacity: .65; }
+.hl-unlikely { stroke-width: 1.25; opacity: .4; stroke-dasharray: 5 4; }
+.hl-unknown { stroke-width: 1; opacity: .35; stroke-dasharray: 2 4; }
+.hlLabel { fill: var(--ink); font-family: var(--font-sans); font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 3; }
 .mapCaption { font-size: var(--text-xs); color: var(--ink-2); margin-top: 8px; }
 .mapSelected { font-size: var(--text-sm); min-height: 1.4em; margin-top: 6px; }
 
