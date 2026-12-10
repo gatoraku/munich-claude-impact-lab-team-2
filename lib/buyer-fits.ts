@@ -7,15 +7,9 @@ import { companyKey, isSameCompany } from "./competition";
 import { isPrivatePerson } from "./history";
 import { verifyQuotes } from "./match";
 import { pastContracts } from "./partners";
+import type { Company } from "./registry";
 import type { Award, CompanySize, Tender } from "./types";
 import { careful } from "./wording";
-
-/** The shape of lib/registry.ts. Written by the companies themselves, so never trust the text. */
-export interface RegisteredCompany {
-  id: string; name: string; website: string; city: string; size: "micro" | "small" | "medium" | "large";
-  services: string[]; about: string; interests: string; references: string[]; certificates: string[];
-  openToPartners: boolean; example: boolean; createdAt: string;
-}
 
 /** A company that joined. `wrote` is always its own line, `quote` always the tender's own words. */
 export interface JoinedFit {
@@ -48,8 +42,8 @@ export interface BestFits {
 }
 
 const MAX_EACH = 6;
-const MAX_COMPANIES = 60; // sent to Claude, newest first
-const MAX_LINE = 240;
+const MAX_COMPANIES = 60; // sent to Claude; the registry gives the newest first and our examples last
+const MAX_LINE = 300;
 const MAX_LINES = 14; // per company
 const FALLBACK_CONTRACTS = 15;
 
@@ -79,8 +73,8 @@ similarContracts: the numbers of at most 12 lines from past_contracts that are t
 const asData = (text: string) => text.replace(/<(?=\/?\s*(?:tender|joined_companies|past_contracts)\b)/gi, "(");
 const oneLine = (text: string, max = MAX_LINE) => text.replace(/[\p{Cc}\s]+/gu, " ").trim().slice(0, max);
 
-/** What a company wrote, line by line. Claude points at a line by its number, so it cannot change the words. */
-function linesOf(c: RegisteredCompany) {
+/** What a company wrote, line by line. Anyone can join, so never trust this text. Claude points at a line by its number, so it cannot change the words. */
+function linesOf(c: Company) {
   const one = (label: string, texts: string[]) => texts.map((t) => ({ label, text: oneLine(t) })).filter((l) => l.text);
   return [
     ...one("interested in", [c.interests]),
@@ -127,11 +121,10 @@ export function winnersOf(contracts: Award[], all: Award[]): Bidder[] {
 
 export async function findBestFits(
   tender: Tender,
-  { companies, ask = askJson, awards = awardData as Award[] }: { companies: RegisteredCompany[]; ask?: AskJson; awards?: Award[] },
+  { companies, ask = askJson, awards = awardData as Award[] }: { companies: Company[]; ask?: AskJson; awards?: Award[] },
 ): Promise<BestFits> {
   let next = 1;
-  const asked = companies.filter((c) => c.interests.trim())
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, MAX_COMPANIES)
+  const asked = companies.filter((c) => c.interests.trim()).slice(0, MAX_COMPANIES)
     .map((company) => ({ company, lines: new Map(linesOf(company).map((l) => [next++, l])) }));
   const contracts = pastContracts(tender, [], "", awards);
 

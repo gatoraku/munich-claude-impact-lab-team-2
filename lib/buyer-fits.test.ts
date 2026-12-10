@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { findBestFits, type RegisteredCompany } from "./buyer-fits";
+import { findBestFits } from "./buyer-fits";
+import type { Company } from "./registry";
 import type { Award, Tender } from "./types";
 
 const testQuote = "Durchführung von Penetrationstests der Webanwendungen";
@@ -8,7 +9,7 @@ const tender: Tender = {
   id: "1", title: "Penetrationstests für Webanwendungen", titleEn: null, buyer: "Stadt Beispiel", buyerCity: null, publishedAt: "", deadline: "", cpv: ["72000000"],
   descriptions: [`Gegenstand ist die ${testQuote}.`], selectionCriteria: [`Mindestens ${refQuote}.`], awardCriteria: [], estimatedValueEur: null, url: "",
 };
-const company = (id: string, over: Partial<RegisteredCompany>): RegisteredCompany => ({
+const company = (id: string, over: Partial<Company>): Company => ({
   id, name: `${id} GmbH`, website: "", city: "Musterstadt", size: "small", services: [], about: "", interests: "Any public tender", references: [], certificates: [], openToPartners: false, example: true, createdAt: "2026-12-10", ...over,
 });
 // Five invented companies. Lines are numbered in this order: interest, about, services, references, certificates.
