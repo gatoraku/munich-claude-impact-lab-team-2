@@ -398,7 +398,7 @@ const SUBJECTS: Subject[] = [
   [/cater|canteen|kantine|mensa|verpflegung|\bmeals?\b|\blunch|mittagessen|\bfood\b/i, ["Verpflegung", "Mittagsverpflegung", "Gemeinschaftsverpflegung", "Schulverpflegung", "Speisenversorgung", "Mittagessen", "Catering", "Kantine"], ["55500000"]],
   [/security guard|guarding|wachdienst|sicherheitsdienst|bewachung|objektschutz|wachschutz/i, ["Sicherheitsdienstleistungen", "Bewachung", "Wachdienst", "Sicherheitsdienst", "Objektschutz", "Wachschutz", "Bewachungsleistungen"], ["79713000", "79714000"]],
   [/waste|recycling|müll|abfall|entsorg/i, ["Abfall", "Abfallentsorgung", "Entsorgung", "Restabfall", "Altpapier", "Sperrmüll"], ["90500000"]],
-  [/landscap|garden|gardening|grünpflege|grünfläche|gartenbau|baumpflege|tree care|mowing/i, ["Grünpflege", "Grünflächenpflege", "Baumpflege", "Landschaftspflege", "Gartenpflege"], ["77300000"]],
+  [/landscap|garden|gardening|grünpflege|grünfläche|gartenbau|landschaftsbau|galabau|baumpflege|tree care|mowing/i, ["Grünpflege", "Grünflächenpflege", "Baumpflege", "Landschaftspflege", "Gartenpflege"], ["77300000"]],
   [/winterdienst|snow|schnee/i, ["Winterdienst", "Schneeräumung"], ["90620000"]],
   [/school ?bus|schüler(beförderung|verkehr|transport)/i, ["Schülerbeförderung", "Schülerverkehr", "Beförderung von Schülern", "Freistellungsverkehr"], ["60130000"]],
   [/passenger transport|personenbeförderung|\bbus (service|transport|line)|busverkehr|linienverkehr|public transport|öpnv/i, ["Personenbeförderung", "Busverkehr", "Linienverkehr", "Verkehrsleistungen", "ÖPNV"], ["60112000"]],
@@ -582,7 +582,7 @@ export function searchSaved(
 ): { tender: Tender; matched: string[]; score: number }[] {
   const plan = planPurpose(purpose.slice(0, 600));
   const hits = tenders
-    .filter((t) => t.deadline >= today)
+    .filter((t) => t.deadline > today) // a deadline today is often at noon
     .map((tender) => ({ tender, ...purposeRelevance(tender, savedText(tender), plan) }))
     .filter((h) => h.score > 0)
     .sort((a, b) => b.score - a.score || newestFirst(a.tender, b.tender));
