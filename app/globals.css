@@ -116,7 +116,10 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 
 /* Matrix screen */
 .matrix-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
-.notes { list-style: none; padding: 0.625rem 1rem; margin: 0 0 1rem; background: var(--ask-bg); border-radius: var(--r-md); font-size: var(--text-sm); color: #5c3d00; }
+.notes ul { margin: 0; padding-left: 1.2rem; }
+.notes p { margin: 0 0 0.25rem; }
+.view-note { margin: 0.75rem 0 0; max-width: 90ch; }
+.notes { padding: 0.625rem 1rem; margin: 0 0 1rem; background: var(--ask-bg); border-radius: var(--r-md); font-size: var(--text-sm); color: #5c3d00; }
 .filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; padding: 0.875rem 1rem 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
 .field-inline { margin-bottom: 0.875rem; min-width: 10rem; flex: 1 1 10rem; }
 .field-inline > span { font-weight: 500; color: var(--ink-2); font-size: var(--text-xs); }
@@ -156,6 +159,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mark-met { background: var(--met-bg); color: var(--met); border-radius: 50%; }
 .mark-ask { color: var(--ask); border: 1.5px dashed currentColor; border-radius: 50%; }
 .mark-missing { background: var(--miss-bg); color: var(--miss); border-radius: var(--r-sm); }
+.mark-none { color: var(--ink-2); border: 1.5px dotted var(--line); border-radius: 50%; background: var(--bg); }
 .mark-info { width: auto; height: auto; min-height: 1.6rem; padding: 0 0.4rem; font-weight: 500; font-size: var(--text-xs); color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-sm); white-space: nowrap; }
 
 /* Expanded row: only a fade. */

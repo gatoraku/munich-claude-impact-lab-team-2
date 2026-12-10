@@ -5,7 +5,7 @@ import type { MatrixRow } from "@/lib/matrix";
 import type { CompanySize, Profile, SearchGoal } from "@/lib/types";
 import { sampleProfile, sampleRows } from "./fixture";
 import { Matrix } from "./Matrix";
-import { Button, setQuery } from "./ui";
+import { Button, SafeLink, setQuery } from "./ui";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -185,7 +185,7 @@ export function App() {
             <input value={start.purposeText} onChange={(e) => setStart({ purposeText: e.target.value })} placeholder="For example: a new sensor housing made of recycled aluminium" />
           </label>
           <p className="fineprint">
-            The website address is sent to a reader service (Jina Reader, a third party) and the public text of the site is sent to an AI model. Use this for public websites only. Nothing is stored on our server; your profile stays in this browser tab.
+            What leaves this page: the website address goes to a reader service (Jina Reader, a third party). The text of the site, the profile fields you edit, your answers and the purpose go to the AI model provider (Anthropic's Claude). Use public websites only and do not enter confidential details. Nothing is stored on our server; your profile stays in this browser tab.
           </p>
           <Button type="submit" busy={busy === "profile"}>{askText ? "Draft the profile" : "Read the website"}</Button>
         </form>
@@ -194,7 +194,7 @@ export function App() {
       {screen === "review" && s.profile && (
         <form className="panel" onSubmit={match}>
           <h1>Check the profile</h1>
-          <p className="lede">This is what we read from {s.profile.website ? <a href={s.profile.website} target="_blank" rel="noreferrer">the website</a> : "your description"}. Correct anything that is wrong, then answer the four questions below.</p>
+          <p className="lede">This is what we read from {s.profile.website ? <SafeLink href={s.profile.website}>the website</SafeLink> : "your description"}. Correct anything that is wrong, then answer the four questions below.</p>
           <div className="cols">
             <fieldset>
               <legend>Company</legend>
@@ -246,6 +246,7 @@ export function App() {
             </section>
           )}
 
+          <p className="fineprint">When you approve, the fields above, your answers and the purpose are sent to the AI model provider (Anthropic's Claude) to check them against grants and tenders. Do not enter confidential details.</p>
           <div className="actions">
             <button type="button" className="btn btn-quiet" onClick={() => go("start")}>Back</button>
             <Button type="submit" busy={busy === "matrix"}>Approve and match</Button>

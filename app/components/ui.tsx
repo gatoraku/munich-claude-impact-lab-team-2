@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type ButtonHTMLAttributes } from "react";
+import { useEffect, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import type { Cell } from "@/lib/matrix";
 
 /** Spinner appears only after 200 ms, and once shown stays at least 400 ms, so fast answers do not flash. */
@@ -35,6 +35,8 @@ const GLYPH: Record<Exclude<Cell["status"], "info">, string> = { met: "✓", ask
 
 /** One cell: a shape plus an accessible name, never colour alone. The reason shows on hover (title) and in the expanded row. */
 export function StatusMark({ cell }: { cell: Cell }) {
+  // "Not checked yet" (no marks) must never look like a pass, nor like a real open question.
+  if (cell.note === NOT_CHECKED) return <span className="mark mark-none" role="img" aria-label={NOT_CHECKED} title={NOT_CHECKED}><span aria-hidden="true">–</span></span>;
   if (cell.status === "info") return <span className="mark mark-info" title={cell.note}><span className="sr-only">Info: </span>{cell.note}</span>;
   return (
     <span className={"mark mark-" + cell.status} role="img" aria-label={LABEL[cell.status] + ": " + cell.note} title={cell.note}>
@@ -43,7 +45,14 @@ export function StatusMark({ cell }: { cell: Cell }) {
   );
 }
 
-export function statusLabel(s: Cell["status"]) { return LABEL[s]; }
+export function statusLabel(cell: Cell) { return cell.note === NOT_CHECKED ? NOT_CHECKED : LABEL[cell.status]; }
+
+const NOT_CHECKED = "Not checked yet";
+
+/** API strings are rendered as text by React; a URL becomes a link only with an http or https scheme. */
+export function SafeLink({ href, children }: { href: string | null | undefined; children: ReactNode }) {
+  return href && /^https?:\/\//i.test(href.trim()) ? <a href={href.trim()} target="_blank" rel="noreferrer noopener">{children}</a> : <>{children}</>;
+}
 
 /** Replaces query keys without a server round trip. Next keeps useSearchParams in sync with history calls. */
 export function setQuery(patch: Record<string, string | null>, push = false) {

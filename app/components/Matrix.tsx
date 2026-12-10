@@ -2,13 +2,13 @@
 import { Fragment, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Cell, MatrixRow } from "@/lib/matrix";
-import { setQuery, StatusMark, statusLabel } from "./ui";
+import { SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 
 const EXPERT: [keyof MatrixRow["expert"], string][] = [["applicant", "Who may apply"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"], ["timing", "Timing"], ["status", "Status"]];
 const KEYWORD: [keyof MatrixRow["keyword"], string][] = [["topic", "Topic"], ["region", "Region"], ["size", "Size"], ["timing", "Timing"], ["type", "Funding type"]];
 
 const FILTERS = {
-  view: [["expert", "Expert check"], ["keyword", "Keywords only"]],
+  view: [["expert", "Expert check (grouped automatically)"], ["keyword", "Keywords only"]],
   type: [["all", "Grants and tenders"], ["grant", "Grants"], ["tender", "Tenders"]],
   level: [["all", "All levels"], ["eu", "EU"], ["federal", "Federal"], ["state", "State"]],
   fit: [["all", "Any fit"], ["likely", "Good possible fit"], ["possible", "Possible fit"], ["unlikely", "Probably not a fit"], ["unknown", "Can't tell yet"]],
@@ -61,7 +61,12 @@ export function Matrix({ rows, notes, company, onEdit }: { rows: MatrixRow[]; no
         <button type="button" className="btn btn-quiet" onClick={onEdit}>Edit the profile</button>
       </div>
 
-      {notes.length > 0 && <ul className="notes" aria-label="Notes about this result">{notes.map((n) => <li key={n}>{n}</li>)}</ul>}
+      {notes.length > 0 && (
+        <div className="notes" role="status">
+          <p><strong>Some checks may be missing.</strong></p>
+          <ul>{notes.map((n) => <li key={n}>{n}</li>)}</ul>
+        </div>
+      )}
 
       <form className="filters" aria-label="Filter the table" onSubmit={(e) => e.preventDefault()}>
         <Select label="View" value={view} options={FILTERS.view} onChange={(v) => set("view", v, "expert")} />
@@ -71,6 +76,7 @@ export function Matrix({ rows, notes, company, onEdit }: { rows: MatrixRow[]; no
         <Select label="Funding type" value={funding} options={[["all", "Any funding type"], ...fundingTypes.map((f) => [f, f[0].toUpperCase() + f.slice(1)] as const)]} onChange={(v) => set("funding", v, "all")} />
       </form>
 
+      {view === "expert" && <p className="hint view-note">The expert columns are grouped automatically from the requirements we found, so a point can sit under the wrong column. Open a row to read the requirement and its quote. A dash means not checked yet, never a pass.</p>}
       <p className="count" aria-live="polite"><span className="num">{shown.length}</span> of <span className="num">{rows.length}</span> shown</p>
 
       <div className="table-wrap">
@@ -123,7 +129,7 @@ export function Matrix({ rows, notes, company, onEdit }: { rows: MatrixRow[]; no
             <ul className="watch">
               {watch.map((r) => (
                 <li key={r.id}>
-                  <a href={r.url} target="_blank" rel="noreferrer">{r.title}</a>
+                  <SafeLink href={r.url}>{r.title}</SafeLink>
                   <p>{r.warning}</p>
                 </li>
               ))}
@@ -152,9 +158,10 @@ function Detail({ r, cells }: { r: MatrixRow; cells: (readonly [string, Cell])[]
     <div className="detail">
       {r.warning && <p className="warn"><strong>Prepare now, do not apply yet.</strong> {r.warning}</p>}
       <section>
-        <h3>Original text</h3>
+        <h3>Original programme text</h3>
+        <p className="muted small">Word for word from the source, in its original language.</p>
         <blockquote className="original" lang="de">{r.original || "The source gives no text."}</blockquote>
-        <p className="credit">Source: <a href={r.url} target="_blank" rel="noreferrer">{r.url}</a> · {r.source}</p>
+        <p className="credit">Source: <SafeLink href={r.url}>{r.url}</SafeLink> · {r.source}</p>
       </section>
       <section>
         <h3>Our summary</h3>
@@ -165,7 +172,7 @@ function Detail({ r, cells }: { r: MatrixRow; cells: (readonly [string, Cell])[]
         <h3>Why each column shows what it shows</h3>
         <dl className="reasons">
           {cells.map(([label, c]) => (
-            <div key={label}><dt>{label}</dt><dd><StatusMark cell={c} /> <span className="sr-only">{statusLabel(c.status)}.</span>{c.status !== "info" && <span>{c.note}</span>}</dd></div>
+            <div key={label}><dt>{label}</dt><dd><StatusMark cell={c} /> <span className="sr-only">{statusLabel(c)}.</span>{c.status !== "info" && <span>{c.note}</span>}</dd></div>
           ))}
         </dl>
       </section>
