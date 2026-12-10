@@ -1,0 +1,597 @@
+{
+  "slug": "baeckerei-stadler",
+  "ranAt": "2026-12-10T11:42:42.334Z",
+  "base": "http://localhost:3200",
+  "profileInput": {
+    "companyName": "Bäckerei und Konditorei Stadler",
+    "url": "https://www.baeckereistadler.de/"
+  },
+  "goal": {
+    "purpose": "investment in new ovens and digitalisation",
+    "durationMonths": null
+  },
+  "profile": {
+    "status": 200,
+    "seconds": 22.822,
+    "body": {
+      "companyName": "Bäckerei und Konditorei Stadler",
+      "summary": "A family-run craft bakery and confectionery in Munich, baking bread, rolls and sweet goods since 1958. It sells to retail customers through its shop and a café, and the site shows no IT services.",
+      "services": [
+        "Bread",
+        "Small baked goods",
+        "Sweet pastries and confectionery",
+        "Café",
+        "Coffee (VogelMaier roastery)"
+      ],
+      "technologies": [],
+      "city": "Munich",
+      "country": "Germany",
+      "size": "unknown",
+      "references": [],
+      "certifications": [],
+      "languages": [],
+      "openQuestions": [
+        "Do you offer any IT services or software development, or is this profile for a bakery only?",
+        "Do you have public-sector references from the last three years, with contract sizes?",
+        "How many people do you employ and what is your yearly turnover?",
+        "Do you hold any certificates, such as ISO 27001 or a food safety certificate?"
+      ],
+      "website": "https://www.baeckereistadler.de/"
+    }
+  },
+  "matrix": {
+    "status": 200,
+    "seconds": 11.732,
+    "body": {
+      "rows": [
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmas-inqa-coaching-2",
+          "title": "Beratungsleistungen für kleine und mittlere Unternehmen zur Gestaltung einer mitarbeiterorientierten und zukunftsgerechten Personalpolitik und zur Förderung von Innovationsfähigkeit unter Einbeziehung der Beschäftigten ( INQA -Coaching)",
+          "org": "Bundesministerium für Arbeit und Soziales (BMAS)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMAS/inqa-coaching-2.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als kleines oder mittleres Unternehmen vor aktuellen Herausforderungen wie fehlenden Fachkräften, veralteten Prozessen oder einer verzögerten Digitalisierung stehen, können Sie einen Zuschuss für ein begleitendes Coaching erhalten. Dieses Coaching unterstützt Ihr Unternehmen dabei, sich zukunftssicher aufzustellen.\n\nDas Bundesministerium für Arbeit und Soziales (BMAS) unterstützt Sie als kleines oder mittleres Unternehmen (KMU) bei der Gestaltung der digitalen Transformation und arbeitsorganisatorischen Veränderungsprozessen. Ein zertifizierter INQA -Coach begleitet Sie und Ihre Beschäftigten dabei, Digitalisierung aktiv und strategisch zu gestalten, Arbeitsprozesse effizienter und innovativer zu organisieren, Fachkräfte zu sichern und langfristig zu binden, eine moderne, resiliente und zukunftsfähige Unternehmenskultur zu entwickeln. Beschäftigte werden von Anfang an in die Prozesse einbezogen und erarbeiten eigenständig langfristige Lösungen. Es werden maximal 12 Coaching-Tage in einem Zeitraum von maximal 7 Monaten zu 80 % gefördert. Der Höchstsatz für einen Beratertag beträgt 1.200 EUR (netto).\n\nWenn auch Sie den Wandel aktiv angehen möchten, melden Sie sich bei Ihrer regionalen INQA -Beratungsstelle (IBS). Nach einem kostenlosen Erstgespräch über den Programmablauf sowie Details zu Fördervoraussetzungen wird Ihnen ein Scheck für den Beginn des INQA -Coachings ausgestellt. Sie haben 7 Monate Zeit, das INQA -Coaching abzuschließen.\n\nAntragsberechtigt sind: Kleine und mittlere Unternehmen (KMU) mit weniger als 250 Mitarbeitenden, einem Firmensitz und Arbeitsstätte in Deutschland, einem Jahresumsatz von höchstens 50 Millionen EUR (50.000.000 EUR) beziehungsweise einer Jahresbilanzsumme von höchstens 43 Millionen EUR (43.000.000 EUR ).",
+          "score": 67,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "A Munich bakery could apply as an SME for subsidised coaching on digitalisation and staff matters. It does not fund ovens or equipment, so it only partly serves the goal; the 7-month limit is no issue.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Fewer than 250 employees",
+              "quote": "KMU) mit weniger als 250 Mitarbeitenden, einem Firmensitz und Arbeitsstätte in Deutschland",
+              "mandatory": true,
+              "evidence": "Staff count is not stated; a family craft bakery is likely small.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Company seat and workplace in Germany",
+              "quote": "einem Firmensitz und Arbeitsstätte in Deutschland",
+              "mandatory": true,
+              "evidence": "Profile shows the bakery is based in Munich, Germany.",
+              "status": "met"
+            },
+            {
+              "requirement": "Annual turnover up to 50 million EUR or balance sheet up to 43 million EUR",
+              "quote": "Jahresumsatz von höchstens 50 Millionen EUR (50.000.000 EUR)",
+              "mandatory": true,
+              "evidence": "Turnover and balance sheet total are not stated in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Fewer than 250 employees — to confirm"
+            },
+            "region": {
+              "status": "met",
+              "note": "Company seat and workplace in Germany"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 67"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-land-bayern-innovationskredit-4-0",
+          "title": "Innovationskredit 4.0",
+          "org": "Land Bayern, LfA Förderbank Bayern",
+          "level": "state",
+          "fundingTypes": [
+            "loan"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/innovationskredit-4-0.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als kleines oder mittleres Unternehmen der gewerblichen Wirtschaft ein Innovations- oder Digitalisierungsprojekt planen oder als innovatives Unternehmen investieren möchten oder Betriebsmittelbedarf haben, können Sie unter bestimmten Voraussetzungen ein zinsgünstiges Darlehen erhalten.\n\nDie LfA Förderbank Bayern unterstützt Sie als Unternehmen mit dem „Innovationskredit 4.0“, wenn Sie die Digitalisierung in Ihrem Unternehmen beschleunigen und Innovationen umsetzen möchten. Dazu gehört auch die Entwicklung und Einführung neuer, innovativer Geschäftsmodelle. Außerdem unterstützt die LfA Ihr innovatives Unternehmen bei der Finanzierung von Investitionen und Betriebsmitteln. Gefördert werden bei innovativen Vorhaben: Investitionen und mit der Innovation zusammenhängende Betriebsmittel, bei innovativen Unternehmen: darüber hinaus auch der allgemeine Betriebsmittelbedarf. Die Kredithöhe beträgt zwischen EUR 25.000 und EUR 7,5 Millionen je Vorhaben. Damit können Sie 100 Prozent der förderfähigen Kosten finanzieren. Darüber hinaus bekommen Sie einen Tilgungszuschuss von 2 Prozent des Zusagebetrags bei innovativen Vorhaben/Geschäftsmodellen und von 1 Prozent bei innovativen Unternehmen. Bei fehlenden Sicherheiten können Sie für das Darlehen eine Bürgschaft der LfA Förderbank Bayern oder der Bürgschaftsbank Bayern bekommen. Sie beantragen den „Innovationskredit 4.0“ bei Ihrer Hausbank oder einem anderen Kreditinstitut Ihrer Wahl. Der Förderantrag wird von dort an die LfA Förderbank Bayern weitergeleitet.\n\nAntragsberechtigt sind kleine und mittlere Unternehmen ( KMU ) der gewerblichen Wirtschaft gemäß KMU -Definition der EU (einschließlich neu gegründeter Unternehmen) und Angehörige der freien Berufe mit Betriebsstätte oder Niederlassung in Bayern. Die Förderung ist an folgende Bedingungen geknüpft: Sie müssen mindestens eines der im Merkblatt genannten Kriterien für innovative Vorhaben, zu entwickelnde/geänderte Geschäftsmodelle oder innovative Unternehmen erfüllen, Ihr Vorhaben in wesentlichen Teilen in Bayern durchführen, Ihr Vorhaben so weit vorbereiten, dass Sie mit ihm nach der Zusage der beantragten Mittel innerhalb eines Jahres beginnen können. Betriebsübernahmen, Umschuldungen und Prolongationen sind von der Förderung ausgeschlossen. Sie erhalten keine Förderung für Vorhaben, die der Ausschlussliste der LfA Förderbank Bayern für Programmkredite und Bürgschaften entsprechen.",
+          "score": 60,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "A Munich bakery could apply for this loan for digitalisation or investment, but new ovens only count if the project is innovative. No duration is stated, so the no-preference goal is not an issue.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Be an SME of the commercial economy under the EU definition",
+              "quote": "Antragsberechtigt sind kleine und mittlere Unternehmen ( KMU ) der gewerblichen Wirtschaft gemäß KMU -Definition der EU",
+              "mandatory": true,
+              "evidence": "A family craft bakery is likely an SME, but staff and turnover are not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Have a business site or branch in Bavaria",
+              "quote": "mit Betriebsstätte oder Niederlassung in Bayern",
+              "mandatory": true,
+              "evidence": "The company is based in Munich, which is in Bavaria.",
+              "status": "met"
+            },
+            {
+              "requirement": "Meet at least one innovation criterion from the leaflet (innovative project, business model or company)",
+              "quote": "Sie müssen mindestens eines der im Merkblatt genannten Kriterien für innovative Vorhaben",
+              "mandatory": true,
+              "evidence": "Profile gives no digitalisation or innovation project; new ovens alone may not qualify.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Carry out the project mainly in Bavaria and be able to start within one year of approval",
+              "quote": "Ihr Vorhaben in wesentlichen Teilen in Bayern durchführen",
+              "mandatory": true,
+              "evidence": "Munich site suggests Bavaria, but project plan and start timing are not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project is not a business takeover, debt refinancing or extension of a loan",
+              "quote": "Betriebsübernahmen, Umschuldungen und Prolongationen sind von der Förderung ausgeschlossen.",
+              "mandatory": true,
+              "evidence": "The profile does not say what the financing would be used for.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Meet at least one innovation criterion from the leaflet (innovative project, business model or company) — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Be an SME of the commercial economy under the EU definition — to confirm"
+            },
+            "region": {
+              "status": "met",
+              "note": "Have a business site or branch in Bavaria"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Carry out the project mainly in Bavaria and be able to start within one year of approval — to confirm"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 60"
+            },
+            "region": {
+              "status": "met",
+              "note": "Bayern"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "loan"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-land-bayern-digitalbonus",
+          "title": "Digitalbonus Bayern",
+          "org": "Land Bayern, zuständige Bezirksregierung Bayern",
+          "level": "state",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/digitalbonus.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Richtlinien zum Förderprogramm „Digitalbonus“ vom: 27.06.2024 zuletzt geändert am: 07.10.2025 Bekanntmachung des Bayerischen Staatsministeriums für Wirtschaft, Landesentwicklung und Energie Az. 24-7305/224 ( BayMBl. Nr. 315) Um im Interesse aller Antragsteller einen kontinuierlichen Programmverlauf zu gewährleisten, wird pro Monat ein festes Kontingent an Anträgen festgelegt.\n\nRichtlinien zum Förderprogramm „Digitalbonus“ vom: 27.06.2024 zuletzt geändert am: 07.10.2025 Bekanntmachung des Bayerischen Staatsministeriums für Wirtschaft, Landesentwicklung und Energie Az. 24-7305/224 ( BayMBl. Nr. 315) Um im Interesse aller Antragsteller einen kontinuierlichen Programmverlauf zu gewährleisten, wird pro Monat ein festes Kontingent an Anträgen festgelegt. Ist es ausgeschöpft, können Anträge wieder im Folgemonat gestellt werden. Der Start erfolgt jeweils um 10:00 Uhr am ersten Werktag des Monats, wobei ein Samstag nicht als Werktag gilt. Weblink zur Richtlinie",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "A Munich bakery could apply to a Bavarian digitalisation grant if the project is a possible fit. Ovens likely fall outside it; the digitalisation part may fit. No duration given, so length does not matter.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant must be a possible fit under the Digitalbonus guidelines (company size, sector, Bavarian location)",
+              "quote": "Um im Interesse aller Antragsteller einen kontinuierlichen Programmverlauf zu gewährleisten",
+              "mandatory": true,
+              "evidence": "Bakery is in Munich, Bavaria; company size and fit rules are not stated in the notice or profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Planned project must be a funded digitalisation measure",
+              "quote": "wird pro Monat ein festes Kontingent an Anträgen festgelegt",
+              "mandatory": true,
+              "evidence": "Profile gives no digitalisation project; new ovens may not count as digitalisation.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Apply in time within the monthly application quota",
+              "quote": "Der Start erfolgt jeweils um 10:00 Uhr am ersten Werktag des Monats",
+              "mandatory": true,
+              "evidence": "No application plan is stated in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Applicant must be a possible fit under the Digitalbonus guidelines (company size, sector, Bavarian location) — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Planned project must be a funded digitalisation measure — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Bayern"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmwi-erp-foerderkredit-digitalisierung-865244",
+          "title": "ERP -Förderkredit Digitalisierung",
+          "org": "Bundesministerium für Wirtschaft und Energie (BMWE)",
+          "level": "federal",
+          "fundingTypes": [
+            "loan",
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/erp-foerderkredit-digitalisierung-865244.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "KfW -Merkblatt – ERP -Förderkredit Digitalisierung? (511) Weblink zum KfW-Merkblatt (PDF, barrierefrei) KfW -Merkblatt – ERP -Förderkredit Digitalisierung mit Haftungsfreistellung? (512) Weblink zum KfW-Merkblatt (PDF, barrierefrei)\n\nKfW -Merkblatt – ERP -Förderkredit Digitalisierung? (511) Weblink zum KfW-Merkblatt (PDF, barrierefrei) KfW -Merkblatt – ERP -Förderkredit Digitalisierung mit Haftungsfreistellung? (512) Weblink zum KfW-Merkblatt (PDF, barrierefrei)",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "This is a KfW funding loan for digitalisation projects, so a bakery could apply with a digital project. It may not cover new ovens, and the notice gives no duration.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant must be a possibly fitting company (size, age, legal form)",
+              "quote": "KfW -Merkblatt – ERP -Förderkredit Digitalisierung? (511)",
+              "mandatory": true,
+              "evidence": "Company size, legal form and age are not stated in the profile.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project must be a digitalisation investment",
+              "quote": "KfW -Merkblatt – ERP -Förderkredit Digitalisierung mit Haftungsfreistellung? (512)",
+              "mandatory": true,
+              "evidence": "No digitalisation project is described; the profile mentions only ovens as a wish.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Applicant must be a possibly fitting company (size, age, legal form) — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project must be a digitalisation investment — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "loan, grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-eu-efre-kohaesionsfonds",
+          "title": "Europäischer Fonds für regionale Entwicklung (EFRE) und Kohäsionsfonds (2021–2027)",
+          "org": "Europäische Union",
+          "level": "eu",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/EU/efre-kohaesionsfonds.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Die Verordnung über den Europäischen Fonds für regionale Entwicklung und den Kohäsionsfonds bildet den Rahmen zur Stärkung der regionalen Wettbewerbsfähigkeit und zur Bewältigung von strukturpolitischen Herausforderungen in den Regionen. Die Verordnung ist selbst kein Förderprogramm.\n\nDer EFRE soll Ungleichgewichte zwischen den Regionen ausgleichen und auf diese Weise den wirtschaftlichen, territorialen und sozialen Zusammenhalt in der Europäischen Union stärken. In der Verordnung sind die genauen Förderschwerpunkte sowie die Konzentration der Förderung der jeweiligen EFRE -Programme festgelegt: Der Großteil der Förderung fließt in Maßnahmen zur Unterstützung eines innovativen und intelligenten wirtschaftlichen Wandels sowie eines grüneren und CO2 -ärmeren Europas. Auch die nachhaltige Stadtentwicklung ist ein wichtiger Bereich des EFRE . Vor allem folgende Vorhaben werden unterstützt: Investitionen in die Infrastruktur, angewandte Forschung und Innovation, Investitionen in den Zugang zu Dienstleistungen, produktive Investitionen in kleine und mittlere Unternehmen, Investitionen zum Erhalt bestehender Arbeitsplätze und zur Schaffung neuer Arbeitsplätze, Ausrüstung, Software und immaterielle Vermögenswerte, Information, Kommunikation, Studien, Vernetzung, Zusammenarbeit, Erfahrungsaustausch und Cluster-Aktivitäten, technische Hilfe. Aus dem Kohäsionsfonds werden Projekte der Umweltinfrastruktur und andere vorrangige EU -Projekte der transeuropäischen Verkehrsnetze unterstützt. Außerdem werden Projekte mit erheblichem Nutzen für die Umwelt in den Bereichen Energieeffizienz, Nutzung erneuerbarer Energien oder einer nachhaltigen städtischen Mobilität gefördert. In Deutschland werden keine Maßnahmen aus dem Kohäsionsfonds finanziert. Er gilt nur für Mitgliedstaaten, deren Bruttonationaleinkommen je Einwohner im Zeitraum 2015 bis 2017 weniger als 90 Prozent des EU -Durchschnitts betrug.\n\nDie Fonds tragen zur Kofinanzierung nationaler und regionaler Programme bei. Zu diesem Zweck erstellen die Mitgliedsstaaten sogenannte operationelle Programme. In Deutschland hat jedes Bundesland ein eigenes operationelles Programm. Die Umsetzung erfolgt auf der Grundlage von themenspezifischen Förderrichtlinien. Ob und in welchem Umfang Ihr Vorhaben gefördert wird, richtet sich nach den Programmen, auf deren Grundlage die Mittel ausgereicht werden. Darüber hinaus veröffentlicht die Europäische Kommission Ausschreibungen und Aufforderungen zur Einreichung von Vorschlägen zu spezifischen Projekten.",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "This is a framework regulation, not a programme. A bakery's investment in ovens and digitalisation could be funded under a Bavarian EFRE programme, but only if a specific call covers it. Duration is not relevant.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Project must fit a state operational programme and its funding guideline",
+              "quote": "Ob und in welchem Umfang Ihr Vorhaben gefördert wird, richtet sich nach den Programmen",
+              "mandatory": true,
+              "evidence": "No project described yet; unclear which Bavarian guideline would cover new ovens or digitalisation.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Productive investments in small and medium-sized enterprises are supported",
+              "quote": "produktive Investitionen in kleine und mittlere Unternehmen",
+              "mandatory": false,
+              "evidence": "Company size and staff numbers are not stated; a craft bakery is likely an SME.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Equipment, software and intangible assets can be funded",
+              "quote": "Ausrüstung, Software und immaterielle Vermögenswerte",
+              "mandatory": false,
+              "evidence": "Planned ovens and digitalisation match this, but no project description or costs are given.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Equipment, software and intangible assets can be funded — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Productive investments in small and medium-sized enterprises are supported — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Project must fit a state operational programme and its funding guideline — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of eu"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Company size unknown"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "tender",
+          "id": "810746-2026",
+          "title": "Germany – Bread products, fresh pastry goods and cakes – Lebensmittelausschreibung",
+          "org": "SVL Speiseversorgung und -logistik GmbH",
+          "level": null,
+          "fundingTypes": [],
+          "deadline": "2026-12-29",
+          "url": "https://ted.europa.eu/en/notice/-/detail/810746-2026",
+          "source": "TED, Tenders Electronic Daily",
+          "original": "Die SVL benötigt die Anlieferung von Backwaren (stationsweise feinkommissioniert) an mindestens 34 Anlieferorten mit 264 Kommissioniereinheiten.\n\nZur Vivantes - Netzwerk für Gesundheit GmbH (\"Vivantes\") gehören 9 Krankenhäuser, derzeit 19 Senioreneinrichtungen, eine ambulante Rehabilitation, Medizinische Versorgungszentren und einer ambulanten Krankenpflege. Den aktuellen Informationsstand zu den verschiedenen Klinik-Standorten und Pflegeeinrichtungen von Vivantes entnehmen Sie bitte dem Internet unter: www.vivantes.de. Die Versorgung aller Vivantes-Einrichtungen mit Speisen und Getränken obliegt der Speiseversorgung und -logistik GmbH (\"SVL\"), einer 100 %igen Tochtergesellschaft der Vivantes.\n\nAward criteria:\n\nDer Bieter, der den geringsten Gesamtjahrespreis aufweist, erhält den ersten Platz und die Maximalpunktzahl der vorgegebenen Punkte für diesen Bewertungsbereich, d. h. 70 Wertungspunkte.\n\nKrankenhäuser sind gesetzlich verpflichtet, durch entsprechende Planungen für Großschaden- sereignisse und Katastrophen (MANV - Massenanfall von Verletzten/Erkrankten) jederzeit die Einsatzbereitschaft und Handlungsfähigkeit für die Aufnahme und medizinische Versorgung einer größeren Anzahl von Patientinnen und Patienten in kürzester Zeit sicherzustellen. Das bedeutet für den Auftragnehmer, dass jederzeit Ware (auch außerplanmäßig) von der Auftraggeberin nach dem Abrufverfahren bestellt werden kann und diese auch in kürzester Zeit an die jeweiligen Standorte geliefert werden muss.\n\nDas Konzepts soll aufzeigen, wie nachhaltig der Unternehmensstandort aktuell aufgestellt ist. Beschrieben werden sollen die geplanten oder bereits eingeleiteten mittelfristigen Maßnahmen zur kontinuierlichen Verbesserung der CO2-Bilanz. Im Zuschlagskriterium \"Konzept CO2-Nachhaltigkeit\" bewertet die Auftraggeberin die Qualität des dargelegten Konzepts.",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "Stadler bakes bread and rolls, which matches the goods, but this is a large delivery contract to Berlin hospitals. It does not serve the oven and digitalisation goal; 24 months is acceptable.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Deliver baked goods, picked per ward, to at least 34 delivery sites",
+              "quote": "Anlieferung von Backwaren (stationsweise feinkommissioniert) an mindestens 34 Anlieferorten",
+              "mandatory": true,
+              "evidence": "Profile shows a Munich retail bakery; no wholesale or delivery logistics stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Handle 264 picking units across the delivery sites",
+              "quote": "mit 264 Kommissioniereinheiten",
+              "mandatory": true,
+              "evidence": "Profile states no production capacity, picking capability or fleet.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Supply scale suited to an estimated 4.8 million EUR, 24-month contract",
+              "quote": "Die Versorgung aller Vivantes-Einrichtungen mit Speisen und Getränken obliegt der Speiseversorgung",
+              "mandatory": false,
+              "evidence": "Size and turnover are unknown; no large institutional references are listed.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Deliver baked goods, picked per ward, to at least 34 delivery sites — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open until 2026-12-29"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "info",
+              "note": "Buyer in Berlin"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Check the selection criteria"
+            },
+            "timing": {
+              "status": "met",
+              "note": "Until 2026-12-29"
+            },
+            "type": {
+              "status": "info",
+              "note": "tender"
+            }
+          }
+        }
+      ],
+      "notes": []
+    }
+  }
+}

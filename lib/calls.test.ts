@@ -1,3 +1,4 @@
+import { englishName } from "./english";
 import { beforeEach, expect, test } from "bun:test";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -29,7 +30,7 @@ test("publishes a call, saves it, and never shows the code or who is interested"
 test("a call from an official notice takes its facts from our data, once only", async () => {
   const t = tenders[0]!;
   const { call } = await publishCall({ tenderId: t.id, title: "Made up", office: "Made up", mayPublish: true });
-  expect(call).toMatchObject({ title: t.title, office: t.buyer, official: true, tenderId: t.id, stage: "published tender" });
+  expect(call).toMatchObject({ title: englishName(t), office: t.buyer, official: true, tenderId: t.id, stage: "published tender" });
   await expect(publishCall({ tenderId: t.id, mayPublish: true })).rejects.toThrow("already");
   await expect(publishCall({ tenderId: "nope", mayPublish: true })).rejects.toThrow();
 });

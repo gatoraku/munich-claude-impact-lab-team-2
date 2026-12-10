@@ -1,16 +1,12 @@
 /* The look of every page. `Page.tsx` puts .theme around it.
    Like an app: the window never scrolls, only .content or a panel inside it. */
-.theme { --bg: #f2f4f8; --surface: #fff; --ink: #0d1b3d; --ink-2: #55607a; --line: #dbe0ea; --field: #8a94a8;
-  --deep: #12235a; --deep-2: #b9c5ea;
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; /* the only distances: s1 and s2 beside icons, s3 and s4 in and between boxes, s5 between groups, s6 around the page */
-  --accent: #2447c9; --accent-soft: #e6ebfb;
-  --met: #0b7a53; --met-bg: #dcf3ea; --ask: #8a5a00; --ask-bg: #fbf0d9; --miss: #9b2c2c; --miss-bg: #f8e3e1;
-  --sans: var(--font-sans), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --serif: var(--sans);
-  position: fixed; inset: 0; display: flex; overflow: hidden; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
+.theme { --field: #8C93A3; --deep: #18306B; --deep-2: var(--ink-2);
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px; --s7: 48px; /* the only distances: s1 and s2 beside icons, s3 and s4 in and between boxes, s5 between groups, s6 around the page */
+  --sans: var(--font-sans); --serif: var(--font-serif); /* colours and fonts come from app/globals.css, the same as on the start page */
+  position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
 .theme, .theme *, .theme *::before { box-sizing: border-box; }
 .theme [hidden] { display: none; }
-.main { display: flex; flex: 1; flex-direction: column; min-width: 0; max-width: 1360px; min-height: 0; margin: 0 auto; }
+.main { display: flex; flex: 1; flex-direction: column; width: 100%; min-width: 0; max-width: 1320px; min-height: 0; margin: 0 auto; }
 .content { display: flex; flex: 1; flex-direction: column; min-height: 0; padding: var(--s5) var(--s6) 0; overflow: auto; }
 
 /* :where keeps these weak, so any class on a page can change them. */
@@ -24,20 +20,10 @@
 :where(.theme) button { cursor: pointer; } :where(.theme) button:disabled { cursor: not-allowed; opacity: .55; }
 .theme :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* Navigation: a column on the left, and a bar at the bottom on phones. */
-.nav { display: flex; flex: none; flex-direction: column; gap: 24px; width: 208px; padding: 24px 12px; background: var(--deep); }
-.brand { display: flex; gap: 10px; align-items: center; padding: 0 12px; color: #fff; font: 700 18px/1.3 var(--serif); text-decoration: none; }
-.nav > div { display: grid; gap: 4px; }
-.nav > div a { display: flex; gap: 12px; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--deep-2); font-weight: 500; text-decoration: none; }
-.nav > div a:hover { color: #fff; } .nav > div a[aria-current] { background: #fff; color: var(--deep); font-weight: 600; }
+.head { flex: none; width: 100%; max-width: 1320px; margin: 0 auto; padding: 1.25rem var(--s6) 0; } .head > header { margin-bottom: 0; }
 .foot { display: flex; flex: none; flex-wrap: wrap; gap: 2px 24px; padding: var(--s2) var(--s6); color: var(--ink-2); font-size: 13px; }
 
-/* Band.tsx: the deep blue head of a start screen. */
-.band { display: grid; gap: var(--s2); padding: var(--s5); border-radius: 14px; background: var(--deep); color: #fff; } .band h1 { font-size: clamp(34px, 4vw, 48px); } .band p { color: var(--deep-2); font-size: 18px; }
-.band[data-bar="false"] { padding: var(--s3) var(--s5); } .band[data-bar="false"] h1 { font-size: 28px; }
-.band > div { display: flex; gap: 6px; margin-top: var(--s2); } .band i { flex: 1; height: 24px; border: 2px solid #6478bd; border-radius: 4px; } .band i[data-on="met"] { border-color: #3ddba0; background: #3ddba0; } .band i[data-on="partner"] { border-color: #fff; background: #fff; }
-.band .name { display: none; }
-.band i:not([data-on="none"]) { animation: fill 400ms ease-out backwards; } @keyframes fill { from { border-color: #6478bd; background: transparent; } }
+.band { display: grid; gap: var(--s2); } .band p { margin: 0; }
 
 /* Tabs.tsx. In a column with a fixed height, the open panel scrolls. */
 .tabs { display: flex; flex: none; gap: var(--s1); overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
@@ -53,18 +39,18 @@
 /* Split.tsx: a list on the left, one result on the right. On a phone the result covers the list. */
 .split { display: grid; flex: 1; grid-template: minmax(0, 1fr) / minmax(280px, 360px) minmax(0, 1fr); gap: var(--s5); min-height: 0; }
 .list { min-height: 0; overflow: auto; }
-.detail { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: var(--s5) var(--s5) 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.detail { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: var(--s5) var(--s5) 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .detail > .back { display: none; }
 
 /* Dialog.tsx */
-.dialog { width: min(640px, calc(100vw - 32px)); max-height: min(85vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); }
+.dialog { width: min(640px, calc(100vw - 32px)); max-height: min(85vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
 .dialog[open] { display: flex; flex-direction: column; }
 .dialog::backdrop { background: rgb(13 27 61 / .5); }
 .dialog > header { display: flex; gap: 12px; align-items: center; padding: var(--s2) var(--s2) var(--s2) var(--s5); border-bottom: 1px solid var(--line); }
 .dialog > header h2 { flex: 1; font-size: 20px; } .dialog > header > svg { color: var(--accent); }
 .dialog > div { flex: 1; padding: var(--s5); overflow: auto; overscroll-behavior: contain; }
 
-/* FitBar.tsx and How.tsx: one segment per point. Only the colour moves. */
+/* FitBar.tsx: one segment per point. Only the colour moves. */
 .fit { display: grid; gap: var(--s2); min-width: 0; }
 .fitbar { display: flex; gap: 3px; width: 100%; max-width: 560px; }
 .fitbar i { display: block; flex: 1; width: 100%; height: var(--fit, 14px); border: 2px solid var(--field); border-radius: 2px; background: var(--surface); transition: background-color 240ms ease-out, border-color 240ms ease-out; transition-delay: calc(var(--i) * 80ms); }
@@ -76,11 +62,9 @@
 .fitbar[data-size="sm"] { gap: 2px; width: 72px; } .fitbar[data-size="sm"] i { height: 6px; border-width: 1px; }
 .legend { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-size: 14px; font-weight: 500; } .legend span { display: inline-flex; gap: 6px; align-items: center; color: var(--ink-2); }
 .legend [data-status="met"] { color: var(--met); } .legend [data-status="ask"] { color: var(--ask); } .legend [data-status="missing"] { color: var(--miss); } .legend [data-status="partner"] { color: var(--accent); }
-.how { width: 100%; max-width: 480px; margin: 0; } .how figcaption { color: var(--ink-2); font-size: 14px; }
-.how > div { display: grid; grid-template-columns: 170px minmax(0, 280px); align-items: center; min-height: 40px; font-size: 14px; font-weight: 500; } .how > div + div { border-top: 1px solid var(--line); }
 
 /* Boxes. Put .pick on a button or link that is a box, and its icon in a .square. */
-.box { min-width: 0; padding: var(--s4); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.box { min-width: 0; padding: var(--s4); border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .boxes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); margin: 0; padding: 0; list-style: none; }
 .pick { display: flex; gap: var(--s3); align-items: flex-start; width: 100%; color: var(--ink); text-align: left; text-decoration: none; transition: border-color 120ms; } .pick:hover, .pick[aria-pressed="true"] { border-color: var(--accent); }
 .square { display: grid; flex: none; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
@@ -109,37 +93,28 @@
 
 @media (prefers-reduced-motion: reduce) { .busy svg { animation: none; } .fitbar i, .pick { transition: none; } }
 @media (max-width: 640px) {
-  .theme { flex-direction: column; }
-  :where(.theme) h1 { font-size: 26px; }
+  .theme { display: block; overflow: auto; }
+  .head { padding: 1rem var(--s4) 0; }
+  :where(.theme) h1 { font-size: 28px; }
   .main { overflow: auto; }
   .content { flex: 1 0 auto; padding: var(--s4) var(--s4) 0; overflow: visible; }
   .panel { overflow: visible; }
   .error { position: sticky; top: 8px; z-index: 3; }
-  .nav { order: 2; width: auto; padding: 0 0 env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: var(--surface); } .brand { display: none; }
-  .nav > div { display: flex; gap: 0; }
-  .nav > div a { flex: 1 1 auto; flex-direction: column; gap: 2px; justify-content: center; height: 56px; padding: 0 2px; border-radius: 0; font-size: 13px; line-height: 1.2; text-align: center; white-space: nowrap; }
-  .nav > div a { color: var(--ink-2); } .nav > div a[aria-current] { background: none; color: var(--accent); }
   .foot { padding: var(--s5) var(--s4) var(--s4); }
-  .band, .band[data-bar="false"] { margin: calc(-1 * var(--s4)) calc(-1 * var(--s4)) 0; padding: var(--s5) var(--s4); border-radius: 0; } .band p { font-size: 16px; }
-  .band .name { display: flex; gap: var(--s2); align-items: center; font-size: 16px; }
   .tabs { gap: 0; } .tabs button { position: relative; flex: 1; flex-direction: column; gap: 2px; justify-content: center; min-height: 54px; padding: 0 var(--s1); font-size: 13px; line-height: 1.3; } .tabs i { position: absolute; top: 4px; left: calc(50% + 12px); min-width: 18px; font-size: 12px; line-height: 1.4; }
-  .how > div { grid-template-columns: 140px minmax(0, 1fr); }
   .dialog { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
 }
 /* Below this width, list and result do not fit side by side. */
 @media (max-width: 860px) {
   .split { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-  .detail { display: none; position: fixed; inset: 0 0 0 208px; z-index: 4; padding: 0 var(--s4); border: 0; border-radius: 0; }
+  .detail { display: none; position: fixed; inset: 0; z-index: 4; padding: 0 var(--s4); border: 0; border-radius: 0; }
   .split[data-open="true"] .detail { display: flex; } .split[data-open="true"] .list { visibility: hidden; }
   .detail > .back { display: flex; flex: none; margin: 0 calc(-1 * var(--s4)); border-radius: 0; background: var(--deep); color: #fff; }
 }
 @media (max-width: 640px) {
   .split { display: block; } .list { overflow: visible; } .detail .panel { overflow: auto; }
-  .detail { inset: 0 0 calc(57px + env(safe-area-inset-bottom)); }
 }
-/* A real phone needs no page about phones. */
-@media (max-width: 500px) { .nav > div a[href="/phone"] { display: none; } }
 @media print {
   .theme, .main, .content, .panel, .detail, .split { display: block; position: static; overflow: visible; }
-  .nav, .foot, .tabs, .detail > .back { display: none; }
+  .head, .foot, .tabs, .detail > .back { display: none; }
 }

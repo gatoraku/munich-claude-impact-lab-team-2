@@ -1,174 +1,174 @@
 {
- "savedAt": "2026-12-10T11:24:30.602Z",
- "checks": [
-  {
-   "tender": {
-    "id": "826634-2026",
-    "title": "Rahmenvertrag für IT-Sicherheitsuntersuchungen (Penetrationstests)",
-    "buyer": "Deutsche Bundesbank, Zentralbereich Beschaffungen",
-    "deadline": "2026-12-29",
-    "estimatedValueEur": null,
-    "url": "https://ted.europa.eu/en/notice/-/detail/826634-2026"
-   },
-   "headline": "Rather narrow",
-   "summary": "The reference rules on clients and language are narrow.",
-   "hurdles": [
+  "savedAt": "2026-12-10T11:24:30.602Z",
+  "checks": [
     {
-     "requirement": "Public or financial clients only",
-     "quote": "für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde",
-     "kind": "references",
-     "effect": "high",
-     "why": "Firms with only private industry clients cannot bid.",
-     "suggestion": "Accept comparable penetration tests for any client with similar security needs.",
-     "wordingDe": "Als Referenz gilt ein abgeschlossenes Vertragsverhältnis über eine vergleichbare IT-Sicherheitsuntersuchung für einen öffentlichen oder privaten Auftraggeber.",
-     "law": null,
-     "turnoverTimesValue": null
+      "tender": {
+        "id": "826634-2026",
+        "title": "Framework Contract for IT Security Penetration Testing",
+        "buyer": "Deutsche Bundesbank, Zentralbereich Beschaffungen",
+        "deadline": "2026-12-29",
+        "estimatedValueEur": null,
+        "url": "https://ted.europa.eu/en/notice/-/detail/826634-2026"
+      },
+      "headline": "Rather narrow",
+      "summary": "The reference rules on clients and language are narrow.",
+      "hurdles": [
+        {
+          "requirement": "Public or financial clients only",
+          "quote": "für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde",
+          "kind": "references",
+          "effect": "high",
+          "why": "Firms with only private industry clients cannot bid.",
+          "suggestion": "Accept comparable penetration tests for any client with similar security needs.",
+          "wordingDe": "Als Referenz gilt ein abgeschlossenes Vertragsverhältnis über eine vergleichbare IT-Sicherheitsuntersuchung für einen öffentlichen oder privaten Auftraggeber.",
+          "law": null,
+          "turnoverTimesValue": null
+        },
+        {
+          "requirement": "One reference in English",
+          "quote": "innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde",
+          "kind": "references",
+          "effect": "medium",
+          "why": "Firms working only for German clients cannot bid.",
+          "suggestion": "Accept proof of English skills of the staff instead of an English project.",
+          "wordingDe": "Die Fähigkeit zur Leistungserbringung in englischer Sprache ist durch eine Referenz oder durch Nachweise über die Englischkenntnisse des eingesetzten Personals zu belegen.",
+          "law": null,
+          "turnoverTimesValue": null
+        },
+        {
+          "requirement": "Three references in 3 years",
+          "quote": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht.",
+          "kind": "references",
+          "effect": "medium",
+          "why": "Firms with older suitable projects cannot bid.",
+          "suggestion": "Accept references from the last five years.",
+          "wordingDe": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten [..] Jahre erbracht.",
+          "law": {
+            "name": "§ 46 (3) no. 1 VgV",
+            "says": "References from the last three years at most. Older ones may count to ensure enough competition.",
+            "url": "https://www.gesetze-im-internet.de/vgv_2016/__46.html"
+          },
+          "turnoverTimesValue": null
+        },
+        {
+          "requirement": "EUR 250,000 yearly turnover",
+          "quote": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen.",
+          "kind": "turnover",
+          "effect": "medium",
+          "why": "Small specialist firms with lower turnover cannot bid.",
+          "suggestion": "Lower the yearly turnover to a value linked to the expected call-off volume.",
+          "wordingDe": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens [..] Euro (netto) betragen.",
+          "law": {
+            "name": "§ 45 (2) VgV",
+            "says": "At most twice the estimated contract value. More only for special risks, with reasons.",
+            "url": "https://www.gesetze-im-internet.de/vgv_2016/__45.html"
+          },
+          "turnoverTimesValue": null
+        },
+        {
+          "requirement": "One reference from Germany",
+          "quote": "sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde",
+          "kind": "references",
+          "effect": "low",
+          "why": "Firms with German projects only abroad cannot bid.",
+          "suggestion": "Accept projects in German language performed anywhere in the EU.",
+          "wordingDe": "Die Leistung des Referenzprojektes muss in deutscher Sprache innerhalb der Europäischen Union erbracht worden sein.",
+          "law": null,
+          "turnoverTimesValue": null
+        },
+        {
+          "requirement": "Insurance of EUR 500,000",
+          "quote": "i.H.v. mind. 500.000,00 Euro für Personenschäden, 500.000,00 Euro für Sachschäden",
+          "kind": "insurance",
+          "effect": "low",
+          "why": "Firms without such cover yet may hesitate to bid.",
+          "suggestion": "Accept a binding promise to take out the cover by contract start.",
+          "wordingDe": "Die geforderte Haftpflichtversicherung ist spätestens zum Vertragsbeginn nachzuweisen, eine verbindliche Zusage eines Versicherers genügt mit dem Angebot.",
+          "law": null,
+          "turnoverTimesValue": null
+        }
+      ],
+      "alreadyGood": [
+        {
+          "point": "Small minimum project size",
+          "quote": "Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben."
+        },
+        {
+          "point": "Self-declarations accepted as proof",
+          "quote": "Eigenerklärung gemäß Nummer 1 Vordruck 11078 II (s. C2) zum Umsatz"
+        }
+      ],
+      "market": {
+        "typicalBids": 4,
+        "singleBidShare": 0.2222222222222222,
+        "winners": {
+          "small": 7,
+          "medium": 8,
+          "large": 20
+        },
+        "ownHistory": {
+          "lots": 81,
+          "singleBidShare": 0.3950617283950617
+        }
+      },
+      "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws cover most large, EU-wide tenders. Smaller tenders, and many by utilities or for defence, follow other rules. Numbers: our sample of past IT contracts."
     },
     {
-     "requirement": "One reference in English",
-     "quote": "innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde",
-     "kind": "references",
-     "effect": "medium",
-     "why": "Firms working only for German clients cannot bid.",
-     "suggestion": "Accept proof of English skills of the staff instead of an English project.",
-     "wordingDe": "Die Fähigkeit zur Leistungserbringung in englischer Sprache ist durch eine Referenz oder durch Nachweise über die Englischkenntnisse des eingesetzten Personals zu belegen.",
-     "law": null,
-     "turnoverTimesValue": null
-    },
-    {
-     "requirement": "Three references in 3 years",
-     "quote": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht.",
-     "kind": "references",
-     "effect": "medium",
-     "why": "Firms with older suitable projects cannot bid.",
-     "suggestion": "Accept references from the last five years.",
-     "wordingDe": "Die Leistungen des Referenzprojektes wurden innerhalb der letzten [..] Jahre erbracht.",
-     "law": {
-      "name": "§ 46 (3) no. 1 VgV",
-      "says": "References from the last three years at most. Older ones may count to ensure enough competition.",
-      "url": "https://www.gesetze-im-internet.de/vgv_2016/__46.html"
-     },
-     "turnoverTimesValue": null
-    },
-    {
-     "requirement": "EUR 250,000 yearly turnover",
-     "quote": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen.",
-     "kind": "turnover",
-     "effect": "medium",
-     "why": "Small specialist firms with lower turnover cannot bid.",
-     "suggestion": "Lower the yearly turnover to a value linked to the expected call-off volume.",
-     "wordingDe": "Der jährliche Umsatz für vergleichbare Leistungen muss mindestens [..] Euro (netto) betragen.",
-     "law": {
-      "name": "§ 45 (2) VgV",
-      "says": "At most twice the estimated contract value. More only for special risks, with reasons.",
-      "url": "https://www.gesetze-im-internet.de/vgv_2016/__45.html"
-     },
-     "turnoverTimesValue": null
-    },
-    {
-     "requirement": "One reference from Germany",
-     "quote": "sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde",
-     "kind": "references",
-     "effect": "low",
-     "why": "Firms with German projects only abroad cannot bid.",
-     "suggestion": "Accept projects in German language performed anywhere in the EU.",
-     "wordingDe": "Die Leistung des Referenzprojektes muss in deutscher Sprache innerhalb der Europäischen Union erbracht worden sein.",
-     "law": null,
-     "turnoverTimesValue": null
-    },
-    {
-     "requirement": "Insurance of EUR 500,000",
-     "quote": "i.H.v. mind. 500.000,00 Euro für Personenschäden, 500.000,00 Euro für Sachschäden",
-     "kind": "insurance",
-     "effect": "low",
-     "why": "Firms without such cover yet may hesitate to bid.",
-     "suggestion": "Accept a binding promise to take out the cover by contract start.",
-     "wordingDe": "Die geforderte Haftpflichtversicherung ist spätestens zum Vertragsbeginn nachzuweisen, eine verbindliche Zusage eines Versicherers genügt mit dem Angebot.",
-     "law": null,
-     "turnoverTimesValue": null
+      "tender": {
+        "id": "857653-2026",
+        "title": "Framework contract for developing the AI platform",
+        "buyer": "Stadtwerke Leipzig GmbH",
+        "deadline": "2027-01-15",
+        "estimatedValueEur": 850000,
+        "url": "https://ted.europa.eu/en/notice/-/detail/857653-2026"
+      },
+      "headline": "Rather narrow",
+      "summary": "The staff minimum of 50 excludes many small firms.",
+      "hurdles": [
+        {
+          "requirement": "At least 50 staff on average",
+          "quote": "Eine Unterschreitung der jahresdurchschnittlichen Mitarbeiterzahl von 50 Mitarbeitenden führt dazu",
+          "kind": "staff",
+          "effect": "high",
+          "why": "Small software firms with fewer than 50 staff cannot bid.",
+          "suggestion": "Lower the staff number to fit the project team, or ask for named key staff instead.",
+          "wordingDe": "Der Bewerber muss im Jahresdurchschnitt der letzten 3 Geschäftsjahre mindestens [..] Mitarbeitende beschäftigt haben.",
+          "law": null,
+          "turnoverTimesValue": null
+        },
+        {
+          "requirement": "Insurance of EUR 3 million",
+          "quote": "3.000.000,00 € für Personenschäden, • 3.000.000,00 € für Sachschäden sowie",
+          "kind": "insurance",
+          "effect": "medium",
+          "why": "Small firms with lower standard cover may be kept out.",
+          "suggestion": "Lower the sums to fit the risk and accept proof of cover by contract start.",
+          "wordingDe": "Der Bewerber weist eine Betriebshaftpflichtversicherung mit Deckungssummen von je [..] € für Personen-, Sach- und Vermögensschäden oder eine entsprechende Zusage eines Versicherers für den Fall der Zuschlagserteilung nach.",
+          "law": null,
+          "turnoverTimesValue": null
+        }
+      ],
+      "alreadyGood": [
+        {
+          "point": "No minimum turnover",
+          "quote": "Ein Mindestumsatz wird nicht gefordert."
+        },
+        {
+          "point": "Joint bids are possible",
+          "quote": "Der Bewerber/das Mitglied der Bewerbergemeinschaft/der Nachunternehmer erklärt"
+        }
+      ],
+      "market": {
+        "typicalBids": 2,
+        "singleBidShare": 0.2222222222222222,
+        "winners": {
+          "small": 6,
+          "medium": 8,
+          "large": 19
+        },
+        "ownHistory": null
+      },
+      "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws cover most large, EU-wide tenders. Smaller tenders, and many by utilities or for defence, follow other rules. Numbers: our sample of past IT contracts."
     }
-   ],
-   "alreadyGood": [
-    {
-     "point": "Small minimum project size",
-     "quote": "Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben."
-    },
-    {
-     "point": "Self-declarations accepted as proof",
-     "quote": "Eigenerklärung gemäß Nummer 1 Vordruck 11078 II (s. C2) zum Umsatz"
-    }
-   ],
-   "market": {
-    "typicalBids": 4,
-    "singleBidShare": 0.2222222222222222,
-    "winners": {
-     "small": 7,
-     "medium": 8,
-     "large": 20
-    },
-    "ownHistory": {
-     "lots": 81,
-     "singleBidShare": 0.3950617283950617
-    }
-   },
-   "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws cover most large, EU-wide tenders. Smaller tenders, and many by utilities or for defence, follow other rules. Numbers: our sample of past IT contracts."
-  },
-  {
-   "tender": {
-    "id": "857653-2026",
-    "title": "Rahmenvertrag über die Weiterentwicklung der KI-Plattform",
-    "buyer": "Stadtwerke Leipzig GmbH",
-    "deadline": "2027-01-15",
-    "estimatedValueEur": 850000,
-    "url": "https://ted.europa.eu/en/notice/-/detail/857653-2026"
-   },
-   "headline": "Rather narrow",
-   "summary": "The staff minimum of 50 excludes many small firms.",
-   "hurdles": [
-    {
-     "requirement": "At least 50 staff on average",
-     "quote": "Eine Unterschreitung der jahresdurchschnittlichen Mitarbeiterzahl von 50 Mitarbeitenden führt dazu",
-     "kind": "staff",
-     "effect": "high",
-     "why": "Small software firms with fewer than 50 staff cannot bid.",
-     "suggestion": "Lower the staff number to fit the project team, or ask for named key staff instead.",
-     "wordingDe": "Der Bewerber muss im Jahresdurchschnitt der letzten 3 Geschäftsjahre mindestens [..] Mitarbeitende beschäftigt haben.",
-     "law": null,
-     "turnoverTimesValue": null
-    },
-    {
-     "requirement": "Insurance of EUR 3 million",
-     "quote": "3.000.000,00 € für Personenschäden, • 3.000.000,00 € für Sachschäden sowie",
-     "kind": "insurance",
-     "effect": "medium",
-     "why": "Small firms with lower standard cover may be kept out.",
-     "suggestion": "Lower the sums to fit the risk and accept proof of cover by contract start.",
-     "wordingDe": "Der Bewerber weist eine Betriebshaftpflichtversicherung mit Deckungssummen von je [..] € für Personen-, Sach- und Vermögensschäden oder eine entsprechende Zusage eines Versicherers für den Fall der Zuschlagserteilung nach.",
-     "law": null,
-     "turnoverTimesValue": null
-    }
-   ],
-   "alreadyGood": [
-    {
-     "point": "No minimum turnover",
-     "quote": "Ein Mindestumsatz wird nicht gefordert."
-    },
-    {
-     "point": "Joint bids are possible",
-     "quote": "Der Bewerber/das Mitglied der Bewerbergemeinschaft/der Nachunternehmer erklärt"
-    }
-   ],
-   "market": {
-    "typicalBids": 2,
-    "singleBidShare": 0.2222222222222222,
-    "winners": {
-     "small": 6,
-     "medium": 8,
-     "large": 19
-    },
-    "ownHistory": null
-   },
-   "note": "A suggestion, not legal advice, and no finding that a rule is unlawful. The office decides. The laws cover most large, EU-wide tenders. Smaller tenders, and many by utilities or for defence, follow other rules. Numbers: our sample of past IT contracts."
-  }
- ]
+  ]
 }

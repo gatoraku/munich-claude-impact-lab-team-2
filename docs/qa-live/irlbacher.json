@@ -1,0 +1,557 @@
+{
+  "slug": "irlbacher",
+  "ranAt": "2026-12-10T11:40:51.763Z",
+  "base": "http://localhost:3200",
+  "profileInput": {
+    "companyName": "Irlbacher Blickpunkt Glas GmbH",
+    "url": "https://www.irlbacher.com/"
+  },
+  "goal": {
+    "purpose": "research and development of new glass processes",
+    "durationMonths": null
+  },
+  "profile": {
+    "status": 200,
+    "seconds": 11.188,
+    "body": {
+      "companyName": "Irlbacher Blickpunkt Glas GmbH",
+      "summary": "Family-owned manufacturer of high-tech flat glass products, including printed and coated glass and glass-based operating panels (HMI). It supplies industrial customers in fields such as medical technology, building technology, home appliances and mechanical engineering.",
+      "services": [
+        "Flat glass processing",
+        "Screen and digital printing on glass",
+        "Paints and coatings for glass",
+        "HMI development",
+        "Technology platforms",
+        "Design and mechanical engineering",
+        "Glass-ceramic products",
+        "Functionalized and heated glass"
+      ],
+      "technologies": [
+        "Touch sensors printed on glass",
+        "Embedded HMIs",
+        "Glass-ceramic",
+        "Heated glass",
+        "Functionalized glass",
+        "IMPAcolor"
+      ],
+      "city": "Schönsee",
+      "country": "Germany",
+      "size": "large",
+      "references": [],
+      "certifications": [],
+      "languages": [
+        "German",
+        "English"
+      ],
+      "openQuestions": [
+        "Do you hold ISO 27001 or other certificates such as ISO 9001, and can you provide them?",
+        "Do you have public-sector IT references from the last three years, with contract sizes?",
+        "What is your yearly turnover, and do you have liability insurance cover?",
+        "Does your business offer any IT services or software, or only glass products and HMI hardware?"
+      ],
+      "website": "https://www.irlbacher.com/"
+    }
+  },
+  "matrix": {
+    "status": 200,
+    "seconds": 11.661,
+    "body": {
+      "rows": [
+        {
+          "kind": "grant",
+          "id": "fdb-eu-horizont-europa-rahmenprogramm-2021-2027",
+          "title": "Horizont Europa – Rahmenprogramm für Forschung und Innovation (2021–2027)",
+          "org": "Europäische Union",
+          "level": "eu",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/EU/horizont-europa-rahmenprogramm-2021-2027.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Horizont Europa ist das 9. Forschungsrahmenprogramm der Europäischen Union. Es bildet die Grundlage für die Förderung von Forschung und Innovation durch die Europäische Union in den Jahren 2021 bis 2027.\n\nHorizont Europa zielt darauf ab, eine wissens- und innovationsgestützte Gesellschaft und eine wettbewerbsfähige Wirtschaft aufzubauen sowie gleichzeitig zu einer nachhaltigen Entwicklung beizutragen. Das Rahmenprogramm besteht inhaltlich aus den drei Schwerpunkten „Wissenschaftsexzellenz“, „Globale Herausforderungen und industrielle Wettbewerbsfähigkeit Europas“ und „Innovatives Europa“. Hinzu kommt ein übergreifender Bereich zur „Ausweitung der Beteiligung und Stärkung des Europäischen Forschungsraums“. Der Schwerpunkt „Wissenschaftsexzellenz“ umfasst folgende Einzelziele: Europäischer Forschungsrat (ERC): Förderung von talentierten und kreativen Forschern – mit Schwerpunkt auf angehenden Forschern – in Pionierbereichen der Wissenschaft. Marie-Sk?odowska-Curie-Maßnahmen: Förderung der grenz- und sektorübergreifende Mobilität von Wissenschaftlerinnen und Wissenschaftlern. Forschungsinfrastrukturen: Europa mit nachhaltigen Forschungsinfrastrukturen von Weltrang ausstatten. Der Schwerpunkt „Globale Herausforderungen und industrielle Wettbewerbsfähigkeit Europas“ umfasst in 6 Clustern die großen gesellschaftlichen Herausforderungen: 1. Gesundheit 2. Kultur, Kreativität und inklusive Gesellschaft 3. zivile Sicherheit für die Gesellschaft 4. Digitalisierung, Industrie und Weltraum 5. Klima, Energie und Mobilität 6. Lebensmittel, Bioökonomie, natürliche Ressourcen, Landwirtschaft und Umwelt Die Gemeinsame Forschungsstelle der Europäischen Kommission (JRC) ist ebenfalls in diesem Schwerpunkt angesiedelt. Der Schwerpunkt „Innovatives Europa“ umfasst die Instrumente zu Innovation und Marktaufnahme. Dies sind Europäischer Innovationsrat (EIC) Europäische Innovationsökosysteme Europäisches Innovations- und Technologieinstitut (EIT) Der übergreifende Programmbereich „Ausweitung der Beteiligung und Stärkung des Europäischen Forschungsraumes“ ist unter anderem darauf ausgerichtet, die Beteiligung von Mitgliedstaaten zu fördern, die im Bereich Forschung und Innovation bisher weniger aktiv waren. Die Förderung erfolgt überwiegend in Form von Zuschüssen. Darüber hinaus werden Stipendien, Preisgelder und öffentliche Aufträge vergeben. Die Förderung beträgt je nach Vorhaben bis zu 100 Prozent, bei Innovationsmaßnahmen grundsätzlich 70 Prozent der förderfähigen Kosten. Die Umsetzung des Programms erfolgt durch Arbeitsprogramme, die einen Zeitraum von 2 Jahren umfassen. Die Antragstellung erfolgt auf der Grundlage von Arbeitsprogrammen in Form von Aufrufen und Ausschreibungen der Kommission zur Einreichung von Vorschlägen, die im EU -Amtsblatt sowie im Funding & Tenders Portal veröffentlicht werden. Die Aufrufe sind in der Regel 3 bis 4 Monate geöffnet. Die in Horizont Europa am häufigsten genutzten Verfahren sind das einstufige und das zweistufige Antragsverfahren. Außerdem gibt es noch Offene Aufrufe (Stichtagsverfahren) und Calls for Tender (Ausschreibungen für Dienstleistungs- und Lieferaufträge). Aktuelle Informationen zu Horizont Europa finden Sie auch auf der deutschen Website, die vom Bundesministerium für Bildung und Forschung ( BMBF ) betreut wird.\n\nAntragsberechtigt sind natürliche und juristische Personen aus allen Mitgliedstaaten der Europäischen Union sowie den teilnehmenden Partnerländern, insbesondere Hochschulen und Forschungseinrichtungen, Wissenschaftlerinnen und Wissenschaftler, Unternehmen der gewerblichen Wirtschaft, öffentliche Einrichtungen sowie Verbände, Vereinigungen und internationale Organisationen. Grundsätzlich müssen an einem Vorhaben mindestens drei voneinander unabhängige Einrichtungen aus drei unterschiedlichen Ländern beteiligt sein. In verschiedenen Bereichen des Programms besteht jedoch auch die Möglichkeit, Einzelanträge zu stellen. An Verbundprojekten müssen sich Konsortien mit mindestens 3 Rechtspersonen aus drei verschiedenen Mitglied- oder assoziierten Staaten beteiligen. Bei der Einzelförderung stellen einzelne Forschende in Kooperation mit einer europäischen Gasteinrichtung den Antrag. Koordinierungs- und Unterstützungsmaßnahmen können im Verbund oder als Einzelfördermaßnahme durchgeführt werden. Bei Vorschlägen, die ethische Fragen aufwerfen, führt die Kommission Ethikprüfungen durch.",
+          "score": 65,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "Horizon Europe could fund a glass process R&D project from this company, but the programme is broad and no specific call is named. Duration is not stated, so no fit can be judged.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant is a company from an EU member state or partner country",
+              "quote": "Unternehmen der gewerblichen Wirtschaft, öffentliche Einrichtungen sowie Verbände, Vereinigungen und internationale Organisationen",
+              "mandatory": true,
+              "evidence": "Company is a German GmbH, a commercial business based in an EU member state.",
+              "status": "met"
+            },
+            {
+              "requirement": "Consortium of at least 3 independent entities from 3 different countries",
+              "quote": "mindestens drei voneinander unabhängige Einrichtungen aus drei unterschiedlichen Ländern beteiligt sein",
+              "mandatory": true,
+              "evidence": "Profile names no research partners or consortium in other countries.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project fits a call topic and its type (research, innovation, support action)",
+              "quote": "Die Antragstellung erfolgt auf der Grundlage von Arbeitsprogrammen in Form von Aufrufen",
+              "mandatory": true,
+              "evidence": "No glass process R&D project or matching call is described yet.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Ethics review applies if the proposal raises ethical issues",
+              "quote": "Bei Vorschlägen, die ethische Fragen aufwerfen, führt die Kommission Ethikprüfungen durch.",
+              "mandatory": false,
+              "evidence": "No project is described, so ethical issues cannot be judged.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Consortium of at least 3 independent entities from 3 different countries — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project fits a call topic and its type (research, innovation, support action) — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 65"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of eu"
+            },
+            "size": {
+              "status": "met",
+              "note": "Großes Unternehmen"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-land-bayern-bayerisches-technologiefoerderungs-programm-plus",
+          "title": "Bayerisches Technologieförderungs-Programm plus (BayTP+)",
+          "org": "Land Bayern, Bayern Innovativ GmbH",
+          "level": "state",
+          "fundingTypes": [
+            "loan",
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/bayerisches-technologiefoerderungs-programm-plus.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als mittelständisches Unternehmen in Forschung, Entwicklung und Innovation im Bereich der allgemeinen Technologien investieren, können Sie unter bestimmten Voraussetzungen einen Zuschuss oder ein Darlehen erhalten.\n\nDer Freistaat Bayern unterstützt Sie als mittelständisches Unternehmen bei der Finanzierung von Investitionen in Forschung, Entwicklung und Innovation im Bereich der allgemeinen Technologien. Sie erhalten die Förderung für folgende Vorhaben: Entwicklung technologisch neuer oder deutlich verbesserter Produkte, Produktionsverfahren und wissensbasierter Dienstleistungen (in begründeten Ausnahmefällen auch technische Durchführbarkeitsstudien, um Entwicklungsvorhaben vorzubereiten), Technologievorhaben, die von außergewöhnlicher strategischer Bedeutung für den Forschungs- und Technologiestandort Bayern sind, Anwendung neuer Technologien im Unternehmen. Sie erhalten die Förderung bei Entwicklungsvorhaben und standortrelevanten Technologievorhaben als Zuschuss und bei Anwendungsvorhaben als Darlehen. Die Höhe des Zuschusses hängt von der Art Ihres Vorhabens und der Größe Ihres Unternehmens ab. Sie beträgt bei Entwicklungsvorhaben bis zu 25 Prozent und bei standortrelevanten Technologievorhaben bis zu 50 Prozent der zuwendungsfähigen Kosten. Die Förderung erhöht sich um 10 Prozent bei mittleren und um 20 Prozent bei kleinen Unternehmen. Für standortrelevante Technologievorhaben können Sie die Förderung nur erhalten, wenn die zuwendungsfähigen Ausgaben mindestens EUR 1 Million betragen. Die Höhe des Darlehens beträgt bei Anwendungsvorhaben bis zu 100 Prozent der förderfähigen Ausgaben. Die Beihilfeintensität beträgt bis zu 10 Prozent bei mittleren und 20 Prozent bei kleinen Unternehmen. Für Entwicklungsvorhaben und standortrelevante Technologievorhaben reichen Sie die Projektskizzen und den Antrag bitte vor Beginn der Maßnahme über das elektronische Antragsverfahren (ELAN-FIPS) beim Projektträger Bayern Innovativ – Bayerische Gesellschaft für Innovation und Wissenstransfer mbH ein. Eine frühzeitige Kontaktaufnahme mit dem Projektträger wird empfohlen. Bei Anwendungsvorhaben stellen Sie den Antrag bitte bei Ihrer Hausbank, die ihn an die LfA Förderbank Bayern weiterleitet.\n\nAntragsberechtigt sind bei Entwicklungsvorhaben mittelständische Unternehmen der gewerblichen Wirtschaft mit weniger als 400 Beschäftigten (im Unternehmensverbund), standortrelevanten Technologievorhaben Unternehmen der gewerblichen Wirtschaft, Anwendungsvorhaben ausschließlich kleine und mittlere Unternehmen ( KMU ) gemäß KMU -Definition der EU mit Sitz, Niederlassung oder Betriebsstätte in Bayern. Die Förderung ist an folgende Bedingungen geknüpft: Ihr Vorhaben muss sich der experimentellen Forschung zuordnen lassen, sich durch einen Innovationsgehalt auszeichnen, der über den Stand von Technik und Wissenschaft hinausgeht, mit einem erheblichen technischen und wirtschaftlichen Risiko verbunden, aber technisch machbar sein und mittelfristig wirtschaftlichen Erfolg versprechen. Sie müssen das Vorhaben selbst und in seinen wesentlichen Teilen in Bayern durchführen, über das notwendige technologische und betriebswirtschaftliche Potenzial verfügen. Technologievorhaben müssen eine außergewöhnliche Bedeutung für den Wirtschaftsstandort Bayern haben. Das betrifft folgende Bereiche: Beschäftigungseffekte, volkswirtschaftlicher Nutzen, anschließende wirtschaftliche Verwertung, technologische Ambition. Für Projekte, die Sie im Auftrag und auf Rechnung Dritter durchführen, können Sie die Förderung nicht erhalten.",
+          "score": 60,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "A glass manufacturer with HMI and coating development fits the programme's aim of funding new products and production processes. Funding could serve the search goal for new glass processes, but company size and project details need checking.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Mid-sized company with under 400 employees (in group) for development projects",
+              "quote": "mittelständische Unternehmen der gewerblichen Wirtschaft mit weniger als 400 Beschäftigten (im Unternehmensverbund)",
+              "mandatory": true,
+              "evidence": "Profile lists size as \"large\"; headcount and group structure are not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Seat, branch or site in Bavaria",
+              "quote": "mit Sitz, Niederlassung oder Betriebsstätte in Bayern",
+              "mandatory": true,
+              "evidence": "Company is based in Schönsee, which lies in Bavaria.",
+              "status": "met"
+            },
+            {
+              "requirement": "Project is experimental research going beyond the state of the art, with real risk",
+              "quote": "Ihr Vorhaben muss sich der experimentellen Forschung zuordnen lassen",
+              "mandatory": true,
+              "evidence": "No concrete glass process project is described yet.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project carried out by applicant itself, mainly in Bavaria",
+              "quote": "Sie müssen das Vorhaben selbst und in seinen wesentlichen Teilen in Bayern durchführen",
+              "mandatory": true,
+              "evidence": "Profile shows Bavarian site; project location and work split are not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Not a project done on behalf of and at the expense of third parties",
+              "quote": "Für Projekte, die Sie im Auftrag und auf Rechnung Dritter durchführen, können Sie die Förderung nicht erhalten.",
+              "mandatory": true,
+              "evidence": "Profile does not say whether the project would be own R&D or customer work.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Project carried out by applicant itself, mainly in Bavaria — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Not a project done on behalf of and at the expense of third parties — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Mid-sized company with under 400 employees (in group) for development projects — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Project is experimental research going beyond the state of the art, with real risk — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 60"
+            },
+            "region": {
+              "status": "met",
+              "note": "Bayern"
+            },
+            "size": {
+              "status": "met",
+              "note": "Großes Unternehmen"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "loan, grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-land-bayern-transformationsfonds-bayern",
+          "title": "Förderung im Rahmen des Transformationsfonds Bayern",
+          "org": "Land Bayern, LfA Förderbank Bayern",
+          "level": "state",
+          "fundingTypes": [
+            "equity"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/transformationsfonds-bayern.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Wenn Sie als mittelständisches Unternehmen in Bayern Ihr Eigenkapital stärken wollen, um ein Vorhaben zur Transformation Ihres Betriebs durchzuführen, können Sie unter bestimmten Voraussetzungen eine Förderung in Form einer Beteiligung erhalten.\n\nDer Transformationsfonds Bayern beteiligt sich in Kooperation mit einem oder mehreren unabhängigen Privatinvestoren (Lead-Investor) an Ihrem mittelständischen Unternehmen, wenn Sie ein Transformationsvorhaben im Zusammenhang von Digitalisierung, Klima- und Mobilitätswandel planen. Darüber hinaus kann sich der Transformationsfonds Bayern an anderen Investmentfonds beteiligen, die in mittelständische Unternehmen in der Transformationsphase investieren und/oder die Transformation der bayerischen Wirtschaft unterstützen. Sie bekommen die Förderung für Investitionen und Betriebsmittel, um Ihren Betrieb auf ein verändertes Geschäftsmodell umzustellen beziehungsweise neu ausgerichtete Produktionsabläufe und Produkte einzuführen. Der Transformationsfonds beteiligt sich offen und/oder mit Mezzaninekapital (typisch stille Beteiligung, Genussrechtskapital, Nachrangdarlehen). Die Höhe der Beteiligung beträgt normalerweise zwischen 2,5 Millionen EUR (2.500.000 EUR ) bis maximal 10 Millionen EUR (10.000.000 EUR ) je Unternehmen oder Fondsinvestment. Sie bekommen das Beteiligungskapital in mehreren Tranchen entsprechend dem Fortschritt Ihres Innovationsvorhabens ausgezahlt.\n\nIhren Antrag richten Sie bitte vor dem Abschluss der Beteiligungsvereinbarung zwischen Ihnen und dem beziehungsweise den privaten Investoren zusammen mit einer Stellungnahme des beziehungsweise der von Ihnen ausgewählten privaten Investoren zu den wirtschaftlichen und technologischen Chancen und Risiken an die LfA Gesellschaft für Vermögensverwaltung mbH.\n\nDie Förderung ist an folgende Bedingungen geknüpft: Antragsberechtigt sind Sie als mittelständisches Unternehmen m it einem Jahres-/Konzernumsatz von normalerweise bis zu 500 Millionen EUR (500.000.000 EUR ), unabhängig von Ihrer Branchenzugehörigkeit, in der Rechtsform einer Kapitalgesellschaft und mit Sitz und/oder Betriebsstätte in Bayern. Der Transformationsfonds Bayern geht nur dann eine Beteiligung ein, wenn sich eine Privatinvestorin beziehungsweise ein Privatinvestor oder mehrere Privatinvestoren ( Lead -Investoren) zu gleichen Bedingungen und in gleicher Höhe wie der Transformationsfonds Bayern an Ihrem Unternehmen beteiligt/beteiligen. Sie führen das Transformationsvorhaben in seinen wesentlichen Teilen selbst durch. Sie legen einen Businessplan vor, der mindestens 3 Jahre umfasst. Ihr Business plan und Ihre Aussagen zur strategischen Positionierung Ihres Unternehmens lassen erwarten, dass über den Vorhabenszeitraum hinaus ein wirtschaftlicher Standort in Bayern gegeben ist. Sie müssen das Beteiligungskapital ausschließlich zur Finanzierung des Vorhabens verwenden. Sie stellen die Gesamtfinanzierung Ihres Unternehmens sicher. Darüber hinaus sind Investmentfonds antragsberechtigt, die zumindest über Büroräumlichkeiten im Freistaat Bayern verfügen, einen ausreichenden Bayern-Bezug erreichen, indem sie mindestens den Betrag der Kapitalzusage des Transformationsfonds in ein Unternehmen investieren, das zum Zeitpunkt der Erstinvestition seinen Sitz, seine Hauptverwaltung oder den Schwerpunkt seiner Geschäftstätigkeit in Bayern hat, die überwiegend von privaten Investoren getragen werden. Von der Förderung ausgeschlossen sind Unternehmen in Schwierigkeiten im Sinne der EU , Investitionen in den Sektoren Rüstungsgüter jeder Art, Tabakindustrie und -handel, Verwaltungs- und sonstige Bürogebäude für nichtgewerbliche Nutzung, Müllverbrennung und Behandlung von toxischen Abfällen, Glücksspiele, bereits börsennotierte Unternehmen sowie Unternehmen in der Seed -Phase.",
+          "score": 60,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "A Bavarian glass manufacturer could apply if it plans a transformation project, but this is equity funding needing a private lead investor, not R&D funding. Duration is not relevant; it only partly serves the goal.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Mid-sized company, turnover normally up to 500 million EUR",
+              "quote": "Jahres-/Konzernumsatz von normalerweise bis zu 500 Millionen EUR",
+              "mandatory": true,
+              "evidence": "Profile says size 'large' but gives no turnover figure.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Legal form of a capital company (Kapitalgesellschaft)",
+              "quote": "in der Rechtsform einer Kapitalgesellschaft und mit Sitz und/oder Betriebsstätte in Bayern",
+              "mandatory": true,
+              "evidence": "Company is a GmbH, a capital company, based in Schönsee, Bavaria.",
+              "status": "met"
+            },
+            {
+              "requirement": "Private lead investor takes equal stake on equal terms",
+              "quote": "sich eine Privatinvestorin beziehungsweise ein Privatinvestor oder mehrere Privatinvestoren",
+              "mandatory": true,
+              "evidence": "Profile does not mention any private investor willing to co-invest.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Transformation project (digitalisation, climate or mobility change) carried out mainly by the applicant",
+              "quote": "Sie führen das Transformationsvorhaben in seinen wesentlichen Teilen selbst durch.",
+              "mandatory": true,
+              "evidence": "No transformation project is described in the profile or search goal.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Business plan covering at least 3 years",
+              "quote": "Sie legen einen Businessplan vor, der mindestens 3 Jahre umfasst.",
+              "mandatory": true,
+              "evidence": "Profile does not state whether such a business plan exists.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Transformation project (digitalisation, climate or mobility change) carried out mainly by the applicant — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Private lead investor takes equal stake on equal terms — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Mid-sized company, turnover normally up to 500 million EUR — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "met",
+              "note": "Match score 60"
+            },
+            "region": {
+              "status": "met",
+              "note": "Bayern"
+            },
+            "size": {
+              "status": "met",
+              "note": "Großes Unternehmen"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "equity"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-bmbf-zulage-forschung-entwicklung",
+          "title": "Förderung von Forschung und Entwicklung (Forschungszulagengesetz – FZulG)",
+          "org": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+          "level": "federal",
+          "fundingTypes": [
+            "grant"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/zulage-forschung-entwicklung.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "Beantragen Sie bei der Bescheinigungsstelle Forschungszulage (BSFZ) für Ihr Unternehmen eine steuerliche Forschungsförderung für Grundlagen-, industrielle Forschung oder experimentelle Entwicklung.\n\nOb Start-Up, kleines, mittelständisches oder Großunternehmen: Alle in Deutschland steuerpflichtigen Unternehmen, die Forschung und Entwicklung betreiben, können von der Forschungszulage profitieren. Stellen Sie dafür einen \"Antrag auf Bescheinigung eines FuE -Vorhabens\" bei der Bescheinigungsstelle Forschungszulage (BSFZ). Diese prüft, ob es sich bei Ihrem Vorhaben um ein förderfähiges Forschungsprojekt handelt. Die BSFZ--Bescheinigungsstelle Forschungszulage untersucht dazu Ihre Eingaben auf Neuartigkeit, Risiko oder Unwägbarkeit und auf Planmäßigkeit. Eine Bescheinigung für eine Forschungszulage können Sie vor, während oder nach Abschluss Ihres Vorhabens beantragen. Beachten Sie dabei, dass Sie immer zuerst die Bescheinigung beantragen. Sie ist Voraussetzung dafür, dass Sie anschließend bei Ihrem zuständigen Finanzamt den \"Antrag auf Forschungszulage\" stellen können.\n\nUm die Bescheinigung für die Forschungszulage zu beantragen, folgen Sie diesen Schritten: Registrierung und Anmeldung: Besuchen Sie das Web-Portal der Bescheinigungsstelle Forschungszulage (BSFZ) (siehe weiterführende Links) und registrieren Sie sich dort. Nach der Registrierung können Sie sich mit Ihren Zugangsdaten anmelden. Antragsformular ausfüllen: Füllen Sie das Online-Antragsformular aus. Hier müssen Sie detaillierte Informationen zu Ihrem Forschungs- und Entwicklungsvorhaben (FuE-Vorhaben) angeben. Dazu gehören: Beschreibung des Projekts Zielsetzung und erwartete Ergebnisse Zeitplan und Meilensteine Budget und geplante Ausgaben Einreichung des Antrags: Reichen Sie den ausgefüllten Antrag online ein. Prüfung durch die BSFZ--Bescheinigungsstelle Forschungszulage : Die BSFZ--Bescheinigungsstelle Forschungszulage prüft Ihren Antrag auf Begünstigungsfähigkeit. Bescheinigung erhalten: Nach erfolgreicher Prüfung erhalten Sie eine Bescheinigung über die Begünstigungsfähigkeit Ihres FuE -Vorhabens. Diese Bescheinigung wird auch direkt an das zuständige Finanzamt übermittelt. Forschungszulage beim Finanzamt beantragen: Mit der Bescheinigung können Sie nun die Forschungszulage beim zuständigen Finanzamt über das ELSTER--Elektron ische Steuererklärung -Portal (siehe weiterführende Links) beantragen. Das Finanzamt prüft Ihren Antrag und setzt die Forschungszulage fest.\n\nIhr Unternehmen unterliegt der Steuerpflicht in Deutschland. Ihr Unternehmen erzielt Einkünfte. Sie haben sich auf dem Webportal der Bescheinigungsstelle Forschungszulage (BSFZ) registriert und einen Antrag gestellt. Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung. Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "The research allowance (Forschungszulage) is a tax incentive open to German taxpayers doing R&D, so a glass process project could qualify. No fixed duration applies, so length is no issue.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Company is subject to tax in Germany",
+              "quote": "Ihr Unternehmen unterliegt der Steuerpflicht in Deutschland.",
+              "mandatory": true,
+              "evidence": "GmbH based in Schönsee, Germany; tax status is likely but not explicitly stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Company earns income",
+              "quote": "Ihr Unternehmen erzielt Einkünfte.",
+              "mandatory": true,
+              "evidence": "Large operating manufacturer with industrial customers; income is implied but figures are not stated.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Project is basic research, industrial research or experimental development",
+              "quote": "Ihr Forschungsvorhaben fällt in eine der drei folgenden Kategorien: Grundlagenforschung, industrielle Forschung und experimentelle Entwicklung.",
+              "mandatory": true,
+              "evidence": "Profile lists HMI development and technology platforms; no specific glass process R&D project is described.",
+              "status": "ask"
+            },
+            {
+              "requirement": "fundable expenses incurred, for example employee wages",
+              "quote": "Ihnen sind förderfähige Aufwendungen entstanden (beispielsweise Arbeitslöhne für Arbeitnehmer)",
+              "mandatory": true,
+              "evidence": "Profile does not state R&D staff or project costs.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Registered on the BSFZ portal and application submitted",
+              "quote": "Sie haben sich auf dem Webportal der Bescheinigungsstelle Forschungszulage (BSFZ) registriert und einen Antrag gestellt.",
+              "mandatory": true,
+              "evidence": "Profile does not say whether a BSFZ registration or application exists.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Company earns income — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Project is basic research, industrial research or experimental development — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "fundable expenses incurred, for example employee wages — to confirm"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Company is subject to tax in Germany — to confirm"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "ask",
+              "note": "No size stated"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "grant"
+            }
+          }
+        },
+        {
+          "kind": "grant",
+          "id": "fdb-bund-kfw-kfw-kredit-innovation-digitalisierung",
+          "title": "KfW -Konsortialkredit Innovation und Digitalisierung",
+          "org": "Kreditanstalt für Wiederaufbau (KfW)",
+          "level": "federal",
+          "fundingTypes": [
+            "loan"
+          ],
+          "deadline": null,
+          "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/KfW/kfw-kredit-innovation-digitalisierung.html",
+          "source": "Förderdatenbank des Bundes, BMWE",
+          "original": "KfW -Merkblatt zum KfW -Konsortialkredit Innovation und Digitalisierung (290) Weblink zum KfW-Merkblatt\n\nKfW -Merkblatt zum KfW -Konsortialkredit Innovation und Digitalisierung (290) Weblink zum KfW-Merkblatt",
+          "score": null,
+          "fit": "possible",
+          "headline": "Possible fit, some points open",
+          "summary": "This KfW syndicated loan for innovation and digitalisation could finance glass process R&D, but the notice gives no details. Duration is not stated, so fit with no preference is unclear.",
+          "warning": null,
+          "marks": [
+            {
+              "requirement": "Applicant must meet the KfW programme 290 fit rules (company type and size)",
+              "quote": "KfW -Merkblatt zum KfW -Konsortialkredit Innovation und Digitalisierung (290)",
+              "mandatory": true,
+              "evidence": "Company is large and German; the leaflet's size and fit limits are not in the notice.",
+              "status": "ask"
+            },
+            {
+              "requirement": "Planned project must be an innovation or digitalisation project",
+              "quote": "KfW -Konsortialkredit Innovation und Digitalisierung",
+              "mandatory": true,
+              "evidence": "Goal is new glass process R&D; no concrete project is described in the profile.",
+              "status": "ask"
+            }
+          ],
+          "expert": {
+            "applicant": {
+              "status": "ask",
+              "note": "Applicant must meet the KfW programme 290 fit rules (company type and size) — to confirm"
+            },
+            "purpose": {
+              "status": "ask",
+              "note": "Planned project must be an innovation or digitalisation project — to confirm"
+            },
+            "size": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "region": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "Not checked yet"
+            },
+            "status": {
+              "status": "met",
+              "note": "Open, no fixed date"
+            }
+          },
+          "keyword": {
+            "topic": {
+              "status": "ask",
+              "note": "The text lists no conditions we can check"
+            },
+            "region": {
+              "status": "met",
+              "note": "Applies in all of federal"
+            },
+            "size": {
+              "status": "met",
+              "note": "Großes Unternehmen"
+            },
+            "timing": {
+              "status": "ask",
+              "note": "No fixed date, check the source"
+            },
+            "type": {
+              "status": "info",
+              "note": "loan"
+            }
+          }
+        }
+      ],
+      "notes": []
+    }
+  }
+}

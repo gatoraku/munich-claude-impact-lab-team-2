@@ -95,7 +95,7 @@ export function CallBar({ chosen, mine, add, forget }: { chosen: { title: string
       {open === "publish" && (
         <Dialog title="Publish on the platform" icon={Megaphone} onClose={close}>
           <form className={css.draft} onSubmit={publish}>
-            {official ? <section><b lang="de">{chosen.title}</b><p className={ui.note}>{chosen.buyer}</p></section> : (
+            {official ? <section><b>{chosen.title}</b><p className={ui.note}>{chosen.buyer}</p></section> : (
               <>
                 <label className={ui.field}><span>Your office</span><input name="office" required minLength={2} maxLength={120} placeholder="Stadt Beispiel" /></label>
                 <label className={ui.field}><span>Title</span><input name="title" required minLength={3} maxLength={300} defaultValue={chosen.title} /></label>

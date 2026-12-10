@@ -1,5 +1,6 @@
 // Where the two sides meet: an office publishes a call, companies say "interested", the office sees who, and answers everyone at once.
 // No accounts yet. The office gets a key when it publishes, a company has the key of its profile. Nobody is checked, so every screen must say so.
+import { englishName } from "./english";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -108,7 +109,7 @@ export async function publishCall(body: unknown): Promise<{ call: Call; key: str
   let facts: Pick<Stored, "title" | "office" | "stage" | "text" | "deadline" | "noticeUrl" | "official" | "tenderId">;
   if ("tenderId" in input.data) {
     const t = readBuyerRequest({ tenderId: input.data.tenderId });
-    facts = { title: t.title, office: t.buyer, stage: "published tender", text: [...t.descriptions, ...t.selectionCriteria].join("\n").slice(0, 40_000), deadline: t.deadline || null, noticeUrl: t.url || null, official: true, tenderId: t.id };
+    facts = { title: englishName(t), office: t.buyer, stage: "published tender", text: [...t.descriptions, ...t.selectionCriteria].join("\n").slice(0, 40_000), deadline: t.deadline || null, noticeUrl: t.url || null, official: true, tenderId: t.id };
   } else {
     const { title, office, text, stage, deadline = null, noticeUrl } = input.data;
     if (hasContact(`${title} ${office}`)) throw new UserError("Please leave out email addresses and phone numbers. Link to the official notice instead.");

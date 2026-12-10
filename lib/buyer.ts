@@ -1,5 +1,6 @@
 // The buyer check, for public offices: which rules in a tender may keep small companies out, and how could they be fairer?
 // Claude reads the tender and quotes it. Code checks every quote, adds the numbers from past contracts and the law, and does the arithmetic.
+import { englishName } from "./english";
 import { z } from "zod";
 import awardData from "../data/awards.json";
 import nationalData from "../data/tenders-national.json";
@@ -169,7 +170,7 @@ export async function checkTenderForBuyer(
   const own = tender.buyer ? comparable.filter((a) => a.buyer.toLowerCase() === tender.buyer.toLowerCase()).flatMap((a) => a.bidCounts) : [];
 
   return {
-    tender: { id: tender.id, title: tender.title, buyer: tender.buyer, deadline: tender.deadline, estimatedValueEur: value, url: tender.url },
+    tender: { id: tender.id, title: englishName(tender), buyer: tender.buyer, deadline: tender.deadline, estimatedValueEur: value, url: tender.url },
     headline: careful(answer.headline),
     summary: careful(answer.summary),
     hurdles: hurdles.sort((a, b) => RANK[a.effect] - RANK[b.effect]).slice(0, MAX_HURDLES),
@@ -194,8 +195,8 @@ export function findOpenTenders(words: string) {
   const query = words.trim().slice(0, 200).toLowerCase();
   const byTopic = searchSaved(query, withRules, { limit: 8 }).map((h) => h.tender);
   // "Software" is too broad to be a topic, but it is still a word in many titles.
-  const byWord = withRules.filter((t) => query.length > 2 && `${t.title} ${t.buyer}`.toLowerCase().includes(query));
-  return [...new Set([...byTopic, ...byWord])].slice(0, 8).map(({ id, title, buyer, deadline }) => ({ id, title, buyer, deadline }));
+  const byWord = withRules.filter((t) => query.length > 2 && `${t.title} ${englishName(t)} ${t.buyer}`.toLowerCase().includes(query));
+  return [...new Set([...byTopic, ...byWord])].slice(0, 8).map((t) => ({ id: t.id, title: englishName(t), buyer: t.buyer, deadline: t.deadline }));
 }
 
 const Input = z.union([
