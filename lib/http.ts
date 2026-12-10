@@ -33,15 +33,15 @@ function once(key: string, run: () => Promise<unknown>): Promise<unknown> {
   return answer;
 }
 
-/** Runs a handler and turns every failure into {error}, without leaking internals. */
-export async function respond(req: Request, handler: (body: unknown) => Promise<unknown>): Promise<Response> {
+/** Runs a handler and turns every failure into {error}, without leaking internals. `fresh` skips the saved answers, for requests that change something or depend on who has joined. */
+export async function respond(req: Request, handler: (body: unknown) => Promise<unknown>, { fresh = false } = {}): Promise<Response> {
   if (limited(req)) return Response.json({ error: "Too many requests. Please wait a few minutes." }, { status: 429 });
   const raw = await req.text();
   if (raw.length > 100_000) return Response.json({ error: "That is too much text." }, { status: 413 });
   let body: unknown;
   try { body = JSON.parse(raw); } catch { return Response.json({ error: "The request was not valid JSON." }, { status: 400 }); }
   try {
-    return Response.json(await once(`${new URL(req.url).pathname} ${raw}`, () => handler(body)));
+    return Response.json(await (fresh ? handler(body) : once(`${new URL(req.url).pathname} ${raw}`, () => handler(body))));
   } catch (e) {
     if (e instanceof UserError) return Response.json({ error: e.message }, { status: 422 });
     console.error(e);
