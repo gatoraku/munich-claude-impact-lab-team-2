@@ -38,10 +38,10 @@ An office checks a tender **before** publishing it: which rules may keep small c
 
 Connect Claude, ChatGPT or another AI app to our data, then ask in your own words: "Which public tenders fit a cleaning company in Leeds?"
 
-- **Address:** `https://tender-match-sage.vercel.app/api/mcp` (an MCP server, no login needed)
+- **Address:** `https://grantmax.vercel.app/api/mcp` (an MCP server, no login needed)
 - **Claude:** Settings, Connectors, Add custom connector, paste the address.
 - **ChatGPT:** turn on developer mode, then add the address as a new app without login.
-- **Claude Code:** `claude mcp add --transport http grantmax https://tender-match-sage.vercel.app/api/mcp`
+- **Claude Code:** `claude mcp add --transport http grantmax https://grantmax.vercel.app/api/mcp`
 
 It can find and read tenders, grants, past winners and companies on the platform. It only reads, so it can't publish or send anything. The code is in `lib/mcp.ts`.
 
@@ -57,14 +57,14 @@ It can find and read tenders, grants, past winners and companies on the platform
 
 ## Demo
 
-Everything is live, without slides. Start the app as described in [Run it](#run-it), then open <http://localhost:3000/demo>.
+Everything is live, without slides. Start the app as described in [Run it](#run-it), then open <http://localhost:3000/demo>. The saved examples also work on <https://grantmax.vercel.app>.
 
 1. Click **AWARE7 GmbH**, a security company looking for penetration-testing contracts.
 2. Open the Bundesbank tender at the top. See what it asks for and who won before.
 3. Answer **No** to the English-language reference. Companies with a public record of similar work appear.
 4. Switch to **For public offices** and open the same tender from the other side.
 
-**On a phone:** open <http://localhost:3000/phone> to use the app inside a phone. Once the site is online, Safari's **Add to Home Screen** puts it on an iPhone with its own icon.
+**On a phone:** open <http://localhost:3000/phone> to use the app inside a phone. On <https://grantmax.vercel.app>, Safari's **Add to Home Screen** puts it on an iPhone with its own icon.
 
 Saved results work without wifi and without an API key. For partners and the coach, use the Bundesbank tender. "Check live" runs the real check.
 
