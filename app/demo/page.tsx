@@ -3,10 +3,11 @@
 // Saved results show at once and work without wifi. "Check live" runs the real thing.
 import { ArrowUpDown, Building2, CalendarClock, Coins, ExternalLink, Gavel, Globe, IdCard, LoaderCircle, MapPin, MousePointerClick, RefreshCw, Search, SlidersHorizontal, Timer, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import type { Call } from "@/lib/calls";
 import type { SavedExample } from "@/lib/examples";
 import type { FirstLook } from "@/lib/first-look";
 import type { Recommendation } from "@/lib/funding";
-import type { GrantsResponse, MarkStatus, Profile, TenderMatch } from "@/lib/types";
+import type { CheckStatus, GrantsResponse, MarkStatus, MatchResponse, Profile, TenderMatch } from "@/lib/types";
 import { Band } from "../ui/Band";
 import { Dialog } from "../ui/Dialog";
 import { FitBar } from "../ui/FitBar";
@@ -36,6 +37,8 @@ export default function Find() {
   const [look, setLook] = useState<FirstLook | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [matches, setMatches] = useState<TenderMatch[] | null>(null);
+  const [status, setStatus] = useState<CheckStatus | null>(null); // how complete the tender answer is
+  const [callFor, setCallFor] = useState<Record<string, string>>({}); // tender id → open call on our platform
   const [grants, setGrants] = useState<GrantsResponse | null>(null);
   const [extras, setExtras] = useState<Record<string, Extra>>({});
   const [answers, setAnswers] = useState<Answers>({});
@@ -63,6 +66,9 @@ export default function Find() {
     }).catch(() => setError("The saved examples did not load."));
   }, []);
   useEffect(() => {
+    fetch("/api/calls").then((r) => r.json()).then((d: { calls: Call[] }) => setCallFor(Object.fromEntries(d.calls.flatMap((c) => (c.tenderId ? [[c.tenderId, c.id]] : []))))).catch(() => {}); // without it, only the link is missing
+  }, []);
+  useEffect(() => {
     const read = () => {
       const now = location.hash.slice(1);
       setTab(now);
@@ -84,7 +90,7 @@ export default function Find() {
   const goal = () => ({ purpose: form.purpose.trim(), durationMonths: Number(form.months) || null });
 
   function reset() {
-    setError(null); setLook(null); setProfile(null); setMatches(null); setGrants(null); setExtras({}); setAnswers({});
+    setError(null); setLook(null); setProfile(null); setMatches(null); setStatus(null); setGrants(null); setExtras({}); setAnswers({});
     setKind(null); setPicked(null); setSavedAt(null); setWorking({}); setSeconds(0); setAsking(false);
     return ++run.current;
   }
@@ -111,7 +117,7 @@ export default function Find() {
       setProfile(found);
       const body = { profile: found, goal: goal(), ...country };
       const results = await Promise.allSettled([
-        call<{ matches: TenderMatch[] }>("/api/match", body).then((r) => { if (now()) setMatches(r.matches); }),
+        call<MatchResponse>("/api/match", body).then((r) => { if (now()) { setMatches(r.matches); setStatus(r); } }),
         call<GrantsResponse>("/api/grants", body).then((r) => { if (now()) setGrants(r); }),
       ]);
       const failed = results.filter((r) => r.status === "rejected");
@@ -133,6 +139,8 @@ export default function Find() {
   const sorted = list && (sort === "fit" ? list : [...list].sort((a, b) => (deadlineOf(a) ?? "9999").localeCompare(deadlineOf(b) ?? "9999")));
   const current = sorted?.find((m) => idOf(m) === picked) ?? sorted?.[0] ?? null;
   const id = current && idOf(current);
+  const left = shownKind === "tenders" ? status : grants;
+  const gap = left?.partial ? `Some ${shownKind} could not be checked.` : left?.weak ? `${left.weak} ${left.weak === 1 ? "was" : "were"} about other work.` : null;
   const urgent = grants?.recommendations.find((r) => r.kind === "urgent");
 
   async function find(what: "history" | "partners" | "coach" | "pack") {
@@ -227,11 +235,12 @@ export default function Find() {
             {shownKind === "grants" && urgent && <button type="button" className={css.urgent} onClick={() => setTip(urgent)}><Icon of={TriangleAlert} /><span>{urgent.title}</span></button>}
             {!sorted && (checking ? <p role="status" className={ui.busy}><Icon of={LoaderCircle} />Checking each requirement…</p> : <p className={ui.note}>Nothing to show.</p>)}
             {sorted?.length === 0 && <p className={ui.note}>No open {shownKind === "tenders" ? "tender fits today. Look at grants." : "grant fits today. Look at tenders."}</p>}
+            {sorted && gap && <p className={`${ui.note} ${css.gapNote}`}>{gap}</p>}
             <div className={`${ui.boxes} ${css.list}`}>{sorted?.map((m) => <Row key={idOf(m)} match={m} on={m === current} pick={() => { setPicked(idOf(m)); location.hash ||= "fit"; }} />)}</div>
           </>
         }>
           {current
-            ? <Result key={id} tab={tab || "fit"} setTab={(t) => { location.hash = t; }} match={current} profile={profile} extra={extras[id!] ?? {}} mine={answers[id!] ?? {}} working={(what) => !!working[`${what} ${id}`]} find={find} answer={answer} />
+            ? <Result key={id} callId={callFor[id!]} tab={tab || "fit"} setTab={(t) => { location.hash = t; }} match={current} profile={profile} extra={extras[id!] ?? {}} mine={answers[id!] ?? {}} working={(what) => !!working[`${what} ${id}`]} find={find} answer={answer} />
             : <p className={css.empty}><Icon of={MousePointerClick} />Choose a result.</p>}
         </Split>
       )}

@@ -1,6 +1,7 @@
 "use client";
 // One tender or grant: the fit bar is the one big thing, then tabs. Longer texts open in a window.
-import { CalendarClock, CalendarPlus, Check, CircleHelp, Euro, ExternalLink, FileDown, FileText, Handshake, Info, ListChecks, LoaderCircle, Mail, Quote, Send, Trophy, TriangleAlert, Users, X } from "lucide-react";
+import { CalendarClock, CalendarPlus, Check, CircleHelp, Euro, ExternalLink, FileDown, FileText, Handshake, Info, ListChecks, LoaderCircle, Mail, Megaphone, Quote, Send, Trophy, TriangleAlert, Users, X } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import type { Improvement } from "@/lib/coach";
 import { partnerMessage } from "@/lib/outreach";
@@ -17,13 +18,14 @@ import { count, day, deadlineOf, fromOf, isTender, LEVEL, MARK, pointsOf, remind
 
 interface Props {
   tab: string; setTab: (tab: string) => void;
+  callId?: string; // the office's call for this tender on our platform
   match: Match; profile: Profile | null; extra: Extra; mine: Record<string, MarkStatus>;
   working: (what: string) => boolean;
   find: (what: "history" | "partners" | "coach" | "pack") => void;
   answer: (requirement: string, status: MarkStatus) => void;
 }
 
-export function Result({ tab, setTab, match, profile, extra, mine, working, find, answer }: Props) {
+export function Result({ tab, setTab, callId, match, profile, extra, mine, working, find, answer }: Props) {
   const [chosen, setChosen] = useState<string | null>(null);
   const [quote, setQuote] = useState<string | null>(null); // the requirement whose window is open
 
@@ -53,8 +55,9 @@ export function Result({ tab, setTab, match, profile, extra, mine, working, find
           {deadline && <b><Icon of={CalendarClock} size={16} />{day(deadline)}</b>}
           <a href={urlOf(match)} target="_blank" rel="noreferrer"><Icon of={ExternalLink} size={16} />Notice</a>
         </p>
+        {callId && <Link href={`/calls#${callId}`} className={`${ui.second} ${css.callLink}`}><Icon of={Megaphone} />I am interested</Link>}
       </header>
-      <Cover marks={match.marks} partner={partner} open={setQuote} action={isTender(match) && missing.size > 0 && !partner && tab !== "partners" && (
+      <Cover marks={match.marks} time={isTender(match) ? match.timeLeft?.note : undefined} partner={partner} open={setQuote} action={isTender(match) && missing.size > 0 && !partner && tab !== "partners" && (
         <button type="button" className={ui.button} disabled={working("partners")} onClick={() => { setTab("partners"); if (!extra.partners) find("partners"); }}>
           <Icon of={Handshake} />{extra.partners ? count(possible.length, "possible partner") : "Find partners"}
         </button>
@@ -78,10 +81,10 @@ export function Result({ tab, setTab, match, profile, extra, mine, working, find
 const WORDS = { missing: "missing", partner: "for a partner", met: "shown", ask: "open" } as const;
 
 /** One field per required point, and the count. A chosen partner fills the missing ones it has a public record of. */
-function Cover({ marks, partner, open, action }: { marks: RequirementMark[]; partner: Partner | null; open: (requirement: string) => void; action: React.ReactNode }) {
+function Cover({ marks, time, partner, open, action }: { marks: RequirementMark[]; time?: string; partner: Partner | null; open: (requirement: string) => void; action: React.ReactNode }) {
   const points = pointsOf(marks).map((m) => ({ ...m, status: m.status === "missing" && partner?.mayHelpWith.some((h) => h.requirement === m.requirement) ? "partner" as const : m.status }));
   const counts = (["missing", "partner", "met", "ask"] as const).map((status) => ({ status, n: points.filter((m) => m.status === status).length })).filter((c) => c.n);
-  if (!points.length) return <p className={`${css.cover} ${ui.note}`}>No points to check in the notice.</p>;
+  if (!points.length) return <p className={`${css.cover} ${ui.note}`}>{time ?? "No points to check in the notice."}</p>;
   return (
     <section className={css.cover} aria-label="Required points">
       <FitBar plain points={points.map((m) => ({ status: m.status, label: `${m.requirement}. ${m.status === "partner" ? `Ask ${partner!.name}` : MARK[m.status].word}` }))} onPick={(i) => open(points[i]!.requirement)} />
@@ -90,6 +93,7 @@ function Cover({ marks, partner, open, action }: { marks: RequirementMark[]; par
         {action}
       </div>
       <p aria-live="polite">{partner && <><b>{shortName(partner.name)}</b> has a public record. Ask first.</>}</p>
+      {time && !partner && <p className={css.quiet}>{time}</p>}
     </section>
   );
 }

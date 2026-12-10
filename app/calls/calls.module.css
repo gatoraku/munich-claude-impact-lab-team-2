@@ -1,0 +1,21 @@
+/* The open calls, made for a phone first. The look itself is in app/ui/theme.module.css. */
+.top { flex: none; padding-bottom: var(--s4); }
+.list { padding-bottom: var(--s4); }
+.call { flex-direction: column; gap: var(--s1); } .call[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+.call b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.call .oneLine { max-width: 100%; color: var(--ink-2); font-size: 14px; }
+.oneLine { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+.meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); align-items: center; color: var(--ink-2); font-size: 14px; } .meta > * { display: inline-flex; gap: var(--s1); align-items: center; } .call .meta { justify-content: space-between; width: 100%; }
+.sent { color: var(--met); font-weight: 600; }
+
+.open { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.head { flex: none; } .head h2 { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; text-wrap: balance; }
+.head p { display: flex; gap: var(--s4); align-items: center; margin-top: var(--s2); color: var(--ink-2); font-size: 14px; } .head b { display: inline-flex; flex: none; gap: var(--s1); align-items: center; color: var(--ink); font-weight: 600; }
+.body { display: grid; flex: 1; gap: var(--s4); align-content: start; min-height: 0; padding: var(--s4) 0; overflow: auto; overflow-wrap: anywhere; } .body > h3 { display: flex; gap: var(--s2); align-items: center; margin: var(--s2) 0 calc(-1 * var(--s2)); } .body > .note { margin: 0; } .body small { color: var(--ink-2); font-size: 14px; }
+.act { display: grid; gap: var(--s3); justify-items: start; padding: var(--s4); border-radius: 14px; background: var(--accent-soft); } .act > label { width: 100%; } .act > button, .act > a { min-width: 200px; }
+.big { display: flex; gap: var(--s2); align-items: center; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; } .big svg { color: var(--met); }
+.more summary { display: flex; gap: var(--s2); align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; cursor: pointer; list-style: none; } .more summary::-webkit-details-marker { display: none; } .more summary svg:last-child { margin-left: auto; transition: transform 160ms; } .more[open] summary svg:last-child { transform: rotate(180deg); }
+@media (max-width: 860px) {
+  .head { margin: 0 calc(-1 * var(--s4)); padding: 0 var(--s4) var(--s4); background: var(--deep); color: #fff; } .head h2 { font-size: 20px; } .head p { color: var(--deep-2); } .head b { color: #fff; }
+}
+@media (max-width: 640px) { .act > button, .act > a { width: 100%; } }

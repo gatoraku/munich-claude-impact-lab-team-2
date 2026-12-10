@@ -116,7 +116,7 @@
   .error { position: sticky; top: 8px; z-index: 3; }
   .nav { order: 2; width: auto; padding: 0 0 env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: var(--surface); } .brand { display: none; }
   .nav > div { display: flex; gap: 0; }
-  .nav > div a { flex: 1; flex-direction: column; gap: 2px; justify-content: center; height: 56px; padding: 0 4px; border-radius: 0; font-size: 13px; line-height: 1.2; }
+  .nav > div a { flex: 1; flex-direction: column; gap: 2px; justify-content: center; height: 56px; padding: 0 2px; border-radius: 0; font-size: 13px; line-height: 1.2; text-align: center; white-space: nowrap; }
   .nav > div a { color: var(--ink-2); } .nav > div a[aria-current] { background: none; color: var(--accent); }
   .foot { padding: var(--s5) var(--s4) var(--s4); }
   .band, .band[data-bar="false"] { margin: calc(-1 * var(--s4)) calc(-1 * var(--s4)) 0; padding: var(--s5) var(--s4); border-radius: 0; } .band p { font-size: 16px; }

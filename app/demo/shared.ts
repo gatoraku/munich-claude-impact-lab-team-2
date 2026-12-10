@@ -38,7 +38,10 @@ export function answered<M extends Match>(match: M, answers: Answers): M {
   const mine = answers[idOf(match)];
   if (!mine) return match;
   const marks = match.marks.map((m) => (mine[m.requirement] ? { ...m, status: mine[m.requirement]!, evidence: mine[m.requirement] === "met" ? "You told us that you have this." : "You told us that you don't have this." } : m));
-  return { ...match, marks, eligibility: eligibilityFor(marks) };
+  const changed = { ...match, marks, eligibility: eligibilityFor(marks) };
+  // Its note counts the open points as they were before the answer, so only the days stay.
+  if (isTender(changed) && changed.timeLeft) changed.timeLeft = { ...changed.timeLeft, note: changed.timeLeft.note.split(",")[0]! };
+  return changed;
 }
 
 export async function call<T>(path: string, body: unknown): Promise<T> {

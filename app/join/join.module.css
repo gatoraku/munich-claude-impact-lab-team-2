@@ -15,6 +15,7 @@
 .mine { display: inline-flex; align-items: center; min-width: 0; padding-left: 12px; border-radius: 4px; background: var(--accent-soft); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; }
 .mine button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--accent); }
 .side { position: sticky; top: 0; display: grid; gap: var(--s3); } .side h2 { font-size: 18px; }
+.next { display: inline-flex; gap: var(--s1); align-items: center; min-height: 32px; margin-left: auto; font-weight: 600; }
 .info { display: flex; gap: var(--s2); align-items: center; margin-bottom: var(--s3); color: var(--ink-2); font-size: 14px; }
 .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); padding-bottom: var(--s4); }
 .card { display: flex; gap: var(--s3); height: 100%; } .card > svg { flex: none; align-self: center; color: var(--accent); }
