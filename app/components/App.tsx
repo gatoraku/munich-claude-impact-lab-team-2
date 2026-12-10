@@ -8,11 +8,12 @@ import { SAVED_EXAMPLES, SAVED_LABEL, type SavedExample } from "./saved/examples
 import { Matrix } from "./Matrix";
 import { Star, Stars } from "./Stars";
 import { Loading } from "./Loading";
-import { Button, SafeLink, setQuery } from "./ui";
+import { Button, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
 const SIZES: [CompanySize, string][] = [["unknown", "Not sure yet"], ["micro", "Micro: fewer than 10 people"], ["small", "Small: fewer than 50 people"], ["medium", "Medium: fewer than 250 people"], ["large", "Large: 250 people or more"]];
+const PREVIEW_COLS: [keyof MatrixRow["expert"], string][] = [["applicant", "Who"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"]];
 const YES_NO = [["no", "No"], ["yes", "Yes"], ["unsure", "Not sure"]] as const;
 type YesNo = "" | (typeof YES_NO)[number][0];
 
@@ -160,7 +161,9 @@ export function App() {
       setError((err as Error).message);
       const status = (err as Error & { status?: number }).status;
       // Only reader and too-little-text failures switch to the pasted description. 429 and server errors keep the address form.
-      if (!demo && !askText && status !== 429 && !(status !== undefined && status >= 500)) setAskText(true);
+      // ponytail: lib/http.ts answers 422 for a missing server key too, so match its wording; a distinct status there is the real fix.
+      const serverSetup = /not set up on this server/i.test((err as Error).message);
+      if (!demo && !askText && !serverSetup && status !== 429 && !(status !== undefined && status >= 500)) setAskText(true);
     } finally { setBusy(""); abortRef.current = null; }
   }
 
@@ -214,7 +217,7 @@ export function App() {
     <main className="page">
       <header className="site-head">
         <a className="brand" href={demo ? "/?demo=1" : "/"}>
-          <span className="brand-stars"><Stars size={28} /></span>
+          <span className="brand-stars"><Stars size={40} /></span>
           <span>Funding and tender matrix<small className="tagline">Where companies and public offices meet.</small></span>
         </a>
         <nav className="head-links" aria-label="More">
@@ -239,7 +242,7 @@ export function App() {
             <button type="button" className="btn btn-quiet progress-cancel" onClick={() => abortRef.current?.abort()}>Cancel</button></p>
         )}
         {error && (
-          <p className="error">{error} {retryRef.current && !busy && <button type="button" className="link-btn error-retry" onClick={() => retryRef.current?.()}>Retry</button>}</p>
+          <p className="error"><span aria-hidden="true">✕ </span>{error} {retryRef.current && !busy && <button type="button" className="link-btn error-retry" onClick={() => retryRef.current?.()}>Retry</button>}</p>
         )}
       </div>
 
@@ -249,6 +252,7 @@ export function App() {
       {screen === "start" && !busy && !filledProfile && (
         <div className="start-grid">
         <form className="start-form" onSubmit={readSite}>
+          <div className="start-arc-mobile"><Stars size={160} /></div>
           <h1 className="page-title" ref={headingRef} tabIndex={-1}>Which grants and tenders could fit your company?</h1>
           <p className="lede">Enter a website. We draft the profile. You check it. We compare it with grants and tenders.</p>
           {!askText ? (
@@ -267,16 +271,18 @@ export function App() {
           )}
           {!askText && (
             <div className="examples">
-              <span className="examples-label">Examples:</span>
-              {SAVED_EXAMPLES.map((ex) => (
-                <span key={ex.id} className="example">
-                  <button type="button" className="chip" onClick={() => fillExample(ex)}>{ex.address.replace("https://", "")}</button>
-                  <button type="button" className="link-btn example-saved" onClick={() => showSaved(ex)}>Show the saved result</button>
-                </span>
-              ))}
+              <p className="examples-label" id="examples-label">Or try an example</p>
+              <ul aria-labelledby="examples-label">
+                {SAVED_EXAMPLES.map((ex) => (
+                  <li key={ex.id} className="example">
+                    <button type="button" className="chip" onClick={() => fillExample(ex)} aria-label={"Fill in " + ex.address.replace("https://", "")}>{ex.address.replace("https://", "")}</button>
+                    <button type="button" className="link-btn example-saved" onClick={() => showSaved(ex)}>Saved result</button>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
-          <button type="button" className="link-btn" onClick={() => { setAskText(!askText); setError(""); }}>
+          <button type="button" className="link-btn mode-switch" onClick={() => { setAskText(!askText); setError(""); }}>
             {askText ? "Use the website address instead" : "No public website? Paste a description instead"}
           </button>
           <button type="button" className="disclosure-btn" aria-expanded={optionalOpen} aria-controls="optional-fields" onClick={() => setOptionalOpen(!optionalOpen)}>
@@ -321,11 +327,20 @@ export function App() {
           <div className="showpiece-stars"><Stars size={360} /></div>
           <div className="preview">
             <p className="preview-label">Result preview <span>(example)</span></p>
+            <div className="preview-row preview-head" aria-hidden="true">
+              <span>Programme</span>
+              {PREVIEW_COLS.map(([, label]) => <span key={label} className="preview-col">{label}</span>)}
+            </div>
             {sampleRows.slice(0, 3).map((r) => (
               <div key={r.id} className="preview-row">
-                <span className="preview-title">{r.title}</span>
-                <span className="preview-fit">{r.headline}</span>
-                <span className="preview-score num">{r.score != null ? "Score " + r.score : "Score —"}</span>
+                <span>
+                  <span className="preview-title">{r.title}</span>
+                  <span className={"preview-fit fit-" + r.fit}>{r.headline}</span>
+                  <span className="preview-score num">{r.score != null ? "Score " + r.score + " / 100" : "No score yet"}</span>
+                </span>
+                {PREVIEW_COLS.map(([k, label]) => (
+                  <span key={k} className="preview-col"><StatusMark cell={r.expert[k]} /><span className="sr-only">{label}: {statusLabel(r.expert[k])}</span></span>
+                ))}
               </div>
             ))}
           </div>

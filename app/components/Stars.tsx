@@ -1,6 +1,6 @@
 /**
- * Our own star arc: seven uneven five-point stars on an open arc of about 240 degrees,
- * with a visible gap at the bottom. Navy on paper via currentColor. Never a closed
+ * Our own star arc: seven uneven five-point stars on a shallow open arc (about 160 degrees),
+ * a rising curve with the whole lower side open. Navy on paper via currentColor. Never a closed
  * circle, never twelve stars, never gold, never on a blue field (docs/spec-design.md).
  * Decorative only: always aria-hidden, meaning is carried by the text beside it.
  */
@@ -30,10 +30,20 @@ const STARS = ANGLES.map((deg, i) => {
   return { points: starPoints(cx, cy, BASE_SIZES[i] * 0.8), key: deg };
 });
 
+// Tight box around all seven stars (plus stroke), so the end stars are never clipped and no empty band sits under the arc.
+const XY = STARS.flatMap((s) => s.points.split(" ").map((p) => p.split(",").map(Number)));
+const PAD = 1.5;
+const MIN_X = Math.min(...XY.map((p) => p[0])) - PAD;
+const MIN_Y = Math.min(...XY.map((p) => p[1])) - PAD;
+const VB_W = Math.max(...XY.map((p) => p[0])) + PAD - MIN_X;
+const VB_H = Math.max(...XY.map((p) => p[1])) + PAD - MIN_Y;
+const VIEWBOX = [MIN_X, MIN_Y, VB_W, VB_H].map((n) => n.toFixed(2)).join(" ");
+
+/** `size` is the width; the height follows the arc's own proportions. */
 export function Stars({ size = 120, lit = 7, className }: { size?: number; lit?: number; className?: string }) {
   const litCount = Math.max(0, Math.min(7, Math.round(lit)));
   return (
-    <svg width={size} height={size} viewBox="0 0 120 120" className={className} aria-hidden="true" focusable="false" style={{ color: "inherit", display: "block" }}>
+    <svg width={size} height={Math.round((size * VB_H) / VB_W)} viewBox={VIEWBOX} className={className} aria-hidden="true" focusable="false" style={{ color: "inherit", display: "block" }}>
       {STARS.map((s, i) =>
         i < litCount ? (
           <polygon key={s.key} points={s.points} fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" />
