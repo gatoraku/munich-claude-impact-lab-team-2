@@ -15,10 +15,12 @@ const ProfileInput: z.ZodType<Profile> = z.object({
   certifications: texts, languages: texts, openQuestions: texts,
 });
 
+const GoalInput = z.object({ purpose: z.string().trim().max(500), durationMonths: z.number().int().min(1).max(240).nullable() });
+
 export function POST(req: Request) {
   return respond(req, async (body) => {
-    const input = z.object({ profile: ProfileInput }).safeParse(body);
-    if (!input.success) throw new UserError("The company profile is incomplete.");
-    return matchProfile(input.data.profile);
+    const input = z.object({ profile: ProfileInput, goal: GoalInput.optional() }).safeParse(body);
+    if (!input.success) throw new UserError("The company profile or search goal is incomplete.");
+    return matchProfile(input.data.profile, input.data.goal);
   });
 }

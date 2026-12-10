@@ -25,6 +25,12 @@ export interface Profile {
   openQuestions: string[];
 }
 
+/** What the user is looking for right now. Asked before every search. */
+export interface SearchGoal {
+  purpose: string; // e.g. "run a cloud platform for a public authority"
+  durationMonths: number | null; // how long the contract or project should run; null means no preference
+}
+
 /** An open call for bids from TED. Text is in the notice's original language, usually German. */
 export interface Tender {
   id: string; // TED publication number, e.g. "858213-2026"
@@ -39,6 +45,7 @@ export interface Tender {
   selectionCriteria: string[]; // what bidders must prove; may be empty
   awardCriteria: string[];
   estimatedValueEur: number | null;
+  durationMonths?: number | null; // contract length without extensions; null or absent when not stated
   url: string;
 }
 
@@ -124,8 +131,8 @@ export interface TenderMatch {
   chance: Chance;
 }
 
-// API: POST /api/profile {url?: string, text?: string} -> Profile
-// API: POST /api/match   {profile: Profile}            -> {matches: TenderMatch[]}
+// API: POST /api/profile {companyName?: string, url?: string, text?: string} -> Profile (url or text is required)
+// API: POST /api/match   {profile: Profile, goal?: SearchGoal}                -> {matches: TenderMatch[]}
 // Errors: any non-2xx returns {error: string}, safe to show to the user.
 export interface MatchResponse { matches: TenderMatch[] }
 export interface ApiError { error: string }

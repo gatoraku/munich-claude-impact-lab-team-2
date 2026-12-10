@@ -47,7 +47,7 @@ const wrap = (tag: string, text: string) =>
   `<${tag}>\n${text.replace(/<(?=\s*\/?\s*(website_text|company_description))/gi, "(")}\n</${tag}>`;
 
 export async function buildProfile(
-  input: { url?: string; text?: string },
+  input: { companyName?: string; url?: string; text?: string },
   deps: { ask?: AskJson; fetchSite?: (url: string) => Promise<string> } = {},
 ): Promise<Profile> {
   const { ask = askJson, fetchSite = fetchRealSite } = deps;
@@ -78,6 +78,7 @@ export async function buildProfile(
 
   return {
     ...draft,
+    companyName: input.companyName?.trim() || draft.companyName, // the user knows their own name best
     website,
     // A certificate whose number appears nowhere in the source was made up.
     certifications: draft.certifications.filter((name) => {

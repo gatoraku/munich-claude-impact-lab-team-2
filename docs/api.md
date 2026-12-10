@@ -4,15 +4,23 @@ Two calls, both `POST` with JSON. All types are in [`lib/types.ts`](../lib/types
 
 | Step | Call | Send | Get back |
 |---|---|---|---|
-| 1. Read the company | `/api/profile` | `{ "url": "example.de" }` or `{ "text": "We build..." }` | `Profile` |
+| 1. Read the company | `/api/profile` | `{ "companyName": "Example GmbH", "url": "example.de" }`, or `"text"` with a description instead of `"url"` | `Profile` |
 | 2. Let the user correct it | none | | the edited `Profile` |
-| 3. Find tenders | `/api/match` | `{ "profile": { ... } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
+| 3. Find tenders | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "run a cloud platform for a public authority", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
+
+**Ask the user for:**
+
+1. **Company name** and website, or a short description if there is no website
+2. **Purpose:** what they are looking for, in their own words
+3. **For how long:** how many months the contract or project should run. Send `null` for no preference.
+
+`goal` is optional. Without it, we match on the company profile alone.
 
 If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The message is written for users, so you can show it as it is.
 
 ## What to show for each match
 
-- **Tender:** `tender.title`, `tender.buyer`, `tender.deadline`, and a link to `tender.url`
+- **Tender:** `tender.title`, `tender.buyer`, `tender.deadline`, `tender.durationMonths` when known, and a link to `tender.url`
 - **Score:** `score` from 0 to 100. `null` means the notice lists no requirements we can check.
 - **Requirements:** `marks`, each `met`, `missing` or `ask`, with the `quote` from the notice and our `evidence`
 - **Improve your profile:** `tips`, with `impact` high, medium or low

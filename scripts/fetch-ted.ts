@@ -2,6 +2,7 @@
 // Contact persons, emails and phone numbers are never requested.
 import { writeFile } from "node:fs/promises";
 import type { Award, CompanySize, Tender } from "../lib/types";
+import { FIELDS, parseTender } from "../lib/ted";
 
 const API = "https://api.ted.europa.eu/v3/notices/search";
 const BASE = "buyer-country=DEU AND classification-cpv=72000000";
@@ -40,31 +41,15 @@ const day = (v: any) => list(v).map((s) => s.slice(0, 10)).sort();
 const SIZES = ["micro", "small", "medium", "large"];
 const size = (s?: string): CompanySize => (s && SIZES.includes(s) ? (s as CompanySize) : "unknown");
 const link = (id: string) => `https://ted.europa.eu/en/notice/-/detail/${id}`;
-const num = (v: any) => { const n = Number(list(v)[0]); return Number.isFinite(n) && n > 1 ? n : null; };
 
 const today = new Date().toISOString().slice(0, 10).replaceAll("-", "");
 
 const openRaw = await search(
   `${BASE} AND notice-type=cn-standard AND publication-date>=20260901 AND deadline-receipt-tender-date-lot>${today} SORT BY publication-date DESC`,
-  ["publication-number", "publication-date", "notice-title", "title-proc", "buyer-name", "buyer-city", "classification-cpv", "deadline-receipt-tender-date-lot",
-    "description-lot", "description-proc", "selection-criterion-description-lot", "award-criterion-description-lot", "estimated-value-proc", "estimated-value-cur-proc"],
+  FIELDS,
   250,
 );
-const tenders: Tender[] = openRaw.map((n) => ({
-  id: n["publication-number"],
-  title: text(n["title-proc"])[0] ?? text(n["notice-title"])[0] ?? "",
-  titleEn: list(n["notice-title"]?.eng)[0] ?? null,
-  buyer: uniq(text(n["buyer-name"]))[0] ?? "Unknown buyer",
-  buyerCity: uniq(text(n["buyer-city"]))[0] ?? null,
-  publishedAt: day(n["publication-date"])[0] ?? "",
-  deadline: day(n["deadline-receipt-tender-date-lot"]).at(-1) ?? "",
-  cpv: uniq(list(n["classification-cpv"])),
-  descriptions: uniq([...text(n["description-proc"]), ...text(n["description-lot"])]),
-  selectionCriteria: uniq(text(n["selection-criterion-description-lot"])),
-  awardCriteria: uniq(text(n["award-criterion-description-lot"])),
-  estimatedValueEur: list(n["estimated-value-cur-proc"])[0] === "EUR" ? num(n["estimated-value-proc"]) : null,
-  url: link(n["publication-number"]),
-}));
+const tenders: Tender[] = openRaw.map(parseTender);
 
 const awardRaw = await search(
   `${BASE} AND notice-type=can-standard AND publication-date>=20250101 SORT BY publication-date DESC`,

@@ -21,6 +21,7 @@
    "Preis"
   ],
   "estimatedValueEur": 650000,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/858326-2026"
  },
  {
@@ -53,6 +54,7 @@
    "Die Ermittlung des wirtschaftlichsten Angebots erfolgt gemäß dem vorgegebenen Wertungsschema im Leistungsverzeichnis des E-Vergabe-Portals. Diesem Wertungsschema liegt die reine Preiswertung nach UfAB 2018 zugrunde. Dabei ist einziges Zuschlagskriterium der Gesamtangebotspreis."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/858213-2026"
  },
  {
@@ -84,6 +86,7 @@
    "Preiskriterium für \"Niedrigster Preis (ohne Kriterien)\""
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/859014-2026"
  },
  {
@@ -112,6 +115,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": 680000,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/859477-2026"
  },
  {
@@ -143,6 +147,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 35,
   "url": "https://ted.europa.eu/en/notice/-/detail/857361-2026"
  },
  {
@@ -169,6 +174,7 @@
    "siehe Vergabeunterlagen"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/859427-2026"
  },
  {
@@ -193,6 +199,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 35,
   "url": "https://ted.europa.eu/en/notice/-/detail/857173-2026"
  },
  {
@@ -227,6 +234,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": 4200000,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/857740-2026"
  },
  {
@@ -253,6 +261,7 @@
    "https://fbhh-evergabe.web.hamburg.de/evergabe.bieter/api/supplier/external/subproject/35c39535-80cc-4ea2-8f2b-db76655edeb4/awardcriteria"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/858735-2026"
  },
  {
@@ -275,6 +284,7 @@
    "Die Qualität der Leistung wird auf Grundlage der Angaben im Teil \"Bewertungskriterien\" des TK-Kriterienkatalogs (Anlage A2) gemäß der fachlichen Bewertungsmatrix (Anlage W1) bewertet und in Leistungspunkten gemessen."
   ],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/858225-2026"
  },
  {
@@ -300,6 +310,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/858831-2026"
  },
  {
@@ -327,6 +338,7 @@
    "100% Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 72,
   "url": "https://ted.europa.eu/en/notice/-/detail/860693-2026"
  },
  {
@@ -354,6 +366,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/854518-2026"
  },
  {
@@ -386,6 +399,7 @@
    "Das wirtschaftlichste Angebot bestimmt sich nach dem besten Preis-Leistungs-Verhältnis. Das beste Preis-Leistungs-Verhältnis beinhaltet das Angebot mit den geringsten Jahreskosten."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 60,
   "url": "https://ted.europa.eu/en/notice/-/detail/854563-2026"
  },
  {
@@ -412,6 +426,7 @@
    "Angebotspreis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/855566-2026"
  },
  {
@@ -433,6 +448,7 @@
    "Please consult the procurement documents."
   ],
   "estimatedValueEur": 700000000,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/855788-2026"
  },
  {
@@ -455,6 +471,7 @@
    "Kriterium für die Auftragserteilung ist die Wirtschaftlichkeit des Angebots. Die Wirtschaftlichkeit der eingehenden Angebote bewertet die BITMARCK ausschließlich anhand des Kriteriums „Gesamtpreis (netto)“. Das Kriterium wird folglich mit 100% gewichtet."
   ],
   "estimatedValueEur": 2084398.24,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/855338-2026"
  },
  {
@@ -489,6 +506,7 @@
    "Preis"
   ],
   "estimatedValueEur": 9962377,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/854914-2026"
  },
  {
@@ -515,6 +533,7 @@
    "Die qualitative Bewertung erfolgt anhand der drei vom Bieter einzureichenden Angebotskonzepte: - Fachliches Implementierungskonzept - Technisches Integrationskonzept - Projekt- und Ressourcenplanung Die Konzepte werden anhand der in der Wertungsmatrix festgelegten zwölf Unterkriterien bewertet. Für jedes Unterkriterium werden entsprechend der beschriebenen Bewertungsskala 0, 2, 4 oder 6 Notenpunkte vergeben. Die jeweils erreichten Notenpunkte werden mit den Gewichtungspunkten des betreffenden Unterkriteriums multipliziert. Die Summe dieser Ergebnisse ergibt die erreichten Leistungspunkte (LP). Insgesamt können maximal 600 gewichtete Leistungspunkte erreicht werden. Die Qualitätspunkte (Q) werden wie folgt ermittelt: Q = (erreichte Leistungspunkte / 600) × 100 Die Qualitätswertung erfolgt somit anhand der maximal erreichbaren Leistungspunkte und unabhängig vom Qualitätsergebnis anderer Bieter. Die ermittelten Qualitätspunkte werden anschließend entsprechend der Gewichtung von 60 % berücksichtigt: Gewichtete Qualitätspunkte = Q × 0,60 Für jedes der drei Konzepte gilt eine Mindestqualitätsschwelle von 50 % der jeweils maximal erreichbaren Leistungspunkte: - Fachliches Implementierungskonzept: mindestens 105 von 210 Leistungspunkten - Technisches Integrationskonzept: mindestens 105 von 210 Leistungspunkten - Projekt- und Ressourcenplanung: mindestens 90 von 180 Leistungspunkten Erreicht ein Angebot in einem der drei Konzepte die jeweilige Mindestqualitätsschwelle nicht, wird es bei der weiteren Zuschlagswertung nicht berücksichtigt. Die Ergebnisse der drei Konzepte können insoweit nicht gegenseitig ausgeglichen werden."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 18,
   "url": "https://ted.europa.eu/en/notice/-/detail/854994-2026"
  },
  {
@@ -547,6 +566,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/855442-2026"
  },
  {
@@ -573,6 +593,7 @@
    "https://www.evergabe.bayern.de/evergabe.bieter/api/supplier/external/subproject/21cfc55f-08f6-4832-858d-d48b7017283b/awardcriteria Mindestanforderungen an das mit der Auftragsausführung betraute Personal: Das Projektteam umfasst mindestens eine Person, die im Wesentlichen mit der inhaltlichen Ausführung der geforderten Leistung (FIPS Support und Betrieb) betraut ist. Nachstehende Mindestanforderungen können durch dieselbe Person erfüllt werden: a) Fachhochschul- oder Hochschulabschluss im Bereich „Informatik oder vergleichbar“ b) mind. 3 Jahre Berufserfahrung im Bereich Support und Softwareentwicklung staatlicher, kameraler Fördermittelsysteme Hinweis: Für jede der nachstehenden Einzelanforderungen ist ein gesonderter Nachweis zu erbringen. Der Nachweis kann durch jeweils mindestens eine der im Projektteam vorgesehenen Personen erbracht werden. Als Nachweis genügt, dass die betreffende Person innerhalb der letzten drei Jahre entweder mindestens ein Jahr einschlägige Berufserfahrung, mindestens ein einschlägiges Projekt oder ein einschlägiges und zum Zeitpunkt des Angebots gültiges Zertifikat vorweisen kann. c) Nachweis von Erfahrung einer mit der Entwicklung und Support betrauten Person im Projektteam mit - Betrieb und Anwendung mit OTRS als Ticketsystem, das als Web-Anwendung vom organisationsübergreifenden Projektteam nutzbar ist und auch als E-Mail-Händler fungiert. - Entwicklung mit Weblogic – Oracle Weblogic Server, - Entwicklungsprojekte und Anwendungssupport für Oracle Forms und Reports, einschließlich Oracle Weblogic Server, insbesondere mit Oracle Fusion Middleware Portal Forms & Reports 12c bzw. Vorversionen; - Pflege und Entwicklung auf Basis von Forms 4.5 erstellter und fortlaufend migrierter Codes (die von vielen unterschiedlichen Programmierern erstellt wurden), - Entwicklung/Programmierung mit Apache POI, - Softwareentwicklung/-programmierung mit Java, - Entwicklung/Programmierung mit APEX, insbesondere auch mit der Migration von Oracle Forms auf APEX; - Entwicklung/Programmierung mit APEX, insbesondere auch mit der Migration von Oracle Forms auf APEX; - Entwicklung/Programmierung mit JQuery, - Softwareentwicklung/-programmierung mit CSS3, - Softwareentwicklung/-programmierung mit HTML5, - Formularserver CIT Intelliform insbesondere im Bereich der Entwicklung zur Logikübermittlung aus der Fachanwendung heraus, - Entwicklung/Programmierung von Schnittstellen mittels OSCI, - Entwicklung/Programmierung von Schnittstellen mittels SOAP-Webservice. d) Nachweis von Entwicklungs- und Betriebserfahrungen einer mit den Architekturkomponenten betrauten Person im Projektteam mit - Oracle Datenbank (Oracle 19c und Vorversionen), SQL, PL/SQL - Webutil - Apache Tomcat - Apache Webserver – Betrieb von einem Apache Webserver mit SSL- und SHA-2-Zertifikaten - dedizierte physikalische Windows Server 2012/2016 e) Nachweis von Erfahrung einer mit den System- und Betriebskomponenten betrauten Person im Projektteam mit - Entwicklung sowie dem Anwendungs- und Betriebssupport hinsichtlich des Parallelbetriebs von Oracle Weblogic Server und APEX - Entwicklung sowie dem Anwendungs- und Betriebssupport hinsichtlich der Übermittlung von Daten sowie Nachrichten an Online-Verfahren über eine OSCI-Schnittstelle f) Erklärung über sehr gute deutsche Sprachkenntnisse (muttersprachliches Niveau, C2) in Wort und Schrift für die vorgesehenen Personen, welche Außenkontakt mit Antragstellern, Anwendern und Auftraggebern haben. Zur qualitativen Wertung des Angebots wird folgendes objektives Kriterium zugrunde gelegt: Support- und Betriebskonzept (zu 100 %) Das Support- und Betriebskonzept muss plausibel aufzeigen, wie der Bieter die fachliche und technische Unterstützung des Auftraggebers beim Betrieb des Förderinformations- und Projektsteuerungssystems FIPS gewährleistet. Dabei ist insbesondere darzustellen, wie der Bieter eine zuverlässige, fachlich fundierte und reaktionsschnelle Unterstützung für die bestehenden Module BayDISCUR und ELAN sowie die hierzu bestehenden Schnittstellen sicherstellt. Insbesondere ist darauf einzugehen, wie Störungen, Supportanfragen, fachliche Rückfragen, technische Analysebedarfe sowie Änderungs- und Anpassungsanforderungen aufgenommen, bewertet, priorisiert, bearbeitet, dokumentiert und qualitätsgesichert abgeschlossen werden. Dabei ist zu berücksichtigen, dass FIPS seit dem Jahr 2004 im produktiven Einsatz ist, auf einer historisch gewachsenen Systemarchitektur beruht und für die Steuerung von Technologieförderprojekten sowie die haushaltsmäßige Verwaltung von Projektfördermitteln eingesetzt wird. Der Bieter soll daher plausibel darstellen, wie er mit der Komplexität eines fortentwickelten Bestandsverfahrens, den fachlichen Anforderungen aus der Fördermittelverwaltung, den technischen Abhängigkeiten der Module BayDISCUR und ELAN sowie den Schnittstellen zum bayerischen Formularserver umgeht. Weiterhin ist plausibel darzustellen, wie der Bieter sich in die Systemarchitektur, den Quellcode, bestehende Dokumentationen, fachliche Prozesse, Schnittstellen, Zuständigkeiten und bisherigen Supportstrukturen einarbeitet und ab wann er eine belastbare Leistungserbringung sicherstellen kann. Das Support- und Betriebskonzept soll 5 DIN-A4-Seiten oder alternativ 10 Präsentationsfolien nicht überschreiten. Bitte laden Sie das Konzept unter „Eigene Anlagen“ als PDF-Datei hoch."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/855878-2026"
  },
  {
@@ -605,6 +626,7 @@
    "https://www.evergabe.bayern.de/evergabe.bieter/api/supplier/external/subproject/2fd822fc-13fc-43ad-b3fc-a48b95cd4db3/awardcriteria"
   ],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/852807-2026"
  },
  {
@@ -648,6 +670,7 @@
    "Leistungspunktzahl (L) Die Leistungspunktzahl ist nicht das einzige Zuschlagskriterium und wird über die Dokumente „Kriterienkatalog LOS 2 (ANLAGE 2 a zum EVB-IT Systemvertrag LOS 2)\" und „Anlage zum Kriterienkatalog LOS 2 (ANLAGE 2 b zum EVB-IT Systemvertrag LOS 2)\" ermittelt. Die Ermittlung des Angebots, auf welches der Zuschlag erteilt werden soll, erfolgt nach der sogenannten erweiterten Richtwertmethode gemäß der „Unterlage für die Ausschreibung und Bewertung von IT-Leistungen 2018\", Stand: 25.04.2018, des Beauftragten der Bundesregierung für Informationstechnik (UfAB 2018). Bei der Ermittlung des wirtschaftlichsten Angebotes werden zwei Zuschlagskriterien bewertet: Preis und Qualität (Leistungspunkte). Der Schwankungsbereich beträgt 10%. Abschließendes Entscheidungskriterium ist die Leistungspunktzahl (L). Details siehe Ziff. 3.7 des Dokuments „Bewerbungsbedingungen LOS 2\". Gewichtung (Prozentanteil, genau): 50"
   ],
   "estimatedValueEur": 5975376.12,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/852387-2026"
  },
  {
@@ -670,6 +693,7 @@
    "Die Qualität der Leistung wird auf Grundlage der Angaben im Teil \"Bewertungskriterien\" des TK-Kriterienkatalogs (Anlage A2) gemäß der fachlichen Bewertungsmatrix (Anlage W1) bewertet und in Leistungspunkten gemessen."
   ],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/851359-2026"
  },
  {
@@ -697,6 +721,7 @@
    "Qualitätswertung nach Wertungsmatrix (Anlage 8.1)"
   ],
   "estimatedValueEur": 513416,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/851327-2026"
  },
  {
@@ -723,6 +748,7 @@
    "Preisbewertung"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/852832-2026"
  },
  {
@@ -752,6 +778,7 @@
    "Gesamtpreis Angebot"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 72,
   "url": "https://ted.europa.eu/en/notice/-/detail/851794-2026"
  },
  {
@@ -784,6 +811,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 33,
   "url": "https://ted.europa.eu/en/notice/-/detail/852423-2026"
  },
  {
@@ -808,6 +836,7 @@
    "Das Angebot mit dem niedrigsten Angebotspreis aller gültigen Angebote erhält den Zuschlag."
   ],
   "estimatedValueEur": 900000,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/853020-2026"
  },
  {
@@ -841,6 +870,7 @@
    "Die Punkte für den Preis werden wie folgt errechnet: Das Angebot mit dem geringsten Nettogesamtpreis für die ausgeschriebene Leistung (vgl. Preisblatt) erhält 5 Punkte. Für die preislich nachfolgenden Angebote wird die Punktzahl wie folgt bestimmt: Niedrigstpreis x 5 : Preis Bieter XY = Punktzahl Bieter XY"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/853301-2026"
  },
  {
@@ -865,6 +895,7 @@
    "Preis"
   ],
   "estimatedValueEur": 216000,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/850278-2026"
  },
  {
@@ -894,6 +925,7 @@
    "Der Wertungsgesamtpreis enthält die Summe aller Positionen der Anlage Preisblatt inkl. MwSt."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/849067-2026"
  },
  {
@@ -925,6 +957,7 @@
    "Qualifikation und Erfahrung der vorgesehenen Projektleitung (insb. anhand von persönlichen Referenzen; ggf. inkl. Präsentation)"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/849914-2026"
  },
  {
@@ -948,6 +981,7 @@
    "Details siehe Kapitel 6.2.1.4 der Leistungsbeschreibung"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 29,
   "url": "https://ted.europa.eu/en/notice/-/detail/850023-2026"
  },
  {
@@ -978,6 +1012,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/850430-2026"
  },
  {
@@ -1003,6 +1038,7 @@
    "Angebotspreis"
   ],
   "estimatedValueEur": 2352941.18,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/849264-2026"
  },
  {
@@ -1038,6 +1074,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/850231-2026"
  },
  {
@@ -1069,6 +1106,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/848519-2026"
  },
  {
@@ -1098,6 +1136,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 72,
   "url": "https://ted.europa.eu/en/notice/-/detail/846950-2026"
  },
  {
@@ -1125,6 +1164,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/844619-2026"
  },
  {
@@ -1156,6 +1196,7 @@
    "Bei der hier angewandten Einfachen Richtwertmethode wird das Verhältnis von Preis und Leistung als Quotient zu einer Kennzahl „Z“ errechnet: Dabei werden die Formelparameter wie folgt definiert: Z = Kennzahl für Preis Leistungsverhältnis des zu bewertenden Angebots L = Leistungspunktzahl (Bewertungspunkte x Gewichtungspunkte) des zu bewertenden Angebotes P = Preis (in EUR) des zu bewertenden Angebotes (= Wertungspreis gemäß Preisblatt) Z= L (Leistung) / P (Preis) Das wirtschaftlichste Angebot ist das Angebot, welches nach der einfachen Richtwertmethode die höchste Kennzahl Z aufweist."
   ],
   "estimatedValueEur": 723800,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/846739-2026"
  },
  {
@@ -1181,6 +1222,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/845653-2026"
  },
  {
@@ -1213,6 +1255,7 @@
    "Beschreibung: Grundlage der Bewertung ist der im Preisblatt ausgewiesene Gesamtangebotspreis/Wertungspreis brutto (inkl. Nachlass). Siehe Dokument „12_WER_2826“ Gewichtung: 100 %"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 39,
   "url": "https://ted.europa.eu/en/notice/-/detail/844332-2026"
  },
  {
@@ -1242,6 +1285,7 @@
    "Der Wertungsgesamtpreis enthält die Summe aller Positionen der Anlage Preisblatt inkl. MwSt."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/843182-2026"
  },
  {
@@ -1271,6 +1315,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/845906-2026"
  },
  {
@@ -1298,6 +1343,7 @@
    "Die Qualität ist nicht das einzige Zuschlagskriterium; alle Kriterien sind in den Vergabeunterlagen aufgeführt. Bewertung der Präsentation. https://www.meinauftrag.rib.de/public/DetailsByPlatformIdAndTenderId/platformId/1/tenderId/304526“"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/843546-2026"
  },
  {
@@ -1327,6 +1373,7 @@
    "Preis (Bewerbungsbedingungen 8.4)"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 2,
   "url": "https://ted.europa.eu/en/notice/-/detail/842505-2026"
  },
  {
@@ -1350,6 +1397,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/842669-2026"
  },
  {
@@ -1384,6 +1432,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/842688-2026"
  },
  {
@@ -1408,6 +1457,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/840542-2026"
  },
  {
@@ -1439,6 +1489,7 @@
    "siehe Vergabeunterlagen"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 16,
   "url": "https://ted.europa.eu/en/notice/-/detail/841717-2026"
  },
  {
@@ -1473,6 +1524,7 @@
    "Festpreise gemäß § 58 Abs. 2 Satz 2 VgV"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 72,
   "url": "https://ted.europa.eu/en/notice/-/detail/841676-2026"
  },
  {
@@ -1496,6 +1548,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/837197-2026"
  },
  {
@@ -1522,6 +1575,7 @@
    "siehe Vergabeunterlagen"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/838047-2026"
  },
  {
@@ -1548,6 +1602,7 @@
    "siehe Vergabeunterlagen"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/836607-2026"
  },
  {
@@ -1571,6 +1626,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 84,
   "url": "https://ted.europa.eu/en/notice/-/detail/836260-2026"
  },
  {
@@ -1599,6 +1655,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/835600-2026"
  },
  {
@@ -1629,6 +1686,7 @@
    "Leistungsbewertung gemäß Kriterienkatalog"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/836104-2026"
  },
  {
@@ -1661,6 +1719,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/838645-2026"
  },
  {
@@ -1693,6 +1752,7 @@
    "Die Ermittlung des wirtschaftlichsten Angebots erfolgt gemäß dem vorgegebenen Wertungsschema im Leistungsverzeichnis des E-Vergabe-Portals. Diesem Wertungsschema liegt die reine Preiswertung nach UfAB 2018 zugrunde. Dabei ist einziges Zuschlagskriterium der Gesamtangebotspreis."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/838919-2026"
  },
  {
@@ -1721,6 +1781,7 @@
    "Preiskriterium für \"Niedrigster Preis (ohne Kriterien)\""
   ],
   "estimatedValueEur": null,
+  "durationMonths": 25,
   "url": "https://ted.europa.eu/en/notice/-/detail/837036-2026"
  },
  {
@@ -1756,6 +1817,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/836255-2026"
  },
  {
@@ -1799,6 +1861,7 @@
    "Angebotspreis (Investitions- und Betriebskosten) inkl. Optionen"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 35,
   "url": "https://ted.europa.eu/en/notice/-/detail/837618-2026"
  },
  {
@@ -1820,6 +1883,7 @@
    "Please consult the procurement documents."
   ],
   "estimatedValueEur": 700000000,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/836778-2026"
  },
  {
@@ -1848,6 +1912,7 @@
    "Angebotswertungspreis auf Grundlage der jeweiligen Gesamtpreise für die Leistungsteile Bundesdruckerei und MWP"
   ],
   "estimatedValueEur": 622000,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/832181-2026"
  },
  {
@@ -1872,6 +1937,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/832403-2026"
  },
  {
@@ -1903,6 +1969,7 @@
    "Der Preis wird über das Preisblatt des Angebots ermittelt und entspricht dem Gesamtpreis des Angebots. Der der Wertung zugrunde liegende berechnete Preis P kann dem Register \"Gesamtpreis/PKZ\" des ausgefüllten Preisblatts entnommen werden. Dieser Gesamtpreis wird anhand der vom Bieter angebotenen Preise und des im Preisblatt dargestellten Wertungsmengengerüstes ermittelt. Die zum Zwecke der Ermittlung der Preiskennzahl P als fiktive Wertungssumme angenommenen Mengen und das Berechnungsverfahren können dem Preisblatt entnommen werden. Eine Abnahmeverpflichtung lässt sich aus den geschätzten Mengen im Preisblatt nicht herleiten."
   ],
   "estimatedValueEur": 3688000,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/833321-2026"
  },
  {
@@ -1926,6 +1993,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/834361-2026"
  },
  {
@@ -1952,6 +2020,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/832223-2026"
  },
  {
@@ -1978,6 +2047,7 @@
    "Qualitäten der zum Einsatz kommenden Mitarbeiter."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/832811-2026"
  },
  {
@@ -2015,6 +2085,7 @@
    "Preis"
   ],
   "estimatedValueEur": 815280.45,
+  "durationMonths": 57,
   "url": "https://ted.europa.eu/en/notice/-/detail/833305-2026"
  },
  {
@@ -2040,6 +2111,7 @@
    "Angebotspreis über die Grundlaufzeit des Vertrags"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 11,
   "url": "https://ted.europa.eu/en/notice/-/detail/833478-2026"
  },
  {
@@ -2068,6 +2140,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/832031-2026"
  },
  {
@@ -2097,6 +2170,7 @@
    "Gemäß Vergabeunterlagen, der Preis ist nicht das einzige Zuschlagskriterium, alle Kriterien sind nur in den Vergabeunterlagen aufgeführt"
   ],
   "estimatedValueEur": 256674.9,
+  "durationMonths": 57,
   "url": "https://ted.europa.eu/en/notice/-/detail/833504-2026"
  },
  {
@@ -2131,6 +2205,7 @@
    "Niedrigster Preis (Angebotssumme)"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 59,
   "url": "https://ted.europa.eu/en/notice/-/detail/833883-2026"
  },
  {
@@ -2157,6 +2232,7 @@
    "Nähere Informationen zu den Zuschlagskriterien ergeben sich aus den Angebotsunterlagen."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/834690-2026"
  },
  {
@@ -2176,6 +2252,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/831333-2026"
  },
  {
@@ -2207,6 +2284,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/829511-2026"
  },
  {
@@ -2228,6 +2306,7 @@
    "Please consult the procurement documents."
   ],
   "estimatedValueEur": 13000000,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/829229-2026"
  },
  {
@@ -2262,6 +2341,7 @@
    "Niedrigster Preis (Angebotssumme)"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 59,
   "url": "https://ted.europa.eu/en/notice/-/detail/830612-2026"
  },
  {
@@ -2281,6 +2361,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/831551-2026"
  },
  {
@@ -2304,6 +2385,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/831595-2026"
  },
  {
@@ -2332,6 +2414,7 @@
    "Die Ermittlung des wirtschaftlichsten Angebots erfolgt anhand der einfachen Richtwertmethode. Die Angaben hier erfolgen aus rein technischen Gründen."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/825498-2026"
  },
  {
@@ -2362,6 +2445,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": 600000,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/827786-2026"
  },
  {
@@ -2388,6 +2472,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 51,
   "url": "https://ted.europa.eu/en/notice/-/detail/826794-2026"
  },
  {
@@ -2418,6 +2503,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/826634-2026"
  },
  {
@@ -2449,6 +2535,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 35,
   "url": "https://ted.europa.eu/en/notice/-/detail/826572-2026"
  },
  {
@@ -2472,6 +2559,7 @@
    "Details siehe Kapitel 6.2.1.4 der Leistungsbeschreibung"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 29,
   "url": "https://ted.europa.eu/en/notice/-/detail/826054-2026"
  },
  {
@@ -2495,6 +2583,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/825854-2026"
  },
  {
@@ -2527,6 +2616,7 @@
    "Das Zuschlagskriterium \"Leistungsfähigkeit\" bewertet die Leistungsfähigkeit des angebotenen Systems. Um die Leistungsfähigkeit nachzuweisen, welche Anforderungen der Auftraggeberin erfüllt werden können, muss die beigefügte Tabelle \"Leistungsverzeichnis\" ausgefüllt werden. Die Anforderungen werden im Tabellenblatt \"Leistungsfähigkeit\" beschrieben. Das System muss mindestens die definierten Ausschluss-Kriterien erfüllen. Umso mehr Anforderungen des \"Leistungsverzeichnisses\" das System realisieren kann, desto mehr Punkte erhält dieses für seine Leistungsfähigkeit. Die Punkteberechnung wird in der beigefügten Tabelle des Leistungsverzeichnisses dargestellt."
   ],
   "estimatedValueEur": 252000,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/827543-2026"
  },
  {
@@ -2552,6 +2642,7 @@
    "Alleiniges Zuschlagskriterium ist der Preis. Das wirtschaftlichste Angebot ist dasjenige mit dem niedrigsten Bewertungspreis. Der Bewertungspreis wird wie folgt berechnet: Die im Angebotsschreiben angegebenen Einzelpreise werden mit den dort ebenfalls dargestellten Faktoren multipliziert. Diese Zwischenergebnisse werden zu einer Gesamtsumme addiert. Diese Gesamtsumme ist der Bewertungspreis. Eine detaillierte Tabelle ist in den Bewerbungsbedingungen (Kapitel 6) dargestellt."
   ],
   "estimatedValueEur": 550450,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/823228-2026"
  },
  {
@@ -2573,6 +2664,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": 896000,
+  "durationMonths": 62,
   "url": "https://ted.europa.eu/en/notice/-/detail/820479-2026"
  },
  {
@@ -2601,6 +2693,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 120,
   "url": "https://ted.europa.eu/en/notice/-/detail/822406-2026"
  },
  {
@@ -2628,6 +2721,7 @@
    "Die qualitativen Kriterien (siehe \"Bewertungsmatrix\") werden jeweils durch ein Bewertungsgremium anhand der in den Vergabeunterlagen bekannt gegebenen Bewertungsmaßstäbe bewertet. Für jedes Kriterium werden im Konsens Punkte von 0 bis 5 vergeben: 0 Punkte = nicht erfüllt 1 Punkt = kaum erfüllt 2 Punkte = teilweise erfüllt 3 Punkte = erfüllt 4 Punkte = sehr gut erfüllt 5 Punkte = übertrifft die Erwartungen Bewertet werden: Scope- und Zielbildverständnis: 10 % Streamlead und Multi-Provider-Steuerung: 15 % SOC/SIEM und Incident Response: 15 % Security-/IAM-Architektur: 10 % TSS-G, SzA und Compliance: 10 % Deliverables, Messbarkeit und eigenständige Delivery: 10 % Ressourcen, Verfügbarkeit und Kontinuität: 25 % Ramp-up und Kontextverständnis: 5 % Mindestschwellen und Zuschlagsfähigkeit Ein Angebot ist nur zuschlagsfähig, wenn die in der Bewertungsmatrix als \"Muss\" gekennzeichneten Kriterien mindestens mit 3 Punkten bewertet wurden. Das Preiskriterium unterliegt keiner Mindestschwelle und fließt ausschließlich entsprechend seiner Gewichtung in die Gesamtpunktzahl ein. Die gewichtete Gesamtpunktzahl wird wie folgt ermittelt: Gesamtpunktzahl = Preis-Punkte + Qualitäts-Punkte Den Zuschlag erhält das zuschlagsfähige Angebot mit der höchsten Gesamtpunktzahl."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 5,
   "url": "https://ted.europa.eu/en/notice/-/detail/824012-2026"
  },
  {
@@ -2664,6 +2758,7 @@
    "Preis der optionalen Leistungen"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 11,
   "url": "https://ted.europa.eu/en/notice/-/detail/821691-2026"
  },
  {
@@ -2687,6 +2782,7 @@
    "Details entnehmen Sie bitte Kapitel 6.2.1.4 der Leistungsbeschreibung"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 21,
   "url": "https://ted.europa.eu/en/notice/-/detail/823519-2026"
  },
  {
@@ -2722,6 +2818,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/822518-2026"
  },
  {
@@ -2747,6 +2844,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/817842-2026"
  },
  {
@@ -2781,6 +2879,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": 4200000,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/819424-2026"
  },
  {
@@ -2813,6 +2912,7 @@
    "Der Preis (in EUR, netto) wird ermittelt aus der Wertungssumme des Angebots. Die Wertungssumme (in EUR, netto) wird aus der nachgerechneten Angebotssumme unter Berücksichtigung preislich günstigerer Grund- oder Wahlpositionen, alle optionalen Leistungspositionen sowie eines eventuellen Nachlasses ohne Bedingungen ermittelt."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 13,
   "url": "https://ted.europa.eu/en/notice/-/detail/819280-2026"
  },
  {
@@ -2839,6 +2939,7 @@
    "einfache Richtwertmethode"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/819511-2026"
  },
  {
@@ -2872,6 +2973,7 @@
    "Um die maximale Qualitätspunktzahl zu erreichen, muss der Bieter pro Frage im Qualitativen Fragebogen (Anlage E.1) eine wirtschaftliche, klar nachvollziehbare, praktikable und methodisch korrekte Lösung vorschlagen. Für die Fragen eins und zwei werden ausschließlich die Punktzahlen - 0, 5, 10, 15 oder 20 Punkte - vergeben. Eine Bepunktung außerhalb dieser explizit genannten Stufen erfolgt nicht."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/818001-2026"
  },
  {
@@ -2891,6 +2993,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/815098-2026"
  },
  {
@@ -2915,6 +3018,7 @@
    "https://bieterzugang.deutsche-evergabe.de/evergabe.bieter/api/supplier/external/subproject/827c39c1-5af0-477e-ab25-2a410371e023/awardcriteria"
   ],
   "estimatedValueEur": 1500000,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/815095-2026"
  },
  {
@@ -2947,6 +3051,7 @@
    "Die Ermittlung des wirtschaftlichsten Angebots erfolgt gemäß dem vorgegebenen Wertungsschema im Leistungsverzeichnis des E-Vergabe-Portals. Diesem Wertungsschema liegt die reine Preiswertung nach UfAB 2018 zugrunde. Dabei ist einziges Zuschlagskriterium der Gesamtangebotspreis."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/814422-2026"
  },
  {
@@ -2984,6 +3089,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/816181-2026"
  },
  {
@@ -3009,6 +3115,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/817522-2026"
  },
  {
@@ -3033,6 +3140,7 @@
    "Das preislich günstigste Angebot erhält den Zuschlag."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/813673-2026"
  },
  {
@@ -3056,6 +3164,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/813105-2026"
  },
  {
@@ -3079,6 +3188,7 @@
    "Das Angebot mit dem niedrigsten Preis erhält den Zuschlag zur Auftragsausführung."
   ],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/813989-2026"
  },
  {
@@ -3104,6 +3214,7 @@
    "https://bieterzugang.deutsche-evergabe.de/evergabe.bieter/api/supplier/external/subproject/c576b6c8-a838-4937-9de9-b33f7da4b784/awardcriteria"
   ],
   "estimatedValueEur": 160000,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/811672-2026"
  },
  {
@@ -3125,6 +3236,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/811959-2026"
  },
  {
@@ -3153,6 +3265,7 @@
    "25% Bietergespräch, siehe Anlage 26001 Bewertungskriterien inkl. Bietergespräch"
   ],
   "estimatedValueEur": 450000,
+  "durationMonths": 60,
   "url": "https://ted.europa.eu/en/notice/-/detail/813067-2026"
  },
  {
@@ -3183,6 +3296,7 @@
    "Gesamtpreis Grundleistung brutto"
   ],
   "estimatedValueEur": 59100,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/807412-2026"
  },
  {
@@ -3214,6 +3328,7 @@
    "Erfahrung und Qualifikation der einzusetzenden Schulungsleiter. Einzelheiten ergeben sich aus den Vergabeunterlagen."
   ],
   "estimatedValueEur": 5000000,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/809141-2026"
  },
  {
@@ -3240,6 +3355,7 @@
    "Bewertung des einzureichenden Konzepts zur Bestandsaufnahme bzw. Ermittlung des aktuellen Datenschutzniveaus sowie der Darstellung der fachlichen Abdeckung der an den Datenschutz angrenzenden Fachgebiete entsprechend der Leistungsbeschreibung (max. 4 DIN-A4-Seiten) (Gewichtung: 45 %) - inkl. nachgewiesener Expertise"
   ],
   "estimatedValueEur": 405000,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/810370-2026"
  },
  {
@@ -3264,6 +3380,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/809983-2026"
  },
  {
@@ -3294,6 +3411,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/809254-2026"
  },
  {
@@ -3323,6 +3441,7 @@
    "Evaluation price (P) in accordance with Annex A."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 7,
   "url": "https://ted.europa.eu/en/notice/-/detail/808237-2026"
  },
  {
@@ -3347,6 +3466,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/807708-2026"
  },
  {
@@ -3374,6 +3494,7 @@
    "Preis (max. 850 Zuschlagspunkte). Der Bieter mit der jeweils niedrigsten auf dem „Preisblatt“ angebotenen Gesamtpreis erhält die volle Zuschlagspunktzahl. Der niedrigste angebotene Gesamtpreis fungiert hierbei zugleich als Referenzwert. Die anderen Bieter erhalten eine proportional niedrigere Zuschlagspunktzahl."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/810737-2026"
  },
  {
@@ -3395,6 +3516,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/807367-2026"
  },
  {
@@ -3428,6 +3550,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/810715-2026"
  },
  {
@@ -3452,6 +3575,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/810262-2026"
  },
  {
@@ -3481,6 +3605,7 @@
    "Gemäß Vergabeunterlagen."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/806015-2026"
  },
  {
@@ -3511,6 +3636,7 @@
    "kalkulatorischer Angebotspreis gemäß Angebotsvordruck (Hinweis: erweiterte Richtwertmethode (Schwankungsbereich 10%) mit dem Zuschlagskriterium Leistung)"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/803967-2026"
  },
  {
@@ -3537,6 +3663,7 @@
    "https://bieter.ehealth-evergabe.de/bieter/api/supplier/external/subproject/a0346b22-495b-4f48-8a48-fb017407fdf6/awardcriteria"
   ],
   "estimatedValueEur": 1000,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/804162-2026"
  },
  {
@@ -3572,6 +3699,7 @@
    "Es werden für das Konzept/ den Beschreibenden Teil maximal 70 Qualitätspunkte vergeben. Dieser wird jeweils anhand der folgenden, gewichteten Unterkriterien bewertet: A. Fachliches Angebot 1. Anlassbezogene Funktionen der Werkleistung: 9 % 2. Zertifizierung: 9 % 3. Datenlebenszyklus, Speicherung, Löschung und Aufbewahrung: 9 % 4. Schnittstelle und Einsatz der Werkleistung: 9 % 5. Inhalt vergangener Dienstleistungen und zukünftige Funktionalitäten: 9 % 6. Qualifikation / Schulung der Mitarbeiter:innen: 10 % B. Einführung der Werkleistung 1 Einführung der Werkleistung: 5 % 2 Qualitätssicherung und Test im Rahmen der Einführung bei der NRW.BANK: 5 % 3 Exit- Strategie: 5 %"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 84,
   "url": "https://ted.europa.eu/en/notice/-/detail/804447-2026"
  },
  {
@@ -3598,6 +3726,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/805814-2026"
  },
  {
@@ -3625,6 +3754,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 15,
   "url": "https://ted.europa.eu/en/notice/-/detail/805298-2026"
  },
  {
@@ -3655,6 +3785,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/806143-2026"
  },
  {
@@ -3681,6 +3812,7 @@
    "Niedrigster Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 60,
   "url": "https://ted.europa.eu/en/notice/-/detail/806276-2026"
  },
  {
@@ -3705,6 +3837,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/804302-2026"
  },
  {
@@ -3737,6 +3870,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/807191-2026"
  },
  {
@@ -3766,6 +3900,7 @@
    "kalkulatorischer Angebotspreis gemäß Angebotsvordruck (Hinweis: erweiterte Richtwertmethode (Schwankungsbereich 10%) mit dem Zuschlagskriterium Leistung)"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/803034-2026"
  },
  {
@@ -3790,6 +3925,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/803639-2026"
  },
  {
@@ -3819,6 +3955,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/800874-2026"
  },
  {
@@ -3853,6 +3990,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": 4200000,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/802570-2026"
  },
  {
@@ -3879,6 +4017,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 71,
   "url": "https://ted.europa.eu/en/notice/-/detail/801623-2026"
  },
  {
@@ -3902,6 +4041,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/799995-2026"
  },
  {
@@ -3929,6 +4069,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 15,
   "url": "https://ted.europa.eu/en/notice/-/detail/799650-2026"
  },
  {
@@ -3948,6 +4089,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/800026-2026"
  },
  {
@@ -3978,6 +4120,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": 5500000,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/794553-2026"
  },
  {
@@ -3999,6 +4142,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/795645-2026"
  },
  {
@@ -4026,6 +4170,7 @@
    "Der Zuschlag wird auf das wirtschaftlichste Angebot erteilt. Ausschlaggebend für die Wirtschaftlichkeit ist die Bewertung der Angebote anhand folgender HauptKriterien: Preis zu 50 % und Qualität zu 50 %. Das Haupt-Kriterium Qualität wird anhand der einzureichenden Konzepte unter Anwendung der in der Anlage „Bewertungsmatrix Qualität“ aufgeführten Unterkriterien bewertet. Für jedes Unterkriterium werden Bewertungspunkte (BP) vergeben. Die Höhe richtet sich dabei nach dem jeweils erzielten Erfüllungsgrad. Die jedem Erfüllungsgrad zugewiesenen Bewertungspunkte sind der Anlage „Bewertungsmatrix Qualität“ zu entnehmen."
   ],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/796142-2026"
  },
  {
@@ -4054,6 +4199,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 120,
   "url": "https://ted.europa.eu/en/notice/-/detail/793740-2026"
  },
  {
@@ -4081,6 +4227,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": 6000000,
+  "durationMonths": 60,
   "url": "https://ted.europa.eu/en/notice/-/detail/790747-2026"
  },
  {
@@ -4108,6 +4255,7 @@
    "100% Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 72,
   "url": "https://ted.europa.eu/en/notice/-/detail/791490-2026"
  },
  {
@@ -4133,6 +4281,7 @@
    "siehe Vergabeunterlagen"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/789977-2026"
  },
  {
@@ -4154,6 +4303,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/792650-2026"
  },
  {
@@ -4179,6 +4329,7 @@
    "Präsentation"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 60,
   "url": "https://ted.europa.eu/en/notice/-/detail/792629-2026"
  },
  {
@@ -4207,6 +4358,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 120,
   "url": "https://ted.europa.eu/en/notice/-/detail/788871-2026"
  },
  {
@@ -4232,6 +4384,7 @@
    "Das preislich günstigste Angebot erhält den Zuschlag."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/788661-2026"
  },
  {
@@ -4258,6 +4411,7 @@
    "Preiskriterium für \"Niedrigster Preis (ohne Kriterien)\""
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/789259-2026"
  },
  {
@@ -4287,6 +4441,7 @@
    "Gemäß Vergabeunterlagen."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/787822-2026"
  },
  {
@@ -4313,6 +4468,7 @@
    "https://fbhh-evergabe.web.hamburg.de/evergabe.bieter/api/supplier/external/subproject/35c39535-80cc-4ea2-8f2b-db76655edeb4/awardcriteria"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/786619-2026"
  },
  {
@@ -4338,6 +4494,7 @@
    "Den Zuschlag erhält der Bieter mit dem wirtschaftlichstem Angebot auf Basis der Gewichtung 100 % Preis, gemäß den Angaben in der Bietererklärung Preis."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/789314-2026"
  },
  {
@@ -4372,6 +4529,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/786359-2026"
  },
  {
@@ -4398,6 +4556,7 @@
    "60 % Die Bewertung der technischen Kompetenz erfolgt anhand eines schriftlich ausgearbeiteten technischen Lösungsansatzes zu einer bereitgestellten technischen Aufgabenstellung sowie einer anschließenden persönlichen Präsentation und eines technischen Fachgesprächs. (Siehe hierzu Anlage 02 Zuschlagskriterien und Bewertung)"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/784542-2026"
  },
  {
@@ -4417,6 +4576,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/784655-2026"
  },
  {
@@ -4439,6 +4599,7 @@
    "Preis"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 41,
   "url": "https://ted.europa.eu/en/notice/-/detail/785023-2026"
  },
  {
@@ -4463,6 +4624,7 @@
    "Der Zuschlag wird auf das unter Berücksichtigung aller Umstände wirtschaftlichste Angebot erteilt. Für die Ermittlung des wirtschaftlichsten Angebots ist ausschließlich der Endpreis (netto) maßgebend. Bei Gleichstand entscheidet das Los."
   ],
   "estimatedValueEur": null,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/785501-2026"
  },
  {
@@ -4484,6 +4646,7 @@
   "selectionCriteria": [],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/785299-2026"
  },
  {
@@ -4512,6 +4675,7 @@
    "Der Preis wird aus der Wertungssumme des Angebotes ermittelt"
   ],
   "estimatedValueEur": null,
+  "durationMonths": 48,
   "url": "https://ted.europa.eu/en/notice/-/detail/785183-2026"
  },
  {
@@ -4544,6 +4708,7 @@
    "Das Zuschlagskriterium \"Leistungsfähigkeit\" bewertet die Leistungsfähigkeit des angebotenen Systems. Um die Leistungsfähigkeit nachzuweisen, welche Anforderungen der Auftraggeberin erfüllt werden können, muss die beigefügte Tabelle \"Leistungsverzeichnis\" ausgefüllt werden. Die Anforderungen werden im Tabellenblatt \"Leistungsfähigkeit\" beschrieben. Das System muss mindestens die definierten Ausschluss-Kriterien erfüllen. Umso mehr Anforderungen des \"Leistungsverzeichnisses\" das System realisieren kann, desto mehr Punkte erhält dieses für seine Leistungsfähigkeit. Die Punkteberechnung wird in der beigefügten Tabelle des Leistungsverzeichnisses dargestellt."
   ],
   "estimatedValueEur": 252000,
+  "durationMonths": 12,
   "url": "https://ted.europa.eu/en/notice/-/detail/777635-2026"
  },
  {
@@ -4567,6 +4732,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": null,
   "url": "https://ted.europa.eu/en/notice/-/detail/745183-2026"
  },
  {
@@ -4589,6 +4755,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 36,
   "url": "https://ted.europa.eu/en/notice/-/detail/701477-2026"
  },
  {
@@ -4612,6 +4779,7 @@
   ],
   "awardCriteria": [],
   "estimatedValueEur": null,
+  "durationMonths": 24,
   "url": "https://ted.europa.eu/en/notice/-/detail/668378-2026"
  }
 ]

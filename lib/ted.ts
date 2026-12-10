@@ -13,12 +13,13 @@ const CACHE_ENTRIES = 50;
 
 type Raw = Record<string, any>;
 
-// ---------- Parsing (same mapping as scripts/fetch-ted.ts) ----------
+// ---------- Parsing (also used by scripts/fetch-ted.ts) ----------
 
-const FIELDS = [
+export const FIELDS = [
   "publication-number", "publication-date", "notice-title", "title-proc", "buyer-name", "buyer-city", "classification-cpv",
   "deadline-receipt-tender-date-lot", "description-lot", "description-proc", "selection-criterion-description-lot",
   "award-criterion-description-lot", "estimated-value-proc", "estimated-value-cur-proc",
+  "duration-period-value-lot", "duration-period-unit-lot", "contract-duration-start-date-lot", "contract-duration-end-date-lot",
   "title-lot", "procedure-identifier", // only for ranking and for spotting corrected notices
 ];
 
@@ -29,6 +30,18 @@ const EMAIL = /[\w.+-]+@[\w-]+\.[\w.]+/g;
 const clean = (s: string) => s.replace(EMAIL, "").trim();
 const uniq = (a: string[]) => [...new Set(a.map(clean).filter(Boolean))];
 const days = (v: any) => list(v).map((s) => s.slice(0, 10)).sort();
+
+const MONTHS: Record<string, number> = { DAY: 1 / 30.4, WEEK: 7 / 30.4, MONTH: 1, YEAR: 12 };
+
+/** Contract length in months: the longest lot, from the stated period or else from start and end date. */
+function duration(raw: Raw): number | null {
+  const values = list(raw["duration-period-value-lot"]), units = list(raw["duration-period-unit-lot"]);
+  const stated = values.length === units.length ? values.map((v, i) => Number(v) * (MONTHS[units[i]] ?? NaN)) : [];
+  const starts = list(raw["contract-duration-start-date-lot"]), ends = list(raw["contract-duration-end-date-lot"]);
+  const dated = starts.length === ends.length ? starts.map((s, i) => (Date.parse(ends[i].slice(0, 10)) - Date.parse(s.slice(0, 10))) / (30.4 * DAY)) : [];
+  const valid = (stated.some((m) => m > 0) ? stated : dated).filter((m) => m > 0 && m <= 240);
+  return valid.length ? Math.max(1, Math.round(Math.max(...valid))) : null;
+}
 
 export function parseTender(raw: Raw): Tender {
   const id = list(raw["publication-number"])[0] ?? "";
@@ -47,6 +60,7 @@ export function parseTender(raw: Raw): Tender {
     selectionCriteria: uniq(text(raw["selection-criterion-description-lot"])),
     awardCriteria: uniq(text(raw["award-criterion-description-lot"])),
     estimatedValueEur: inEur && Number.isFinite(value) && value > 1 ? value : null, // 0 and 1 are used as fillers
+    durationMonths: duration(raw),
     url: `https://ted.europa.eu/en/notice/-/detail/${id}`,
   };
 }
