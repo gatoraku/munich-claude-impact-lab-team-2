@@ -8,12 +8,22 @@ import { eligibilityFor } from "./eligibility";
 import { grantAsTender, grantWarning, shortlistGrants } from "./grants";
 import { checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
-import { mergeTenders, oncePerTitle, searchTenders } from "./ted";
+import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
 import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, SearchGoal, Tender, TenderMatch } from "./types";
 
 const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[])];
 const grants = grantData as Grant[];
 const awards = awardData as Award[];
+
+const MAX_CANDIDATES = 80;
+
+/** Keeps the list Claude reads short: the best hits for each service in turn, then the newest tenders to fill up. */
+function candidates(profile: Profile, all: Tender[]): Tender[] {
+  const hits = [...profile.services, ...profile.technologies].slice(0, 15).map((s) => searchSaved(s, all, { limit: 20 }).map((h) => h.tender));
+  const inTurn = Array.from({ length: 20 }, (_, i) => hits.flatMap((h) => h[i] ?? [])).flat();
+  const newest = [...all].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return [...new Set([...inTurn, ...newest])].slice(0, MAX_CANDIDATES);
+}
 
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
 export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5): Promise<MatchResponse> {
@@ -21,7 +31,7 @@ export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 
   const wanted = goal?.purpose.trim() ? { ...profile, services: [goal.purpose, ...profile.services] } : profile;
   // Live results first; the saved copy keeps working when TED is slow or down.
   const all = oncePerTitle(mergeTenders(await searchTenders(wanted), tenders));
-  const picked = await shortlist(profile, all, { limit, goal });
+  const picked = await shortlist(profile, candidates(wanted, all), { limit, goal });
   const results = await Promise.allSettled(picked.map(async (tender): Promise<TenderMatch> => {
     const { summary, marks, tips } = await checkTender(profile, tender, { goal });
     const score = scoreMatch(marks);

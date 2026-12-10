@@ -106,12 +106,13 @@ describe("shortlist", () => {
 
   test("sends the same system text for every company, date and input order", async () => {
     const { ask, calls } = fake({ ids: [] });
-    await shortlist(profile, open, { ask, today });
-    await shortlist({ ...profile, companyName: "Other AG" }, [...open].reverse(), { ask, today: "2026-12-08", limit: 3 });
+    const some = open.slice(0, 80); // as many as the pipeline sends
+    await shortlist(profile, some, { ask, today });
+    await shortlist({ ...profile, companyName: "Other AG" }, [...some].reverse(), { ask, today: "2026-12-08", limit: 3 });
     expect(calls[0].system).toBe(calls[1].system);
     expect(calls[0].system).not.toContain("Isar Code");
     expect(calls[0].user).toContain("Isar Code");
-    expect(calls[0].system.length).toBeLessThan(100_000);
+    expect(calls[0].system.length).toBeLessThan(60_000);
   });
 
   test("makes no call when nothing is open", async () => {
