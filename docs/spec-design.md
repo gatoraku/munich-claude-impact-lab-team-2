@@ -119,3 +119,13 @@ Codex judged the arc clear enough of the EU emblem only with the mitigations alr
 ## Rules from Vahid (issue 35) that apply to our screens
 
 Many icons, always next to a word (inline SVG, no package). Real tabs for the views (expert and keyword view as a tablist with keyboard arrows). Very short texts, no paragraphs on the start and review screens. Neutral words: we are a public platform, so no winning slogans; the tagline is "Where companies and public offices meet." Link to /demo, /buyer and /phone from the header as plain links.
+
+## Round 1 Codex review, remaining resolutions (second pass)
+
+- Quote link (finding 2): the API already replaces each returned quote with the exact substring of the source text and drops marks it cannot verify. So the UI highlights the verified quote and never shows "quote not found"; drop that wording. A requirement with no returned mark is shown as "not verified" (the no-marks wording already in the fixes). Repeated phrases: highlight the first occurrence and test one repeated phrase.
+- Arc (finding 4): make the arc shallower (about 160 to 180 degrees, a rising curve, not near a ring). Do not frame the result table with it: on the start screen the arc sits above the preview, never around it. Next to the Sources strip add: "Independent service. Sources are not partners or endorsers." Legal clearance before any public host stays an owner task.
+- Accessibility (finding 5): decorative stars aria-hidden. Steps use aria-current="step" plus visible text such as "Step 2 of 3, Profile". The loader has one polite status region with a short sentence that changes per stage, not per star. Add to the critique: reduced motion checked, and a screen reader order check described in words.
+- Data date (finding 6): the page shows "Data as of" only if the app has a real timestamp; the saved examples carry 10 Dec 2026. Otherwise omit the date.
+- Validation (finding 7): validate every field the UI reads, in both profile and matrix answers, and show the retry message on failure.
+- Fonts (finding 8): two families: serif for headings and quoted programme text, system sans for everything else, with the system monospace allowed only for numbers inside tables as a tabular-number setting. This is a stated exception to docs/design-rules.md. Mobile at 390px: the start screen is one column (form first, then preview, arc 160px above the form), the review screen puts the four questions above the fields, and the table becomes cards.
+- Independent review (finding 9): after Muse, an Opus Claude session (not the builder) reviews screenshots at both widths, runs the five-second test, and checks the loading state and one error state. Then Codex red-teams the diff.
