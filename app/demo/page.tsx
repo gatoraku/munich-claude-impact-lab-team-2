@@ -132,7 +132,7 @@ export default function Demo() {
   return (
     <main className={css.page}>
       <header className={css.top}>
-        <nav className={css.sides}><a aria-current="page">For companies</a><a href="/buyer">For public offices</a></nav>
+        <nav className={css.sides}><a aria-current="page">For companies</a><a href="/buyer">For public offices</a><a className={css.phoneLink} href="/phone">On your phone</a></nav>
         <h1>Win public contracts you can&rsquo;t win alone.</h1>
         <p>See which tenders and grants may fit your company, what is missing, and who has a public record of it.</p>
         <form onSubmit={checkLive} className={css.form}>

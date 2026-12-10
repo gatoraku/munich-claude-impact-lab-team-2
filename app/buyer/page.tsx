@@ -55,7 +55,7 @@ export default function Buyer() {
   return (
     <main className={base.page}>
       <header className={base.top}>
-        <nav className={base.sides}><a href="/demo">For companies</a><a aria-current="page">For public offices</a></nav>
+        <nav className={base.sides}><a href="/demo">For companies</a><a aria-current="page">For public offices</a><a className={base.phoneLink} href="/phone">On your phone</a></nav>
         <h1>Get more bids for your next tender.</h1>
         <p>Check a tender before you publish it: which rules may keep small companies away, and how could they be fairer?</p>
       </header>

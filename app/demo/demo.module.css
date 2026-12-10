@@ -72,3 +72,7 @@
 .sides { display: flex; gap: 4px; margin-bottom: 18px; }
 .sides a { padding: 6px 14px; border-radius: 99px; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
 .sides a[href]:hover { background: var(--tint); } .sides a[aria-current] { background: var(--ink); color: #fff; }
+/* Hidden on phones, and inside the phone on /phone. */
+@media (max-width: 500px) { .sides .phoneLink { display: none; } }
+/* iPhones zoom in on fields with smaller text. */
+@media (max-width: 700px) { .page input, .page textarea { font-size: 16px; } }

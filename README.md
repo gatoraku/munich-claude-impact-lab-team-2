@@ -46,6 +46,8 @@ Everything is live, without slides. Start the app as described in [Run it](#run-
 3. Answer **No** to the English-language reference. Companies with a public record of similar work appear.
 4. Switch to **For public offices** and open the same tender from the other side.
 
+**On a phone:** open <http://localhost:3000/phone> to use the app inside a phone. Once the site is online, Safari's **Add to Home Screen** puts it on an iPhone with its own icon.
+
 Saved results work without wifi and without an API key. "Check live" runs the real check.
 
 ## How we built it with Claude
@@ -98,7 +100,7 @@ bun run dev
 
 | Folder | What is in it |
 |---|---|
-| [`app/`](app) | The pages (`/demo`, `/buyer`) and the API |
+| [`app/`](app) | The pages (`/demo`, `/buyer`, `/phone`) and the API |
 | [`lib/`](lib/README.md) | The logic, one file per job, with tests next to it |
 | [`data/`](data/README.md) | All data as JSON, with sources and terms |
 | [`docs/`](docs/README.md) | API guide, funding logic and our research |
