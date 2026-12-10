@@ -42,11 +42,11 @@ Numbers are from 10 December 2026. Sources and terms are in [`data/README.md`](d
 
 ## Demo
 
-No slides, everything live:
+No slides, everything live. Run `bun install` and `bun --bun next dev`, then open <http://localhost:3000/demo>:
 
 1. Enter **AWARE7 GmbH**, a security company with "penetration testing" as its goal.
 2. See the Bundesbank's penetration-testing contract at the top, with each requirement and the official sentence behind it.
-3. See what is missing, who won it last time, and which companies could bid together with AWARE7.
+3. See who won it last time. Answer "No" to the English-language reference, and companies with a public record of similar work appear.
 
 The results of three companies are saved in `data/examples.json`, so the demo also works without wifi.
 

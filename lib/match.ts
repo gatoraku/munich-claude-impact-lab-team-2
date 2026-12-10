@@ -1,3 +1,4 @@
+import { careful } from "./wording";
 import { z } from "zod";
 import { askJson, type AskJson } from "./claude";
 import type { Profile, RequirementMark, SearchGoal, Tender, Tip, TopicFit } from "./types";
@@ -63,7 +64,7 @@ export async function shortlist(
   { ask = askJson, today = todayInBerlin(), limit = 5, goal }: { ask?: AskJson; today?: string; limit?: number; goal?: SearchGoal } = {},
 ): Promise<Tender[]> {
   // Sorted by id so the list is byte-identical for every company and prompt caching works.
-  const open = tenders.filter((t) => t.deadline >= today).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const open = tenders.filter((t) => t.deadline > today).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   if (!open.length || limit < 1) return [];
 
   const { ids } = await ask({
@@ -134,7 +135,7 @@ marks: the requirements that decide whether this company can bid, most decisive 
 tips: the ${MAX_TIPS} concrete actions that would improve this bid, most useful first. None if every mark is "met".
 - markNumber: the position in marks (first is 1) of the "missing" or "ask" item it addresses.
 - action: one specific step under 25 words, such as adding a reference of the required size to the profile, getting a named certificate, or finding a partner.
-- A gap in references, staff or turnover can often be closed by relying on another company's capacity ("Eignungsleihe") or bidding together ("Bietergemeinschaft"). Explain the German term briefly.
+- A gap in references, staff or turnover can often be closed by relying on another company's capacity ("Eignungsleihe") or bidding together ("Bietergemeinschaft"). Explain the German term briefly, and say that a company lending its references must normally do that part of the work.
 - For "ask" items, suggest confirming and documenting the fact if it is true. Never suggest inventing or exaggerating experience.
 - why: under 12 words.`;
 
@@ -175,7 +176,7 @@ export async function checkTender(
   const slots = answer.marks.slice(0, MAX_MARKS).map((m): RequirementMark | undefined => {
     // "met" without any evidence is a question, not a yes.
     const status = m.status === "met" && !m.evidence.trim() ? "ask" : m.status;
-    return verifyQuotes([{ ...m, status }], tender)[0];
+    return verifyQuotes([{ ...m, requirement: careful(m.requirement), evidence: careful(m.evidence), status }], tender)[0];
   });
   const marks = slots.filter((m) => m !== undefined);
   // A required condition we could not prove is not shown, but it must still count as open. Otherwise the result looks too good.
@@ -185,10 +186,10 @@ export async function checkTender(
   const tips = answer.tips
     .filter(({ markNumber }) => ["missing", "ask"].includes(slots[markNumber - 1]?.status ?? ""))
     .slice(0, MAX_TIPS)
-    .map(({ action, why, impact }) => ({ action, why, impact }));
+    .map(({ action, why, impact }) => ({ action: careful(action), why: careful(why), impact }));
 
   const note = marks.length ? "" : answer.marks.length ? NOTHING_VERIFIED : NO_REQUIREMENTS;
-  return { fit: answer.fit, summary: [answer.summary.trim(), note].filter(Boolean).join(" "), marks, tips, unproven };
+  return { fit: answer.fit, summary: [careful(answer.summary), note].filter(Boolean).join(" "), marks, tips, unproven };
 }
 
 // ---------- 3. Verify quotes ----------

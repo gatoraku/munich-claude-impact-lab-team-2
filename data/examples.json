@@ -1509,10 +1509,9 @@
      "basis": "We found no past winners of closely similar contracts."
     },
     "chance": {
-     "level": "medium",
+     "level": "unknown",
      "reasons": [
-      "You meet 1 of 5 requirements we checked.",
-      "4 requirements are still open, 2 of them mandatory.",
+      "Only 1 of 5 requirements is confirmed, and 2 required ones are still open.",
       "We have too few similar past awards to say how many bids are usual.",
       "This is an estimate from your profile and past awards, not a prediction."
      ]
@@ -1580,7 +1579,7 @@
        "requirement": "Applicant must be from an eligible country per call section 6",
        "quote": "described in section 6 of the call document.",
        "mandatory": true,
-       "evidence": "Company is based in Gelsenkirchen, Germany; exact eligible list not given here.",
+       "evidence": "Company is based in Gelsenkirchen, Germany; exact accepted list not given here.",
        "status": "ask"
       },
       {
@@ -1620,7 +1619,7 @@
       },
       {
        "action": "Read sections 6 and 7 of the call document and prepare turnover figures and staff capacity evidence.",
-       "why": "Capacity and eligibility are checked before evaluation.",
+       "why": "Capacity and fit are checked before evaluation.",
        "impact": "high"
       }
      ],
@@ -1824,7 +1823,7 @@
       },
       {
        "action": "Read section 6 of the call document and, if needed, find partners such as an AI software developer or a Cyber Hub.",
-       "why": "Eligibility and the technical work may need partners.",
+       "why": "Fit and the technical work may need partners.",
        "impact": "high"
       }
      ],
@@ -1914,7 +1913,7 @@
      "tips": [
       {
        "action": "Outline a project, for example NIS-2 or CRA training and awareness for SMEs, that names the targeted law.",
-       "why": "The project must address at least one eligible law.",
+       "why": "The project must address at least one accepted law.",
        "impact": "high"
       },
       {
@@ -2008,7 +2007,7 @@
       },
       {
        "action": "Record staff hours and wages spent on that R&D work separately from client projects.",
-       "why": "Only documented eligible costs count toward the allowance.",
+       "why": "Only documented fundable costs count toward the allowance.",
        "impact": "medium"
       }
      ],
@@ -2738,7 +2737,7 @@
       "mayCompete": false
      }
     ],
-    "note": "These companies won public contracts with similar titles. We have not asked them, and we don't know whether they are free, interested or still offer this. Anyone whose references you rely on must normally do that part of the work. Joint bids between competitors can raise competition-law questions, so please check the tender documents and get legal advice first."
+    "note": "These companies won public contracts with similar titles. We have not asked them. We don't know whether they hold exactly what you lack or want to bid, and they may bid against you. Anyone whose references you rely on must normally do that part of the work. Joint bids between competitors can raise competition-law questions, so please check the tender documents and get legal advice first."
    },
    "799995-2026": {
     "gaps": [
@@ -2923,7 +2922,7 @@
       "mayCompete": false
      }
     ],
-    "note": "These companies won public contracts with similar titles. We have not asked them, and we don't know whether they are free, interested or still offer this. Anyone whose references you rely on must normally do that part of the work. Joint bids between competitors can raise competition-law questions, so please check the tender documents and get legal advice first."
+    "note": "These companies won public contracts with similar titles. We have not asked them. We don't know whether they hold exactly what you lack or want to bid, and they may bid against you. Anyone whose references you rely on must normally do that part of the work. Joint bids between competitors can raise competition-law questions, so please check the tender documents and get legal advice first."
    }
   },
   "coach": {
@@ -3854,7 +3853,7 @@
       },
       {
        "action": "Write a short project outline for a new BlueSpice intranet feature, with innovation, cost split and market plan.",
-       "why": "Shows eligibility and lets you discuss it with DLR first.",
+       "why": "Shows fit and lets you discuss it with DLR first.",
        "impact": "high"
       }
      ],
@@ -4046,7 +4045,7 @@
      "tips": [
       {
        "action": "Outline an own BlueSpice R&D project, e.g. a new intranet feature, showing technical risk and novelty beyond current technology.",
-       "why": "Only innovative experimental projects are eligible.",
+       "why": "Only innovative experimental projects are a possible fit.",
        "impact": "high"
       },
       {
@@ -4139,8 +4138,8 @@
        "impact": "high"
       },
       {
-       "action": "Record the working hours and wages of developers on the R&D project so eligible costs can be shown.",
-       "why": "The allowance is calculated from eligible expenses.",
+       "action": "Record the working hours and wages of developers on the R&D project so fundable costs can be shown.",
+       "why": "The allowance is calculated from fundable expenses.",
        "impact": "medium"
       }
      ],
@@ -5649,7 +5648,7 @@
       },
       {
        "action": "Document the staff hours and wages spent on R&D for this project, then register on the BSFZ portal and apply.",
-       "why": "Wages are the main eligible costs.",
+       "why": "Wages are the main fundable costs.",
        "impact": "medium"
       }
      ],
@@ -5742,12 +5741,12 @@
      "tips": [
       {
        "action": "Write a short project sketch for a new CadnaA feature, showing what goes beyond the state of the art and its technical risk.",
-       "why": "Innovation level decides eligibility for development grants.",
+       "why": "Innovation level decides fit for development grants.",
        "impact": "high"
       },
       {
        "action": "Confirm group-wide headcount is under 400 and contact Bayern Innovativ before starting any work.",
-       "why": "Size sets eligibility and grant rate; early start disqualifies.",
+       "why": "Size sets fit and grant rate; early start disqualifies.",
        "impact": "high"
       }
      ],

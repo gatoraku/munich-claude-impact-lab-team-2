@@ -3,7 +3,7 @@ import { UserError } from "./claude";
 /** Simple per-visitor limit. It lives in memory, so each server instance counts on its own. */
 const hits = new Map<string, number[]>();
 const WINDOW_MS = 10 * 60_000;
-const MAX_HITS = 60; // everyone at the venue may share one address
+const MAX_HITS = 300; // everyone at the venue may share one address, and one demo run takes about ten; lib/claude.ts limits the cost
 
 function limited(req: Request): boolean {
   const who = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";

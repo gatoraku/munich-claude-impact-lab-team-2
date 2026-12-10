@@ -46,7 +46,7 @@ const MAX_PARTNERS = 6;
 const MAX_PROOF = 3;
 
 const NOTE =
-  "These companies won public contracts with similar titles. We have not asked them, and we don't know whether they are free, interested or still offer this. " +
+  "These companies won public contracts with similar titles. We have not asked them. We don't know whether they hold exactly what you lack or want to bid, and they may bid against you. " +
   "Anyone whose references you rely on must normally do that part of the work. Joint bids between competitors can raise competition-law questions, so please check the tender documents and get legal advice first.";
 
 const Schema = z.object({

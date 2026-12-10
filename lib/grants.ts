@@ -415,6 +415,8 @@ export function matchGrants(
   // "Hire two software developers" is about people, not about software.
   const kinds = new Set(asked.some((n) => ["hiring", "apprentices"].includes(n.label)) ? [] : asked.flatMap((n) => n.kind ?? []));
   if (develops || asked.some((n) => n.label === "artificial intelligence")) kinds.add("develop");
+  // "Intranet" or "customer portal" names no funding topic, but it is a digital project.
+  if (!asked.length && /intranet|portal|website|webseite|internetauftritt|\bapp\b|software|\bcms\b|\bcrm\b|\berp\b|cloud|datenbank|database/.test(text)) kinds.add("digital");
   const label: Record<Kind, string> = { digital: "digitalisation", develop: "research and development", invest: "investment" };
   const broad = (Object.keys(GENERAL) as Kind[]).filter((k) => kinds.has(k))
     .flatMap((k) => usable.filter((g) => GENERAL[k].test(g.id)).sort((a, b) => b.regions.length - a.regions.length || (a.id < b.id ? 1 : -1)).slice(0, kinds.size > 1 ? 1 : 2).map((grant) => ({ grant, matched: [label[k]], general: true })))

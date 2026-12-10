@@ -537,6 +537,11 @@ export function chanceFor(marks: RequirementMark[], score: number | null, compet
   if (open.length === marks.length)
     return result("unknown", "We could not confirm any requirement from your profile yet.", bidsReason(competition));
 
+  // More required points open than confirmed ones: any level would be a guess.
+  const tooOpen = blockers.length === 0 && openMandatory > met;
+  if (tooOpen)
+    return result("unknown", `Only ${met} of ${marks.length} requirements ${met === 1 ? "is" : "are"} confirmed, and ${openMandatory} required ones are still open.`, bidsReason(competition));
+
   if (blockers.length > 0)
     return result(
       "low",
