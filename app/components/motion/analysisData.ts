@@ -1,16 +1,16 @@
+import type { MatrixRow } from "@/lib/matrix";
 /** Pure helpers for the analysis graph. No network, no rendering. */
 
 /** Programme type from the snapshot: grant, tender or cascade call. Drives the node SHAPE. */
 export type ItemType = "g" | "t" | "c";
-export interface GraphItemLike { id: string; t: string; f: string; d: string; h: number[]; k?: ItemType }
+export interface GraphItemLike { id: string; t: string; f: string; d: string; h: number[]; u?: string; k?: ItemType }
 export interface GraphHubLike { id: string; label: string; kind: string }
 export interface MembershipLike { item: GraphItemLike; hub: string }
 
 /**
  * Ten theme-hue fills for the REST state, chosen for perceptual separation at low saturation
  * (see docs/ui-notes/database-view-proposal.md §3). These group by theme family; they are never
- * a ranking. The blue relevance heat (cluster.module.css .heat0–3) overrides them when a node is
- * in the result. Keyed by the theme hub LABEL so Analysis can look a node's hue up by its hub.
+ * a ranking. The graph overrides theme colour with blue when a result is selected.
  */
 export const THEME_HUES: Record<string, string> = {
   "Digital & IT": "#2E6F9E",
@@ -135,3 +135,37 @@ export function pipelineStats(rows: RowLike[]) {
     notMet: marks.filter((m) => m.status === "missing").length,
   };
 }
+
+export interface Programme {
+  id: string; rowId?: string; external?: boolean; title: string; funder: string;
+  deadline?: string | null; url?: string; type: ItemType; hub: string; hubs: string[]; heat: Heat;
+}
+
+export interface GraphFile { built: string; counts: { grants: number; cascade: number; tenders: number }; hubs: GraphHubLike[]; items: GraphItemLike[] }
+
+export function buildGraphView(data: GraphFile, services: string[], rows: MatrixRow[], demo = false) {
+  const byId = new Map(rows.map(row => [row.id, row]));
+  const joined = new Set<MatrixRow>();
+  const programmes: Programme[] = data.items.map((it, i) => {
+    const row = byId.get(it.id);
+    // Example IDs can coincide with unrelated snapshot records.
+    const match = row && !joined.has(row) && (!demo || it.t === row.title || it.u === row.url) ? row : undefined;
+    if (match) joined.add(match);
+    return {
+      id: 'item-' + i, rowId: match?.id, title: match?.title ?? it.t,
+      funder: it.f, deadline: it.d, url: it.u, type: it.k ?? "g",
+      hub: themeHubsOf(it, data.hubs)[0] ?? "", hubs: it.h.map(h => data.hubs[h].label),
+      heat: relevanceTier(it, data.hubs, services, EMPTY_IDS, EMPTY_IDS),
+    };
+  });
+  for (const r of rows) {
+    if (!joined.has(r)) programmes.push({
+      id: 'row-' + r.id, rowId: r.id, title: r.title, funder: r.org, deadline: r.deadline,
+      url: r.url, type: r.kind === "grant" ? "g" : "t", hub: "", hubs: [], external: true,
+      heat: relevanceTier({id: r.id, t: r.title, f: r.org, d: "", h: []}, data.hubs, services, EMPTY_IDS, EMPTY_IDS),
+    });
+  }
+  return { programmes, hubs: data.hubs.filter(h => h.kind === "theme").map(h => h.label),
+    backbone: backboneEdges(data.items, data.hubs) };
+}
+const EMPTY_IDS = new Set<string>();

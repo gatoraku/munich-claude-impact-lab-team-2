@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { backboneEdges, matchedThemesForServices, pipelineStats, relevanceTier, sampleMemberships, themeHue, topLabels, THEME_HUES } from "./analysisData";
+import { buildGraphView, type GraphFile, backboneEdges, matchedThemesForServices, pipelineStats, relevanceTier, sampleMemberships, themeHue, topLabels, THEME_HUES } from "./analysisData";
 
 const hubs = [
   { id: "theme:digital", label: "Digital & IT", kind: "theme" },
@@ -64,4 +64,18 @@ test("theme hue is a stable family colour, catch-all for anything unknown", () =
   expect(themeHue("Digital & IT")).toBe(THEME_HUES["Digital & IT"]);
   expect(themeHue("Not a theme")).toBe("#6B7280");
   expect(Object.keys(THEME_HUES).length).toBe(10);
+});
+
+
+test("the demo retains every snapshot record and keeps unrelated fixture IDs separate", async () => {
+  const { sampleRows } = await import("../fixture");
+  const { flowLayout } = await import("./flowLayout");
+  const snapshot = (await import("../../../public/data/graph.json")).default as GraphFile;
+  const graph = buildGraphView(snapshot, [], sampleRows, true);
+  expect(graph.programmes.filter(p => !p.external)).toHaveLength(snapshot.items.length);
+  expect(new Set(graph.programmes.map(p => p.id)).size).toBe(graph.programmes.length);
+  expect(graph.programmes.find(p => p.rowId === "858213-2026")?.external).toBe(true);
+  const { points } = flowLayout(graph.programmes, graph.hubs, 358, 475);
+  expect(points.filter(p => p.near)).toHaveLength(780);
+  expect(points.filter(p => p.near && p.p.rowId)).toHaveLength(sampleRows.length);
 });

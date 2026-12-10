@@ -20,7 +20,6 @@
 .heroForm > :global(.lp-hero) { order: 1; }
 .intro { order: 2; margin: 0 0 1.5rem; }
 .heroForm > form { order: 3; }
-.facts { order: 4; }
 .heroForm > aside { order: 5; }
 .heroForm :global(.lp-sentence) { display: none; }
 .what { margin: 0 0 1.1rem; font-size: 1.125rem; line-height: 1.5; color: var(--ink); max-width: 46ch; }
@@ -50,11 +49,6 @@
 .heroForm :global(.btn.hero-btn):hover { background: #26475C; color: #fff; }
 .heroForm :global(.example) { border-color: var(--c-line); border-radius: 12px; background: #fff; }
 .heroForm :global(.start-aside) { margin-top: 1.25rem; padding: 1rem 1.25rem; border-color: var(--c-line); border-radius: 14px; background: #fff; font-size: 0.875rem; }
-.facts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; }
-.facts li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; border: 1px solid var(--c-line); border-radius: 999px; background: #fff; font-size: 0.875rem; color: var(--ink); }
-.facts svg { color: var(--accent); flex: none; }
-.facts a { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; min-height: 28px; }
-.facts a:hover { color: var(--accent); text-decoration: underline; }
 
 /* The product moment: one official sentence, checked against the profile. */
 .moment { position: relative; margin: 0.5rem 0 0; padding: 1.25rem; background: #fff; border: 1px solid var(--c-line); border-radius: 18px; box-shadow: 0 1px 2px rgb(31 43 56 / 0.05), 0 30px 60px -34px rgb(31 43 56 / 0.4); }
@@ -164,7 +158,6 @@
   .heroForm :global(.hero-field) { flex-wrap: wrap; }
   .heroForm :global(.btn.hero-btn) { width: 100%; min-height: 48px; }
   .heroForm :global(.examples) { margin: 0.85rem 0 0.5rem; }
-  .facts { margin-top: 0.5rem; }
   .intro { margin-bottom: 1rem; }
   .what { font-size: 1rem; margin-bottom: 0.75rem; }
   .heroForm :global(.examples) ul { grid-template-columns: 1fr; }
@@ -199,11 +192,35 @@
 .heroForm :global(.ex-card) { flex-wrap: wrap; row-gap: 0; align-content: center; }
 .heroForm :global(.ex-card) :global(.btn.example-saved) { flex: 1 0 100%; justify-content: flex-start; min-height: 40px; margin: 0.35rem 0 -0.35rem; padding: 0; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: none; color: var(--accent); }
 .heroForm :global(.ex-card) :global(.btn.example-saved):hover { text-decoration: underline; }
-.facts { justify-content: center; margin: 1.5rem 0 0; gap: 0.25rem 1.5rem; }
-.facts li { padding: 0; border: 0; background: none; color: var(--muted); } .facts a { color: var(--muted); }
 .moment { order: 5; width: 100%; margin: 2.5rem 0 0; text-align: left; }
 .heroForm > aside { order: 6; text-align: left; }
 @media (max-width: 760px) {
   .heroForm :global(.examples) ul { flex-direction: column; } .heroForm :global(.ex-card) { flex: none; flex-wrap: nowrap; } .heroForm :global(.ex-card) :global(.btn.example-saved) { flex: none; margin: 0; border: 0; }
   .what { font-size: 1.0625rem; } .moment { margin-top: 1.75rem; }
 }
+
+.heroForm :global(.start-more) { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.75rem; margin-top: 0.5rem; }
+.heroForm :global(.start-more) > button { width: auto; margin: 0; min-height: 44px; color: var(--accent); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+.heroForm :global(.start-more) > button:hover { text-decoration: underline; }
+.heroForm :global(#optional-fields) { text-align: left; }
+.heroForm > :global(.more-info) { order: 4; width: 100%; margin-top: 1.25rem; text-align: left; background: #fff; border: 1px solid var(--c-line); border-radius: 16px; }
+.heroForm :global(.more-info) summary { display: flex; align-items: center; gap: 0.8rem; min-height: 60px; padding: 0.75rem 1.1rem; cursor: pointer; list-style: none; border-radius: 16px; }
+.heroForm :global(.more-info) summary::-webkit-details-marker { display: none; }
+.heroForm :global(.more-info) summary:hover { background: #FAFCFC; }
+.heroForm :global(.more-info) summary > span { flex: 1; display: grid; gap: 0.1rem; }
+.heroForm :global(.more-info) small { color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
+.heroForm :global(.more-info) svg { flex: none; color: var(--accent); }
+.heroForm :global(.more-info[open]) :global(.more-chev) { transform: rotate(180deg); }
+.heroForm :global(.more-grid) { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 2rem; padding: 1rem 1.1rem 1.1rem; border-top: 1px solid var(--c-line); font-size: 0.9rem; }
+.heroForm :global(.more-grid) ul { display: grid; gap: 0.55rem; margin: 0.6rem 0; padding: 0; list-style: none; }
+.heroForm :global(.more-grid) li { display: flex; gap: 0.55rem; line-height: 1.45; color: var(--muted); }
+.heroForm :global(.more-grid) li svg { margin-top: 0.15rem; }
+@media (max-width: 640px) { .heroForm :global(.more-grid) { grid-template-columns: 1fr; } .heroForm :global(.start-more) { flex-direction: column; align-items: center; } }
+
+/* Hugo's motion parts inside the example card: no second box around the quote, the verb sits on the line. */
+.quote figure > div { padding: 0; border: 0; background: none; box-shadow: none; }
+.join { margin: 0.9rem 0 1rem; }
+.join > div { position: relative; }
+.join > div > div > span { border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.8125rem; font-weight: 600; background: #fff; }
+.join > div > span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; border: 0; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.8125rem; white-space: nowrap; }
+.heroForm :global(.more-info) summary small { margin: 0; padding: 0; }

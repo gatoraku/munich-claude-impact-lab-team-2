@@ -1,13 +1,14 @@
 "use client";
 import type { ReactNode } from "react";
 import { useInView } from "./motion/useInView";
-import { PreviewSample } from "./saved/PreviewSample";
+import { FlowLine } from "./motion/FlowLine";
+import { ReaderSweep } from "./motion/ReaderSweep";
 import { SAVED_EXAMPLES } from "./saved/examples";
 import { Analysis } from "./Analysis";
 import { StatusMark } from "./ui";
 import { DataSources } from "./DataSources";
 import { WaysToUse } from "./WaysToUse";
-import { ArrowRight, BadgeCheck, Database, ExternalLink, FileSearch, Info, ListOrdered, Workflow, Globe, ListChecks, MapPin, PencilLine, Plug, Rocket, ScanText } from "lucide-react";
+import { ArrowRight, ExternalLink, FileSearch, Info, ListOrdered, Workflow, Globe, ListChecks, PencilLine, Rocket } from "lucide-react";
 import Max from "./max/Max";
 import css from "./StoryLanding.module.css";
 
@@ -47,6 +48,9 @@ const grant = ex.rows.find((r) => r.title.startsWith("Eurostars")) ?? ex.rows[0]
 const shown = [grant.marks.find((m) => m.status === "met"), grant.marks.find((m) => m.status === "ask")].filter((m): m is NonNullable<typeof m> => !!m);
 const host = ex.address.replace("https://", "");
 
+// Words to tint in the official sentences. A phrase that is not in the sentence is skipped.
+const TINTS = [{ text: "innovativen Produkts" }, { text: "zivilen Zwecken" }, { text: "kleine und mittlere Unternehmen" }];
+
 function HeroMoment() {
   return (
     <figure className={css.moment} aria-label="Example: one requirement, checked against a company profile">
@@ -56,13 +60,13 @@ function HeroMoment() {
         {ex.profile.city && <li style={{ ["--i" as string]: 1 }}>{ex.profile.city}</li>}
         <li style={{ ["--i" as string]: 2 }}>Cryostats for quantum devices</li>
       </ul>
-      <p className={css.link}><ScanText size={16} aria-hidden="true" /> checked against</p>
+      <div className={css.join}><FlowLine from="Company" to="Official text" verb="Checked against" /></div>
       <p className={css.grant}>{grant.title}</p>
       {shown.map((m, i) => (
         <div key={m.requirement} className={css.check} style={{ ["--i" as string]: 3 + i * 2 }}>
           <StatusMark cell={{ status: m.status, note: m.requirement } as Parameters<typeof StatusMark>[0]["cell"]} />
           <p className={css.req}>{m.requirement}</p>
-          <blockquote className={css.quote} lang="de">&bdquo;{m.quote}&ldquo;</blockquote>
+          <div className={css.quote} lang="de"><ReaderSweep text={m.quote} phrases={TINTS} /></div>
           <p className={css.ev}><b>{m.status === "met" ? "Your profile: " : "Still open: "}</b>{m.evidence}</p>
         </div>
       ))}
@@ -90,12 +94,6 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
             <div className={css.intro}>
               <p className={css.what}>GrantMax finds public grants and tenders for small companies. You see the official sentence behind every point.</p>
             </div>
-            <ul className={css.facts} aria-label="At a glance">
-              <li><Database size={16} aria-hidden="true" /> 1,531 grants and 1,786 tenders from Germany and the EU</li>
-              <li><a href="#countries"><MapPin size={16} aria-hidden="true" /> UK, US and Canada in Claude (beta)</a></li>
-              <li><a href="#ways"><Plug size={16} aria-hidden="true" /> Also inside Claude</a></li>
-              <li><BadgeCheck size={16} aria-hidden="true" /> No login needed</li>
-            </ul>
           </div>
           <HeroMoment />
         </div>
