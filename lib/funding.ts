@@ -541,6 +541,16 @@ export function watchList(): WatchItem[] {
       links: [{ label: "Bayern Innovativ", url: "https://www.bayern-innovativ.de/emagazin/detail/bekanntmachungen-der-bayvfp-foerderlinie-digitalisierung" }, ...inDatabase("fdb-land-bayern-verbundforschungsprogramm-bayvfp-digitalisierung")],
     }),
     item({
+      id: "ipcei-cic", name: "European project for cloud and edge computing infrastructure (IPCEI-CIC)", regions: [],
+      expected: "Next round not announced", certainty: "no date published",
+      note: "The German call for project outlines closed on 16 October 2026. Selection and EU approval follow. It pays for building and running data centres, cloud and edge nodes, not for research projects.",
+      prepare: "Only for companies that build and run computing infrastructure and give others open access to it. Others can follow the ministry page for partner roles in selected projects.",
+      links: [
+        { label: "Federal economics ministry: IPCEI-CIC", url: "https://www.bundeswirtschaftsministerium.de/Redaktion/EN/Dossier/ipcei-cic.html" },
+        { label: "Federal economics ministry: call of 11 September 2026", url: "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/09/20260911-ki-rechenknoten-ipcei-cic.html" },
+      ],
+    }),
+    item({
       id: "life", name: "EU programme for environment and climate (LIFE)", regions: [],
       expected: "2027 call dates not announced", certainty: "no date published", note: "The 2026 calls for standard projects closed on 22 September 2026.",
       prepare: "Define the environmental effect and look for European partners.", links: [{ label: "EU agency CINEA", url: "https://cinea.ec.europa.eu/programmes/life_en" }],

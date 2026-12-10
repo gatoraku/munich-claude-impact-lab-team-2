@@ -105,6 +105,7 @@ test("the watch list starts with ZIM and never asks anyone to apply now", () => 
     expect(item.headline).toBe("Prepare now, expected to reopen");
     expect(item.source).toStartWith("https://");
   }
+  expect(list.find((w) => w.id === "ipcei-cic")).toMatchObject({ certainty: "no date published", regions: [] });
 });
 
 describe("recommendations", () => {
