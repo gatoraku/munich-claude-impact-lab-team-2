@@ -7,7 +7,8 @@ import { Analysis } from "./Analysis";
 import { StatusMark } from "./ui";
 import { DataSources } from "./DataSources";
 import { WaysToUse } from "./WaysToUse";
-import { ArrowRight, BadgeCheck, Database, ExternalLink, FileSearch, Info, ListOrdered, Workflow, Globe, ListChecks, MapPin, PencilLine, Plug, ScanText } from "lucide-react";
+import { ArrowRight, BadgeCheck, Database, ExternalLink, FileSearch, Info, ListOrdered, Workflow, Globe, ListChecks, MapPin, PencilLine, Plug, Rocket, ScanText } from "lucide-react";
+import Max from "./max/Max";
 import css from "./StoryLanding.module.css";
 
 // The 7-act scroll: one continuous page that tells HOW THE PRODUCT WORKS and shows the real app
@@ -149,11 +150,11 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
       <WaysToUse />
 
       <section className={css.close} aria-labelledby="close-h">
-        <div>
-          <h2 id="close-h">Give us your website. Try it yourself.</h2>
-          <p>We read your public pages as plain text. Your results come with one button: Continue in Claude.</p>
-        </div>
-        <a href="#start-field">Enter your website <ArrowRight size={18} aria-hidden="true" /></a>
+        <p className={css.closeLabel}><Rocket size={14} aria-hidden="true" /> TRY IT</p>
+        <span aria-hidden="true"><Max pose="wave" look="pip" size={72} /></span>
+        <h2 id="close-h">Give us your website. Try it yourself.</h2>
+        <p>We read your public pages as plain text. No login needed.</p>
+        <a href="#start-field"><Globe size={18} aria-hidden="true" /> Enter your website <ArrowRight size={18} aria-hidden="true" /></a>
       </section>
     </div>
   );

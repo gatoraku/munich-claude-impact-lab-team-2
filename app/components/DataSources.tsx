@@ -1,5 +1,6 @@
 "use client";
-import { Database, FileText, Gavel, Globe, HandCoins, History, Info, MapPin, Plug, type LucideIcon } from "lucide-react";
+import { Database, FileText, Gavel, Globe, HandCoins, History, MapPin, Plug, type LucideIcon } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useInView } from "./motion/useInView";
 
 // The countries and sources we cover. The numbers are counted in data/ and public/data.
@@ -57,6 +58,26 @@ const STATS: { value: string; label: string; icon: LucideIcon }[] = [
   { value: "4 + EU", label: "countries", icon: MapPin },
 ];
 
+/** Counts up to the number once it is in view. The first render (and the server HTML) is the final number;
+ *  the count starts at 60% of it, never at 0, and is skipped with prefers-reduced-motion. */
+function CountUp({ value, run }: { value: string; run: boolean }) {
+  const end = /^[\d,]+$/.test(value) ? Number(value.replace(/,/g, "")) : null;
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    if (!run || end === null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 900);
+      setShown(Math.round(end * (0.6 + 0.4 * (1 - Math.pow(1 - k, 3)))).toLocaleString("en-US"));
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); setShown(value); };
+  }, [run, end, value]);
+  return <>{shown}</>;
+}
+
 export function DataSources() {
   const [ref, inView] = useInView<HTMLElement>();
   return (
@@ -69,7 +90,7 @@ export function DataSources() {
         {STATS.map((s, i) => (
           <li key={s.label} style={{ ["--i" as string]: i }}>
             <s.icon size={22} aria-hidden="true" />
-            <span className="ds-stat-value num">{s.value}</span>
+            <span className="ds-stat-value num"><CountUp value={s.value} run={inView} /></span>
             <span className="ds-stat-label">{s.label}</span>
           </li>
         ))}
@@ -97,8 +118,6 @@ export function DataSources() {
           </li>
         ))}
       </ul>
-
-      <p className="ds-note"><Info size={16} aria-hidden="true" /><span>Saved on 10 December 2026, not a live count. The UK, the US and Canada are a beta: they work through our Claude connector, not in the search on this website. Sources are not partners or endorsers.</span></p>
     </section>
   );
 }
