@@ -71,6 +71,9 @@ export function timeLeftFor(deadline: string, marks: RequirementMark[], today = 
   return { days, note: open ? `${left}, ${open} required ${open === 1 ? "point" : "points"} open` : left };
 }
 
+/** Results without a single checked requirement only fill the places that checkable ones leave free. */
+export const checkableFirst = <M extends { marks: unknown[] }>(list: M[]): M[] => [...list.filter((m) => m.marks.length), ...list.filter((m) => !m.marks.length)];
+
 /** What tests replace: Claude, the live search and the time limits. */
 export interface MatchDeps { ask?: AskJson; live?: (profile: Profile) => Promise<Tender[] | null>; shortlistMs?: number; checkMs?: number; today?: string; country?: Country }
 
@@ -153,7 +156,7 @@ async function pickAndCheck(
   const notChecked = picked.length - matches.length;
   const fitting = matches.filter((m) => m.fit !== "weak");
   return {
-    matches: fitting.sort(bestFirst).slice(0, limit),
+    matches: checkableFirst(fitting.sort(bestFirst)).slice(0, limit),
     checked: picked.length,
     weak: matches.length - fitting.length,
     notChecked,
@@ -177,7 +180,7 @@ export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");
   const fitting = found.filter((g) => g.fit !== "weak");
   const result = {
-    grants: fitting.sort(bestFirst).slice(0, limit),
+    grants: checkableFirst(fitting.sort(bestFirst)).slice(0, limit),
     checked: picked.length,
     weak: found.length - fitting.length,
     notChecked: picked.length - found.length,

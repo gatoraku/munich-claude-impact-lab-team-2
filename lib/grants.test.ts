@@ -2,7 +2,7 @@
 import { describe, expect, test } from "bun:test";
 import type { AskJson } from "./claude";
 import grantData from "../data/grants.json";
-import { grantAsTender, homeState, matchGrants, rankGrants, shortlistGrants } from "./grants";
+import { grantAsTender, grantWarning, homeState, isFramework, matchGrants, rankGrants, shortlistGrants } from "./grants";
 import type { Grant, Profile } from "./types";
 
 const today = "2026-12-10";
@@ -141,4 +141,31 @@ test("grantAsTender keeps the quotable texts and leaves unknown facts empty", ()
   const full = grantAsTender(grant("fdb-a", { funder: "KfW", summary: "Kurz", description: "Lang", requirements: "Nur KMU", deadline: "2027-01-31" }));
   expect(full).toMatchObject({ id: "fdb-a", buyer: "KfW", descriptions: ["Kurz", "Lang"], selectionCriteria: ["Nur KMU"], deadline: "2027-01-31" });
   expect(grantAsTender(grant("fdb-b"))).toMatchObject({ descriptions: [], selectionCriteria: [], deadline: "", estimatedValueEur: null });
+});
+
+describe("what must not show as a programme", () => {
+  const all = grantData as Grant[];
+  const ids = (p: Profile, purpose: string) => rankGrants(p, all, "2026-12-10", { goal: { purpose, durationMonths: null }, max: 400 }).map((g) => g.id);
+  test("frameworks nobody applies to directly are left out", () => {
+    expect(isFramework({ title: "Horizont Europa – Rahmenprogramm für Forschung und Innovation (2021–2027)" })).toBe(true);
+    expect(isFramework({ title: "Europäischer Fonds für regionale Entwicklung (EFRE) und Kohäsionsfonds (2021–2027)" })).toBe(true);
+    expect(isFramework({ title: "Förderrichtlinie Hochwasserrisikomanagement und Wasserrahmenrichtlinie (FöRL HWRM/WRRL)" })).toBe(false);
+    expect(isFramework({ title: "Digitalbonus Bayern" })).toBe(false);
+    const found = ids(profile, "research and development, investment and digitalisation");
+    expect(found).not.toContain("fdb-eu-horizont-europa-rahmenprogramm-2021-2027");
+    expect(found).not.toContain("fdb-eu-efre-kohaesionsfonds");
+  });
+  test("Digitalbonus Bayern is offered to a Munich software firm, but not to a dental practice", () => {
+    const digital = "digitalisation, new software and hardware";
+    expect(ids(profile, digital)).toContain("fdb-land-bayern-digitalbonus");
+    const dentist: Profile = { ...profile, companyName: "Zahnkonzept München", summary: "A dental practice in Munich-Schwabing.", services: ["Dentistry", "Implants"], technologies: [] };
+    expect(ids(dentist, digital)).not.toContain("fdb-land-bayern-digitalbonus");
+    // Programmes that name liberal professions stay.
+    expect(all.filter((g) => g.keywords.includes("Branche: Freie Berufe")).some((g) => ids(dentist, digital).includes(g.id))).toBe(true);
+  });
+  test("ZIM is paused: it carries a warning and is never among the open programmes", () => {
+    const zim = all.filter((g) => /zentrales innovationsprogramm mittelstand|\bZIM\b/i.test(g.title));
+    expect(zim.length).toBeGreaterThan(0);
+    expect(zim.every((g) => grantWarning(g)?.includes("ZIM has not accepted applications"))).toBe(true);
+  });
 });

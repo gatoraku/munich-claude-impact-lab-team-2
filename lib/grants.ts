@@ -50,8 +50,16 @@ export function deadlinePassed(grant: Grant, today: string): boolean {
   return dates.length > 0 && !laterDate && !about.some((s) => again.test(s));
 }
 
+/** Whole frameworks, such as "Horizont Europa – Rahmenprogramm" or the EFRE regulation. Nobody applies to them directly, only to the calls and programmes under them. */
+export const isFramework = (grant: Pick<Grant, "title">) => /\bRahmen(?:programm|richtlinien?|verordnung)\b|Kohäsionsfonds|^Horizont Europa\b/.test(grant.title);
+
+/** Doctors, dentists, lawyers and the like ("Freie Berufe"). The funding database lists them as a sector of their own. */
+const LIBERAL = /zahna?e?rzt|dentist|dental practice|arztpraxis|medical practice|doctor's practice|physiotherap|rechtsanw|kanzlei|law firm|steuerberat|tax advis|notar/;
+/** True when the database names the sectors a programme is for, and liberal professions are not among them. */
+const notForLiberal = (grant: Grant) => grant.keywords.some((k) => k.startsWith("Branche:")) && !grant.keywords.includes("Branche: Freie Berufe");
+
 function open(grant: Grant, state: string | null, today: string): boolean {
-  if (NOT_OPEN_NOW.has(grant.id) || deadlinePassed(grant, today)) return false;
+  if (NOT_OPEN_NOW.has(grant.id) || deadlinePassed(grant, today) || isFramework(grant)) return false;
   // Without a known state, a state programme would look as if it applied. "abroad" never matches a region either.
   if ((grant.level === "state" || grant.regions.length) && !grant.regions.includes(state ?? "")) return false;
   if (EU_NOT_FOR_COMPANIES.test(grant.id)) return false;
@@ -213,7 +221,8 @@ export function rankGrants(profile: Profile, grants: Grant[], today: string, { g
   const purpose = fold(goal?.purpose ?? "");
   const terms = searchTerms(profile, purpose);
   const about = `${companyText(profile)}${purpose}`;
-  const usable = grants.filter((g) => open(g, state, today));
+  const liberal = LIBERAL.test(about);
+  const usable = grants.filter((g) => open(g, state, today) && !(liberal && notForLiberal(g)));
   // Ranked apart, because word counts of German programmes and long English calls do not compare.
   const programmes = rankList(usable.filter((g) => !g.id.startsWith("eu-")), terms, profile, about);
   const calls = rankList(usable.filter((g) => g.id.startsWith("eu-")), terms, profile, about);
