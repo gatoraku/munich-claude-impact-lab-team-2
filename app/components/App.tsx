@@ -22,6 +22,7 @@ import { Intro } from "./Intro";
 import { SiteFoot } from "./SiteFoot";
 import { SiteHead } from "./SiteHead";
 import { ClaudeHandoffBar } from "./ClaudeHandoff";
+import { AskMax } from "./AskMax";
 import { StoryLanding } from "./StoryLanding";
 import { ArrowLeft, ArrowRight, Building2, ChevronRight, Clock, Eye, FileText, Globe, ListChecks, Lock, MapPin, ShieldCheck, Trash2, X } from "lucide-react";
 import { Icon } from "../ui/Icon";
@@ -417,6 +418,7 @@ export function App() {
 
       {screen === "matrix" && s.rows && s.profile && (
         <>
+          <AskMax profile={s.profile} rows={s.rows} demo={demo} />
           <ClaudeHandoffBar profile={s.profile} rows={s.rows} />
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
           <Matrix rows={s.rows} notes={s.notes} overview={s.overview} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
