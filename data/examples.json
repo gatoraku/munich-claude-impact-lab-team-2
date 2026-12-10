@@ -1,0 +1,2049 @@
+[
+ {
+  "input": {
+   "companyName": "AWARE7 GmbH",
+   "website": "aware7.com",
+   "city": "Gelsenkirchen",
+   "purpose": "penetration testing and IT security",
+   "durationMonths": 24
+  },
+  "savedAt": "2026-12-10T09:50:33.563Z",
+  "firstLook": {
+   "company": {
+    "facts": [
+     {
+      "label": "Register entry",
+      "value": "No entry found. Many small companies have none, so this says nothing about the company.",
+      "status": "unknown",
+      "source": "GLEIF, the global register of company identifiers (LEI)",
+      "sourceUrl": "https://search.gleif.org/"
+     },
+     {
+      "label": "Name in the Impressum",
+      "value": "AWARE7 GmbH, Gelsenkirchen",
+      "status": "ok",
+      "source": "Stated by the company itself, on its website",
+      "sourceUrl": "https://a7.de/impressum/"
+     },
+     {
+      "label": "Register number in the Impressum",
+      "value": "HRB 14935, Amtsgericht Gelsenkirchen.",
+      "status": "ok",
+      "source": "Stated by the company itself, on its website",
+      "sourceUrl": "https://a7.de/impressum/"
+     },
+     {
+      "label": "VAT number in the Impressum",
+      "value": "DE321457114. We have not checked whether it is valid.",
+      "status": "ok",
+      "source": "Stated by the company itself, on its website",
+      "sourceUrl": "https://a7.de/impressum/"
+     },
+     {
+      "label": "Public contracts won",
+      "value": "Named as a winner in 3 award procedures in our saved sample of German IT awards, most recently on 2026-11-17 (Ministerium für Land- und Ernährungswirtschaft, Umwelt und Verbraucherschutz des Landes Brandenburg).",
+      "status": "ok",
+      "source": "TED, the EU tender journal (our saved sample of German IT awards)",
+      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/799037-2026",
+      "examples": [
+       {
+        "title": "Interne Audits und Sicherheitsrevisionen zur Aufrechterhaltung der Informationssicherheit der EU-Zahlstelle im MLEUV",
+        "url": "https://ted.europa.eu/en/notice/-/detail/799037-2026"
+       },
+       {
+        "title": "Jährlicher Penetrationstest",
+        "url": "https://ted.europa.eu/en/notice/-/detail/409998-2026"
+       },
+       {
+        "title": "Durchführung eines IT- Sicherheits- und Penetrationstests",
+        "url": "https://ted.europa.eu/en/notice/-/detail/299760-2026"
+       }
+      ]
+     },
+     {
+      "label": "EU research projects",
+      "value": "Listed as a participant in 1 project, the latest starting on 2023-06-01.",
+      "status": "ok",
+      "source": "CORDIS, the EU research project database",
+      "sourceUrl": "https://cordis.europa.eu/project/id/101100432",
+      "examples": [
+       {
+        "title": "Engaging entrepreneurial ecosystems for the youth",
+        "url": "https://cordis.europa.eu/project/id/101100432"
+       }
+      ]
+     },
+     {
+      "label": "Annual accounts",
+      "value": "Not checked automatically, because the register's site asks automated tools to stay out of its search. You can look them up yourself.",
+      "status": "unknown",
+      "source": "Unternehmensregister",
+      "sourceUrl": "https://www.unternehmensregister.de/en"
+     }
+    ],
+    "manualChecks": [
+     {
+      "label": "Unternehmensregister",
+      "why": "Published annual accounts for financial years starting in 2022 or later. The smallest companies may only deposit a balance sheet, which costs a fee to see.",
+      "url": "https://www.unternehmensregister.de/en"
+     },
+     {
+      "label": "Bundesanzeiger",
+      "why": "Published annual accounts for financial years that started before 2022.",
+      "url": "https://www.bundesanzeiger.de/pub/en/start"
+     },
+     {
+      "label": "Handelsregister",
+      "why": "The official German company register: is the company registered, and under which number.",
+      "url": "https://www.handelsregister.de/"
+     },
+     {
+      "label": "VIES",
+      "why": "The EU's VAT number check, meant for confirming a trading partner's number.",
+      "url": "https://ec.europa.eu/taxation_customs/vies/"
+     },
+     {
+      "label": "EU Financial Transparency System",
+      "why": "Money received directly from the European Commission.",
+      "url": "https://ec.europa.eu/budget/financial-transparency-system/analysis.html"
+     },
+     {
+      "label": "EU state aid register",
+      "why": "Larger amounts of state aid granted to companies.",
+      "url": "https://webgate.ec.europa.eu/competition/transparency/public/search"
+     },
+     {
+      "label": "Lobbyregister",
+      "why": "Who represents interests towards the German parliament and government. Being listed is neutral.",
+      "url": "https://www.lobbyregister.bundestag.de/suche"
+     },
+     {
+      "label": "EU sanctions map",
+      "why": "Official EU sanctions lists.",
+      "url": "https://sanctionsmap.eu/"
+     }
+    ],
+    "note": "These are single facts from public sources, not a credit rating: missing data says nothing bad about a company, and tax returns are confidential in Germany, so they are never part of this check.",
+    "imprint": {
+     "name": "AWARE7 GmbH",
+     "postcode": "45886",
+     "town": "Gelsenkirchen",
+     "registerCourt": "Gelsenkirchen"
+    },
+    "publicWork": {
+     "company": "AWARE7 GmbH",
+     "city": "Gelsenkirchen",
+     "items": [
+      {
+       "kind": "contract",
+       "client": "Ministerium für Land- und Ernährungswirtschaft, Umwelt und Verbraucherschutz des Landes Brandenburg",
+       "title": "Interne Audits und Sicherheitsrevisionen zur Aufrechterhaltung der Informationssicherheit der EU-Zahlstelle im MLEUV",
+       "date": "2026-11-17",
+       "url": "https://ted.europa.eu/en/notice/-/detail/799037-2026"
+      },
+      {
+       "kind": "contract",
+       "client": "Berliner Wasserbetriebe",
+       "title": "Jährlicher Penetrationstest",
+       "date": "2026-06-15",
+       "url": "https://ted.europa.eu/en/notice/-/detail/409998-2026"
+      },
+      {
+       "kind": "contract",
+       "client": "Landkreis Harz - Fachdienst zentrale Vergabestelle",
+       "title": "Durchführung eines IT- Sicherheits- und Penetrationstests",
+       "date": "2026-04-30",
+       "url": "https://ted.europa.eu/en/notice/-/detail/299760-2026"
+      },
+      {
+       "kind": "eu-project",
+       "client": "European Union (research funding)",
+       "title": "Engaging entrepreneurial ecosystems for the youth",
+       "url": "https://cordis.europa.eu/project/id/101100432",
+       "date": "2023-06-01"
+      }
+     ]
+    }
+   },
+   "tenders": [
+    {
+     "tender": {
+      "id": "826634-2026",
+      "title": "Rahmenvertrag für IT-Sicherheitsuntersuchungen (Penetrationstests)",
+      "titleEn": "Germany – IT services: consulting, software development, Internet and support – Rahmenvertrag für IT-Sicherheitsuntersuchungen (Penetrationstests)",
+      "buyer": "Deutsche Bundesbank, Zentralbereich Beschaffungen",
+      "buyerCity": "Frankfurt am Main",
+      "publishedAt": "2026-11-27",
+      "deadline": "2026-12-29",
+      "cpv": [
+       "72000000"
+      ],
+      "descriptions": [
+       "max. 4 Jahre Rahmenvertrag IT-Sicherheitsuntersuchungen"
+      ],
+      "selectionCriteria": [
+       "Eigenerklärung gemäß Nummer 1 Vordruck 11078 II (s. C2) zum Umsatz des Unternehmens in den letzten drei abgeschlossenen Geschäftsjahren, soweit er Leistungen betrifft, die mit der zu vergebenden Leistung vergleichbar sind. Mindestanforderung: Der jährliche Umsatz für vergleichbare Leistungen muss mindestens 250.000€ (netto) betragen. Nachweis über Nr. 1 des Vordruckes 11078 II",
+       "Referenzprojekt 1 (als Stichtag gilt der Veröffentlichungstermin dieses Vergabeverfahrens) Mindestanforderungen Vertragsverhältnis: Mindestanforderungen Vertragsverhältnis: Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, (ii) für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde und (iii) bei dem die Leistung sowohl innerhalb Deutschlands als auch in deutscher Sprache erbracht wurde. Alle genannten Voraussetzungen müssen kumulativ erfüllt sein. Die Vergleichbarkeit ist gegeben, wenn aus der Darstellung ersichtlich ist, dass im Projekt eine technische IT-Sicherheitsuntersuchung erfolgt ist, welche eine oder mehrere der in der Leistungsbeschreibung aufgeführten Technologien oder Verfahren untersucht und bewertet hat. Die Begriffe „öffentlicher Sektor“ und \"Finanzumfeld\" sind in Zeile 23 der Eignungsmatrix definiert. Zeitliche Mindestanforderungen: Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht. Die Dauer des Referenzprojektes muss wenigstens eine Durchführungsphase (ohne Vor-/Nachbereitungsphase) mit einem Aufwand von 5 Personentagen betragen haben. Es können nur Zeiträume herangezogen werden, in denen tatsächlich eine Leistungserbringung erfolgte. Mindestanforderungen Vergleichbarkeit des Projektvolumens: Die Vergleichbarkeit des Volumens ist bei 10 Personentagen gegeben. Bitte die Angaben in \"C2.1_Referenzangaben zur Eigenerklärung\" eintragen.",
+       "Referenzprojekt 2 (als Stichtag gilt der Veröffentlichungstermin dieses Vergabeverfahrens) Mindestanforderungen Vertragsverhältnis: Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, (ii) für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde und (iii) bei dem die Leistung sowohl innerhalb der Europäischen Union als auch in englischer Sprache erbracht wurde. Alle genannten Voraussetzungen müssen kumulativ erfüllt sein. Die Vergleichbarkeit ist gegeben, wenn aus der Darstellung ersichtlich ist, dass im Projekt eine technische IT-Sicherheitsuntersuchung erfolgt ist, welche eine oder mehrere der in der Leistungsbeschreibung aufgeführten Technologien oder Verfahren untersucht und bewertet hat. Die Begriffe „öffentlicher Sektor“ und \"Finanzumfeld\" sind in Zeile 23 der Eignungsmatrix definiert. Zeitliche Mindestanforderungen: Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht. Die Dauer des Referenzprojektes muss wenigstens eine Durchführungsphase (ohne Vor-/Nachbereitungsphase) mit einem Aufwand von 5 Personentagen betragen haben. Es können nur Zeiträume herangezogen werden, in denen tatsächlich eine Leistungserbringung erfolgte. Mindestanforderungen Vergleichbarkeit des Projektvolumens: Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben. Bitte die Angaben in \"C2.1_Referenzangaben zur Eigenerklärung\" eintragen.",
+       "Referenzprojekt 3 (als Stichtag gilt der Veröffentlichungstermin dieses Vergabeverfahrens) Mindestanforderungen Vertragsverhältnis: Als Referenz gilt ein konkretes abgeschlossenes Vertragsverhältnis, das (i) fachlich und inhaltlich mit der zu vergebenden Leistung vergleichbar ist, (ii) für einen Auftraggeber im öffentlichen Sektor oder im Finanzumfeld durchgeführt wurde und (iii) bei dem die Leistung innerhalb der Europäischen Union in deutscher oder englischer Sprache erbracht wurde. Alle genannten Voraussetzungen müssen kumulativ erfüllt sein. Die Vergleichbarkeit ist gegeben, wenn aus der Darstellung ersichtlich ist, dass im Projekt eine technische IT-Sicherheitsuntersuchung erfolgt ist, welche eine oder mehrere der in der Leistungsbeschreibung aufgeführten Technologien oder Verfahren untersucht und bewertet hat. Die Begriffe „öffentlicher Sektor“ und \"Finanzumfeld\" sind in Zeile 23 der Eignungsmatrix definiert. Zeitliche Mindestanforderungen: Die Leistungen des Referenzprojektes wurden innerhalb der letzten 3 Jahre erbracht. Die Dauer des Referenzprojektes muss wenigstens eine Durchführungsphase (ohne Vor-/Nachbereitungsphase) mit einem Aufwand von 5 Personentagen betragen haben. Es können nur Zeiträume herangezogen werden, in denen tatsächlich eine Leistungserbringung erfolgte. Mindestanforderungen Vergleichbarkeit des Projektvolumens: Die Vergleichbarkeit des Volumens ist bei 7 Personentagen gegeben. Bitte die Angaben in \"C2.1_Referenzangaben zur Eigenerklärung\" eintragen.",
+       "Eigenerklärung gemäß Nummer 4 Vordruck 11078 II (s. C2) über die Eintragung im Berufsregister mit Angabe der Registernummer und des zuständigen Amtsgerichtes",
+       "Angaben gemäß Nummer 5 Vordruck 11078 II (s. C2) zu Insolvenzverfahren und Liquidation",
+       "Eigenerklärung gem. Nummer 6 Vordruck 11078 II (s. C2) über eine ausreichende Berufshaftpflichtversicherung oder Betriebshaftpflichtversicherung i.H.v. mind. 500.000,00 Euro für Personenschäden, 500.000,00 Euro für Sachschäden, mind. 500.000,00 Euro für Vermögensschäden (inkl. Vermögensschadenhaftpflicht IT-Risiken) Die Gesamtleistung für alle Versicherungsfälle eines Jahres beträgt das Zweifache dieser Deckungssummen.",
+       "Angaben gemäß Nummer 7 Vordruck 11078 II (s. C2), dass nachweislich keine schwere Verfehlung begangen wurde, die die Zuverlässigkeit als Bewerber/Bieter in Frage stellt",
+       "Angaben gemäß Nummer 8 Vordruck 11078 II (s. C2) zur Zahlung von Steuern, Abgaben und Beiträgen zur gesetzlichen Sozialversicherung",
+       "Angaben gemäß Nummer 9 Vordruck 11078 II (s. C2) zur Mitgliedschaft bei der Berufsgenossenschaft"
+      ],
+      "awardCriteria": [],
+      "estimatedValueEur": null,
+      "durationMonths": 48,
+      "url": "https://ted.europa.eu/en/notice/-/detail/826634-2026",
+      "matchedTerms": [
+       "Penetrationstests",
+       "IT-Sicherheitsuntersuchungen"
+      ]
+     },
+     "view": "strong",
+     "reasons": [
+      "A company with this name has won 2 similar contracts since 2025.",
+      "It runs for 48 months, but you asked for about 24.",
+      "Similar contracts usually get 4 bids."
+     ],
+     "competition": {
+      "competitors": [
+       {
+        "name": "usd AG",
+        "size": "large",
+        "city": "Stuttgart",
+        "wins": 2,
+        "examples": [
+         {
+          "awardId": "693873-2025",
+          "title": "Penetrationstest-Leistungen in 2 Losen",
+          "buyer": "Land Hessen, vertreten durch die Hessische Zentrale für Datenverarbeitung",
+          "publishedAt": "2025-10-21",
+          "url": "https://ted.europa.eu/en/notice/-/detail/693873-2025"
+         },
+         {
+          "awardId": "129654-2026",
+          "title": "RV IT-Beratung: Cybersecurity - Penetrationstests",
+          "buyer": "EnBW Energie Baden-Württemberg AG",
+          "publishedAt": "2026-02-24",
+          "url": "https://ted.europa.eu/en/notice/-/detail/129654-2026"
+         }
+        ]
+       },
+       {
+        "name": "INFODAS GmbH",
+        "size": "medium",
+        "city": "Köln",
+        "wins": 2,
+        "examples": [
+         {
+          "awardId": "530326-2025",
+          "title": "unterjährige Penetrationstest Installateurportal",
+          "buyer": "Berliner Wasserbetriebe",
+          "publishedAt": "2025-08-13",
+          "url": "https://ted.europa.eu/en/notice/-/detail/530326-2025"
+         },
+         {
+          "awardId": "404963-2026",
+          "title": "unterjährige Penetrationstests BIM-Schnittstelle",
+          "buyer": "Berliner Wasserbetriebe",
+          "publishedAt": "2026-06-12",
+          "url": "https://ted.europa.eu/en/notice/-/detail/404963-2026"
+         }
+        ]
+       },
+       {
+        "name": "TÜV Informationstechnik GmbH",
+        "size": "medium",
+        "city": "Essen",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "514105-2025",
+          "title": "Rahmenvertrag zur Durchführung von Penetrationstests bei der Klingenstadt Solingen in den Jahren 2025 bis 2027",
+          "buyer": "Stadt Solingen",
+          "publishedAt": "2025-08-06",
+          "url": "https://ted.europa.eu/en/notice/-/detail/514105-2025"
+         }
+        ]
+       },
+       {
+        "name": "Research Industrial Systems Engineering (RISE) Forschungs-, Entwicklungs- und Großprojektberatung GmbH",
+        "size": "large",
+        "city": "Schwechat",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "411673-2026",
+          "title": "Quellcodeanalyse und Penetrationstests für die EUDI-Wallet",
+          "buyer": "Bundesrepublik Deutschland, vertreten durch das Bundesministerium des Innern, vertreten durch das Beschaffungsamt des BMI",
+          "publishedAt": "2026-06-16",
+          "url": "https://ted.europa.eu/en/notice/-/detail/411673-2026"
+         }
+        ]
+       },
+       {
+        "name": "aDvens GmbH",
+        "size": "medium",
+        "city": "Munich",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "164707-2025",
+          "title": "L-Bank - Europaweite Vergabe einer Rahmenvereinbarung über die Erbringung von Penetrationstests",
+          "buyer": "Landeskreditbank Baden-Württemberg - Förderbank - (L-Bank)",
+          "publishedAt": "2025-03-13",
+          "url": "https://ted.europa.eu/en/notice/-/detail/164707-2025"
+         }
+        ]
+       }
+      ],
+      "typicalBids": 4,
+      "singleBidShare": 0.2222222222222222,
+      "similarAwards": 11,
+      "basis": "The companies won closely similar contracts (based on 9 past German IT awards); the bid numbers come from a wider sample of 11 past German IT awards."
+     }
+    },
+    {
+     "tender": {
+      "id": "837719-2026",
+      "title": "Rahmenverträge über Beratungsleistungen zur Informationssicherheit, Los 1",
+      "titleEn": "Germany – IT services: consulting, software development, Internet and support – Rahmenverträge über Beratungsleistungen zur Informationssicherheit, Los 1",
+      "buyer": "Sächsische Staatskanzlei",
+      "buyerCity": "Dresden",
+      "publishedAt": "2026-12-02",
+      "deadline": "2026-12-29",
+      "cpv": [
+       "72000000"
+      ],
+      "descriptions": [
+       "Los 1: Beratungsleistungen zu Informationssicherheitsthemen, insbesondere zu Informationssicherheitskonzepten, zur Implementierung von Informationssicherheitsmanagementsystemen, zu Audits und Revisionen",
+       "Beratungsleistungen zu Informationssicherheitsthemen, insbesondere zu Informationssicherheitskonzepten, zur Implementierung von Informationssicherheitsmanagementsystemen, zu Audits und Revisionen"
+      ],
+      "selectionCriteria": [
+       "Eigenerklärung über die Gesamtanzahl der mit dem Vergabegegenstand vergleichbaren und bereits vom Bewerber durchgeführten Projekte innerhalb der letzten drei Geschäftsjahre (2023, 2024 und 2025) an. Führen Sie für drei dieser Projekte jeweils auf: - Bezeichnung des Referenzprojektes - Kurzbeschreibung mit Zuordnung aller mit dem Auftragsgegenstand vergleichbaren Beratungsgegenstände dieses Loses, insbesondere Erfahrungen in der Erstellung und Fortschreibung von Konzepten im Bereich Informationssicherheitsmanagement unter Anwendung der zentralen Vorgaben der BSI-Standards 200-1 bis 200-3 bzw. deren Weiterentwicklung - Umfang (Projekttage) - Auftraggeber - Erbringungszeitpunkt (Beginn und Ende) Bei Bewerbergemeinschaften werden die Angaben von jedem Mitglied der Bewerbergemeinschaft für die Wertung summarisch berücksichtigt. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft.",
+       "Vorlage eines gültigen Nachweises über eine der folgenden Zertifizierungen: - ISO 27001 - ISO 27001 auf Basis IT-Grundschutz",
+       "Eigenerklärung über das Vorliegen einer Betriebshaftpflichtversicherung mit den nachfolgend genannten Mindestdeckungssummen oder Erklärung, dass im Auftragsfall eine entsprechende Betriebshaftpflichtversicherung in Höhe der genannten Mindestdeckungssummen abgeschlossen wird. Mindestdeckungssummen: Personen-, Sach- und Vermögensschäden: jeweils mind. 2.000.000 EUR Im Falle einer Bewerbergemeinschaft ist diese Eigenerklärung von jedem Mitglied der Bewerbergemeinschaft vorzulegen. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft.",
+       "Bitte stellen Sie Ihr Unternehmen/Ihre Bewerbergemeinschaft und ihr Leistungsportfolio kurz dar (max. fünf Seiten). Gehen Sie dabei insbesondere auf Ihr Leistungsportfolio bezogen auf den Ausschreibungsgegenstand ein. Es sind auch Angaben dazu zu machen, ob und auf welche Weise der Bewerber wirtschaftlich mit anderen Unternehmen verknüpft ist. Darzustellen sind auch die Beteiligungsverhältnisse und Verbindungen bei Bewerbergemeinschaften.",
+       "Eigenerklärung über den Jahresumsatz (netto) Ihres Unternehmens jeweils getrennt für die Jahre 2023, 2024 und 2025. Bei Bewerbergemeinschaften werden die Zahlen von jedem Mitglied der Bewerbergemeinschaft für die Wertung addiert. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft. Gewertet wird der durchschnittliche Jahresumsatz der Jahre 2023, 2024 und 2025.",
+       "Eigenerklärung über den Jahresumsatz (netto) im Geschäftsbereich der anzubietenden Leistungen für die Jahre 2023, 2024 und 2025 in Euro. Bei Bewerbergemeinschaften werden die Zahlen von jedem Mitglied der Bewerbergemeinschaft addiert. Gleiches gilt bei der Einschaltung von anderen Unternehmen, auf deren Eignung sich der Bewerber oder die Bewerbergemeinschaft hinsichtlich dieses Kriteriums beruft. Gewertet wird der durchschnittliche Jahresumsatz der Jahre 2023, 2024 und 2025.",
+       "Eigenerklärung über die Eintragung in einem Berufs- oder Handelsregister nach Maßgabe der Rechtsvorschriften des Landes, in dem das Unternehmen niedergelassen ist"
+      ],
+      "awardCriteria": [],
+      "estimatedValueEur": 10713897,
+      "durationMonths": 36,
+      "url": "https://ted.europa.eu/en/notice/-/detail/837719-2026",
+      "matchedTerms": [
+       "Informationssicherheit"
+      ]
+     },
+     "view": "strong",
+     "reasons": [
+      "A company with this name has won a similar contract since 2025.",
+      "It runs for 36 months, but you asked for about 24."
+     ],
+     "competition": {
+      "competitors": [],
+      "typicalBids": null,
+      "singleBidShare": null,
+      "similarAwards": 10,
+      "basis": "We found no past winners of closely similar contracts."
+     }
+    },
+    {
+     "tender": {
+      "id": "oev-26082070",
+      "title": "Pentests 2027",
+      "titleEn": null,
+      "buyer": "Vergabe und Beschaffungszentrum Dortmund",
+      "buyerCity": null,
+      "publishedAt": "2026-11-25",
+      "deadline": "2026-12-15",
+      "cpv": [
+       "72222300",
+       "71632000",
+       "72800000",
+       "79417000",
+       "72820000"
+      ],
+      "descriptions": [
+       "Pentests 2027"
+      ],
+      "selectionCriteria": [],
+      "awardCriteria": [],
+      "estimatedValueEur": null,
+      "durationMonths": null,
+      "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=26082070"
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"Pentests\".",
+      "The notice does not state how long it runs."
+     ],
+     "competition": {
+      "competitors": [
+       {
+        "name": "8com GmbH & Co. KG",
+        "size": "medium",
+        "city": "67434",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "640585-2026",
+          "title": "Software-Audit und Pentest der im Rahmen des LaDaDi-ProDi-Projekts erstellten Software",
+          "buyer": "Kreis Schleswig-Flensburg - Der Landrat",
+          "publishedAt": "2026-09-17",
+          "url": "https://ted.europa.eu/en/notice/-/detail/640585-2026"
+         }
+        ]
+       }
+      ],
+      "typicalBids": null,
+      "singleBidShare": null,
+      "similarAwards": 10,
+      "basis": "The companies won a closely similar contract (based on 1 past German IT award)."
+     }
+    },
+    {
+     "tender": {
+      "id": "807367-2026",
+      "title": "Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+      "titleEn": "Germany – World wide web (www) site design services – Weiterentwicklung und Betrieb der Website sowie des Cybersicherheitsportals der CSBW",
+      "buyer": "Land Baden-Württemberg vertreten durch die Cybersicherheitsagentur Baden-Württemberg",
+      "buyerCity": "Stuttgart",
+      "publishedAt": "2026-11-20",
+      "deadline": "2026-12-22",
+      "cpv": [
+       "72413000",
+       "72000000"
+      ],
+      "descriptions": [
+       "Gegenstand des Vertrags sind die Weiterentwicklung und der Betrieb der Website sowie des Cybersicherheitsportals der Cybersicherheitsagentur Baden-Württemberg. Der Leistungsumfang umfasst insbesondere die Projektorganisation und -steuerung, die konzeptionelle und funktionale Weiterentwicklung der digitalen Auftritte sowie deren technischen Betrieb und Support. Die einzelnen Leistungen und Anforderungen sind in den nachfolgenden Kapiteln in der Leistungsbeschreibung konkretisiert.",
+       "Das für diese Ausschreibung in Aussicht stehende Auftragsvolumen wird so genau wie möglich umschrieben. Der Bedarf ist jedoch (evtl. in einigen Bereichen) nicht verbindlich und abschließend festlegbar und gibt somit nur eine geschätzte Auftragsmenge und einen voraussichtlichen Abrufszeitpunkt für die Leistungserbringung wieder. Es kann daher nicht ausgeschlossen werden, dass einzelne Leistungen in einer anderen Größenordnung oder/und einem anderen Zeitraum abgerufen werden. Personalkategorie P1 \"Gesamtprojektleitung\": 140 Personentage Personalkategorie P2 \"Software-/Webentwickler\": 213 Personentage Personalkategorie P3 \"Design/Grafik\": 52 Personentage Personalkategorie P4 \"Fachadministration/Systemadministration\": 63 Personentage Personalkategorie P5 \"UX-Designer\": 100 Personentage Ein Personentag umfasst acht Arbeitsstunden."
+      ],
+      "selectionCriteria": [],
+      "awardCriteria": [],
+      "estimatedValueEur": null,
+      "durationMonths": 24,
+      "url": "https://ted.europa.eu/en/notice/-/detail/807367-2026"
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"Cybersicherheitsportals\".",
+      "It runs for 24 months, close to what you want.",
+      "Similar contracts usually get 3 bids."
+     ],
+     "competition": {
+      "competitors": [
+       {
+        "name": "RYSM Central GmbH",
+        "size": "medium",
+        "city": "Berlin",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "809160-2026",
+          "title": "Vergabe von Dienstleistungen zum Website-Support und der Erstellung einer Portal-Website",
+          "buyer": "KEA Klimaschutz- und Energieagentur Baden-Württemberg GmbH",
+          "publishedAt": "2026-11-20",
+          "url": "https://ted.europa.eu/en/notice/-/detail/809160-2026"
+         }
+        ]
+       },
+       {
+        "name": "puntus GmbH",
+        "size": "medium",
+        "city": "Möglingen",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "244946-2026",
+          "title": "Vertrag für Support und Weiterentwicklung der bestehenden Website",
+          "buyer": "Mobil Krankenkasse",
+          "publishedAt": "2026-04-10",
+          "url": "https://ted.europa.eu/en/notice/-/detail/244946-2026"
+         }
+        ]
+       },
+       {
+        "name": "3pc GmbH Neue Kommunikation",
+        "size": "large",
+        "city": "Berlin",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "36051-2026",
+          "title": "Betreuung und Weiterentwicklung der Website an der UdK",
+          "buyer": "Universität der Künste Berlin",
+          "publishedAt": "2026-01-19",
+          "url": "https://ted.europa.eu/en/notice/-/detail/36051-2026"
+         }
+        ]
+       },
+       {
+        "name": "webit! Gesellschaft für neue Medien mbH",
+        "size": "medium",
+        "city": "Dresden",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "156717-2026",
+          "title": "Digitalagentur - Leistungen zu Pflege, Support und konzeptioneller Weiterentwicklung der Websites der GESOBAU AG",
+          "buyer": "GESOBAU AG",
+          "publishedAt": "2026-03-06",
+          "url": "https://ted.europa.eu/en/notice/-/detail/156717-2026"
+         }
+        ]
+       },
+       {
+        "name": "PEGASUS Werbeagentur GmbH",
+        "size": "medium",
+        "city": "Magdeburg",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "141116-2025",
+          "title": "Hosting und die Pflege der SRH-Website",
+          "buyer": "Stadtreinigung Hamburg AöR",
+          "publishedAt": "2025-03-04",
+          "url": "https://ted.europa.eu/en/notice/-/detail/141116-2025"
+         }
+        ]
+       }
+      ],
+      "typicalBids": 3,
+      "singleBidShare": 0.3333333333333333,
+      "similarAwards": 13,
+      "basis": "The companies won closely similar contracts (based on 6 past German IT awards); the bid numbers come from a wider sample of 13 past German IT awards."
+     }
+    },
+    {
+     "tender": {
+      "id": "850023-2026",
+      "title": "Erstellung einer Technischen Richtlinie für Betreiber öffentlicher Ladeinfrastruktur hinsichtlich der Cyber-Sicherheit (TR-CPO)",
+      "titleEn": "Germany – IT services: consulting, software development, Internet and support – Erstellung einer Technischen Richtlinie für Betreiber öffentlicher Ladeinfrastruktur hinsichtlich der Cyber-Sicherheit (TR-CPO)",
+      "buyer": "Bundesamt für Sicherheit in der Informationstechnik",
+      "buyerCity": "Bonn",
+      "publishedAt": "2026-12-07",
+      "deadline": "2027-01-18",
+      "cpv": [
+       "72000000"
+      ],
+      "descriptions": [
+       "Gegenstand dieses Projektes ist die Erstellung einer Technischen Richtlinie zur Verbesserung der Cybersicherheit in der öffentlichen Ladeinfrastruktur, die mit allen relevanten Stakeholdern aus Industrie, Wissenschaft, Behörden und Verbraucherschaft abgestimmt wird. Die Technische Richtlinie soll den im Projekt P 679 (StuBeCiL) identifizierten Schwachstellen in der bisherigen Umsetzung der Cybersicherheit öffentlicher Ladeinfrastruktur begegnen und einheitliche Mindeststandards für deren Entwicklung und Betrieb definieren. Der Fokus liegt dabei auf folgenden technischen und organisatorischen Maßnahmen aus Kapitel 5.2 des im Rahmen des Projekts 679 (StuBeCiL) erstellten Eckpunktepapiers. Verfügbar unter: https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Branchenlagebild/Eckpunktepapier_oeffentl_Ladeinfrastruktur.pdf • Entwicklung einheitlicher technischer Mindeststandards • Leitfaden für die sichere Inbetriebnahme von Systemen der öffentlichen Ladeinfrastruktur • Verwendung sicherer TLS-Versionen • Härtung der Firmware von Ladestationen Optional sollen zudem folgende Maßnahmen berücksichtigt werden: • Entwicklung von Anforderungen für interoperable PKIs innerhalb der öffentlichen Ladeinfrastruktur • Leitfaden für Betreiber von Backendsystemen der öffentlichen Ladeinfrastruktur"
+      ],
+      "selectionCriteria": [
+       "1. Eigenerklärung zu Artikel 5k der Verordnung (EU) 833/2014 2. Ausschluss eines Interessenskonflikts 3. Referenzen: Richtlinien, Standardisierung und Leitfäden 4. Referenzen: Elektromobilität 5. Qualitätsmanagement Details siehe Kapitel 6.2.1.3 der Leistungsbeschreibung."
+      ],
+      "awardCriteria": [
+       "Details siehe Kapitel 6.2.1.4 der Leistungsbeschreibung"
+      ],
+      "estimatedValueEur": null,
+      "durationMonths": 29,
+      "url": "https://ted.europa.eu/en/notice/-/detail/850023-2026",
+      "matchedTerms": [
+       "Cyber",
+       "Cybersicherheit"
+      ]
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"Cyber\", \"Cybersicherheit\".",
+      "It runs for 29 months, close to what you want."
+     ],
+     "competition": {
+      "competitors": [],
+      "typicalBids": null,
+      "singleBidShare": null,
+      "similarAwards": 10,
+      "basis": "We found no past winners of closely similar contracts."
+     }
+    }
+   ],
+   "grants": [
+    {
+     "grant": {
+      "id": "fdb-land-nrw-mid-digitale-sicherheit",
+      "title": "Förderung im Rahmen von Mittelstand Innovativ & Digital (MID) im Teilbereich MID -Digitale Sicherheit",
+      "funder": "Land Nordrhein-Westfalen, NRW.BANK",
+      "level": "state",
+      "regions": [
+       "Nordrhein-Westfalen"
+      ],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Wenn Sie als Kleinstunternehmen, kleines oder mittleres Unternehmen die Sicherheit Ihrer digitalen Anwendungen verbessern wollen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.",
+      "description": "Im Programm MID-Digitale Sicherheit erhalten Sie die Förderung für die Umsetzung von spezifischen Maßnahmen zur Steigerung der digitalen Sicherheit. Die Förderung erfolgt in 3 sich ergänzenden Schwerpunkten: Schwerpunkt A: Analyse des IST-Zustandes in der Organisation ( IT -Dienstleistungen durch ein externes auftragnehmendes Unternehmen), Schwerpunkt B: Faktor Mensch – nutzerorientierte Maßnahmen (Schulungen und Fortbildungen für Mitarbeitende im Bereich digitale Sicherheit), Schwerpunkt C: Software und Hardware für den IT -Basisschutz (Erwerb von Antiviren-, Anti- Ransom - sowie Patch-Management - Software lösungen und dem Erwerb von Firewall -Lösungen beziehungsweise entsprechender Lizenzen, deren Wartung/ Updates sowie deren Einbindung). Sie erhalten die Förderung als Zuschuss. Die Höhe des Zuschusses beträgt einheitlich 50 % der zuwendungsfähigen Ausgaben, maximal aber 15.000 EUR . Der Zuschuss muss mindestens 4.000 EUR betragen (Bagatellgrenze).\n\nDas Verfahren ist zweistufig ausgelegt und gliedert sich in ein Losverfahren und einen daran anschließenden Antrag auf Förderung nach erfolgreichem Durchlaufen des Losverfahrens. Folglich kann jedes antragsberechtigte Unternehmen sich nur einmal für das Losverfahren registrieren. Dies schließt verbundene Unternehmen beziehungsweise Partnerunternehmen mit ein. Im Losverfahrenwerden werden die im Monat verfügbaren Förderkontingente unter allen registrierten Teilnehmenden vergeben, sofern die Zahl der Teilnehmenden die Höhe der verfügbaren Förderungen pro Monat übersteigt. Die Ziehung erfolgt monatlich. Nicht ausgewählte Unternehmen können im Folgemonat erneut am Losverfahren teilnehmen.",
+      "requirements": "Antragsberechtigt sind Kleinstunternehmen, kleine und mittlere Unternehmen gemäß KMU -Definition der EU mit Sitz in Nordrhein-Westfalen. Die Förderung ist an bestimmte Bedingungen geknüpft: Sie müssen in der Lage sein, den für die Durchführung der Maßnahme notwendigen Eigenanteil aufzubringen. Die Laufzeit Ihres Projekts kann 3, 6, 9 oder 12 Monate betragen. Sie müssen für das zu fördernde Vorhaben ein Unternehmen auswählen, das einschlägige Referenzen beziehungsweise Kompetenzen aufweisen kann. Ihre Auswahl muss nach wettbewerblichen Gesichtspunkten zu wirtschaftlichen Bedingungen erfolgen. Es dürfen keine Unteraufträge im Zusammenhang mit der Leistungserbringung vergeben werden. Auftragnehmende und auftraggebende Unternehmen dürfen innerhalb einer Fördermaßnahme nicht identisch sein. Von der Förderung ausgeschlossen ist Software , für die das Bundesamt für Sicherheit in der Informationstechnik eine Warnung ausgesprochen hat.",
+      "deadline": null,
+      "deadlineNote": "",
+      "keywords": [
+       "Sicherheit",
+       "digital",
+       "Software",
+       "Cybersicherheit",
+       "IT-Sicherheit",
+       "IT-Anwendung",
+       "Bereich: Beratung",
+       "Bereich: Digitalisierung",
+       "Bereich: Unternehmensfinanzierung",
+       "Branche: Dienstleistungen",
+       "Branche: Freie Berufe",
+       "Branche: Gastgewerbe & Tourismus",
+       "Branche: Handel",
+       "Branche: Handwerk",
+       "Branche: Kultur- & Kreativwirtschaft",
+       "Branche: Land-, Forst- & Fischwirtschaft",
+       "Branche: Produzierendes Gewerbe",
+       "Größe: Kleines Unternehmen",
+       "Größe: Kleinstunternehmen",
+       "Größe: Mittleres Unternehmen"
+      ],
+      "applyBeforeStart": false,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-digitale-sicherheit.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    },
+    {
+     "grant": {
+      "id": "fdb-bund-bmbf-plattform-privatheit",
+      "title": "Förderung von Forschungsvorhaben „Plattform Privatheit – IT -Sicherheit schützt Privatheit und stützt Demokratie“",
+      "funder": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+      "level": "federal",
+      "regions": [],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Wenn Sie die Herausforderungen des verantwortungsbewussten Umgangs mit digitaler Technologie erforschen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.",
+      "description": "Das Bundesministerium unterstützt Forschungsvorhaben zum Umgang mit der Digitalisierung. Gefördert werden Verbundvorhaben, die sich beispielsweise einem oder mehreren der folgenden Themenfelder zuordnen lassen: Grundrechte und informationelle Selbstbestimmung schützen: Bürgerinnen und Bürger bei der Wahrnehmung des Grundrechts auf informationelle Selbstbestimmung unterstützen, Datenschutz technisch umsetzen, privatsphäreschonende Geschäftsmodelle entwickeln, Zukunftstechnologien privatsphäreschonend gestalten (? Privacy by Design ?), Technik- und Datenschutzfolgenabschätzungen durchführen, Risikoabschätzungen vornehmen. Technik nach demokratischen Werten souverän gestalten: Standards, Normen und Kennzeichnungen weiterentwickeln, Werte in die Technikentwicklung einfließen lassen (? Values by Design ?), individuellen Umgang mit Daten besser verstehen. Sie erhalten die Förderung als Zuschuss für einen Zeitraum von normalerweise bis zu 3 Jahren. Als Unternehmen der gewerblichen Wirtschaft und als Forschungseinrichtung mit einem wirtschaftlichen Vorhaben erhalten Sie meistens 40 % Ihrer förderfähigen Kosten als Zuschuss. Als kleines oder mittleres Unternehmen (KMU) können Sie unter bestimmten Voraussetzungen einen Bonus erhalten. Hierfür müssen Sie die Kriterien der EU für KMU erfüllen. Als Hochschule oder außeruniversitäre Einrichtung können Sie bis zu 100 % der zuwendungsfähigen Ausgaben erhalten. Wenn Sie als Hochschule oder Uniklinik ein nichtwirtschaftliches Forschungsvorhaben planen, können Sie zusätzlich zu Ihren zuwendungsfähigen Ausgaben eine Projektpauschale in Höhe von 20 % erhalten.\n\nDas Förderverfahren ist zweistufig. Bitte reichen Sie in der 1. Stufe Ihre Projektskizze bei dem Projektträger ein. In der 2. Verfahrensstufe werden Sie für Ihre positiv bewertete Projektskizze aufgefordert, einen förmlichen Förderantrag vorzulegen. Für die Erstellung Ihrer Projektskizze und Ihres Antrags nutzen Sie bitte das elektronische Antragssystem easy-Online (siehe weiterführende Links).",
+      "requirements": "Antragsberechtigt sind Unternehmen der gewerblichen Wirtschaft, Hochschulen, außeruniversitäre Forschungseinrichtungen und Wissenschaftseinrichtungen, Behörden und deren Forschungseinrichtungen, andere Institutionen, die Forschung betreiben, Kommunen und deren Einrichtungen, Verbände, Vereine und Non-Profit-Organisationen. Weitere Voraussetzungen: Antragstellende benötigen zum Zeitpunkt der Auszahlung eine Betriebsstätte, Niederlassung oder sonstige Einrichtung in Deutschland. Die Ergebnisse Ihres Vorhabens werden Sie nur in der Bundesrepublik Deutschland oder dem europäischen Wirtschaftsraum und der Schweiz nutzen. Ihr Vorhaben ist durch ein hohes wissenschaftlich-technisches sowie wirtschaftliches Risiko gekennzeichnet und übertrifft den Stand der Technik deutlich. Die Antragstellenden besitzen die Bereitschaft zur interdisziplinären Zusammenarbeit mit anderen geförderten Verbünden und Initiativen. Ihre Zusammenarbeit im Verbundprojekt regeln Sie in einer schriftlichen Kooperationsvereinbarung.",
+      "deadline": null,
+      "deadlineNote": "Projektskizzen können jederzeit eingereicht werden. Bewertungsstichtag für eingereichte Projektskizzen ist der 15.03. des jeweiligen Jahres. Der letzte Stichtag ist der 15.03.2026. Nach dem letzten Stichtag eingereichte Projektskizzen werden nicht mehr berücksichtigt.",
+      "keywords": [
+       "FuE",
+       "Forschungsvorhaben",
+       "Privacy",
+       "Privatheit",
+       "Datenschutz",
+       "Selbstbestimmung",
+       "Schutzrecht",
+       "Standards",
+       "Normen",
+       "Kennzeichnung",
+       "Technikentwicklung",
+       "Values by Design",
+       "Bereich: Forschung & Innovation (themenspezifisch)",
+       "Bereich: Digitalisierung",
+       "Bereich: Information & Kommunikation",
+       "Branche: Dienstleistungen",
+       "Branche: Produzierendes Gewerbe",
+       "Größe: Großes Unternehmen",
+       "Größe: Kleines Unternehmen",
+       "Größe: Kleinstunternehmen",
+       "Größe: Mittleres Unternehmen"
+      ],
+      "applyBeforeStart": false,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/plattform-privatheit.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    },
+    {
+     "grant": {
+      "id": "fdb-bund-bmds-digital-to-tech-products",
+      "title": "Förderung „Digital-Tech-to-Product“",
+      "funder": "Bundesministerium für Digitales und Staatsmodernisierung (BMDS)",
+      "level": "federal",
+      "regions": [],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Das Bundesministerium unterstützt Vorhaben zur Entwicklung von innovativen Software oder digitale Technologien bei Unternehmen und Hochschulen.",
+      "description": "Sie können finanzielle Unterstützung erhalten, wenn Sie produktorientierte Softwarelösungen und digitale Technologien zur vorkommerziellen Marktreife entwickeln. Die Förderung schließt die Finanzierungslücke zwischen Forschung und Markteinführung und stärkt die digitale Souveränität Deutschlands und Europas. Gefördert werden vorwiegend produktorientierte Innovationsprojekte nach erfolgreicher technologischer Demonstration (ab TRL 6) bis zur Marktreife ( TRL 8). Nachgeordnet sind auch Entwicklungen ab dem Nachweis der Machbarkeit ( Proof of Concept , TRL 4 und 5) förderfähig. Die Vorhaben müssen konkrete Aktivitäten in der Technologieentwicklung (Prototypen, Minimal Viable Products ), in Verwertungs- und Skalierungsmaßnahmen sowie in der Stärkung digitaler Souveränitätskriterien (Sicherheit, Interoperabilität, Offenheit, Vermeidung von Abhängigkeiten) umfassen. Reine Grundlagenforschung oder die bloße Beschaffung von Standard-Hardware (wie Servern oder Mobilfunkanlagen) werden nicht gefördert. Die maximale Projektlaufzeit beträgt bis zu 36 Monate. Die Förderung wird als nicht rückzahlbarer Zuschuss im Rahmen einer Projektförderung gewährt. Die konkrete Förderhöhe und Förderquote unterscheiden sich nach der Rechtsform der Beteiligten: Unternehmen (insbesondere KMU ): Die Zuwendung erfolgt als Anteilfinanzierung auf Kosten- oder Ausgabenbasis nach Maßgabe des EU -Beihilferechts (Artikel 25, 28 AGVO oder De-minimis-Verordnung). Bei Kostenbasis müssen Unternehmen eine angemessene Eigenbeteiligung von mindestens 20 % der zuwendungsfähigen Projektkosten erbringen. Bei Förderung auf Ausgabenbasis wird eine Eigenbeteiligung von bis zu 20 % der Ausgaben erwartet. Für kleine und mittlere Unternehmen (KMU) sowie für Verbundvorhaben können nach den beihilferechtlichen Vorgaben erhöhte Fördersätze gewährt werden. Hochschulen: Für Hochschulen bemisst sich die Zuwendung nach den zuwendungsfähigen, projektbezogenen Ausgaben. Diese können individuell mit bis zu 100 % vollfinanziert werden (gemäß den Verwaltungsvorschriften zu § 44 Bundeshaushaltsordnung). Eine Pflicht zur finanziellen Eigenbeteiligung entfällt in diesem Fall. Außeruniversitäre Forschungseinrichtungen: Einrichtungen, die von Bund oder Ländern grundfinanziert werden, erhalten eine Förderung für ihre zusätzlichen projektbedingten Ausgaben oder Kosten im nichtwirtschaftlichen Bereich und müssen eine Eigenbeteiligung von mindestens 20 % einbringen.\n\nDas Verfahren zur Beantragung und Gewährung der Förderung ist zweistufig aufgebaut: 1. Verfahrensstufe (Vorlage und Auswahl von Projektskizzen) Sie erstellen eine Projektskizze nach den vorgegebenen Gliederungsanforderungen. Bei Verbundprojekten reicht die von den Partnern benannte koordinierende Stelle die Skizze in Abstimmung mit allen Projektbeteiligten ein. Unternehmen ohne Vollfinanzierung fügen der Skizze zwingend detaillierte Nachweise zur Bonitätsprüfung bei (Handelsregisterauszug, Angaben zu Eigenkapital, Umsatz, Jahresergebnis, Beschäftigtenzahl sowie Geschäftsplan). Für Hochschulen entfallen diese Bonitätsnachweise. Sie reichen die Projektskizze fristgerecht über das elektronische Antragssystem „easy-Online“ (siehe weiterführende Links) ein. Der Projektträger und ein unabhängiges Gutachtendengremium bewerten Ihre Skizze anhand der Kriterien Marktfähigkeit (Impact), digitale Souveränität, Innovativität und Umsetzungsansatz. Das Ergebnis der Bewertung wird Ihnen schriftlich mitgeteilt. 2. Verfahrensstufe (Förmliche Antragstellung und Entscheidungsverfahren) Wurde Ihre Skizze positiv bewertet, werden Sie schriftlich zur Einreichung eines förmlichen Förderantrags aufgefordert. Sie erstellen den Vollantrag elektronisch über das Antragssystem „easy-Online“ (siehe weiterführende Links) und reichen die detaillierten Arbeits-, Zeit- und Ausgabenpläne sowie die Kooperationsvereinbarung bei Verbundprojekten ein. Die Bewilligungsbehörde prüft den Antrag sowie die Gesamtfinanzierung abschließend. Bei positiver Entscheidung erhalten Sie einen rechtsverbindlichen Zuwendungsbescheid.",
+      "requirements": "Folgende rechtliche Voraussetzungen müssen erfüllt sein: Sie müssen zum Zeitpunkt der Auszahlung einen Sitz im Inland oder im Europäischen Wirtschaftsraum (EWR) unterhalten. Am Projektbeitrag muss ein erhebliches Bundesinteresse Deutschlands bestehen. Ihr Vorhaben muss einen nachgewiesenen Beitrag zur Stärkung der digitalen Souveränität und Verringerung technologischer Abhängigkeiten leisten. Die technische Durchführbarkeit muss bereits durch einen erfolgreichen Machbarkeitsnachweis ( Proof of Concept ) belegt sein. Das Projekt muss auf einen klar belegten Markt- oder gesellschaftlichen Bedarf ausgerichtet sein (Market-Pull-Prinzip) und ein tragfähiges Verwertungskonzept besitzen. Sie müssen die bestehenden Software-, Daten-, Cloud- und Schnittstellenkomponenten des Technologie-Stacks sowie die Eigentümerstrukturen transparent offenlegen. Bei Einzelvorhaben sind ausschließlich kleine und mittlere Unternehmen (KMU) antragsberechtigt. Hochschulen und Forschungseinrichtungen dürfen Anträge ausschließlich im Rahmen von Verbundvorhaben gemeinsam mit Unternehmen stellen. Unternehmen müssen eine Eigenbeteiligung von mindestens 20 % der zuwendungsfähigen Kosten erbringen und ihre Bonität nachweisen. Hochschulen und Forschungseinrichtungen müssen gewährleisten, dass keine unzulässigen mittelbaren Beihilfen an wirtschaftlich tätige Verbundpartner fließen. Bei geplanten Ausgründungen ( Spin-offs ) ist eine markt- und beihilferechtskonforme Ausgründungsstrategie vorzulegen. Geförderte Ergebnisse müssen für die Dauer von mindestens 5 Jahren nach Ablauf des Bewilligungszeitraums in Deutschland oder im EWR wirtschaftlich verwertet werden. Ausschlussgründe : Privatpersonen und Personengesellschaften . Reine Vorhaben der Grundlagenforschung . Projekte, welche ausschließlich dem Aufbau von Infrastruktur oder der Anschaffung betrieblicher Standard-Hardware dienen (wie etwa Mobilfunkanlagen, Server, Rechenzentren, Netzwerkinfrastruktur oder Speichersysteme) . Unternehmen in Schwierigkeiten gemäß den beihilferechtlichen Vorgaben der Allgemeinen Gruppenfreistellungsverordnung (AGVO) . Unternehmen, die einer Rückforderungsanordnung der Europäischen Kommission aufgrund früherer unzulässiger Beihilfen nicht Folge geleistet haben . Antragstellende, über deren Vermögen ein Insolvenzverfahren beantragt oder eröffnet worden ist . Antragstellende, die zur Abgabe der Vermögensauskunft nach § 802c Zivilprozessordnung (ZPO) oder § 284 Abgabenordnung (AO) verpflichtet sind oder bei denen diese abgenommen wurde . Vorhaben, mit denen vor der Bewilligung bereits begonnen wurde, einschließlich des vorzeitigen Abschlusses von Lieferungs- oder Leistungsverträgen .",
+      "deadline": null,
+      "deadlineNote": "Die Einreichung von Förderanträgen ist an gesonderte Förderaufrufe gebunden . Der erste Förderaufruf endete am 11.10.2026 . Termine für nachfolgende Förderaufrufe werden auf der Internetseite des Bundesministeriums bekannt gegeben .",
+      "keywords": [
+       "Digital-Tech-to-Product",
+       "Digitalförderung",
+       "Innovationsförderung",
+       "Technologieförderung",
+       "Softwareförderung",
+       "KMU-Förderung",
+       "Verbundförderung",
+       "Digitale Souveränität",
+       "IT-Sicherheit",
+       "Prototypenentwicklung",
+       "Bereich: Forschung & Innovation (themenspezifisch)",
+       "Bereich: Information & Kommunikation",
+       "Größe: Großes Unternehmen",
+       "Größe: Kleines Unternehmen",
+       "Größe: Mittleres Unternehmen",
+       "Größe: Kleinstunternehmen"
+      ],
+      "applyBeforeStart": false,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMDS/digital-to-tech-products.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    },
+    {
+     "grant": {
+      "id": "fdb-land-nrw-mid-digitalisierung-nrw",
+      "title": "Förderung im Rahmen von Mittelstand Innovativ & Digital (MID) im Teilprogramm MID -Digitalisierung",
+      "funder": "Land Nordrhein-Westfalen, NRW.BANK",
+      "level": "state",
+      "regions": [
+       "Nordrhein-Westfalen"
+      ],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitalisierung vom: 10.12.2025 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Weblink zur Richtlinie",
+      "description": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Digitalisierung vom: 10.12.2025 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Weblink zur Richtlinie",
+      "requirements": "",
+      "deadline": null,
+      "deadlineNote": "",
+      "keywords": [
+       "Mittelstand",
+       "Innovativ",
+       "Digital",
+       "Produkte",
+       "Dienstleistungen",
+       "Digitalisierung",
+       "Bereich: Digitalisierung",
+       "Bereich: Forschung & Innovation (themenoffen)",
+       "Bereich: Forschung & Innovation (themenspezifisch)",
+       "Branche: Dienstleistungen",
+       "Branche: Produzierendes Gewerbe",
+       "Branche: Kultur- & Kreativwirtschaft",
+       "Branche: Handwerk",
+       "Branche: Handel",
+       "Branche: Gastgewerbe & Tourismus",
+       "Größe: Kleinstunternehmen",
+       "Größe: Kleines Unternehmen",
+       "Größe: Mittleres Unternehmen"
+      ],
+      "applyBeforeStart": false,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-digitalisierung-nrw.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    },
+    {
+     "grant": {
+      "id": "fdb-land-nrw-mid-innovation-assistent-nrw",
+      "title": "Förderung im Rahmen von Mittelstand Innovativ & Digital (MID) im Teilprogramm MID -Assistent/in",
+      "funder": "Land Nordrhein-Westfalen, NRW.BANK",
+      "level": "state",
+      "regions": [
+       "Nordrhein-Westfalen"
+      ],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Assistent/in vom: 10.12.2025 geändert am: 15.05.2026 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Der Wartesaal für das Teilprogramm MID -Assistent/in öffnet am 27.08.2026 um 10:00 Uhr. Es werden damit zusätzliche 25 Anmeldungen für 2026 ermöglicht. Weblink zur Richtlinie",
+      "description": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Assistent/in vom: 10.12.2025 geändert am: 15.05.2026 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Der Wartesaal für das Teilprogramm MID -Assistent/in öffnet am 27.08.2026 um 10:00 Uhr. Es werden damit zusätzliche 25 Anmeldungen für 2026 ermöglicht. Weblink zur Richtlinie",
+      "requirements": "",
+      "deadline": null,
+      "deadlineNote": "",
+      "keywords": [
+       "Hochschulabsolventen",
+       "Digitalisierung",
+       "Innovation",
+       "Technologietransfer",
+       "Bereich: Forschung & Innovation (themenoffen)",
+       "Bereich: Digitalisierung",
+       "Branche: Dienstleistungen",
+       "Branche: Produzierendes Gewerbe",
+       "Branche: Kultur- & Kreativwirtschaft",
+       "Branche: Handwerk",
+       "Branche: Handel",
+       "Branche: Gastgewerbe & Tourismus",
+       "Branche: Freie Berufe",
+       "Größe: Kleinstunternehmen",
+       "Größe: Kleines Unternehmen"
+      ],
+      "applyBeforeStart": false,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-innovation-assistent-nrw.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    }
+   ],
+   "detailsNeeded": [
+    {
+     "topic": "Purpose",
+     "question": "What should the money pay for?",
+     "why": "Every grant is tied to a purpose, so this decides which ones fit.",
+     "input": "multi-choice",
+     "options": [
+      "Research and development",
+      "Investment or equipment",
+      "Digitalisation",
+      "Energy or environment",
+      "Consulting",
+      "Hiring or staff",
+      "Founding",
+      "Market entry or export",
+      "Training"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Project start",
+     "question": "Has the project already started, or have you signed contracts for it?",
+     "why": "Most grants reject projects that started before the application.",
+     "input": "choice",
+     "options": [
+      "Not started",
+      "Contracts signed",
+      "Already started"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Staff",
+     "question": "How many people do you employ?",
+     "why": "It decides whether you count as a small company, and some tenders need a minimum team.",
+     "input": "number",
+     "unit": "people",
+     "askedBy": 0
+    },
+    {
+     "topic": "Yearly turnover",
+     "question": "What was your average yearly turnover over the last three years?",
+     "why": "It counts towards company size, and some tenders set a minimum.",
+     "input": "number",
+     "unit": "EUR",
+     "askedBy": 2
+    },
+    {
+     "topic": "Linked companies",
+     "question": "Is your company part of a group, or does it own or share ownership with other companies?",
+     "why": "Staff and turnover of linked companies can count towards your size.",
+     "input": "choice",
+     "options": [
+      "No",
+      "Yes",
+      "Not sure"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Earlier public funding",
+     "question": "How much de-minimis aid did your whole group receive in the last three years?",
+     "why": "De-minimis aid is small state aid, capped at EUR 300,000 over three years.",
+     "input": "number",
+     "unit": "EUR",
+     "askedBy": 0
+    },
+    {
+     "topic": "References",
+     "question": "Which similar projects did you finish in the last three years, for whom, and how large were they?",
+     "why": "Buyers often want two or three comparable projects.",
+     "input": "text",
+     "askedBy": 3
+    },
+    {
+     "topic": "Insurance",
+     "question": "What amount does your business liability insurance cover?",
+     "why": "Many tenders ask for proof of cover.",
+     "input": "number",
+     "unit": "EUR",
+     "askedBy": 2
+    },
+    {
+     "topic": "Certificates",
+     "question": "Which certificates do you hold?",
+     "why": "A required certificate you don't have can rule you out.",
+     "input": "multi-choice",
+     "options": [
+      "ISO 27001",
+      "ISO 9001",
+      "BSI IT-Grundschutz",
+      "ISO 20000",
+      "ISO 14001",
+      "None of these"
+     ],
+     "askedBy": 1
+    },
+    {
+     "topic": "Research and development",
+     "question": "Does the project develop something new, with a technical risk that it might not work?",
+     "why": "Research funding needs this; normal software work usually does not count.",
+     "input": "choice",
+     "options": [
+      "Yes",
+      "Partly",
+      "No",
+      "Not sure"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Year founded",
+     "question": "In which year was the company founded?",
+     "why": "Start-up programmes often have an age limit.",
+     "input": "number",
+     "unit": "year",
+     "askedBy": 0
+    }
+   ],
+   "note": "This is a first look from public data only. Whether you meet the requirements is still open. Add the details below for a proper check."
+  },
+  "profile": null,
+  "matches": null,
+  "grants": null
+ },
+ {
+  "input": {
+   "companyName": "Hallo Welt! GmbH",
+   "website": "hallowelt.com",
+   "city": "Regensburg",
+   "purpose": "Intranet",
+   "durationMonths": 36
+  },
+  "savedAt": "2026-12-10T09:51:44.243Z",
+  "firstLook": {
+   "company": {
+    "facts": [
+     {
+      "label": "Register entry",
+      "value": "No entry found. Many small companies have none, so this says nothing about the company.",
+      "status": "unknown",
+      "source": "GLEIF, the global register of company identifiers (LEI)",
+      "sourceUrl": "https://search.gleif.org/"
+     },
+     {
+      "label": "Name in the Impressum",
+      "value": "Hallo Welt! GmbH, Regensburg",
+      "status": "ok",
+      "source": "Stated by the company itself, on its website",
+      "sourceUrl": "https://hallowelt.com/impressum/"
+     },
+     {
+      "label": "Register number in the Impressum",
+      "value": "HRB 10467, Amtsgericht Regensburg.",
+      "status": "ok",
+      "source": "Stated by the company itself, on its website",
+      "sourceUrl": "https://hallowelt.com/impressum/"
+     },
+     {
+      "label": "VAT number in the Impressum",
+      "value": "DE253050833. We have not checked whether it is valid.",
+      "status": "ok",
+      "source": "Stated by the company itself, on its website",
+      "sourceUrl": "https://hallowelt.com/impressum/"
+     },
+     {
+      "label": "Public contracts won",
+      "value": "Named as a winner in 1 award procedure in our saved sample of German IT awards, most recently on 2026-12-01 (Informationstechnikzentrum Bund (ITZBund)).",
+      "status": "ok",
+      "source": "TED, the EU tender journal (our saved sample of German IT awards)",
+      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/832474-2026",
+      "examples": [
+       {
+        "title": "Bereitstellung eines Open Source Wikis einschließlich insbesondere Schulungs-, Support-, Weiterentwicklungs- und Migrationsleistungen",
+        "url": "https://ted.europa.eu/en/notice/-/detail/832474-2026"
+       }
+      ]
+     },
+     {
+      "label": "EU research projects",
+      "value": "No project found with this company as a participant. Most companies have none, and the newest projects may be missing.",
+      "status": "unknown",
+      "source": "CORDIS, the EU research project database",
+      "sourceUrl": "https://cordis.europa.eu/"
+     },
+     {
+      "label": "Annual accounts",
+      "value": "Not checked automatically, because the register's site asks automated tools to stay out of its search. You can look them up yourself.",
+      "status": "unknown",
+      "source": "Unternehmensregister",
+      "sourceUrl": "https://www.unternehmensregister.de/en"
+     }
+    ],
+    "manualChecks": [
+     {
+      "label": "Unternehmensregister",
+      "why": "Published annual accounts for financial years starting in 2022 or later. The smallest companies may only deposit a balance sheet, which costs a fee to see.",
+      "url": "https://www.unternehmensregister.de/en"
+     },
+     {
+      "label": "Bundesanzeiger",
+      "why": "Published annual accounts for financial years that started before 2022.",
+      "url": "https://www.bundesanzeiger.de/pub/en/start"
+     },
+     {
+      "label": "Handelsregister",
+      "why": "The official German company register: is the company registered, and under which number.",
+      "url": "https://www.handelsregister.de/"
+     },
+     {
+      "label": "VIES",
+      "why": "The EU's VAT number check, meant for confirming a trading partner's number.",
+      "url": "https://ec.europa.eu/taxation_customs/vies/"
+     },
+     {
+      "label": "EU Financial Transparency System",
+      "why": "Money received directly from the European Commission.",
+      "url": "https://ec.europa.eu/budget/financial-transparency-system/analysis.html"
+     },
+     {
+      "label": "EU state aid register",
+      "why": "Larger amounts of state aid granted to companies.",
+      "url": "https://webgate.ec.europa.eu/competition/transparency/public/search"
+     },
+     {
+      "label": "Lobbyregister",
+      "why": "Who represents interests towards the German parliament and government. Being listed is neutral.",
+      "url": "https://www.lobbyregister.bundestag.de/suche"
+     },
+     {
+      "label": "EU sanctions map",
+      "why": "Official EU sanctions lists.",
+      "url": "https://sanctionsmap.eu/"
+     }
+    ],
+    "note": "These are single facts from public sources, not a credit rating: missing data says nothing bad about a company, and tax returns are confidential in Germany, so they are never part of this check.",
+    "imprint": {
+     "name": "Hallo Welt! GmbH",
+     "postcode": "93055",
+     "town": "Regensburg",
+     "registerCourt": "Regensburg"
+    },
+    "publicWork": {
+     "company": "Hallo Welt! GmbH",
+     "city": "Regensburg",
+     "items": [
+      {
+       "kind": "contract",
+       "client": "Informationstechnikzentrum Bund (ITZBund)",
+       "title": "Bereitstellung eines Open Source Wikis einschließlich insbesondere Schulungs-, Support-, Weiterentwicklungs- und Migrationsleistungen",
+       "date": "2026-12-01",
+       "url": "https://ted.europa.eu/en/notice/-/detail/832474-2026"
+      }
+     ]
+    }
+   },
+   "tenders": [
+    {
+     "tender": {
+      "id": "857740-2026",
+      "title": "RV Webdienstleistungen",
+      "titleEn": "Germany – Internet and intranet software development services – RV Webdienstleistungen",
+      "buyer": "Zukunft - Umwelt - Gesellschaft gGmbH",
+      "buyerCity": "Bonn",
+      "publishedAt": "2026-12-10",
+      "deadline": "2027-01-11",
+      "cpv": [
+       "72212220",
+       "72000000",
+       "72400000"
+      ],
+      "descriptions": [
+       "Ziel der Dienstleistung, die durch diese Ausschreibung abgefragt wird, ist die Betreuung, Weiterentwicklung und Neuentwicklung von Websites und Webdienstleistungen für die ZUG. Die ZUG betreibt im Rahmen ihrer Projektträgerschaft im Auftrag des Umwelt- und des Wirtschaftsministeriums derzeit mehrere TYPO3-Websites. Diese müssen gehostet, technisch betreut (Wartung und Problembehandlung) sowie weiterentwickelt und ausgebaut werden. Mit der Übernahme neuer Förderprogramme und Aufträge kommt es zudem vor, dass bestehende Websites von der ZUG übernommen oder neue Websites entwickelt werden. Hierfür benötigt die ZUG zuverlässige und erfahrene Dienstleistende, die mindestens folgende Kompetenzen aufweisen: - TYPO3-Backendentwicklung - Frontendentwicklung - Hosting und Serverkonfiguration, Deployment - Continuous Integration/Maintenance - UX / UI - Matomo-Hosting und -konfiguration - Konzeption - Beratung - Barrierefreiheit - Datenschutz",
+       "Ziel der Dienstleistung, die durch diese Ausschreibung abgefragt wird, ist die Betreuung, Weiterentwicklung und Neuentwicklung von Websites und Webdienstleistungen für die ZUG."
+      ],
+      "selectionCriteria": [
+       "BietergemeinschErkl (Mit dem Angebot; Mittels Eigenerklärung):",
+       "Eigenerklärung UE (Mit dem Angebot; Mittels Eigenerklärung):",
+       "Fragebogen zur Eignungsprüfung (Mit dem Angebot; Mittels Eigenerklärung):",
+       "Unternehmensdaten (Mit dem Angebot; Mittels Eigenerklärung):",
+       "Verpflichtung UE (Mit dem Angebot; Mittels Eigenerklärung):",
+       "Referenzen (Mit dem Angebot; Mittels Eigenerklärung):",
+       "Nichtvorliegen von Ausschlussgründen - Mindestanforderung",
+       "Befähigung und Erlaubnis zur Berufsausübung - Wir sind in einem Berufs- / Handelsregister eingetragen. Oder: Wir sind nicht zur Eintragung in ein Berufs- / Handelsregister verpflichtet, können aber auf andere Weise die erlaubte Berufsausübung nachweisen. Falls unser Angebot in die engere Wahl kommt, werden wir zur Bestätigung unserer Erklärung auf gesondertes Verlangen der Vergabestelle eine Gewerbeanmeldung, Berufs-/Handelsregisterauszug, Eintragung in der Handwerksrolle oder bei der Industrie- und Handelskammer oder auf andere Weise die erlaubte Berufsausübung nachweisen.",
+       "Wirtschafliche und finanzielle Leistungsfähigkeit,§45 VgV - Folgende Anforderungen werden gestellt, um sicher zu stellen, dass Bieter/Bewerber über die erforderlichen wirtschaftlichen und finanziellen Kapazitäten verfügen, um den Auftrag in angemessener Qualität ausführen zu können.",
+       "Technische und berufliche Leistungsfähigkeit - Folgende Anforderungen werden gestellt, um sicher zu stellen, dass Bieter/Bewerber über die erforderlichen personellen und technischen Mittel verfügen, um den Auftrag in angemessener Qualität ausführen zu können.",
+       "Eigenerklärung Russland - Die nachfolgende Erklärung gebe/n ich/wir verbindlich ab (ggf. zugleich in Vertretung für die lt. Teilnahmeantrag / Angebot Vertretenen auch für diese): Wir erklären, dass wir nicht zu den in Artikel 5 k) Absatz 1 der Verordnung (EU) Nr. 833/2014 in der aktuell gültigen Fassung über restriktive Maßnahmen angesichts der Handlungen Russlands, die die Lage in der Ukraine destabilisieren, genannten Personen oder Unternehmen gehören, die einen Bezug zu Russland im Sinne der Vorschrift aufweisen, a) durch die russische Staatsangehörigkeit des Bewerbers/Bieters oder die Niederlassung des Bewerbers/Bieters in Russland, b) durch die Beteiligung einer natürlichen Person oder eines Unternehmens, auf die eines der Kriterien nach Buchstabe a zutrifft, am Bewerber/Bieter über das Halten von Anteilen im Umfang von mehr als 50%, c) durch das Handeln der Bewerber/Bieter im Namen oder auf Anweisung von Personen oder Unternehmen, auf die die Kriterien der Buchstaben a und/oder b zutrifft. Wir erklären, dass die am Auftrag als Unterauftragnehmer, Lieferanten oder Unternehmen, deren Kapazitäten im Zusammenhang mit der Erbringung des Eignungsnachweises in Anspruch genommen werden, beteiligten Unternehmen, auf die mehr als 10 % des Auftragswerts entfällt, ebenfalls nicht zu dem in der Vorschrift genannten Personenkreis mit einem Bezug zu Russland im Sinne der Vorschrift gehören. Wir erklären, dass die am Auftrag als Unterauftragnehmer, Lieferanten oder Unternehmen, deren Kapazitäten im Zusammenhang mit der Erbringung des Eignungsnachweises in Anspruch genommen werden, beteiligten Unternehmen, auf die mehr als 10 % des Auftragswerts entfällt, ebenfalls nicht zu dem in der Vorschrift genannten Personenkreis mit einem Bezug zu Russland im Sinne der Vorschrift gehören. Wir bestätigen und stellen sicher, dass auch während der Vertragslaufzeit keine als Unterauftragnehmer, Lieferanten oder Unternehmen, deren Kapazitäten im Zusammenhang mit der Erbringung des Eignungsnachweises in Anspruch genommen werden, beteiligten Unternehmen mit einem zu Russland im Sinne von Ziffer 1 eingesetzt werden, auf die mehr als 10 % des Auftragswerts entfällt."
+      ],
+      "awardCriteria": [],
+      "estimatedValueEur": 4200000,
+      "durationMonths": 24,
+      "url": "https://ted.europa.eu/en/notice/-/detail/857740-2026",
+      "matchedTerms": [
+       "intranet"
+      ]
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"intranet\".",
+      "It runs for 24 months, close to what you want.",
+      "Similar contracts usually get 8 bids."
+     ],
+     "competition": {
+      "competitors": [
+       {
+        "name": "Die Medialen GmbH",
+        "size": "micro",
+        "city": "Bonn",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "290125-2025",
+          "title": "Rahmenvereinbarung für Webdienstleistungen",
+          "buyer": "\"Stiftung Kinder forschen\"",
+          "publishedAt": "2025-05-06",
+          "url": "https://ted.europa.eu/en/notice/-/detail/290125-2025"
+         }
+        ]
+       }
+      ],
+      "typicalBids": 8,
+      "singleBidShare": 0,
+      "similarAwards": 10,
+      "basis": "The companies won a closely similar contract (based on 1 past German IT award); the bid numbers come from a wider sample of 10 past German IT awards."
+     }
+    },
+    {
+     "tender": {
+      "id": "oev-26116766",
+      "title": "Relaunch Internetauftritt und Entwicklung Intranet für den Landkreis Spree-Neiße",
+      "titleEn": null,
+      "buyer": "Landkreis Spree-Neiße",
+      "buyerCity": null,
+      "publishedAt": "2026-12-05",
+      "deadline": "2027-01-07",
+      "cpv": [
+       "72212220"
+      ],
+      "descriptions": [
+       "Relaunch Internetauftritt und Entwicklung Intranet für den Landkreis Spree-Neiße"
+      ],
+      "selectionCriteria": [],
+      "awardCriteria": [],
+      "estimatedValueEur": null,
+      "durationMonths": null,
+      "url": "https://oeffentlichevergabe.de/ui/de/search/details?noticeId=26116766"
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"Intranet\".",
+      "The notice does not state how long it runs.",
+      "Similar contracts usually get 8.5 bids."
+     ],
+     "competition": {
+      "competitors": [
+       {
+        "name": "SIRUP GmbH",
+        "size": "small",
+        "city": "Berlin",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "563258-2026",
+          "title": "Relaunch des Internetauftritts einschließlich Einführung eines CMS",
+          "buyer": "Landratsamt Landsberg am Lech",
+          "publishedAt": "2026-08-13",
+          "url": "https://ted.europa.eu/en/notice/-/detail/563258-2026"
+         }
+        ]
+       },
+       {
+        "name": "gradwerk GmbH / Webdesigner in Lübeck",
+        "size": "micro",
+        "city": "Lübeck",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "480711-2025",
+          "title": "Relaunch, Support und Hosting des Internetauftritts der Hansestadt Lübeck",
+          "buyer": "1.102.3 Zentrale Verwaltungsdienste, Statistik und Wahlen - Hansestadt Lübeck - Der Bürgermeister",
+          "publishedAt": "2025-07-23",
+          "url": "https://ted.europa.eu/en/notice/-/detail/480711-2025"
+         }
+        ]
+       },
+       {
+        "name": "Haiilo GmbH",
+        "size": "medium",
+        "city": "Hamburg",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "319176-2025",
+          "title": "Software Intranet Relaunch - Abschluss",
+          "buyer": "Investitionsbank Berlin",
+          "publishedAt": "2025-05-19",
+          "url": "https://ted.europa.eu/en/notice/-/detail/319176-2025"
+         }
+        ]
+       },
+       {
+        "name": "Fellow Digitals GmbH",
+        "size": "micro",
+        "city": "Köln",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "311805-2026",
+          "title": "Social Intranet",
+          "buyer": "Stadt Konstanz, Personal- und Organisationsamt-Zentrale Vergabestelle",
+          "publishedAt": "2026-05-06",
+          "url": "https://ted.europa.eu/en/notice/-/detail/311805-2026"
+         }
+        ]
+       }
+      ],
+      "typicalBids": 8.5,
+      "singleBidShare": 0,
+      "similarAwards": 10,
+      "basis": "The companies won closely similar contracts (based on 4 past German IT awards); the bid numbers come from a wider sample of 10 past German IT awards."
+     }
+    }
+   ],
+   "grants": [],
+   "detailsNeeded": [
+    {
+     "topic": "Purpose",
+     "question": "What should the money pay for?",
+     "why": "Every grant is tied to a purpose, so this decides which ones fit.",
+     "input": "multi-choice",
+     "options": [
+      "Research and development",
+      "Investment or equipment",
+      "Digitalisation",
+      "Energy or environment",
+      "Consulting",
+      "Hiring or staff",
+      "Founding",
+      "Market entry or export",
+      "Training"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Project start",
+     "question": "Has the project already started, or have you signed contracts for it?",
+     "why": "Most grants reject projects that started before the application.",
+     "input": "choice",
+     "options": [
+      "Not started",
+      "Contracts signed",
+      "Already started"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Staff",
+     "question": "How many people do you employ?",
+     "why": "It decides whether you count as a small company, and some tenders need a minimum team.",
+     "input": "number",
+     "unit": "people",
+     "askedBy": 0
+    },
+    {
+     "topic": "Yearly turnover",
+     "question": "What was your average yearly turnover over the last three years?",
+     "why": "It counts towards company size, and some tenders set a minimum.",
+     "input": "number",
+     "unit": "EUR",
+     "askedBy": 0
+    },
+    {
+     "topic": "Linked companies",
+     "question": "Is your company part of a group, or does it own or share ownership with other companies?",
+     "why": "Staff and turnover of linked companies can count towards your size.",
+     "input": "choice",
+     "options": [
+      "No",
+      "Yes",
+      "Not sure"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Earlier public funding",
+     "question": "How much de-minimis aid did your whole group receive in the last three years?",
+     "why": "De-minimis aid is small state aid, capped at EUR 300,000 over three years.",
+     "input": "number",
+     "unit": "EUR",
+     "askedBy": 0
+    },
+    {
+     "topic": "References",
+     "question": "Which similar projects did you finish in the last three years, for whom, and how large were they?",
+     "why": "Buyers often want two or three comparable projects.",
+     "input": "text",
+     "askedBy": 1
+    }
+   ],
+   "note": "This is a first look from public data only. Whether you meet the requirements is still open. Add the details below for a proper check."
+  },
+  "profile": null,
+  "matches": null,
+  "grants": null
+ },
+ {
+  "input": {
+   "companyName": "DataKustik GmbH",
+   "website": "datakustik.com",
+   "city": "Gilching",
+   "purpose": "software for noise mapping and environmental data",
+   "durationMonths": null
+  },
+  "savedAt": "2026-12-10T09:51:45.860Z",
+  "firstLook": {
+   "company": {
+    "facts": [
+     {
+      "label": "Register entry",
+      "value": "No entry found. Many small companies have none, so this says nothing about the company.",
+      "status": "unknown",
+      "source": "GLEIF, the global register of company identifiers (LEI)",
+      "sourceUrl": "https://search.gleif.org/"
+     },
+     {
+      "label": "Name in the Impressum",
+      "value": "Datakustik GmbH, Gilching",
+      "status": "ok",
+      "source": "Stated by the company itself, on its website",
+      "sourceUrl": "https://www.datakustik.com/de/impressum"
+     },
+     {
+      "label": "Register number in the Impressum",
+      "value": "HRB 227024, Amtsgericht München.",
+      "status": "ok",
+      "source": "Stated by the company itself, on its website",
+      "sourceUrl": "https://www.datakustik.com/de/impressum"
+     },
+     {
+      "label": "VAT number in the Impressum",
+      "value": "DE129322703. We have not checked whether it is valid.",
+      "status": "ok",
+      "source": "Stated by the company itself, on its website",
+      "sourceUrl": "https://www.datakustik.com/de/impressum"
+     },
+     {
+      "label": "Public contracts won",
+      "value": "Named as a winner in 1 award procedure in our saved sample of German IT awards, most recently on 2026-12-04 (Die Autobahn GmbH des Bundes).",
+      "status": "ok",
+      "source": "TED, the EU tender journal (our saved sample of German IT awards)",
+      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/844012-2026",
+      "examples": [
+       {
+        "title": "CadnaA Wartung, Support und Pflege",
+        "url": "https://ted.europa.eu/en/notice/-/detail/844012-2026"
+       }
+      ]
+     },
+     {
+      "label": "EU research projects",
+      "value": "No project found with this company as a participant. Most companies have none, and the newest projects may be missing.",
+      "status": "unknown",
+      "source": "CORDIS, the EU research project database",
+      "sourceUrl": "https://cordis.europa.eu/"
+     },
+     {
+      "label": "Annual accounts",
+      "value": "Not checked automatically, because the register's site asks automated tools to stay out of its search. You can look them up yourself.",
+      "status": "unknown",
+      "source": "Unternehmensregister",
+      "sourceUrl": "https://www.unternehmensregister.de/en"
+     }
+    ],
+    "manualChecks": [
+     {
+      "label": "Unternehmensregister",
+      "why": "Published annual accounts for financial years starting in 2022 or later. The smallest companies may only deposit a balance sheet, which costs a fee to see.",
+      "url": "https://www.unternehmensregister.de/en"
+     },
+     {
+      "label": "Bundesanzeiger",
+      "why": "Published annual accounts for financial years that started before 2022.",
+      "url": "https://www.bundesanzeiger.de/pub/en/start"
+     },
+     {
+      "label": "Handelsregister",
+      "why": "The official German company register: is the company registered, and under which number.",
+      "url": "https://www.handelsregister.de/"
+     },
+     {
+      "label": "VIES",
+      "why": "The EU's VAT number check, meant for confirming a trading partner's number.",
+      "url": "https://ec.europa.eu/taxation_customs/vies/"
+     },
+     {
+      "label": "EU Financial Transparency System",
+      "why": "Money received directly from the European Commission.",
+      "url": "https://ec.europa.eu/budget/financial-transparency-system/analysis.html"
+     },
+     {
+      "label": "EU state aid register",
+      "why": "Larger amounts of state aid granted to companies.",
+      "url": "https://webgate.ec.europa.eu/competition/transparency/public/search"
+     },
+     {
+      "label": "Lobbyregister",
+      "why": "Who represents interests towards the German parliament and government. Being listed is neutral.",
+      "url": "https://www.lobbyregister.bundestag.de/suche"
+     },
+     {
+      "label": "EU sanctions map",
+      "why": "Official EU sanctions lists.",
+      "url": "https://sanctionsmap.eu/"
+     }
+    ],
+    "note": "These are single facts from public sources, not a credit rating: missing data says nothing bad about a company, and tax returns are confidential in Germany, so they are never part of this check.",
+    "imprint": {
+     "name": "Datakustik GmbH",
+     "postcode": "82205",
+     "town": "Gilching",
+     "registerCourt": "München"
+    },
+    "publicWork": {
+     "company": "DataKustik GmbH",
+     "city": "Gilching",
+     "items": [
+      {
+       "kind": "contract",
+       "client": "Die Autobahn GmbH des Bundes",
+       "title": "CadnaA Wartung, Support und Pflege",
+       "date": "2026-12-04",
+       "url": "https://ted.europa.eu/en/notice/-/detail/844012-2026"
+      }
+     ]
+    }
+   },
+   "tenders": [
+    {
+     "tender": {
+      "id": "821297-2026",
+      "title": "GIS Geodatenservice und WebGIS",
+      "titleEn": "Germany – Geographic information systems (GIS or equivalent) – GIS Geodatenservice und WebGIS",
+      "buyer": "Fraport AG",
+      "buyerCity": "Frankfurt am Main",
+      "publishedAt": "2026-11-26",
+      "deadline": "2026-12-11",
+      "cpv": [
+       "38221000",
+       "71354100",
+       "72300000",
+       "72260000"
+      ],
+      "descriptions": [
+       "Implementierung und Betrieb eines Geodatenservice und WebGIS als SaaS",
+       "Gegenstand der vorliegenden Vergabe sind folgende Leistungen: Bereitstellung eines Geodatenservices und eines webbasierten Geoinformationssystems (WebGIS) als cloudbasierte Software-as-a-Service (SaaS)-Lösung. Diese Lösung soll aktuelle Geodaten und Fachdaten aus verschiedenen Quellen über standardisierte OGC-Dienste zur Verfügung stellen und den automatisierten, standardisierten Zugang zu den Geodaten ermöglichen. SaaS bezeichnet einen Cloud-Dienst, bei dem Software-Anwendungen über das Internet bereitgestellt und vom Anbieter verwaltet werden (kein IaaS oder PaaS). Nutzer greifen auf die Software zu, ohne sich um Installation, Wartung oder Infrastruktur kümmern zu müssen. Teil des Vergabeverfahrens ist eine Live-Demonstration in der die vorgegebenen Grundfunktionalitäten des angebotenen Geodatenservice und WebGIS als SaaS überprüft werden. Ziel der Ausschreibung ist die Bereitstellung eines Geodatenservices und eines WebGIS als Cloud-basierte Software-as-a-Service (SaaS)-Lösung. Diese Lösung soll aktuelle Geodaten und Fachdaten aus verschiedenen Quellen über standardisierte OGC-Dienste zur Verfügung stellen. Mit dem WebGIS müssen die themenbezogene Geoportale bereitgestellt werden. Der Datenbestand im Geodatenservice (Clouddatenbestand) beinhaltet den synchronisierten Sekundärdatenbestand, im Folgenden sSDB genannt, sowie Fachdaten der Geoportale. Der sSDB muss mit Skripten (FME Flow) mit dem konsolidierten Sekundärdatenbestand, im Folgenden kSDB genannt, automatisch aktualisiert werden. Der kSDB beinhaltet überwiegend vermessene Geobasisdaten wie z.B. Gebäude, Straßen, Pisten, Rollbahnen, Ver- und Entsorgungsleitungen und Schächte. Bei den Fachdaten handelt es sich um alphanumerische und um geometrische Daten mit Raumbezug. Die werden durch die Fachabteilungen über das WebGIS erfasst und aktualisiert. Das WebGIS dient als Plattform zur Visualisierung, Analyse, Reporting sowie zur Erfassung von Fachdaten. Aus dem neuen WebGIS-Produkt sollen 30 Fachportale publiziert werden, um verschiedene fachliche Anforderungen optimal abzudecken. Der Clouddatenbestand muss sowohl über die Standard OGC-Dienste publiziert als auch über den Fraport Central Datahub (CDH) bekannt gegeben werden und dient dem WebGIS als Datengrundlage. Das WebGIS ermöglicht die Darstellung, Bearbeitung und Analyse von Fachdaten auf Basis von Basiskarten und themenspezifischer Layern über Geoportale. Es bietet Navigations-, Such- und Abfragefunktionen und bietet Funktionalitäten für die Erfassung und/oder Bearbeitung von Geometrien sowie zugehöriger Attribute."
+      ],
+      "selectionCriteria": [
+       "Angabe der Referenzen über früher ausgeführte Aufträge in Form einer Eigenerklärung über in den letzten höchstens 5 Jahren erbrachte Leistungen mit Angabe einer Referenzbezeichnung, der Bezeichnung des Auftraggebers, des Zeitpunkts des Beginns und ggf. des Abschlusses der Leistungserbringung, des Auftragsvolumens in € netto sowie der erbrachten Leistungen /Eigenschaften. Als Mindestanforderung müssen mindestens 1 Referenz vorliegen. Ein mindest Auftragsvolumenist in Höhe von 250.000,00 € vorgegeben. Die mindestens geforderten Leistungen /Eigenschaften ( 5.1, 5.2, 5.3 ) sind zu erfüllen.",
+       "Als Mindestbedingung muss ein durchschnittlicher jährlicher Gesamtumsatz von min. 1.200.000,00 €, netto vorliegen, ansonsten wird der Bewerber oder die Bewerbergemeinschaft ausgeschlossen. Beläuft sich der durchschnittliche jährliche Umsatz auf einen geringeren Betrag, wird der Bewerber bzw. die Bewerbergemeinschaft ausgeschlossen. Dies trifft nur dann zu, sofern ein Mindestumsatz ausdrücklich angegeben ist."
+      ],
+      "awardCriteria": [
+       "Qualitätskriterium",
+       "Preis"
+      ],
+      "estimatedValueEur": null,
+      "durationMonths": 60,
+      "url": "https://ted.europa.eu/en/notice/-/detail/821297-2026",
+      "matchedTerms": [
+       "Geodatenservice",
+       "GIS",
+       "Geoinformationssystems"
+      ]
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"Geodatenservice\", \"GIS\", \"Geoinformationssystems\".",
+      "Similar contracts usually get 3 bids."
+     ],
+     "competition": {
+      "competitors": [
+       {
+        "name": "Versorgungnetz Service GmbH",
+        "size": "medium",
+        "city": "Leipzig",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "609594-2026",
+          "title": "Rahmenvereinbarung über Leistungen zur Bereitstellung, Migration und Betrieb einer cloudbasierenden offenen Geodateninfrastruktur",
+          "buyer": "Stadt Laatzen",
+          "publishedAt": "2026-09-04",
+          "url": "https://ted.europa.eu/en/notice/-/detail/609594-2026"
+         }
+        ]
+       },
+       {
+        "name": "con terra GmbH",
+        "size": "medium",
+        "city": "Münster",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "453063-2026",
+          "title": "Vertragsschließung über die Modernisierung der GIS-Lösung",
+          "buyer": "Hamburger Stadtentwässerung AöR",
+          "publishedAt": "2026-07-02",
+          "url": "https://ted.europa.eu/en/notice/-/detail/453063-2026"
+         }
+        ]
+       },
+       {
+        "name": "NavLog GmbH",
+        "size": "micro",
+        "city": "Groß-Umstadt",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "555058-2026",
+          "title": "Einkauf von Geodaten zu befahrbaren Waldwegen und zur Forstverwaltungsgliederung",
+          "buyer": "Bundesrepublik Deutschland, vertreten durch das Bundesministerium des Innern, vertreten durch das Beschaffungsamt des BMI",
+          "publishedAt": "2026-08-11",
+          "url": "https://ted.europa.eu/en/notice/-/detail/555058-2026"
+         }
+        ]
+       },
+       {
+        "name": "IP SYSCON GmbH",
+        "size": "medium",
+        "city": "Hannover",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "501737-2025",
+          "title": "Kommunales Geoinformationssystem (GIS) für die Stadt Troisdorf",
+          "buyer": "Stadt Troisdorf",
+          "publishedAt": "2025-07-31",
+          "url": "https://ted.europa.eu/en/notice/-/detail/501737-2025"
+         }
+        ]
+       }
+      ],
+      "typicalBids": 3,
+      "singleBidShare": 0.3076923076923077,
+      "similarAwards": 10,
+      "basis": "The companies won closely similar contracts (based on 4 past German IT awards); the bid numbers come from a wider sample of 10 past German IT awards."
+     }
+    },
+    {
+     "tender": {
+      "id": "850484-2026",
+      "title": "Software-Pflegevertrag zur Fortführung des Betriebs der UBIS-Messnetzzentrale",
+      "titleEn": "Germany – IT services: consulting, software development, Internet and support – Software-Pflegevertrag zur Fortführung des Betriebs der UBIS-Messnetzzentrale",
+      "buyer": "Landesamt für Umwelt",
+      "buyerCity": "Potsdam OT Groß Glienicke",
+      "publishedAt": "2026-12-07",
+      "deadline": "2027-01-11",
+      "cpv": [
+       "72000000"
+      ],
+      "descriptions": [
+       "Mit Ablauf des bestehenden Servicevertrags für die im LfU Brandenburg betriebene UBIS-Messnetzzentrale zum 31.12.2026 ist die Fortführung der Systempflege und - weiterentwicklung vertraglich neu abzusichern.",
+       "Das IT-System UBIS im Land Brandenburg integriert Betriebssystem, Datenbanksystem und Datenbankanwendung nach dem Prinzip Software-as-a-Service und stellt den 24/7 - Betrieb zweier Umweltmessnetze mit unterschiedlichen fachspezifischen Anforderungen sicher. Die Messnetzzentrale ist jeweils mit den regional verteilten Messstellen verbunden, wobei über spezielle Messstellenrechner (MSR) die Kommunikation bis zur Messgeräteebene realisiert ist. Für insgesamt etwa 40 Messstellen werden derzeit ca. 350 verschiedene Parameter administriert sowie deren Messdaten verwaltet. Diese werden aus automatischen Messungen zeitlich hochaufgelöst erfasst und in kleiner stündlicher Zeitauflösung in der DB gespeichert, oder z.B. als diskontinuierliche Laborergebnisdaten über Schnittstellen importiert. Die Anwenderoberfläche bietet neben den notwendigen Bedienungsmodulen für die Fachadministration insbesondere maßgeschneiderte und individuelle Auswerte- und Ausgabemöglichkeiten, die sowohl automatisch zeit-/ereignisgesteuert, als auch manuell nutzerbasiert funktionieren. Typische Ergebnispräsentationen erfolgen in tabellarischer und/oder grafischer Form, auch in Kombination miteinander, z.B. Sammelberichten oder Dashboards in vordefinierten oder frei zu konfigurierenden Layouts. Ziel der Ausschreibung ist die Sicherstellung der Betriebsfähigkeit und programmtechnischen Aktualität der Messnetzzentrale und der MSR durch Abschluss eines vierjährigen Pflegevertrages als EVB-IT Servicevertrag. Unterziel innerhalb der Vertragslaufzeit ist - parallel zum Produktivsystem - die Entwicklung einer modifizierten Systemvariante geplant, die im Einklang mit den fortlaufend aktualisierten Standards des Brandenburgischen IT-Dienstleisters steht. Dies kann nach Initiierung durch den AG und im Rahmen des zu vereinbarenden Änderungsverfahrens1 erfolgen"
+      ],
+      "selectionCriteria": [
+       "Tatsächliche rechtliche Leistungsfähigkeit Darlegung der eigenen bzw. vertraglich gesichert bestehenden Rechteinhaberschaft am UBIS4-Sourcecode Nachweis durch: Eigenerklärung/ Urheberrechtsnachweis bzw. Vorlage der vertraglichen Rechtezusicherung",
+       "Technisch-personelle Leistungsfähigkeit Messstellenzentrale-Betrieb bzw. bestehender Pflegevertrag gleichzeitig in mind. 3 deutschen Bundesländern innerhalb der letzten 4 Kalenderjahre (2026,2025,2024,2023). Benennung von 3 geeigneten Referenzen. Nachweis durch Eigenerklärung.",
+       "Technische Leistungsfähigkeit Benennung mind. 2 deutscher Bundesländer, in dem Mehrnetzbetrieb betreut wird. Benennung von 2 geeigneten Referenzen. Nachweis durch Eigenerklärung"
+      ],
+      "awardCriteria": [
+       "Die Angebotssumme ist Netto zuzügl. Nebenkosten und der vom Auftraggeber zu tragenden Umsatzsteuer anzugeben. Die Punktermittlung für das zu bewertende Angebot erfolgt nach linearer Interpolation. Sollte das so ermittelte Ergebnis im negativen Zahlenbereich (Minuswert) liegen, wird das Angebot in dieser Kategorie mit 0 Punkten gewertet."
+      ],
+      "estimatedValueEur": null,
+      "durationMonths": 48,
+      "url": "https://ted.europa.eu/en/notice/-/detail/850484-2026",
+      "matchedTerms": [
+       "Messnetzzentrale"
+      ]
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"Messnetzzentrale\"."
+     ],
+     "competition": {
+      "competitors": [],
+      "typicalBids": null,
+      "singleBidShare": null,
+      "similarAwards": 0,
+      "basis": "We found no past winners of closely similar contracts."
+     }
+    },
+    {
+     "tender": {
+      "id": "850231-2026",
+      "title": "Rahmenvertrag Modernisierung Umweltfachanwendungen",
+      "titleEn": "Germany – IT services: consulting, software development, Internet and support – Rahmenvertrag Modernisierung Umweltfachanwendungen",
+      "buyer": "LUBW Landesanstalt für Umwelt Baden-Württemberg",
+      "buyerCity": "Karlsruhe",
+      "publishedAt": "2026-12-07",
+      "deadline": "2026-12-11",
+      "cpv": [
+       "72000000"
+      ],
+      "descriptions": [
+       "Rahmenvertrag zur Modernisierung von Umweltfachanwendungen",
+       "Modernisierung und Neuerstellung von Umweltfachanwendungen (WIBAS/NAIS) (siehe Vergabeunterlagen - Teil C Leistungsbeschreibung)",
+       "Pflege und Weiterentwicklung von Umweltfachanwendungen (WIBAS/NAIS) (siehe Vergabeunterlagen - Teil C Leistungsbeschreibung)",
+       "Weiterentwicklung von Python-Fachanwendungen (siehe Vergabeunterlagen - Teil C Leistungsbeschreibung)",
+       "Pflege und Wartung von Python-Fachanwendungen (siehe Vergabeunterlagen - Teil C Leistungsbeschreibung)"
+      ],
+      "selectionCriteria": [
+       "Angabe Unterauftragnehmer und Eignungsleihe (Anlage 1) (Mit dem Angebot; Mittels Eigenerklärung): Angaben des Bieters, welche Teile des Auftrags das Unternehmen / der Bieter unter Umständen als Unteraufträge zu vergeben beabsichtigt (Anlage 1)",
+       "Eigenerklärung bei fehlender Eintragung im Berufs-/Handelsregister (Mit dem Angebot; Mittels Eigenerklärung): Besteht keine Eintragungspflicht ins Berufs- /Handelsregister, ist dem Angebot ein schriftlicher Hinweis / Eigenerklärung beizufügen.",
+       "Eigenerklärung des Bieters über den Gesamtumsatz (Anlage 8) (Mit dem Angebot; Mittels Eigenerklärung): Eigenerklärung des Bieters über den Gesamtumsatz in den letzten drei abgeschlossenen Geschäftsjahren (2023 bis 2025) (Anlage 8).",
+       "Eigenerklärung des Bieters über den Gesamtumsatz in dem Tätigkeitsbereich des Auftrags (Anlage 8) (Mit dem Angebot; Mittels Eigenerklärung): Eigenerklärung des Bieters über den Gesamtumsatz in dem Tätigkeitsbereich des Auftrags in den letzten drei abgeschlossenen Geschäftsjahren (2023 bis 2025) (Anlage 8).",
+       "Erklärung über abzuschließende Betriebs- oder Berufshaftpflichtversicherung (Mit dem Angebot; Mittels Eigenerklärung): Im Falle, dass der Bieter über keinen aktuellen Nachweis einer Betriebs- oder Berufshaftpflichtversicherung verfügt, hat der Bieter eine Eigenerklärung abzugeben, dass im Auftragsfalle vor Zuschlagserteilung eine entsprechende Versicherung abgeschlossen wird. Der Nachweis über die abgeschlossene Versicherung ist zu dem von der Vergabestelle/dem Auftraggeber geforderten Zeitpunkt vorzulegen.",
+       "Erklärung, dass die Betriebs- oder Berufshaftpflichtversicherung bei Abgabe des Angebotes nicht gekündigt ist (Mit dem Angebot; Mittels Eigenerklärung): Erklärung, dass die Betriebs- oder Berufshaftpflichtversicherung bei Abgabe des Angebotes nicht gekündigt ist.",
+       "Nachweis der Eintragung in ein Berufsregister (Mit dem Angebot; Mittels Dritterklärung): Nachweis der Eintragung in ein Berufsregister, sofern eine Eintragungspflicht besteht.",
+       "Nachweis der Eintragung in ein Handelsregister (Mit dem Angebot; Mittels Dritterklärung): Nachweis der Eintragung in ein Handelsregister, sofern eine Eintragungspflicht besteht.",
+       "Nachweis einer Betriebs- oder Berufshaftpflichtversicherung (Mit dem Angebot; Mittels Dritterklärung): Aktueller Nachweis einer Betriebs- oder Berufshaftpflichtversicherung mit Angabe der Versicherungshöhe.",
+       "Referenzen über früher ausgeführte Dienstleistungsaufträge (Anlage 10-1) (Mit dem Angebot; Mittels Eigenerklärung): Die berufliche Leistungsfähigkeit ist durch Referenzen über früher ausgeführte Dienstleistungsaufträge in Form einer Liste (Anlage 10-1) der in den letzten höchstens fünf Jahren vor Ablauf der Angebotsfrist (vgl. Abschnitt A 7 der Vergabeunterlagen) erbrachten wesentlichen Dienstleistungen, die mit der zu vergebenden Leistung vergleichbar sind, nachzuweisen. Es wird darauf hingewiesen, dass auch einschlägige Liefer- oder Dienstleistungen berücksichtigt werden, die mehr als drei, jedoch höchstens fünf Jahre zurückliegen.",
+       "Verpflichtungserklärung Unterauftragnehmer und Eignungsleihe (Mit dem Angebot; Mittels Eigenerklärung): Der Bieter kann für die wirtschaftliche und finanzielle sowie die technische und berufliche Leistungsfähigkeit die Kapazitäten anderer Unternehmen und Unterauftragnehmer in Anspruch nehmen, wenn er nachweist, dass ihm für die Erfüllung des Auftrags die erforderlichen Mittel tatsächlich zur Verfügung stehen werden. Nachweis durch eine Verpflichtungserklärung dieser Unternehmen."
+      ],
+      "awardCriteria": [],
+      "estimatedValueEur": null,
+      "durationMonths": 48,
+      "url": "https://ted.europa.eu/en/notice/-/detail/850231-2026",
+      "matchedTerms": [
+       "Umweltfachanwendungen"
+      ]
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"Umweltfachanwendungen\".",
+      "Similar contracts usually get 1 bid."
+     ],
+     "competition": {
+      "competitors": [],
+      "typicalBids": 1,
+      "singleBidShare": 0.6428571428571429,
+      "similarAwards": 15,
+      "basis": "We found no past winners of closely similar contracts; the bid numbers come from a wider sample of 15 past German IT awards."
+     }
+    },
+    {
+     "tender": {
+      "id": "833504-2026",
+      "title": "Geodatenaustauschplattform",
+      "titleEn": "Germany – Software supply services – Geodatenaustauschplattform",
+      "buyer": "Landeshauptstadt München, IT@M-BO4, Vergabemanagement",
+      "buyerCity": "München",
+      "publishedAt": "2026-12-01",
+      "deadline": "2027-01-12",
+      "cpv": [
+       "72268000",
+       "72263000",
+       "72265000",
+       "72267000",
+       "72261000"
+      ],
+      "descriptions": [
+       "Auftragsgegenstand ist die Beschaffung einer Software-as-a-Service-GIS-Anwendung (Webanwendung, Speicherplatz), einschließlich zugehöriger Betriebs-, Unterstützungs- und Schulungsleistungen, für die Nutzung von 2D- und 3D-Daten (inhaltlich, räumlich und zeitlich einschränkbar) aus dem \"Digitalen Zwilling München\" für interne und externe Projektbeteiligte.",
+       "Der Auftragsgegenstand umfasst: a. Bereitstellung der beschriebenen Softwarekomponenten in Form einer SaaS-Fachanwendung einschließlich des notwendigen, erweiterbaren Speicherplatzes für die Anwendungsdaten mit den aufgeführten Funktionalitäten. Die SaaS-Fachanwendung muss im Wesentlichen die nachfolgenden Punkte umfassen: • Datenhaltung (Datenspeicher inkl. Oberfläche für die Datenverwaltung) • ETL-Werkzeuge als graphische Oberfläche (GUI) für den Selfservice von Datenbankredakteur*innen (z. B. Analyse- und Verarbeitungstool für 2D- und 3D- Daten, zeit- und triggergesteuerte Automatisierung) • Usermanagement mit einem hinterlegten und editierbaren Rechte-Rollenkonzept • Anbindung und Bereitstellung von Daten als Dienste • 2D- und 3D-Viewer einschließlich Tools • 3D-Editier-Komponente • Bearbeitungswerkzeuge für Punktwolken Lizenzen (concurrent user) für zeitgleich bis zu 100 konsumierende Benutzer*innen und bis zu 50 Redakteur*innen (Administrator*innen und editierende Benutzer*innen im Backend) einschließlich Benutzerverwaltung für den Auftraggeber (AG). Die Gesamtzahl zu registrierender und nicht zu registrierender Benutzer*innen kann nicht definiert werden. Die Lizenzierung erfolgt für Kalenderjahre (jeweils bis 31.12.). Sie beginnt ab Erklärung der Betriebsbereitschaft durch den AG, frühestens jedoch ab 01.06.2027, und endet zum 31.12.2031. Der Auftraggeber kann den Vertrag jedoch mit einer Frist von 3 Monaten ab dem ersten vollen Kalenderjahr zum Ablauf jedes Kalenderjahres ordentlich kündigen. Die erste Kündigungsmöglichkeit besteht damit zum 31.12.2028. b. 3D-Viewer für 360°-Straßenpanoramabilder (optionale Leistung), in dem das 3D-Stadtmodell und weitere zwei- und dreidimensionale Geodaten gemeinsam mit Straßen-panoramabildern visualisiert werden können. Die Anzahl der Lizenzen entspricht der Gesamtlizenzierung (siehe unter Buchst. b). Die Nutzungsdauer beginnt jeweils mit Bereitstellung nach Abruf der zusätzlichen Lizenz und kann mit einer Frist von 3 Monaten ab dem ersten vollen Kalenderjahr zum Ablauf jedes Kalenderjahres durch den AG ordentlich gekündigt werden. Wird von einer Kündigung durch den AG nicht Gebrauch gemacht, endet sie mit Ablauf des Gesamtvertrages. Die Lizenzen unter Buchst. b. und c. beinhalten den Service und die Pflege, wie im Anhang \"IT-Infrastruktur, Supportprozesse und SLA für die Vergabe von SaaS-Fachanwendungen\" beschrieben. Im Rahmen des Services und der Pflege muss der Auftragnehmer (AN) alle zukünftig ergehenden rechtlichen Anforderungen vor dem Zeitpunkt der Wirksamkeit ohne gesonderte Beauftragung durch den AG von sich aus zur Verfügung stellen. c. Skalierbare Datenhaltung, mit einer Speicherkapazität von 8 Terabyte (TB) pro Jahr (Hosting, inkl. outbound und inbound traffic) sowie optionale Erweiterung der Speicherkapazitäten. d. Herbeiführung der Betriebsbereitschaft des Systems. Diese umfasst schwerpunktmäßig: • Einrichtung von Single Sign-On für Mitarbeitende der Landeshauptstadt München (LHM) • Fehlerbehebung der Software • Unterstützung der Einführung (Abnahme, Go-live, Early-Life-Support) • Erforderliche Anpassungen/Customizing und Konfigurationen, sofern nicht im Standard enthalten • Der AG ist selbstständig in der Lage, Daten und Dienste in die SaaS-Lösung zu überführen und in Kartendiensten zu visualisieren. Hierzu ist vom AN eine Anleitung bereitzustellen. • Migration • Schulung (als Videokonferenz) von bis zu 10 Administrator*innen im Umgang mit der SaaS-Lösung und den wichtigsten Funktionalitäten inklusive der Erstellung der erforderlichen Schulungsunterlagen. e. Systemservice: Dies umfasst die Pflege und das Hosting der Anwendung wie auch die Datensicherung. Die zu kalkulierenden Pflegeleistungen müssen neben der Gewährleistung der technischen Lauffähigkeit des Systems insbesondere die Lieferung und Installation von Patches, Updates und neuen Releases/Versionen für das Backend sowie die darüber hinaus lizenzierten Komponenten enthalten. Die SaaS-Lösung muss auf einem Server bereitgestellt werden, welcher von der Hardwareausstattung und der Bandbreite der Anbindung, die zu erwartende Datenmenge verarbeiten und bereitstellen kann. Die gehosteten Daten müssen täglich und vollautomatisch mithilfe mehrstufig redundant arbeitender Festplattensysteme gesichert werden. f. Weitere Unterstützungsleistungen nach Herbeiführung der Betriebsbereitschaft (optionale Leistungen): Unterstützungsleistungen können im Zusammenhang mit der Konfiguration und der Bereitstellung von Inhalten oder für die Entwicklung und Implementierung neuer Funktionalitäten anfallen oder beratenden bzw. planenden Charakter haben. g. Expert*innenschulungen (als Videokonferenz; optionale Leistung) von bis zu 10 Administrator*innen oder Redakteur*innen zu spezifischen Anwendungsbereichen oder neuen Funktionalitäten inkl. Schulungsunterlagen."
+      ],
+      "selectionCriteria": [
+       "Die Beschreibung zu diesem Eignungskriterium sowie zu allen anderen Eignungskriterien und vorzulegenden Eignungsnachweisen sind vollständig in dem Dokument \"Fragebogen zur Eignungspruefung.pdf\" aufgeführt, das unter nachstehendem Link direkt abrufbar ist: https://vergabe.muenchen.de/NetServer/SelectionCriteria/54321-Tender-1a212442c56-41ebc2ba7f946e50 Alle geforderten Eigenerklärungen, Angaben, Bescheinigungen und sonstige Nachweise sind mit dem Angebot einzureichen. Dasselbe gilt für alle Unterlagen im Rahmen der Eignungsleihe."
+      ],
+      "awardCriteria": [
+       "Gemäß Vergabeunterlagen",
+       "Gemäß Vergabeunterlagen, der Preis ist nicht das einzige Zuschlagskriterium, alle Kriterien sind nur in den Vergabeunterlagen aufgeführt"
+      ],
+      "estimatedValueEur": 256674.9,
+      "durationMonths": 57,
+      "url": "https://ted.europa.eu/en/notice/-/detail/833504-2026",
+      "matchedTerms": [
+       "Geodatenaustauschplattform",
+       "GIS"
+      ]
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"Geodatenaustauschplattform\", \"GIS\".",
+      "Similar contracts usually get 3 bids."
+     ],
+     "competition": {
+      "competitors": [
+       {
+        "name": "Versorgungnetz Service GmbH",
+        "size": "medium",
+        "city": "Leipzig",
+        "wins": 1,
+        "examples": [
+         {
+          "awardId": "609594-2026",
+          "title": "Rahmenvereinbarung über Leistungen zur Bereitstellung, Migration und Betrieb einer cloudbasierenden offenen Geodateninfrastruktur",
+          "buyer": "Stadt Laatzen",
+          "publishedAt": "2026-09-04",
+          "url": "https://ted.europa.eu/en/notice/-/detail/609594-2026"
+         }
+        ]
+       }
+      ],
+      "typicalBids": 3,
+      "singleBidShare": 0.4444444444444444,
+      "similarAwards": 11,
+      "basis": "The companies won a closely similar contract (based on 1 past German IT award); the bid numbers come from a wider sample of 11 past German IT awards."
+     }
+    },
+    {
+     "tender": {
+      "id": "804302-2026",
+      "title": "DataMon - Rahmenvereinbarung für geodatenbasierte Plattform- und Entwicklungsleistungen",
+      "titleEn": "Germany – Software programming and consultancy services – DataMon - Rahmenvereinbarung für geodatenbasierte Plattform- und Entwicklungsleistungen",
+      "buyer": "Helmholtz-Zentrum für Umweltforschung GmbH - UFZ",
+      "buyerCity": "Leipzig",
+      "publishedAt": "2026-11-19",
+      "deadline": "2027-01-06",
+      "cpv": [
+       "72200000"
+      ],
+      "descriptions": [
+       "DataMon - Rahmenvereinbarung für geodatenbasierte Plattform- und Entwicklungsleistungen",
+       "Rahmenvertrag über 4 Jahre inklusive Erstleistung"
+      ],
+      "selectionCriteria": [],
+      "awardCriteria": [
+       "siehe LB 5.2",
+       "siehe LB 5.3",
+       "Preis"
+      ],
+      "estimatedValueEur": null,
+      "durationMonths": 48,
+      "url": "https://ted.europa.eu/en/notice/-/detail/804302-2026",
+      "matchedTerms": [
+       "geodatenbasierte"
+      ]
+     },
+     "view": "possible",
+     "reasons": [
+      "The notice mentions \"geodatenbasierte\".",
+      "Similar contracts usually get 3 bids."
+     ],
+     "competition": {
+      "competitors": [],
+      "typicalBids": 3,
+      "singleBidShare": 0.375,
+      "similarAwards": 10,
+      "basis": "We found no past winners of closely similar contracts; the bid numbers come from a wider sample of 10 past German IT awards."
+     }
+    }
+   ],
+   "grants": [
+    {
+     "grant": {
+      "id": "fdb-land-bayern-innovationsgutscheine-ku-handwerk",
+      "title": "Innovationsgutscheine für kleine Unternehmen/Handwerksbetriebe",
+      "funder": "Land Bayern, Projektträger Bayern",
+      "level": "state",
+      "regions": [
+       "Bayern"
+      ],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Wenn Sie als kleines Unternehmen oder Handwerksbetrieb gemeinsam mit einer Forschungseinrichtung an technischen oder technologischen Innovationen arbeiten, können Sie unter bestimmten Voraussetzungen einen Innovationsgutschein erhalten.",
+      "description": "Der Freistaat Bayern unterstützt Sie als kleines Unternehmen oder Handwerksbetrieb bei einem Kooperationsprojekt mit einer externen Forschungs- und Entwicklungseinrichtung. Die Förderung erfolgt durch die Vergabe von Innovationsgutscheinen. Die Innovationsgutscheine können Sie in 2 Varianten erhalten: Der Innovationsgutschein standard dient Ihnen zur Planung, Entwicklung und Umsetzung neuer Produkte, Produktionsverfahren oder Dienstleistungen. Sie können ihn auch zur Verbesserung bestehender Produkte, Produktionsverfahren und Dienstleistungen im Bereich technischer oder technologischer Innovationen einsetzen. Der Innovationsgutschein spezial ermöglicht es Ihnen, Projekte mit einem erhöhten Finanzbedarf durchzuführen, die eine hochspezialisierte Begleitung benötigen. Sie erhalten die Förderung als Zuschuss in folgender Höhe: Beim Innovationsgutschein standard erhalten Sie 40 Prozent bei förderfähigen Ausgaben zwischen EUR 4.000 und EUR 30.000. Der Fördersatz erhöht sich um jeweils 10 Prozent auf maximal 60 Prozent, wenn Sie Ihren Sitz in einer Region mit besonderem Handlungsbedarf (Anlage) haben, eine Hochschule oder vergleichbare außeruniversitäre Forschungseinrichtung beauftragen oder zu den Kleinstunternehmen mit weniger als 10 Mitarbeiterinnen und Mitarbeitern zählen. Beim Innovationsgutschein spezial erhalten Sie 50 Prozent bei förderfähigen Ausgaben zwischen EUR 30.000 und EUR 80.000. Ihnen können innerhalb von 3 Jahren maximal 3 Innovationsgutscheine bewilligt werden. Wenn Sie sich mit anderen Unternehmen zu einem größeren Vorhaben der Forschung und Entwicklung ( FuE ) zusammenschließen, können Sie maximal 4 Innovationsgutscheine kumulieren. Richten Sie Ihren Antrag bitte vor Beginn der Maßnahme unter Verwendung des Online-Antragsystems an den Projektträger Bayern, Bayern Innovativ – Bayerische Gesellschaft für Innovation und Wissenstransfer mbH.",
+      "requirements": "Antragsberechtigt sind kleine Unternehmen und Handwerksbetriebe der gewerblichen Wirtschaft gemäß KMU -Definition der EU und Angehörige der Freien Berufe mit Betriebsstätte oder Niederlassung in Bayern sowie Existenzgründerinnen und Existenzgründer, die Unternehmen mit einer Betriebstätte oder Niederlassung in Bayern gründen werden. Die Förderung ist an folgende Bedingungen geknüpft: Förderfähig sind Ausgaben für die Leistungen der externen Forschungs- und Entwicklungseinrichtungen. Sie können mit der Förderung folgende Einrichtungen aus dem Bereich Forschung und Entwicklung ( FuE ) konsultieren: öffentliche Institute und Gesellschaften der Grundlagenforschung und der angewandten Forschung, privatwirtschaftliche Einrichtungen und Unternehmen, die vergleichbare Entwicklungsdienstleistungen in Bezug auf Ihr Vorhaben anbieten. Für die Gewährung des Innovationsgutscheins standard muss eine technische Innovation vorliegen und die technische Kompetenz des FuE -Dienstleisters gegeben sein. Für die Gewährung des Innovationsgutscheins spezial muss das positive Votum eines unabhängigen Fachmanns oder einer unabhängigen Fachfrau vorliegen, Ihr Vorhaben voraussichtlich neue Arbeitsplätze in Bayern schaffen und eine universitäre oder vergleichbare Forschungseinrichtung beauftragt werden. Die Unternehmensgründung muss spätestens bei der Förderabrechnung formal erfolgt und eine Betriebsstätte oder Niederlassung in Bayern vorhanden sein. Von der Förderung sind unter anderem ausgeschlossen: FuE -Dienstleistungen durch Betriebsangehörige, durch unmittelbar oder mittelbar verbundene Unternehmen oder durch Familienmitglieder, klassische Unternehmensberatungen und Unternehmercoachings, das Outsourcing von FuE -Tätigkeiten, die in der Regel betriebsintern erfolgen, die Entsendung von Forschungspersonal ins Unternehmen und der Kauf von Maschinen, Geräten, Hard - und Software . Sie können die Förderung nicht mit weiteren Finanzierungshilfen des Bundes, des Landes oder der EU für das Innovationsvorhaben kumulieren.",
+      "deadline": null,
+      "deadlineNote": "",
+      "keywords": [
+       "Innovationsförderung",
+       "Markteinführung",
+       "Machbarkeitsstudien",
+       "Werkstoff- und Designstudien",
+       "Softwareentwicklung",
+       "Prototypenbau",
+       "Produkttest",
+       "Bereich: Forschung & Innovation (themenoffen)",
+       "Branche: Dienstleistungen",
+       "Branche: Freie Berufe",
+       "Branche: Gastgewerbe & Tourismus",
+       "Branche: Handel",
+       "Branche: Handwerk",
+       "Branche: Kultur- & Kreativwirtschaft",
+       "Branche: Produzierendes Gewerbe",
+       "Größe: Kleinstunternehmen",
+       "Größe: Kleines Unternehmen"
+      ],
+      "applyBeforeStart": true,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/innovationsgutscheine-ku-handwerk.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    },
+    {
+     "grant": {
+      "id": "fdb-bund-bmds-digital-to-tech-products",
+      "title": "Förderung „Digital-Tech-to-Product“",
+      "funder": "Bundesministerium für Digitales und Staatsmodernisierung (BMDS)",
+      "level": "federal",
+      "regions": [],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Das Bundesministerium unterstützt Vorhaben zur Entwicklung von innovativen Software oder digitale Technologien bei Unternehmen und Hochschulen.",
+      "description": "Sie können finanzielle Unterstützung erhalten, wenn Sie produktorientierte Softwarelösungen und digitale Technologien zur vorkommerziellen Marktreife entwickeln. Die Förderung schließt die Finanzierungslücke zwischen Forschung und Markteinführung und stärkt die digitale Souveränität Deutschlands und Europas. Gefördert werden vorwiegend produktorientierte Innovationsprojekte nach erfolgreicher technologischer Demonstration (ab TRL 6) bis zur Marktreife ( TRL 8). Nachgeordnet sind auch Entwicklungen ab dem Nachweis der Machbarkeit ( Proof of Concept , TRL 4 und 5) förderfähig. Die Vorhaben müssen konkrete Aktivitäten in der Technologieentwicklung (Prototypen, Minimal Viable Products ), in Verwertungs- und Skalierungsmaßnahmen sowie in der Stärkung digitaler Souveränitätskriterien (Sicherheit, Interoperabilität, Offenheit, Vermeidung von Abhängigkeiten) umfassen. Reine Grundlagenforschung oder die bloße Beschaffung von Standard-Hardware (wie Servern oder Mobilfunkanlagen) werden nicht gefördert. Die maximale Projektlaufzeit beträgt bis zu 36 Monate. Die Förderung wird als nicht rückzahlbarer Zuschuss im Rahmen einer Projektförderung gewährt. Die konkrete Förderhöhe und Förderquote unterscheiden sich nach der Rechtsform der Beteiligten: Unternehmen (insbesondere KMU ): Die Zuwendung erfolgt als Anteilfinanzierung auf Kosten- oder Ausgabenbasis nach Maßgabe des EU -Beihilferechts (Artikel 25, 28 AGVO oder De-minimis-Verordnung). Bei Kostenbasis müssen Unternehmen eine angemessene Eigenbeteiligung von mindestens 20 % der zuwendungsfähigen Projektkosten erbringen. Bei Förderung auf Ausgabenbasis wird eine Eigenbeteiligung von bis zu 20 % der Ausgaben erwartet. Für kleine und mittlere Unternehmen (KMU) sowie für Verbundvorhaben können nach den beihilferechtlichen Vorgaben erhöhte Fördersätze gewährt werden. Hochschulen: Für Hochschulen bemisst sich die Zuwendung nach den zuwendungsfähigen, projektbezogenen Ausgaben. Diese können individuell mit bis zu 100 % vollfinanziert werden (gemäß den Verwaltungsvorschriften zu § 44 Bundeshaushaltsordnung). Eine Pflicht zur finanziellen Eigenbeteiligung entfällt in diesem Fall. Außeruniversitäre Forschungseinrichtungen: Einrichtungen, die von Bund oder Ländern grundfinanziert werden, erhalten eine Förderung für ihre zusätzlichen projektbedingten Ausgaben oder Kosten im nichtwirtschaftlichen Bereich und müssen eine Eigenbeteiligung von mindestens 20 % einbringen.\n\nDas Verfahren zur Beantragung und Gewährung der Förderung ist zweistufig aufgebaut: 1. Verfahrensstufe (Vorlage und Auswahl von Projektskizzen) Sie erstellen eine Projektskizze nach den vorgegebenen Gliederungsanforderungen. Bei Verbundprojekten reicht die von den Partnern benannte koordinierende Stelle die Skizze in Abstimmung mit allen Projektbeteiligten ein. Unternehmen ohne Vollfinanzierung fügen der Skizze zwingend detaillierte Nachweise zur Bonitätsprüfung bei (Handelsregisterauszug, Angaben zu Eigenkapital, Umsatz, Jahresergebnis, Beschäftigtenzahl sowie Geschäftsplan). Für Hochschulen entfallen diese Bonitätsnachweise. Sie reichen die Projektskizze fristgerecht über das elektronische Antragssystem „easy-Online“ (siehe weiterführende Links) ein. Der Projektträger und ein unabhängiges Gutachtendengremium bewerten Ihre Skizze anhand der Kriterien Marktfähigkeit (Impact), digitale Souveränität, Innovativität und Umsetzungsansatz. Das Ergebnis der Bewertung wird Ihnen schriftlich mitgeteilt. 2. Verfahrensstufe (Förmliche Antragstellung und Entscheidungsverfahren) Wurde Ihre Skizze positiv bewertet, werden Sie schriftlich zur Einreichung eines förmlichen Förderantrags aufgefordert. Sie erstellen den Vollantrag elektronisch über das Antragssystem „easy-Online“ (siehe weiterführende Links) und reichen die detaillierten Arbeits-, Zeit- und Ausgabenpläne sowie die Kooperationsvereinbarung bei Verbundprojekten ein. Die Bewilligungsbehörde prüft den Antrag sowie die Gesamtfinanzierung abschließend. Bei positiver Entscheidung erhalten Sie einen rechtsverbindlichen Zuwendungsbescheid.",
+      "requirements": "Folgende rechtliche Voraussetzungen müssen erfüllt sein: Sie müssen zum Zeitpunkt der Auszahlung einen Sitz im Inland oder im Europäischen Wirtschaftsraum (EWR) unterhalten. Am Projektbeitrag muss ein erhebliches Bundesinteresse Deutschlands bestehen. Ihr Vorhaben muss einen nachgewiesenen Beitrag zur Stärkung der digitalen Souveränität und Verringerung technologischer Abhängigkeiten leisten. Die technische Durchführbarkeit muss bereits durch einen erfolgreichen Machbarkeitsnachweis ( Proof of Concept ) belegt sein. Das Projekt muss auf einen klar belegten Markt- oder gesellschaftlichen Bedarf ausgerichtet sein (Market-Pull-Prinzip) und ein tragfähiges Verwertungskonzept besitzen. Sie müssen die bestehenden Software-, Daten-, Cloud- und Schnittstellenkomponenten des Technologie-Stacks sowie die Eigentümerstrukturen transparent offenlegen. Bei Einzelvorhaben sind ausschließlich kleine und mittlere Unternehmen (KMU) antragsberechtigt. Hochschulen und Forschungseinrichtungen dürfen Anträge ausschließlich im Rahmen von Verbundvorhaben gemeinsam mit Unternehmen stellen. Unternehmen müssen eine Eigenbeteiligung von mindestens 20 % der zuwendungsfähigen Kosten erbringen und ihre Bonität nachweisen. Hochschulen und Forschungseinrichtungen müssen gewährleisten, dass keine unzulässigen mittelbaren Beihilfen an wirtschaftlich tätige Verbundpartner fließen. Bei geplanten Ausgründungen ( Spin-offs ) ist eine markt- und beihilferechtskonforme Ausgründungsstrategie vorzulegen. Geförderte Ergebnisse müssen für die Dauer von mindestens 5 Jahren nach Ablauf des Bewilligungszeitraums in Deutschland oder im EWR wirtschaftlich verwertet werden. Ausschlussgründe : Privatpersonen und Personengesellschaften . Reine Vorhaben der Grundlagenforschung . Projekte, welche ausschließlich dem Aufbau von Infrastruktur oder der Anschaffung betrieblicher Standard-Hardware dienen (wie etwa Mobilfunkanlagen, Server, Rechenzentren, Netzwerkinfrastruktur oder Speichersysteme) . Unternehmen in Schwierigkeiten gemäß den beihilferechtlichen Vorgaben der Allgemeinen Gruppenfreistellungsverordnung (AGVO) . Unternehmen, die einer Rückforderungsanordnung der Europäischen Kommission aufgrund früherer unzulässiger Beihilfen nicht Folge geleistet haben . Antragstellende, über deren Vermögen ein Insolvenzverfahren beantragt oder eröffnet worden ist . Antragstellende, die zur Abgabe der Vermögensauskunft nach § 802c Zivilprozessordnung (ZPO) oder § 284 Abgabenordnung (AO) verpflichtet sind oder bei denen diese abgenommen wurde . Vorhaben, mit denen vor der Bewilligung bereits begonnen wurde, einschließlich des vorzeitigen Abschlusses von Lieferungs- oder Leistungsverträgen .",
+      "deadline": null,
+      "deadlineNote": "Die Einreichung von Förderanträgen ist an gesonderte Förderaufrufe gebunden . Der erste Förderaufruf endete am 11.10.2026 . Termine für nachfolgende Förderaufrufe werden auf der Internetseite des Bundesministeriums bekannt gegeben .",
+      "keywords": [
+       "Digital-Tech-to-Product",
+       "Digitalförderung",
+       "Innovationsförderung",
+       "Technologieförderung",
+       "Softwareförderung",
+       "KMU-Förderung",
+       "Verbundförderung",
+       "Digitale Souveränität",
+       "IT-Sicherheit",
+       "Prototypenentwicklung",
+       "Bereich: Forschung & Innovation (themenspezifisch)",
+       "Bereich: Information & Kommunikation",
+       "Größe: Großes Unternehmen",
+       "Größe: Kleines Unternehmen",
+       "Größe: Mittleres Unternehmen",
+       "Größe: Kleinstunternehmen"
+      ],
+      "applyBeforeStart": false,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMDS/digital-to-tech-products.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    },
+    {
+     "grant": {
+      "id": "fdb-land-bayern-neugruendungen-im-bereich-digitalisierung",
+      "title": "Förderung von Unternehmensneugründungen im Bereich Digitalisierung (Start?Zuschuss!)",
+      "funder": "Land Bayern, Bayerisches Staatsministerium für Wirtschaft, Landesentwicklung und Energie",
+      "level": "state",
+      "regions": [
+       "Bayern"
+      ],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Wenn Sie in Bayern ein innovatives Technologieunternehmen im Bereich Digitalisierung gründen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.",
+      "description": "Der Freistaat Bayern unterstützt Sie bei Ihrer Existenzgründung im Bereich Digitalisierung. Sie erhalten eine Anlaufförderung ?Start?Zuschuss!?, wenn Ihr Unternehmen als eine der 20 innovativsten Existenzgründungen im Bereich Digitalisierung in Bayern ausgewählt wird. Mit der Anlaufförderung können Sie Ihre Ausgaben finanzieren für Miete und Personal, Markteinführung des Produkts, Forschung und Entwicklung. Sie bekommen die Förderung als Zuschuss über einen Zeitraum von 12 Monaten. Die Höhe des Zuschusses beträgt 50 % Ihrer zuwendungsfähigen Ausgaben, maximal jedoch bis zu 36.000 EUR .\n\nDas Verfahren ist zweistufig. In der 1. Stufe senden Sie Ihre Bewerbung im Rahmen besonderer Förderaufrufe über das Online -Antragsportal an das Bayerische Staatsministerium für Wirtschaft, Landesentwicklung und Energie (siehe weiterführende Links). Eine externe Jury bewertet Ihre Bewerbung . In der 2. Stufe stellen die ausgewählten Unternehmen den Online-Förderantrag bei der zuständigen Regierung.",
+      "requirements": "Teilnahmeberechtigt sind Existenzgründerinnen und Existenzgründer, deren Gründung maximal 2 Jahre zurückliegt (maßgeblich ist der jeweilige Stichtag des Bewerbungsfristendes) und die zum Bewerbungsfristende den Unternehmenssitz oder eine Niederlassung in Bayern haben. Die Förderung ist an folgende Bedingungen geknüpft: Sie müssen für Ihr Unternehmen ein besonders zukunftsfähiges innovatives Geschäftsmodell im Bereich Digitalisierung vorlegen. Sämtliche Ausgaben müssen mit der Neugründung Ihres Unternehmens einhergehen und einen Bezug zu dieser Neugründung aufweisen.",
+      "deadline": null,
+      "deadlineNote": "Sie finden die Bewerbungszeiträume und Fristen zu den jeweiligen Förderaufrufen auf der Web seite ?Gründerland Bayern – Start?Zuschuss!? (siehe weiterführende Links).",
+      "keywords": [
+       "Techfirmen",
+       "Digitalisierung",
+       "Startkapital",
+       "Gründungsförderung",
+       "Start-ups",
+       "Start?Zuschuss!",
+       "Start?",
+       "Zuschuss!",
+       "Start Zuschuss",
+       "StartZuschuss",
+       "Bereich: Existenzgründung & -festigung",
+       "Bereich: Forschung & Innovation (themenoffen)",
+       "Bereich: Digitalisierung",
+       "Branche: Dienstleistungen",
+       "Branche: Kultur- & Kreativwirtschaft",
+       "Größe: Großes Unternehmen",
+       "Größe: Kleines Unternehmen",
+       "Größe: Kleinstunternehmen",
+       "Größe: Mittleres Unternehmen"
+      ],
+      "applyBeforeStart": false,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/neugruendungen-im-bereich-digitalisierung.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    },
+    {
+     "grant": {
+      "id": "fdb-land-bayern-verbundforschungsprogramm-bayvfp-digitalisierung",
+      "title": "Bayerisches Verbundforschungsprogramm (BayVFP) – Digitalisierung",
+      "funder": "Land Bayern, Bayern Innovativ GmbH",
+      "level": "state",
+      "regions": [
+       "Bayern"
+      ],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Wenn Sie als Unternehmen in Zusammenarbeit mit anderen Partnern aus der Wirtschaft und Wissenschaft ein Forschungs- und Entwicklungsvorhaben im Bereich der Digitalisierung planen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.",
+      "description": "Der Freistaat Bayern unterstützt im Rahmen des Bayerischen Verbundforschungsprogramms (BayVFP) Forschungs- und Entwicklungsvorhaben von Unternehmen und von mit Unternehmen kooperierenden Forschungseinrichtungen im Bereich der Digitalisierung. Sie bekommen die Förderung für ein industriegeführtes vorwettbewerbliches Verbundprojekt zu den Schwerpunkten Informations- und Kommunikationstechnik und elektronische Systeme. Auf dem Gebiet der Informations- und Kommunikationstechnik sind vor allem folgende Themen förderfähig: Hardware- und Softwareengineering, Daten- beziehungsweise Wissensmanagement, Mensch-Maschine-Kommunikation, Echtzeitsysteme und eingebettete Systeme, Datennetze für intelligente Infrastrukturen (zum Beispiel Energie, Mobilität und andere), Automatisierung und intelligente Produktion, Kommunikationsnetze, technische Informationstechnologie-Dienstleistungen, Informationstechnologie-Sicherheit, Quantentechnologie. Auf dem Gebiet der elektronischen Systeme sind vor allem folgende Themen förderfähig: Entwurf komplexer elektronischer und informationstechnologischer Systeme, Systemintegration, Fertigungstechnologien für elektronische Systeme, Nano-, Mikro-, Opto- und Leistungselektronik, Mikrosysteme, Sensorik, Aktorik, Mechatronische Systeme, Mess-, Steuer- und Regelungstechnik, Entwicklung von elektronischen Geräten und Baugruppen, Quantentechnologie. Sie erhalten die Förderung als Zuschuss. Die Höhe des Zuschusses beträgt für Sie als Unternehmen der gewerblichen Wirtschaft bei industrieller Forschung maximal 50 % und bei experimenteller Entwicklung maximal 25 % Ihrer zuwendungsfähigen Ausgaben. Für ein Verbundvorhaben kann Ihnen auf den jeweiligen Fördersatz ein Zuschlag von bis zu 15 % gewährt werden, maximal jedoch nur bis zu einer Höhe von 50 % der zuwendungsfähigen Ausgaben des Teilvorhabens. Als Hochschule, außeruniversitäre Forschungseinrichtung sowie gleichgestellte Organisationseinheit können Sie unter bestimmten Voraussetzungen höhere Fördersätze erhalten. Thematische Schwerpunkte und Fördergegenstände sowie Wertungskriterien werden im Rahmen von besonderen Förderaufrufen festgelegt.\n\nProjektvorschläge richten Sie bitte zu den in den Förderaufrufen veröffentlichten Terminen an den jeweiligen Projektträger. Dabei wird empfohlen, dass Sie frühzeitig mit dem Förderlotsen Bayern Innovativ – Bayerische Gesellschaft für Innovation und Wissenstransfer mbH (siehe Ansprechpunkt) oder mit dem fachlich zuständigen Projektträger, der VDI / VDE Innovation + Technik GmbH Kontakt ausfnehmen. Die Antragstellung erfolgt über die Internetplattform ELAN-FIPS (siehe weiterführende Links).",
+      "requirements": "Antragsberechtigt sind Unternehmen der gewerblichen Wirtschaft mit Sitz oder Niederlassung in Bayern, außeruniversitäre Forschungseinrichtungen, staatliche Hochschulen und Einrichtungen staatlicher Hochschulen in Bayern sowie sonstige Antragsteller mit Sitz oder Niederlassung in Bayern, die über die fachliche Qualifikation und Kapazität zur Durchführung des Vorhabens verfügen. Als kleines oder mittleres Unternehmen (KMU) gemäß der Definition der Europäischen Union werden Sie bevorzugt gefördert. Die Förderung ist an folgende Bedingungen geknüpft: Die Förderung erfolgt auf Grundlage des Bayerischen Verbundforschungsprogramms (BayVFP). Ihr Verbundvorhaben ist als mehrjähriges Projekt mit mehreren Partnern angelegt, das möglichst weite Teile einer Wertschöpfungs- und/oder Technologiekette abdeckt.",
+      "deadline": null,
+      "deadlineNote": "",
+      "keywords": [
+       "Forschung",
+       "Innovation",
+       "Digitalisierung",
+       "Zuschüsse",
+       "Bereich: Forschung & Innovation (themenspezifisch)",
+       "Bereich: Digitalisierung",
+       "Bereich: Mobilität",
+       "Branche: Dienstleistungen",
+       "Branche: Produzierendes Gewerbe",
+       "Größe: Kleinstunternehmen",
+       "Größe: Kleines Unternehmen",
+       "Größe: Mittleres Unternehmen",
+       "Größe: Großes Unternehmen"
+      ],
+      "applyBeforeStart": false,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/verbundforschungsprogramm-bayvfp-digitalisierung.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    },
+    {
+     "grant": {
+      "id": "fdb-bund-bmbf-richtlinie-zur-foerderung-von-zuwendungen-fuer-di",
+      "title": "Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster",
+      "funder": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+      "level": "federal",
+      "regions": [],
+      "fundingTypes": [
+       "grant"
+      ],
+      "summary": "Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 20.09.2021 Bundesministerium für Bildung und Forschung BAnz AT 14.10.2021 B5 Weblink zur Förderrichtlinie Änderungder Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 15.11.2023 Bundesministerium für Bildung und Forschung BAnz AT 12.12.2023 B8 Weblink zur 1.",
+      "description": "Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 20.09.2021 Bundesministerium für Bildung und Forschung BAnz AT 14.10.2021 B5 Weblink zur Förderrichtlinie Änderungder Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 15.11.2023 Bundesministerium für Bildung und Forschung BAnz AT 12.12.2023 B8 Weblink zur 1. Änderung Zweite Änderung der Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 07.11.2025 Bundesministerium für Forschung, Technologie und Raumfahrt BAnz AT 01.12.2025 B2 Weblink zur 2. Änderung",
+      "requirements": "",
+      "deadline": null,
+      "deadlineNote": "",
+      "keywords": [
+       "Forschungsförderung",
+       "Entwicklungsförderung",
+       "EUREKA",
+       "Cluster",
+       "Inter-Cluster",
+       "Software Engineering",
+       "Digitalisierung",
+       "Datentechnik",
+       "Prozesssimulation",
+       "Usability",
+       "Software",
+       "Künstliche Intelligenz",
+       "KI",
+       "Bereich: Forschung & Innovation (themenspezifisch)",
+       "Bereich: Digitalisierung",
+       "Bereich: Mobilität",
+       "Bereich: Information & Kommunikation",
+       "Branche: Dienstleistungen",
+       "Branche: Produzierendes Gewerbe",
+       "Größe: Großes Unternehmen",
+       "Größe: Kleines Unternehmen",
+       "Größe: Kleinstunternehmen",
+       "Größe: Mittleres Unternehmen"
+      ],
+      "applyBeforeStart": false,
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/richtlinie-zur-foerderung-von-zuwendungen-fuer-di.html",
+      "source": "Förderdatenbank des Bundes, BMWE"
+     },
+     "warning": null
+    }
+   ],
+   "detailsNeeded": [
+    {
+     "topic": "Purpose",
+     "question": "What should the money pay for?",
+     "why": "Every grant is tied to a purpose, so this decides which ones fit.",
+     "input": "multi-choice",
+     "options": [
+      "Research and development",
+      "Investment or equipment",
+      "Digitalisation",
+      "Energy or environment",
+      "Consulting",
+      "Hiring or staff",
+      "Founding",
+      "Market entry or export",
+      "Training"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Project start",
+     "question": "Has the project already started, or have you signed contracts for it?",
+     "why": "Most grants reject projects that started before the application.",
+     "input": "choice",
+     "options": [
+      "Not started",
+      "Contracts signed",
+      "Already started"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Staff",
+     "question": "How many people do you employ?",
+     "why": "It decides whether you count as a small company, and some tenders need a minimum team.",
+     "input": "number",
+     "unit": "people",
+     "askedBy": 0
+    },
+    {
+     "topic": "Yearly turnover",
+     "question": "What was your average yearly turnover over the last three years?",
+     "why": "It counts towards company size, and some tenders set a minimum.",
+     "input": "number",
+     "unit": "EUR",
+     "askedBy": 2
+    },
+    {
+     "topic": "Linked companies",
+     "question": "Is your company part of a group, or does it own or share ownership with other companies?",
+     "why": "Staff and turnover of linked companies can count towards your size.",
+     "input": "choice",
+     "options": [
+      "No",
+      "Yes",
+      "Not sure"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Earlier public funding",
+     "question": "How much de-minimis aid did your whole group receive in the last three years?",
+     "why": "De-minimis aid is small state aid, capped at EUR 300,000 over three years.",
+     "input": "number",
+     "unit": "EUR",
+     "askedBy": 0
+    },
+    {
+     "topic": "References",
+     "question": "Which similar projects did you finish in the last three years, for whom, and how large were they?",
+     "why": "Buyers often want two or three comparable projects.",
+     "input": "text",
+     "askedBy": 3
+    },
+    {
+     "topic": "Insurance",
+     "question": "What amount does your business liability insurance cover?",
+     "why": "Many tenders ask for proof of cover.",
+     "input": "number",
+     "unit": "EUR",
+     "askedBy": 1
+    },
+    {
+     "topic": "Research and development",
+     "question": "Does the project develop something new, with a technical risk that it might not work?",
+     "why": "Research funding needs this; normal software work usually does not count.",
+     "input": "choice",
+     "options": [
+      "Yes",
+      "Partly",
+      "No",
+      "Not sure"
+     ],
+     "askedBy": 0
+    },
+    {
+     "topic": "Year founded",
+     "question": "In which year was the company founded?",
+     "why": "Start-up programmes often have an age limit.",
+     "input": "number",
+     "unit": "year",
+     "askedBy": 0
+    }
+   ],
+   "note": "This is a first look from public data only. Whether you meet the requirements is still open. Add the details below for a proper check."
+  },
+  "profile": null,
+  "matches": null,
+  "grants": null
+ }
+]

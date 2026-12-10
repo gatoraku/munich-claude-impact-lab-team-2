@@ -1,11 +1,13 @@
 // Step 1: a quick first view from public data only. No Claude call, no company documents.
 // Step 2 is lib/pipeline.ts, once the user has told us more.
+import nationalData from "../data/tenders-national.json";
+import tenderData from "../data/tenders.json";
 import awardData from "../data/awards.json";
 import grantData from "../data/grants.json";
 import { competitionFor, withoutLegalForm } from "./competition";
 import { checkCompany, type CompanyCheck } from "./credibility";
 import { grantWarning, rankGrants } from "./grants";
-import { searchTenders } from "./ted";
+import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
 import type { Award, Competition, Grant, Profile, SearchGoal, Tender } from "./types";
 
 export interface FirstLookTender {
@@ -37,6 +39,8 @@ export interface FirstLook {
   detailsNeeded: DetailRequest[];
   note: string;
 }
+
+const savedTenders = [...(tenderData as Tender[]), ...(nationalData as Tender[])];
 
 const NOTE =
   "This is a first look from public data only. Whether you meet the requirements is still open. Add the details below for a proper check.";
@@ -86,7 +90,7 @@ export function durationFits(tender: Tender, wanted: number | null): boolean | n
   return Math.abs(tender.durationMonths - wanted) <= Math.max(3, wanted / 3);
 }
 
-function view(tender: Tender, companyName: string, goal: SearchGoal, awards: Award[]): FirstLookTender {
+function view(tender: Tender, matched: string[], companyName: string, goal: SearchGoal, awards: Award[]): FirstLookTender {
   const own = withoutLegalForm(companyName);
   const everyone = competitionFor(tender, awards);
   const past = own ? everyone.competitors.find((c) => withoutLegalForm(c.name) === own) : undefined;
@@ -94,7 +98,7 @@ function view(tender: Tender, companyName: string, goal: SearchGoal, awards: Awa
 
   const reasons = past
     ? [`A company with this name has won ${past.wins === 1 ? "a similar contract" : `${past.wins} similar contracts`} since 2025.`]
-    : ["Found by searching for what you described. Please check that the topic really fits."];
+    : [matched.length ? `The notice mentions ${matched.slice(0, 3).map((w) => `"${w}"`).join(", ")}.` : "Found by searching for what you described."];
   const fits = durationFits(tender, goal.durationMonths);
   if (fits !== null) reasons.push(`It runs for ${tender.durationMonths} months${fits ? ", close to what you want." : `, but you asked for about ${goal.durationMonths}.`}`);
   else if (goal.durationMonths) reasons.push("The notice does not state how long it runs.");
@@ -104,9 +108,9 @@ function view(tender: Tender, companyName: string, goal: SearchGoal, awards: Awa
 
 export async function firstLook(
   input: { companyName: string; website?: string | null; city?: string | null; vatId?: string | null } & SearchGoal,
-  deps: { check?: typeof checkCompany; search?: typeof searchTenders; awards?: Award[]; grants?: Grant[]; limit?: number; today?: string } = {},
+  deps: { check?: typeof checkCompany; search?: typeof searchTenders; awards?: Award[]; grants?: Grant[]; saved?: Tender[]; limit?: number; today?: string } = {},
 ): Promise<FirstLook> {
-  const { check = checkCompany, search = searchTenders, awards = awardData as Award[], grants = grantData as Grant[], limit = 5 } = deps;
+  const { check = checkCompany, search = searchTenders, awards = awardData as Award[], grants = grantData as Grant[], saved = savedTenders, limit = 5 } = deps;
   const today = deps.today ?? new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
   // Only the purpose steers the search, because we know nothing else about the company yet.
   const wanted: Profile = {
@@ -115,10 +119,13 @@ export async function firstLook(
   };
   const [company, found] = await Promise.all([
     check({ name: input.companyName, website: input.website, city: input.city, vatId: input.vatId }),
-    search(wanted, { limit: limit + 3 }), // a few spares, so a better length can win
+    search(wanted, { limit: limit + 3, byRelevance: true, timeoutMs: 2500 }),
   ]);
   const rank = (t: FirstLookTender) => (t.view === "strong" ? 0 : durationFits(t.tender, input.durationMonths) === false ? 2 : 1);
-  const tenders = found.map((t) => view(t, input.companyName, input, awards)).sort((a, b) => rank(a) - rank(b)).slice(0, limit);
+  // Our own database and the live results are ranked together by the same rules, so a slow TED costs nothing but freshness.
+  const open = oncePerTitle(mergeTenders(found, saved));
+  const tenders = searchSaved(input.purpose, open, { limit: limit + 3, today }) // a few spares, so a better length can win
+    .map((hit) => view(hit.tender, hit.matched, input.companyName, input, awards)).sort((a, b) => rank(a) - rank(b)).slice(0, limit);
   const funding = rankGrants(wanted, grants, today, { goal: input }).slice(0, limit * 2)
     .map((grant) => ({ grant, warning: grantWarning(grant) }))
     .sort((a, b) => Number(!!a.warning) - Number(!!b.warning)).slice(0, limit);

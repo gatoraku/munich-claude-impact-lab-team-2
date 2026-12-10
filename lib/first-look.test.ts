@@ -31,8 +31,8 @@ test("contract length: fits, does not fit, unknown", () => {
 test("says 'strong' only with a past win, and puts the wrong length last", async () => {
   const awards: Award[] = [{ id: "a", title: "Betrieb einer Kubernetes Cloudplattform", buyer: "Land Test", publishedAt: "2026-01-01", cpv: ["72222300"],
     winners: [{ name: "Muster Cloud GmbH", size: "small", city: null }], bidCounts: [2], url: "" }];
-  const search = async () => [tender("long", { durationMonths: 96 }), tender("good", { durationMonths: 24 })];
-  const ask = (companyName: string) => firstLook({ companyName, purpose: "Kubernetes", durationMonths: 24 }, { check, search, awards, grants: [] });
+  const search = async () => [tender("long", { durationMonths: 96 }), tender("good", { durationMonths: 24, title: "Kubernetes Cloudplattform für Schulen" })];
+  const ask = (companyName: string) => firstLook({ companyName, purpose: "Kubernetes cloud platform", durationMonths: 24 }, { check, search, awards, grants: [], saved: [] });
 
   const unknown = await ask("Andere Firma GmbH");
   expect(unknown.tenders.map((t) => [t.tender.id, t.view])).toEqual([["good", "possible"], ["long", "possible"]]);

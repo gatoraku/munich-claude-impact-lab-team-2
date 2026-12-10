@@ -12,6 +12,8 @@ The user gets a quick first look from public data, then a proper check once they
 | 4. Proper check, tenders | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "penetration testing", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
 | 4. Proper check, grants | `/api/grants` | the same as `/api/match` | `{ "grants": GrantMatch[] }`, best first, up to 5 |
 
+**For the demo:** `GET /api/examples` returns three saved real companies with their results, so the screens work even if the wifi or a source fails. Always show `savedAt`. The proper checks in it stay `null` until we have the API key.
+
 Call `/api/match` and `/api/grants` at the same time, so each list appears as soon as it is ready.
 
 **Ask the user five things on the start screen:**

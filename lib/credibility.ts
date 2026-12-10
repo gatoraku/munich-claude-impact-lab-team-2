@@ -1,6 +1,6 @@
 import awardData from "../data/awards.json";
 import { companyKey } from "./competition";
-import type { Award } from "./types";
+import type { Award, Profile, Reference } from "./types";
 import { fetchSite } from "./website";
 
 // Public facts about one company, each with its source. Not a credit rating.
@@ -24,10 +24,27 @@ export interface ManualCheck {
   url: string;
 }
 
+/** Address data from the company's own Impressum, e.g. to find its German state. */
+export interface ImprintAddress {
+  name: string;
+  postcode: string | null;
+  town: string | null;
+  registerCourt: string | null; // the town only, e.g. "Dortmund"
+}
+
+/** Contracts and EU projects that are surely this company's: both the name and the city fit. Newest first. */
+export interface PublicWork {
+  company: string;
+  city: string;
+  items: { kind: "contract" | "eu-project"; client: string; title: string; date: string; url: string }[];
+}
+
 export interface CompanyCheck {
   facts: CompanyFact[];
   manualChecks: ManualCheck[];
   note: string;
+  imprint?: ImprintAddress;
+  publicWork?: PublicWork;
 }
 
 export interface CompanyCheckInput {
@@ -45,13 +62,24 @@ export interface CompanyCheckDeps {
   timeoutMs?: number; // for everything together
   /** Finished checks. Calls with their own fetch or site reader are only cached when they bring a cache. */
   cache?: CheckCache;
+  /** What we remember about TED. Calls with their own fetch start fresh unless they bring one. */
+  tedMemory?: TedMemory;
 }
+
+export interface TedMemory {
+  pausedUntil: number; // set when TED tells us to slow down
+  answers: Map<string, { until: number; answer: TedAnswer }>;
+}
+export const newTedMemory = (): TedMemory => ({ pausedUntil: 0, answers: new Map() });
 
 export type CheckCache = Map<string, { until: number; check: CompanyCheck }>;
 
 const BUDGET_MS = 3_000;
 const CACHE_MS = 10 * 60_000;
 const CACHE_ENTRIES = 200;
+const TED_PAUSE_MS = 60_000;
+const MAX_CONTRACT_REFERENCES = 10;
+const MAX_PROJECT_REFERENCES = 5;
 
 const NOTE =
   "These are single facts from public sources, not a credit rating: missing data says nothing bad about a company, and tax returns are confidential in Germany, so they are never part of this check.";
@@ -285,6 +313,7 @@ interface Imprint {
   url: string;
   name: string;
   city: string | null;
+  postcode: string | null;
   register: string | null; // "HRB 12345"
   court: string | null;
   vatId: string | null;
@@ -337,17 +366,18 @@ function readImprint(site: string, asked: string, city: string | null): Imprint 
 
   const others = lines.findIndex((l) => OTHER_PARTIES.test(l));
   const towns = (others < 0 ? lines : lines.slice(0, others)).flatMap(segmentsOf).flatMap((s) => {
-    const m = /(?:^|\s)(?:D-|DE-)?\d{5}\s+(\p{Lu}[\p{L} .()/-]{1,40})$/u.exec(s.replace(/\s+(?:Tel|Telefon|Fax|E-Mail|Deutschland|Germany)\b.*$/i, ""));
-    return m ? [m[1].trim()] : [];
+    const m = /(?:^|\s)(?:D-|DE-)?(\d{5})\s+(\p{Lu}[\p{L} .()/-]{1,40})$/u.exec(s.replace(/\s+(?:Tel|Telefon|Fax|E-Mail|Deutschland|Germany)\b.*$/i, ""));
+    return m ? [{ postcode: m[1], name: m[2].trim() }] : [];
   });
-  const town = city ? towns.find((t) => cityFits(t, city)) : towns[0];
+  const town = city ? towns.find((t) => cityFits(t.name, city)) : towns[0];
   if (city && towns.length > 0 && !town) return "Not matched: the website's Impressum states another city, so it may be a different company.";
 
   const courts = lines.flatMap((l) => [...l.matchAll(/(?:Amtsgericht(?:e?s)?|Registergericht)[\s:]+(?!Amtsgericht|Register|Handels|Nummer|HR[AB]|Gesch|Umsatz)((?:Bad\s)?\p{Lu}[\p{L}-]+(?:\sam\sMain|\s\([\p{L} ]+\))?)/gu)].map((m) => m[1]));
   return {
     url: head.slice("[imprint page: ".length, -1),
     name: names[0],
-    city: town ?? null,
+    city: town?.name ?? null,
+    postcode: town?.postcode ?? null,
     register: only(registers),
     court: only(courts),
     vatId: only(vatIds),
@@ -355,13 +385,13 @@ function readImprint(site: string, asked: string, city: string | null): Imprint 
 }
 
 const registerKey = (s: string) => /HR\s?([AB])\D{0,10}(\d(?:[ .]?\d)*)/i.exec(s)?.slice(1).join("").replace(/[ .]/g, "").toUpperCase();
+const numbersOf = (imprint: Imprint, lei: LeiRecord | null) => [registerKey(imprint.register ?? ""), registerKey(lei?.attributes.entity.registeredAs ?? "")] as const;
 
 function imprintFacts(imprint: Imprint, lei: LeiRecord | null): CompanyFact[] {
   const fact = (label: string, value: string, status: CompanyFact["status"] = "ok"): CompanyFact => ({ label, value, status, source: SELF, sourceUrl: imprint.url });
   const facts = [fact("Name in the Impressum", `${imprint.name}${imprint.city ? `, ${imprint.city}` : ""}`)];
   if (imprint.register) {
-    const ours = registerKey(imprint.register);
-    const theirs = registerKey(lei?.attributes.entity.registeredAs ?? "");
+    const [ours, theirs] = numbersOf(imprint, lei);
     const compared = !theirs ? "" : ours === theirs ? " This is the same number as in the LEI register." : " The LEI register shows another number. Numbers change when a company moves, so please check the Handelsregister.";
     facts.push(fact("Register number in the Impressum", `${imprint.register}${imprint.court ? `, Amtsgericht ${imprint.court}` : ""}.${compared}`, theirs && ours !== theirs ? "unknown" : "ok"));
   }
@@ -373,6 +403,7 @@ function imprintFacts(imprint: Imprint, lei: LeiRecord | null): CompanyFact[] {
 
 interface Win { id: string; procedure: string; title: string; buyer: string; date: string; names: string[]; places: Place[]; url: string }
 interface TedAnswer { wins: Win[]; more: boolean }
+const UNKNOWN_BUYER = "unknown buyer";
 
 /** TED texts are {language: string or list}. Prefer German, then English, then anything. */
 function texts(v: unknown): string[] {
@@ -380,38 +411,39 @@ function texts(v: unknown): string[] {
   return one == null ? [] : (Array.isArray(one) ? one : [one]).map(String);
 }
 
-async function loadTed(name: string, fetchImpl: typeof fetch, signal: AbortSignal): Promise<TedAnswer> {
+async function loadTed(name: string, fetchImpl: typeof fetch, signal: AbortSignal, memory: TedMemory): Promise<TedAnswer> {
   const safe = name.replace(/["\\*?~=<>()[\]{}]/g, " ").trim(); // nothing may end the quoted text
   const body = JSON.stringify({
     query: `winner-name="${safe}" AND notice-type IN (can-standard can-social can-desg can-tran) SORT BY publication-date DESC`,
     fields: ["publication-number", "publication-date", "title-proc", "buyer-name", "winner-name", "winner-city", "procedure-identifier"],
     limit: TED_PAGE, page: 1, scope: "ALL",
   });
-  // TED sometimes sends an empty page or asks us to slow down, so there is one second try.
-  for (let attempt = 1; ; attempt++) {
-    try {
-      const res = await fetchImpl(TED_API, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal });
-      const data = JSON.parse(await res.text()) as { notices?: Record<string, unknown>[]; totalNoticeCount?: number };
-      if (!res.ok || !Array.isArray(data.notices)) throw new Error(`TED answered ${res.status}`);
-      const wins = data.notices.map((n): Win => {
-        const id = texts(n["publication-number"])[0] ?? "";
-        return {
-          id,
-          procedure: texts(n["procedure-identifier"])[0] ?? id,
-          title: texts(n["title-proc"])[0] ?? "Untitled contract",
-          buyer: texts(n["buyer-name"])[0] ?? "unknown buyer",
-          date: day(texts(n["publication-date"])[0] ?? ""),
-          names: [...new Set(texts(n["winner-name"]))],
-          places: texts(n["winner-city"]),
-          url: `https://ted.europa.eu/en/notice/-/detail/${encodeURIComponent(id)}`,
-        };
-      });
-      return { wins, more: (data.totalNoticeCount ?? 0) > wins.length };
-    } catch (error) {
-      if (attempt === 2 || signal.aborted) throw error;
-      await new Promise((resolve) => setTimeout(resolve, 800));
-    }
-  }
+  const known = memory.answers.get(safe.toLowerCase());
+  if (known && known.until > Date.now()) return known.answer;
+  if (memory.pausedUntil > Date.now()) throw new Error("TED asked us to slow down");
+
+  // One request only. When it fails, the next check of this company may try again.
+  const res = await fetchImpl(TED_API, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal });
+  if (res.status === 429) memory.pausedUntil = Date.now() + TED_PAUSE_MS;
+  const data = JSON.parse(await res.text()) as { notices?: Record<string, unknown>[]; totalNoticeCount?: number };
+  if (!res.ok || !Array.isArray(data.notices)) throw new Error(`TED answered ${res.status}`);
+  const wins = data.notices.map((n): Win => {
+    const id = texts(n["publication-number"])[0] ?? "";
+    return {
+      id,
+      procedure: texts(n["procedure-identifier"])[0] ?? id,
+      title: texts(n["title-proc"])[0] ?? "Untitled contract",
+      buyer: texts(n["buyer-name"])[0] ?? UNKNOWN_BUYER,
+      date: day(texts(n["publication-date"])[0] ?? ""),
+      names: [...new Set(texts(n["winner-name"]))],
+      places: texts(n["winner-city"]),
+      url: `https://ted.europa.eu/en/notice/-/detail/${encodeURIComponent(id)}`,
+    };
+  });
+  const answer = { wins, more: (data.totalNoticeCount ?? 0) > wins.length };
+  if (memory.answers.size >= CACHE_ENTRIES) memory.answers.delete(memory.answers.keys().next().value!);
+  memory.answers.set(safe.toLowerCase(), { until: Date.now() + CACHE_MS, answer });
+  return answer;
 }
 
 const sampleWins = (awards: Award[]): Win[] =>
@@ -419,17 +451,19 @@ const sampleWins = (awards: Award[]): Win[] =>
     id: a.id, procedure: a.id, title: a.title, buyer: a.buyer, date: a.publishedAt, names: [w.name], places: w.city ? [w.city] : [], url: a.url,
   })));
 
-/** One number only: the live search covers every sector, our saved sample steps in when it fails. */
-function contractsFact(name: string, city: string | null, live: Loaded<TedAnswer>, awards: Award[]): CompanyFact {
-  const judge = (wins: Win[], more: boolean, source: string, scope: string): { kind: string; fact: CompanyFact } => {
+interface Judged { fact: CompanyFact; work: PublicWork["items"] }
+
+/** One number only. `live` is null when our saved sample already knows the company, so TED was not asked. */
+function contractsFact(name: string, city: string | null, live: Loaded<TedAnswer> | null, awards: Award[]): Judged {
+  const judge = (wins: Win[], more: boolean, source: string, scope: string): Judged & { kind: string } => {
     const fact = (value: string, status: CompanyFact["status"], rest: Partial<CompanyFact> = {}): CompanyFact => ({
       label: "Public contracts won", value, status, source, sourceUrl: "https://ted.europa.eu/en/", ...rest,
     });
     // A notice can have many winners. Each becomes its own entry, and those with another name drop out.
     const result = pick(wins.flatMap((win) => win.names.map((n) => ({ win, n }))), name, city, ({ win, n }) => ({ name: n, places: win.places }));
-    if (result.kind === "unclear") return { kind: result.kind, fact: fact(result.why, "unknown") };
+    if (result.kind === "unclear") return { kind: result.kind, work: [], fact: fact(result.why, "unknown") };
     if (result.kind === "none")
-      return { kind: result.kind, fact: fact(`No contract found ${scope.startsWith("in") ? "" : "among those "}${scope}. Smaller contracts are not published there, so this says nothing about the company.`, "unknown") };
+      return { kind: result.kind, work: [], fact: fact(`No contract found ${scope.startsWith("in") ? "" : "among those "}${scope}. Smaller contracts are not published there, so this says nothing about the company.`, "unknown") };
     const contracts = [...new Map(result.sure.map(({ win }) => [win.procedure, win] as const).reverse()).values()].sort((a, b) => b.date.localeCompare(a.date));
     const counted = new Set(contracts.map((c) => c.procedure));
     const others = new Set(result.others.map(({ win }) => win.procedure).filter((p) => !counted.has(p))).size;
@@ -439,14 +473,16 @@ function contractsFact(name: string, city: string | null, live: Loaded<TedAnswer
       (result.byName ? " Matched by name only." : "");
     const titles = new Set<string>();
     const examples = contracts.filter((c) => !titles.has(c.title) && titles.add(c.title)).slice(0, 3).map(({ title, url }) => ({ title, url }));
-    return { kind: result.kind, fact: fact(value, "ok", { sourceUrl: contracts[0].url, examples }) };
+    // With several winners and several towns in one notice, we cannot tell whose town it is.
+    const work = result.byName ? [] : contracts.filter((c) => c.buyer !== UNKNOWN_BUYER && (c.names.length === 1 || new Set(c.places).size === 1))
+      .map((c) => ({ kind: "contract" as const, client: c.buyer, title: c.title, date: c.date, url: c.url }));
+    return { kind: result.kind, work, fact: fact(value, "ok", { sourceUrl: contracts[0].url, examples }) };
   };
 
-  const now = live.value && judge(live.value.wins, live.value.more, "TED, the EU tender journal", "published in the EU since late 2023, across all sectors");
-  if (now && now.kind !== "none") return now.fact;
   const saved = judge(sampleWins(awards), false, "TED, the EU tender journal (our saved sample of German IT awards)", "in our saved sample of German IT awards");
-  if (saved.kind === "found" || (!now && saved.kind === "unclear")) return saved.fact;
-  return now ? now.fact : { ...saved.fact, value: failed(live), source: "TED, the EU tender journal" };
+  if (!live || saved.kind === "found") return saved;
+  if (live.value) return judge(live.value.wins, live.value.more, "TED, the EU tender journal", "published in the EU since late 2023, across all sectors");
+  return { work: [], fact: { ...saved.fact, value: `${failed(live)} Our saved sample of German IT awards does not list this company.`, source: "TED, the EU tender journal" } };
 }
 
 // ---------- EU research projects ----------
@@ -470,20 +506,23 @@ SELECT DISTINCT ?name ?city ?id ?title ?start WHERE {
   return data.results.bindings.map((b) => ({ name: b.name?.value ?? "", city: b.city?.value ?? null, id: b.id?.value ?? "", title: b.title?.value ?? "", start: b.start?.value ?? "" }));
 }
 
-function projectsFact(name: string, city: string | null, live: Loaded<Project[]>): CompanyFact {
-  const fact = (value: string, status: CompanyFact["status"], rest: Partial<CompanyFact> = {}): CompanyFact => ({
-    label: "EU research projects", value, status, source: "CORDIS, the EU research project database", sourceUrl: "https://cordis.europa.eu/", ...rest,
+function projectsFact(name: string, city: string | null, live: Loaded<Project[]>): Judged {
+  const fact = (value: string, status: CompanyFact["status"], rest: Partial<CompanyFact> = {}, work: Judged["work"] = []): Judged => ({
+    fact: { label: "EU research projects", value, status, source: "CORDIS, the EU research project database", sourceUrl: "https://cordis.europa.eu/", ...rest },
+    work,
   });
   if (!live.value) return fact(failed(live), "unknown");
   const result = pick(live.value, name, city, (p) => ({ name: p.name, places: p.city ? [p.city] : [] }));
   if (result.kind === "unclear") return fact(result.why, "unknown");
   if (result.kind === "none") return fact("No project found with this company as a participant. Most companies have none, and the newest projects may be missing.", "unknown");
   const projects = [...new Map(result.sure.map((p) => [p.id, p])).values()];
-  const examples = projects.slice(0, 3).map((p) => ({ title: p.title, url: `https://cordis.europa.eu/project/id/${encodeURIComponent(p.id)}` }));
+  const links = projects.map((p) => ({ title: p.title, url: `https://cordis.europa.eu/project/id/${encodeURIComponent(p.id)}` }));
+  const examples = links.slice(0, 3);
+  const work = result.byName ? [] : links.map((l, i) => ({ kind: "eu-project" as const, client: "European Union (research funding)", ...l, date: day(projects[i].start) }));
   const latest = projects[0].start ? `, the latest starting on ${day(projects[0].start)}` : "";
   return fact(
     `Listed as a participant in ${live.value.length >= CORDIS_ROWS ? "at least " : ""}${plural(projects.length, "project", "projects")}${latest}.${result.byName ? " Matched by name only." : ""}`,
-    "ok", { sourceUrl: examples[0].url, examples },
+    "ok", { sourceUrl: examples[0].url, examples }, work,
   );
 }
 
@@ -512,11 +551,13 @@ async function load<T>(run: (signal: AbortSignal) => Promise<T>, ms: number): Pr
 }
 
 const sharedCache: CheckCache = new Map();
+const sharedTedMemory = newTedMemory();
 
 /** Never throws: a source that fails or is too slow becomes "unknown" and does not hold up the others. */
 export async function checkCompany(input: CompanyCheckInput, deps: CompanyCheckDeps = {}): Promise<CompanyCheck> {
   const { fetchImpl = fetch, readSite = fetchSite, awards = awardData as Award[], timeoutMs = BUDGET_MS } = deps;
   const cache = deps.cache ?? (deps.fetchImpl || deps.readSite || deps.awards ? undefined : sharedCache);
+  const tedMemory = deps.tedMemory ?? (deps.fetchImpl ? newTedMemory() : sharedTedMemory);
   const name = (input.name ?? "").replace(/\s+/g, " ").trim().slice(0, 200);
   const city = input.city?.trim() || null;
   const website = input.website?.trim() || null;
@@ -533,11 +574,13 @@ export async function checkCompany(input: CompanyCheckInput, deps: CompanyCheckD
   const cached = cache?.get(key);
   if (cached && cached.until > Date.now()) return structuredClone(cached.check);
 
+  // TED often tells us to slow down, so it is only asked about companies our saved sample does not know.
+  const inSample = awards.some((a) => a.winners.some((w) => nameFits(w.name, name)));
   const siteBudget = timeoutMs * 0.93; // a little less, so that the pages read so far still count
   const started = Date.now();
   const [lei, ted, projects, site] = await Promise.all([
     load((signal) => loadLei(name, fetchImpl, signal), timeoutMs),
-    load((signal) => loadTed(name, fetchImpl, signal), timeoutMs),
+    inSample ? null : load((signal) => loadTed(name, fetchImpl, signal, tedMemory), timeoutMs),
     load((signal) => loadProjects(name, fetchImpl, signal), timeoutMs),
     website ? load(async () => {
       const outOfTime = () => Date.now() - started >= siteBudget - 20;
@@ -554,24 +597,67 @@ export async function checkCompany(input: CompanyCheckInput, deps: CompanyCheckD
   const record = typeof entry === "string" ? null : entry;
   const town = city ?? self?.city ?? record?.attributes.entity.legalAddress?.city ?? null;
 
+  // A town taken from GLEIF rests on the name alone, unless the Impressum states the same register number.
+  const [ours, theirs] = self ? numbersOf(self, record) : [];
+  const sureCity = city ?? self?.city ?? (ours && ours === theirs ? town : null);
+  const contracts = contractsFact(fullName, town, ted, awards);
+  const research = projectsFact(fullName, town, projects);
+
   const unknown = (label: string, value: string, source: string, sourceUrl: string): CompanyFact => ({ label, value, status: "unknown", source, sourceUrl });
   const facts = [
     ...(typeof entry === "string" ? [unknown("Register entry", entry, GLEIF, GLEIF_SEARCH)] : leiFacts(entry, city ?? self?.city ?? null)),
     ...(self ? imprintFacts(self, record) : []),
     ...(site && !self ? [{ ...unknown("Impressum", typeof imprint === "string" ? imprint : failed({ value: null, late: site.late || Boolean(site.value) }), SELF, ""), sourceUrl: null }] : []),
-    contractsFact(fullName, town, ted, awards),
-    projectsFact(fullName, town, projects),
+    contracts.fact,
+    research.fact,
     unknown("Annual accounts", "Not checked automatically, because the register's site asks automated tools to stay out of its search. You can look them up yourself.", "Unternehmensregister", REGISTER_URL),
   ];
   if (vatId)
     facts.push(unknown("VAT number", "Not checked automatically, because the EU allows this service only for confirming a trading partner's number.", "VIES", VIES_URL));
 
   const check: CompanyCheck = { facts, manualChecks: MANUAL_CHECKS, note: NOTE };
-  const complete = [lei, ted, projects, ...(site ? [site] : [])].every((s) => s.value) && !site?.value?.cutShort;
+  if (self) check.imprint = { name: self.name, postcode: self.postcode, town: self.city, registerCourt: self.court };
+  const items = [...contracts.work, ...research.work];
+  if (sureCity && items.length > 0) check.publicWork = { company: fullName, city: sureCity, items };
+  const complete = [lei, ted, projects, site].every((s) => !s || s.value) && !site?.value?.cutShort;
   if (cache && complete) {
     cache.delete(key);
     if (cache.size >= CACHE_ENTRIES) cache.delete(cache.keys().next().value!);
     cache.set(key, { until: Date.now() + CACHE_MS, check: structuredClone(check) });
   }
   return check;
+}
+
+// ---------- Into the profile ----------
+
+const sameText = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
+/** The same project, perhaps told a little differently by the user or the website. */
+function isSameReference(a: Reference, b: Reference): boolean {
+  const [x, y] = [sameText(a.description), sameText(b.description)];
+  return x === y || (sameText(a.client) === sameText(b.client) && x !== "" && y !== "" && (x.includes(y) || y.includes(x)));
+}
+
+/**
+ * Adds what is public to a profile: contracts won, EU projects and a missing city. What the user or the website
+ * said always stays as it is, and nothing is added when the check may be about another company.
+ */
+export function enrichProfile(profile: Profile, check: CompanyCheck): Profile {
+  const isOurs = (name: string) => nameFits(name, profile.companyName) || nameFits(profile.companyName, name);
+  const fits = (city: string | null) => !profile.city?.trim() || (city !== null && cityFits(city, profile.city));
+  const imprint = check.imprint && isOurs(check.imprint.name) ? check.imprint : null;
+  const work = check.publicWork && isOurs(check.publicWork.company) && fits(check.publicWork.city) ? check.publicWork : null;
+
+  const references = [...profile.references];
+  const add = (kind: PublicWork["items"][number]["kind"], max: number) => {
+    const found: Reference[] = [];
+    for (const item of work?.items ?? []) {
+      const reference = { client: item.client, description: item.title, publicSector: true };
+      if (item.kind === kind && found.length < max && !found.some((r) => isSameReference(r, reference))) found.push(reference);
+    }
+    references.push(...found.filter((r) => !references.some((known) => isSameReference(known, r))));
+  };
+  add("contract", MAX_CONTRACT_REFERENCES);
+  add("eu-project", MAX_PROJECT_REFERENCES);
+  return { ...profile, city: profile.city?.trim() ? profile.city : (imprint?.town ?? work?.city ?? profile.city), references };
 }

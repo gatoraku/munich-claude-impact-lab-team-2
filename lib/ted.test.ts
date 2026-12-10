@@ -1,6 +1,6 @@
 /// <reference types="bun" />
 import { expect, test } from "bun:test";
-import { mergeTenders, parseTender, safeTerm, searchTenders } from "./ted";
+import { mergeTenders, parseTender, safeTerm, searchSaved, searchTenders } from "./ted";
 import type { Profile, Tender } from "./types";
 
 const today = "2026-12-10";
@@ -46,7 +46,9 @@ test("hostile profile text cannot leave its quotes or the filters", async () => 
     expect(syntax).not.toMatch(/["\\]|FRA|ASC/);
     expect(syntax.split("(").length).toBe(syntax.split(")").length);
     // With the bracketed groups gone, no OR may be left to undo the filters.
-    expect(syntax.replace(/\([^()]*\)/g, "").replace(/\([^()]*\)/g, "")).not.toContain(" OR ");
+    let top = syntax;
+    while (/\([^()]*\)/.test(top)) top = top.replace(/\([^()]*\)/g, "");
+    expect(top).not.toContain(" OR ");
   }
 });
 
@@ -64,8 +66,17 @@ test("each tender appears once, corrected notices replace older ones, newest fir
 });
 
 test("a bad answer is retried", async () => {
-  const { fetchImpl } = fakeTed((_q, call) => (call <= 2 ? new Response("<html>busy</html>", { status: call === 1 ? 429 : 200 }) : found(notice("1-2026"))));
+  const { fetchImpl } = fakeTed((_q, call) => (call <= 2 ? new Response(call === 1 ? "" : "<html>busy</html>") : found(notice("1-2026"))));
   expect(await searchTenders(profile(["Kubernetes"]), { fetchImpl, today })).toHaveLength(1);
+});
+
+test("after 'too many requests' TED is left alone for a while", async () => {
+  const { fetchImpl, queries } = fakeTed(() => new Response("<html>slow down</html>", { status: 429 }));
+  expect(await searchTenders(profile(["Kubernetes"]), { fetchImpl, today })).toEqual([]);
+  const asked = queries.length;
+  expect(asked).toBeLessThanOrEqual(2);
+  expect(await searchTenders(profile(["Kubernetes"]), { fetchImpl, today })).toEqual([]);
+  expect(queries).toHaveLength(asked);
 });
 
 test("failure, silence or an empty profile gives []", async () => {
@@ -89,6 +100,83 @@ test("parseTender takes the latest deadline and strips emails", () => {
   const t = parseTender(notice("1-2026", { "description-lot": { deu: ["Fragen an max@example.de richten", "Betrieb"] }, "estimated-value-proc": "250000", "estimated-value-cur-proc": "EUR" }));
   expect(t).toMatchObject({ id: "1-2026", deadline: "2027-01-05", publishedAt: "2026-12-01", cpv: ["72250000"], estimatedValueEur: 250000, buyer: "Stadt Test" });
   expect(t.descriptions.join()).not.toContain("@");
+});
+
+test("the request-to-participate deadline counts when there is no tender deadline", async () => {
+  const request = { "deadline-receipt-tender-date-lot": undefined, "deadline-receipt-request-date-lot": ["2026-12-18+01:00"] };
+  expect(parseTender(notice("1-2026", request)).deadline).toBe("2026-12-18");
+  expect(parseTender(notice("1-2026", { "deadline-receipt-request-date-lot": ["2026-12-18+01:00"] })).deadline).toBe("2027-01-05");
+  const { fetchImpl, queries } = fakeTed(() => found(notice("1-2026", request)));
+  expect(await searchTenders(profile(["Kubernetes"]), { fetchImpl, today })).toHaveLength(1);
+  expect(queries[0]).toContain("(deadline-receipt-tender-date-lot>=20261210 OR deadline-receipt-request-date-lot>=20261210)");
+});
+
+const about = (id: string, title: string, cpv: string, description = "", publishedAt = "2026-12-01") =>
+  notice(id, { "title-proc": { deu: title }, "notice-title": { eng: `Germany – Some category – ${title}` }, "classification-cpv": [cpv], "description-proc": { deu: description }, "publication-date": publishedAt });
+
+test("byRelevance puts the best fit first, says why, and drops passing mentions", async () => {
+  const { fetchImpl } = fakeTed(() => found(
+    about("1-2026", "Überprüfung und Begleitung des Kohleausstiegs", "73000000", "Gutachten. ".repeat(60) + "Künstliche Intelligenz, Chatbot", "2026-12-09"),
+    about("2-2026", "Voice of Customer Software", "48480000", "Befragung von Kunden", "2026-12-08"),
+    about("3-2026", "Markterkundung: Voicebot", "72000000", "", "2026-12-07"),
+    about("4-2026", "Bereitstellung von Bürgerchatbots", "72260000", "Chatbots für Kommunen"),
+  ));
+  const hits = await searchTenders(profile(["KI Chatbot für Bürger"]), { fetchImpl, today, byRelevance: true });
+  expect(hits.map((t) => t.id)).toEqual(["4-2026", "3-2026"]);
+  expect(hits[0]!.matchedTerms).toEqual(["Bürgerchatbots"]);
+});
+
+test("byRelevance ranks the service above a licence renewal", async () => {
+  const { fetchImpl } = fakeTed(() => found(
+    about("1-2026", "Lizenzverlängerung Sophos Firewall und Endpoint", "48760000", "", "2026-12-09"),
+    about("2-2026", "Rahmenvertrag für IT-Sicherheitsuntersuchungen (Penetrationstests)", "72000000"),
+  ));
+  const hits = await searchTenders(profile(["penetration testing and IT security"]), { fetchImpl, today, byRelevance: true });
+  expect(hits[0]!.id).toBe("2-2026");
+});
+
+test("byRelevance finds the subject words of an unknown topic and keeps the query safe", async () => {
+  const { fetchImpl, queries } = fakeTed(() => found(about("1-2026", "Wartung der Aufzüge", "50750000"), about("2-2026", "Wartung der Heizung", "50720000")));
+  const hits = await searchTenders(profile(['Wir möchten "Aufzüge" warten) OR (FT~x* für Städte']), { fetchImpl, today, byRelevance: true });
+  expect(hits.map((t) => t.id)).toEqual(["1-2026"]);
+  for (const query of queries) expect(query).not.toContain("FT~x");
+  expect(await searchTenders(profile(["Beratung"]), { fetchImpl, today, byRelevance: true })).toEqual([]);
+});
+
+const saved = (id: string, title: string, cpv: string, description = "", extra: Partial<Tender> = {}) =>
+  ({ ...parseTender(about(id, title, cpv, description)), titleEn: null, ...extra }) as Tender;
+
+test("searchSaved ranks services above licences and quotes the notice's own words", () => {
+  const hits = searchSaved("penetration testing and IT security", [
+    saved("1", "Rahmenvertrag zum Bezug von VPN-Produkten", "48730000"),
+    saved("2", "Firewall Lizenzen", "48730000", "IT-Sicherheit"),
+    saved("3", "Beratungsleistungen zur Informationssicherheit", "72000000"),
+    saved("4", "IT-Sicherheitsuntersuchungen (Penetrationstests)", "72000000"),
+    saved("5", "Pentests 2027", "72222300"),
+    saved("6", "Pentests 2026", "72222300", "", { deadline: "2026-12-09" }), // closed
+  ], { today });
+  expect(hits.slice(0, 3).map((h) => h.tender.id).sort()).toEqual(["3", "4", "5"]);
+  expect(hits.find((h) => h.tender.id === "4")!.matched).toContain("Penetrationstests");
+  expect(hits.some((h) => h.tender.id === "6")).toBe(false);
+  expect(hits.map((h) => h.score)).toEqual(hits.map((h) => h.score).sort((a, b) => b - a));
+});
+
+test("searchSaved leaves out unrelated tenders, and shows a twice saved one once", () => {
+  const all = [
+    saved("1", "Grün- und Außenanlagenpflege", "77300000", "Pflege nach Plan, Lärm ist zu vermeiden"),
+    saved("2", "Rahmenvertrag Modernisierung Umweltfachanwendungen", "72000000"),
+    saved("3", "Rahmenvertrag Modernisierung Umweltfachanwendungen", "72000000"),
+  ];
+  expect(searchSaved("software for noise mapping and environmental data", all, { today })).toHaveLength(1);
+  expect(searchSaved("quantum flux capacitors", all, { today })).toEqual([]);
+  expect(searchSaved("", all, { today })).toEqual([]);
+});
+
+test("one hanging query does not use up the whole time", async () => {
+  const { fetchImpl } = fakeTed((_q, call) => (call === 2 ? new Promise<Response>(() => {}) : found(notice("1-2026"))));
+  const start = Date.now();
+  expect(await searchTenders(profile(["Kubernetes"]), { fetchImpl, today })).toHaveLength(1);
+  expect(Date.now() - start).toBeLessThan(2000);
 });
 
 test("mergeTenders keeps the live copy and puts live first", () => {

@@ -12,7 +12,6 @@ Built on **Thursday, 10 December 2026** at the Claude Impact Lab, KI-Campus Tuch
 | Vahid | Data / backend |
 | Hugo | Generalist / AI transformation |
 | Karolina | _tbd_ |
-| Paola | _tbd_ |
 
 ## Problem
 
@@ -30,7 +29,7 @@ Small and mid-sized companies miss public tenders and grants they could win, bec
 | Data | Amount | Source |
 |---|---|---|
 | Grants | 1,309 German programmes and 222 open EU calls | Förderdatenbank, EU Funding & Tenders Portal |
-| Open tenders | 302 saved, plus live search | TED, oeffentlichevergabe.de |
+| Open tenders | 351 saved, plus live search | TED, oeffentlichevergabe.de |
 | Past winners | 5,000 award notices | TED |
 
 Numbers are from 10 December 2026. Sources and terms are in [`data/README.md`](data/README.md).
@@ -75,6 +74,7 @@ curl -X POST localhost:3000/api/first-look -H 'content-type: application/json' \
 | `bun test` | Runs the tests |
 | `bun run data` | Refreshes tenders and past winners |
 | `bun run data:grants` | Refreshes the grants |
+| `bun run data:examples` | Saves the example companies for the demo |
 
 The API is described in [`docs/api.md`](docs/api.md).
 

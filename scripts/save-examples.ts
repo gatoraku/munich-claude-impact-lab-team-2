@@ -1,0 +1,34 @@
+// Saves complete results for a few real companies, so the demo still works if the wifi or a source fails.
+// Run: bun run data:examples. The first look needs no key; profile, tenders and grants are added once ANTHROPIC_API_KEY is set.
+import { writeFile } from "node:fs/promises";
+import { firstLook } from "../lib/first-look";
+import { matchGrants, matchProfile } from "../lib/pipeline";
+import { buildProfile } from "../lib/profile";
+import type { SavedExample } from "../lib/examples";
+
+const INPUTS: SavedExample["input"][] = [
+  { companyName: "AWARE7 GmbH", website: "aware7.com", city: "Gelsenkirchen", purpose: "penetration testing and IT security", durationMonths: 24 },
+  { companyName: "Hallo Welt! GmbH", website: "hallowelt.com", city: "Regensburg", purpose: "Intranet", durationMonths: 36 },
+  { companyName: "DataKustik GmbH", website: "datakustik.com", city: "Gilching", purpose: "software for noise mapping and environmental data", durationMonths: null },
+];
+
+const examples: SavedExample[] = [];
+for (const input of INPUTS) {
+  let look = await firstLook(input);
+  // TED sometimes turns requests away. Wait and try again rather than saving a gap.
+  for (let i = 0; i < 3 && (!look.tenders.length || look.company.facts.some((f) => /could not be reached|did not answer/.test(f.value))); i++) {
+    await new Promise((r) => setTimeout(r, 20_000));
+    look = await firstLook(input);
+  }
+  const example: SavedExample = { input, savedAt: new Date().toISOString(), firstLook: look, profile: null, matches: null, grants: null };
+  if (process.env.ANTHROPIC_API_KEY) {
+    example.profile = await buildProfile({ companyName: input.companyName, url: input.website });
+    const goal = { purpose: input.purpose, durationMonths: input.durationMonths };
+    const [tenders, grants] = await Promise.all([matchProfile(example.profile, goal), matchGrants(example.profile, goal)]);
+    example.matches = tenders.matches;
+    example.grants = grants.grants;
+  }
+  examples.push(example);
+  console.log(`${input.companyName}: ${look.company.facts.length} facts, ${look.tenders.length} tenders, ${look.grants.length} grants, full check: ${example.profile ? "yes" : "no key"}`);
+}
+await writeFile("data/examples.json", JSON.stringify(examples, null, 1));

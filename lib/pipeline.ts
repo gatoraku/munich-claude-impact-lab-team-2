@@ -8,21 +8,12 @@ import { eligibilityFor } from "./eligibility";
 import { grantAsTender, grantWarning, shortlistGrants } from "./grants";
 import { checkTender, shortlist } from "./match";
 import { scoreMatch } from "./score";
-import { mergeTenders, searchTenders } from "./ted";
+import { mergeTenders, oncePerTitle, searchTenders } from "./ted";
 import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, SearchGoal, Tender, TenderMatch } from "./types";
 
 const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[])];
 const grants = grantData as Grant[];
 const awards = awardData as Award[];
-
-/** The same tender can come from two sources with different ids. The first one wins. */
-function oncePerTitle(list: Tender[]): Tender[] {
-  const seen = new Set<string>();
-  return list.filter((t) => {
-    const key = `${t.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "")}|${t.deadline}`;
-    return !seen.has(key) && seen.add(key);
-  });
-}
 
 /** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
 export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5): Promise<MatchResponse> {
