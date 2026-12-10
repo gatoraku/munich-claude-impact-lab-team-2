@@ -3,7 +3,7 @@
 import type { BuyerCheck, Hurdle } from "./buyer";
 import type { BestFits, JoinedFit } from "./buyer-fits";
 
-export const EFFECT = { high: "Strong effect", medium: "Some effect", low: "Small effect" } as const;
+export const EFFECT = { high: "Strong effect", medium: "Medium effect", low: "Small effect" } as const;
 export const SIZE = { micro: "Very small", small: "Small", medium: "Medium", large: "Large", unknown: "Size not stated" } as const;
 export const LEVEL = { "good possible fit": "Good possible fit", "some points open": "Some points open" } as const;
 
@@ -57,7 +57,7 @@ export function buyerReport(check: BuyerCheck, chosen: Hurdle[], fits: BestFits 
   const parts = [
     `# Tender check: ${text(tender.title)}`,
     [tender.buyer && text(tender.buyer), tender.url && link("Official page", tender.url), `Report from ${date}`].filter(Boolean).join(" · "),
-    `## Summary\n\n${text(check.summary)}`,
+    `## Summary\n\n**${text(check.headline)}.** ${text(check.summary)}`,
     numbers.length > 0 && `## Numbers from past contracts\n\n${numbers.map((n) => `- ${n}`).join("\n")}`,
     `## Rules to check`,
     ...chosen.map(hurdle),
