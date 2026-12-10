@@ -4,11 +4,13 @@ import type { Award, Tender } from "./types";
 
 const turnoverQuote = "ein jährlicher Mindestumsatz von 1.500.000 Euro ist nachzuweisen";
 const staffQuote = "Der Bieter beschäftigt mindestens 50 Mitarbeitende im Jahresdurchschnitt";
+const ageQuote = "Referenzen wurden innerhalb der letzten drei Jahre erbracht";
+const sectorQuote = "Referenzen für einen Auftraggeber im öffentlichen Sektor sind vorzulegen";
 const tender: Tender = {
   id: "1", title: "Pflege der Webseite", titleEn: null, buyer: "Stadt Beispiel", buyerCity: null, publishedAt: "2026-12-01", deadline: "2027-01-10", cpv: ["72000000"],
-  descriptions: ["Pflege der Webseite der Stadt."], selectionCriteria: [`Es gilt: ${turnoverQuote}.`, `${staffQuote}.`], awardCriteria: [], estimatedValueEur: 500_000, url: "https://example.org",
+  descriptions: ["Pflege der Webseite der Stadt."], selectionCriteria: [`Es gilt: ${turnoverQuote}.`, `${staffQuote}.`, `${ageQuote}.`, `${sectorQuote}.`], awardCriteria: [], estimatedValueEur: 500_000, url: "https://example.org",
 };
-const hurdle = (over: object) => ({ requirement: "r", quote: turnoverQuote, kind: "turnover", effect: "low", why: "w", suggestion: "s", wordingDe: "d", minimumTurnoverEur: null, ...over });
+const hurdle = (over: object) => ({ requirement: "r", quote: turnoverQuote, kind: "turnover", effect: "low", why: "w", suggestion: "s", wordingDe: "d", minimumTurnoverEur: null, lawTopic: "none", ...over });
 const run = (hurdles: object[], { awards = [], good = [], of = tender }: { awards?: Award[]; good?: object[]; of?: Tender } = {}) =>
   checkTenderForBuyer(of, { ask: (async () => ({ summary: "An eligible firm.", hurdles, alreadyGood: good })) as never, awards });
 
@@ -25,9 +27,32 @@ describe("checkTenderForBuyer", () => {
     expect((await run([hurdle({ minimumTurnoverEur: 1_500_000 })], { of: { ...tender, estimatedValueEur: null } })).hurdles[0]!.turnoverTimesValue).toBeNull();
   });
 
-  test("adds the law from our own table", async () => {
-    const r = await run([hurdle({}), hurdle({ kind: "staff", quote: staffQuote })]);
-    expect(r.hurdles.map((h) => h.law?.name)).toEqual(["§ 45 (2) VgV", undefined]);
+  test("adds a law only when the rule is about that law's own topic", async () => {
+    const law = async (over: object) => (await run([hurdle(over)])).hurdles[0]!.law?.name ?? null;
+    expect(await law({ lawTopic: "minimum-turnover", minimumTurnoverEur: 1_500_000 })).toBe("§ 45 (2) VgV");
+    expect(await law({ lawTopic: "reference-age", kind: "references", quote: ageQuote })).toBe("§ 46 (3) no. 1 VgV");
+    expect(await law({ lawTopic: "lots", kind: "size", quote: sectorQuote })).toBe("§ 97a (1) and (2) GWB");
+    // The client's sector is not the age of references, whatever Claude calls it.
+    expect(await law({ lawTopic: "none", kind: "references", quote: sectorQuote })).toBeNull();
+    expect(await law({ lawTopic: "reference-age", kind: "references", quote: sectorQuote })).toBeNull();
+    expect(await law({ lawTopic: "reference-age", kind: "staff", quote: ageQuote })).toBeNull();
+    expect(await law({ lawTopic: "minimum-turnover", minimumTurnoverEur: 9_000_000 })).toBeNull();
+    expect(await law({ lawTopic: "none", kind: "staff", quote: staffQuote })).toBeNull();
+  });
+
+  test("lists winners of similar contracts once, small and medium ones first, without private people", async () => {
+    const award = (id: string, publishedAt: string, winners: Award["winners"]): Award =>
+      ({ id, title: `Pflege der Webseite ${id}`, buyer: `Stadt Muster ${id}`, publishedAt, cpv: ["72000000"], bidCounts: [], url: `https://example.org/${id}`, winners });
+    const r = await run([], { awards: [
+      award("a", "2026-03-01", [{ name: "Groß AG", size: "large", city: "Bonn" }, { name: "Petra Müller", size: "micro", city: "Ulm" }, { name: "Stadt Muster", size: "unknown", city: null }, { name: "Wird nicht veröffentlicht", size: "unknown", city: null }]),
+      award("b", "2026-02-01", [{ name: "Bieter 3 - Klein GmbH", size: "small", city: "Jena" }]),
+      award("c", "2026-01-01", [{ name: "KLEIN GmbH", size: "medium", city: "Gera" }]),
+      award("d", "2025-12-01", [{ name: "Klein GmbH", size: "small", city: "Jena" }]), // most notices say small
+    ] });
+    expect(r.companies.map((c) => [c.name, c.size, c.city])).toEqual([["Klein GmbH", "small", "Jena"], ["Groß AG", "large", "Bonn"]]);
+    expect(r.companies[0]!.contract.url).toBe("https://example.org/b");
+    expect(r.market.winners).toEqual({ small: 1, medium: 0, large: 1 });
+    expect((await run([])).companies).toEqual([]);
   });
 
   test("shows the office's own history only from ten lots on", async () => {

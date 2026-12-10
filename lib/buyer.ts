@@ -6,14 +6,19 @@ import nationalData from "../data/tenders-national.json";
 import tenderData from "../data/tenders.json";
 import { askJson, UserError, type AskJson } from "./claude";
 import { companyKey, competitionFor } from "./competition";
+import { isPrivatePerson } from "./history";
 import { verifyQuotes } from "./match";
 import { pastContracts } from "./partners";
 import { searchSaved } from "./ted";
-import type { Award, Tender } from "./types";
+import type { Award, CompanySize, Tender } from "./types";
 import { careful } from "./wording";
 
 const KINDS = ["turnover", "references", "certificate", "staff", "insurance", "size", "time", "other"] as const;
 export type HurdleKind = (typeof KINDS)[number];
+
+/** What a rule is about, as far as our table has a law for exactly that. */
+const LAW_TOPICS = ["minimum-turnover", "reference-age", "lots", "none"] as const;
+type LawTopic = (typeof LAW_TOPICS)[number];
 
 export interface Law { name: string; says: string; url: string }
 
@@ -43,28 +48,40 @@ export interface BuyerCheck {
     /** This office's own contracts in our data. Null when there are fewer than 10 lots. */
     ownHistory: { lots: number; singleBidShare: number } | null;
   };
+  /** Who won the most similar past contracts, small and medium ones first. From public award notices, never from Claude. */
+  companies: Bidder[];
   note: string; // always show it
+}
+
+export interface Bidder {
+  name: string;
+  size: CompanySize; // what most of its award notices state
+  city: string | null;
+  contract: { title: string; buyer: string; publishedAt: string; url: string }; // the most similar one it won
 }
 
 const MAX_HURDLES = 5;
 const MIN_OWN_LOTS = 10;
+const CLOSE_CONTRACTS = 15;
+const MAX_COMPANIES = 10;
 const GESETZE = "https://www.gesetze-im-internet.de/";
 /** Read on gesetze-im-internet.de on 10 December 2026. */
-const LAWS: Partial<Record<HurdleKind, Law>> = {
-  turnover: { name: "§ 45 (2) VgV", says: "A minimum yearly turnover may be more than twice the estimated contract value only for special risks, and the office has to give its reasons.", url: `${GESETZE}vgv_2016/__45.html` },
-  references: { name: "§ 46 (3) no. 1 VgV", says: "Offices may ask for references from the last three years at most. They may accept older ones where that is needed for enough competition.", url: `${GESETZE}vgv_2016/__46.html` },
-  size: { name: "§ 97a (1) and (2) GWB", says: "Contracts have to be split into lots by quantity and by trade. Lots may be awarded together where economic or technical reasons require it.", url: `${GESETZE}gwb/__97a.html` },
+const LAWS: Record<Exclude<LawTopic, "none">, Law> = {
+  "minimum-turnover": { name: "§ 45 (2) VgV", says: "A minimum yearly turnover may be more than twice the estimated contract value only for special risks, and the office has to give its reasons.", url: `${GESETZE}vgv_2016/__45.html` },
+  "reference-age": { name: "§ 46 (3) no. 1 VgV", says: "Offices may ask for references from the last three years at most. They may accept older ones where that is needed for enough competition.", url: `${GESETZE}vgv_2016/__46.html` },
+  lots: { name: "§ 97a (1) and (2) GWB", says: "Contracts have to be split into lots by quantity and by trade. Lots may be awarded together where economic or technical reasons require it.", url: `${GESETZE}gwb/__97a.html` },
 };
 
 const NOTE =
   "This is a suggestion, not legal advice, and not a finding that a rule is unlawful. The office knows why it needs a rule and decides. " +
-  "The law shown applies to EU-wide tenders for goods and services; smaller tenders follow other rules. Numbers come from our sample of past German IT contracts.";
+  "The law shown applies to EU-wide tenders for goods and services; smaller tenders and utility companies follow other rules. Numbers come from our sample of past German IT contracts.";
 
 const Schema = z.object({
   summary: z.string(),
   hurdles: z.array(z.object({
     requirement: z.string(), quote: z.string(), kind: z.enum(KINDS), effect: z.enum(["high", "medium", "low"]), why: z.string(),
     suggestion: z.string(), wordingDe: z.string(), minimumTurnoverEur: z.number().nullable(),
+    lawTopic: z.enum(LAW_TOPICS),
   })),
   alreadyGood: z.array(z.object({ point: z.string(), quote: z.string() })),
 });
@@ -83,6 +100,7 @@ hurdles: at most ${MAX_HURDLES} rules that may keep capable small companies from
 - suggestion: one or two plain English sentences under 40 words. A change that keeps the purpose of the rule, such as accepting equal proof, a lower number, older references, or proof by the time the contract starts. If the rule looks necessary for this work, say so and suggest only how to make it easier to prove. No German words and no [..] here.
 - wordingDe: the same change as one formal German sentence that could go into the tender. Use [..] for any number the office has to choose. Never cite a law.
 - minimumTurnoverEur: only for kind "turnover", the yearly minimum in euros as stated in the quote, otherwise null.
+- lawTopic: what the rule in the quote is about. "reference-age" only if it limits how old references may be. "minimum-turnover" only for a stated minimum turnover in euros. "lots" only if the contract is not split into lots, or about how it is split. In every other case "none", also for the number, size, sector, client, place or language of references.
 
 alreadyGood: at most 3 things in the tender that already help small companies, such as lots, joint bids or using another company's capacity. Each with a word-for-word quote. None if there are none.
 summary: two plain English sentences under 45 words in total: how open the tender is to small companies, and the one change that would help most.
@@ -96,6 +114,45 @@ function statesAmount(quote: string, amount: number): boolean {
   const flat = digits(quote);
   if (new RegExp(`(?<!\\d)${amount}(?!\\d)`).test(flat)) return true;
   return [...quote.matchAll(/(\d+(?:[.,]\d+)?)\s*(Mio|Million)/gi)].some((m) => Math.round(Number(m[1]!.replace(",", ".")) * 1e6) === amount);
+}
+
+/** Claude names the topic. The law is shown only if the rule's own words are about it too. */
+function lawFor(h: { lawTopic: LawTopic; kind: HurdleKind; quote: string; minimumTurnoverEur: number | null }): Law | null {
+  const fits = {
+    "minimum-turnover": h.kind === "turnover" && !!h.minimumTurnoverEur && statesAmount(h.quote, h.minimumTurnoverEur),
+    "reference-age": h.kind === "references" && /jahr|monat|\b20\d\d\b|\byears?\b|\bmonths?\b/i.test(h.quote),
+    lots: h.kind === "size",
+    none: false,
+  };
+  return h.lawTopic !== "none" && fits[h.lawTopic] ? LAWS[h.lawTopic] : null;
+}
+
+const NO_NAME = /ver(ö|oe)ffentlich|keine angabe|vertraulich|^(auftragnehmer|erfolgreicher bieter|n\.n\.|io\d+)$/i;
+const SIZES = ["micro", "small", "medium", "large"] as const;
+
+/** Winners of these contracts, once each, in the same order. Not people, and not an office that is listed as its own winner. */
+function winnersOf(contracts: Award[], all: Award[]): Bidder[] {
+  const found = new Map<string, Bidder>();
+  for (const { title, buyer, publishedAt, url, winners } of contracts) {
+    const office = companyKey(buyer);
+    for (const { name, city } of winners) {
+      const key = companyKey(name);
+      if (!key || found.has(key) || office.startsWith(key) || NO_NAME.test(name.trim()) || isPrivatePerson(name)) continue;
+      found.set(key, { name: name.replace(/^\s*Bieter \d+ - /i, ""), size: "unknown", city, contract: { title, buyer, publishedAt, url } });
+    }
+  }
+  // A single notice can state a wrong size, so take what most of a company's notices say, and the larger one if it is even.
+  const stated = new Map<string, CompanySize[]>();
+  for (const w of all.flatMap((a) => a.winners)) {
+    const key = companyKey(w.name);
+    if (found.has(key)) stated.set(key, [...(stated.get(key) ?? []), w.size]);
+  }
+  for (const [key, bidder] of found) {
+    const times = (size: CompanySize) => stated.get(key)!.filter((s) => s === size).length;
+    const most = Math.max(...SIZES.map(times));
+    if (most) bidder.size = SIZES.findLast((size) => times(size) === most)!;
+  }
+  return [...found.values()];
 }
 
 export async function checkTenderForBuyer(
@@ -113,18 +170,23 @@ export async function checkTenderForBuyer(
   const answer = await ask({ schema: Schema, system: RULES, user: `<tender>\n${asData(text).slice(0, 40_000)}\n</tender>` });
 
   const proven = (quote: string) => verifyQuotes([{ requirement: "", quote, status: "ask", evidence: "", mandatory: false }], tender)[0]?.quote;
-  const hurdles = answer.hurdles.flatMap(({ minimumTurnoverEur: turnover, ...h }): Hurdle[] => {
+  const hurdles = answer.hurdles.flatMap(({ minimumTurnoverEur: turnover, lawTopic, ...h }): Hurdle[] => {
     const quote = proven(h.quote);
     if (!quote) return [];
     const value = tender.estimatedValueEur;
     const times = h.kind === "turnover" && turnover && value && statesAmount(quote, turnover) ? Math.round((turnover / value) * 10) / 10 : null;
-    return [{ ...h, quote, why: careful(h.why), suggestion: careful(h.suggestion), law: LAWS[h.kind] ?? null, turnoverTimesValue: times }];
+    const law = lawFor({ lawTopic, kind: h.kind, quote, minimumTurnoverEur: turnover });
+    return [{ ...h, requirement: careful(h.requirement), quote, why: careful(h.why), suggestion: careful(h.suggestion), law, turnoverTimesValue: times }];
   });
   const RANK = { high: 0, medium: 1, low: 2 };
 
   const { typicalBids, singleBidShare } = competitionFor(tender, awards);
-  const sizes = new Map(pastContracts(tender, [], "", awards).flatMap((a) => a.winners.map((w) => [companyKey(w.name), w.size] as const)));
-  const count = (...which: string[]) => [...sizes.values()].filter((s) => which.includes(s)).length;
+  const contracts = pastContracts(tender, [], "", awards); // most similar first
+  const winners = winnersOf(contracts, awards);
+  const count = (...which: CompanySize[]) => winners.filter((w) => which.includes(w.size)).length;
+  // Only from the closest contracts: further down the list, the work is often another kind.
+  const close = new Set(contracts.slice(0, CLOSE_CONTRACTS).map((a) => a.url));
+  const LAST = { micro: 0, small: 0, medium: 0, large: 1, unknown: 2 };
   const own = tender.buyer ? awards.filter((a) => a.buyer.toLowerCase() === tender.buyer.toLowerCase()).flatMap((a) => a.bidCounts) : [];
 
   return {
@@ -137,6 +199,7 @@ export async function checkTenderForBuyer(
       winners: { small: count("micro", "small"), medium: count("medium"), large: count("large") },
       ownHistory: own.length >= MIN_OWN_LOTS ? { lots: own.length, singleBidShare: own.filter((n) => n === 1).length / own.length } : null,
     },
+    companies: winners.filter((w) => close.has(w.contract.url)).sort((a, b) => LAST[a.size] - LAST[b.size]).slice(0, MAX_COMPANIES),
     note: NOTE,
   };
 }
