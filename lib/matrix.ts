@@ -117,7 +117,9 @@ export function tenderRow(m: TenderMatch, profile: Profile, today: string): Matr
   const sameCity = t.buyerCity && profile.city && t.buyerCity.toLowerCase() === profile.city.toLowerCase();
   return {
     kind: "tender", id: t.id, title: t.titleEn ?? t.title, org: t.buyer, level: null, fundingTypes: [], deadline: t.deadline,
-    url: t.url, source: "TED, Tenders Electronic Daily", original: t.descriptions.join("\n\n"),
+    url: t.url, source: "TED, Tenders Electronic Daily",
+    // The notice text plus what bidders must prove and how bids are judged, so the quotes on the marks can be found in it.
+    original: [...t.descriptions, ...(t.selectionCriteria.length ? ["Selection criteria:", ...t.selectionCriteria] : []), ...(t.awardCriteria.length ? ["Award criteria:", ...t.awardCriteria] : [])].join("\n\n"),
     score: m.score, fit: m.eligibility.level, headline: m.eligibility.headline, summary: m.summary, warning: null, marks: m.marks,
     expert: expertCells(m.marks, statusCell(t.deadline, null, today)),
     keyword: {

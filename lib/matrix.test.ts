@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { cellFromMarks, expertCells, sortRows, statusCell, type MatrixRow } from "./matrix";
+import { cellFromMarks, expertCells, sortRows, statusCell, tenderRow, type MatrixRow } from "./matrix";
 import type { RequirementMark } from "./types";
 
 const mark = (requirement: string, status: RequirementMark["status"]): RequirementMark => ({ requirement, status, quote: "q", evidence: "e", mandatory: true });
@@ -38,6 +38,14 @@ test("real BayTP+ marks from the live run land where a reader expects", () => {
   expect(cells.applicant.note).toBe("Not checked yet");
   expect(cells.region.status).toBe("met");
   expect(cells.size.status).toBe("ask");
+});
+
+test("tender text carries the selection and award criteria", () => {
+  const tender = { id: "1-2026", title: "T", titleEn: null, buyer: "B", buyerCity: null, publishedAt: "2026-01-01", deadline: "2027-01-01", cpv: [], descriptions: ["Describes the work."], selectionCriteria: ["Must hold ISO 27001"], awardCriteria: ["Price 40 percent"], estimatedValueEur: null, url: "https://ted.europa.eu/1" };
+  const profile = { companyName: "X", website: null, summary: "", services: [], technologies: [], city: null, country: null, size: "small", references: [], certifications: [], languages: [], openQuestions: [] } as never;
+  const row = tenderRow({ tender, eligibility: { level: "unknown", headline: "", reason: "", blocking: [], met: 0, toConfirm: 0, missing: 0 }, score: null, summary: "", marks: [], tips: [], competition: {} as never, chance: {} as never } as never, profile, "2026-12-10");
+  expect(row.original).toContain("Must hold ISO 27001");
+  expect(row.original).toContain("Price 40 percent");
 });
 
 test("a paused programme is 'ask' (prepare now), a closed one is 'missing'", () => {
