@@ -16,13 +16,13 @@ export default function Imprint() {
       <p>Information under § 5 DDG and § 18(1) MStV.</p>
       <p>
         HUELSENBECK creative solutions GmbH<br />
-        <Fill>street and number</Fill><br />
-        <Fill>postcode</Fill> Berlin, Germany
+        Humboldtinsel 21<br />
+        13507 Berlin, Germany
       </p>
-      <p>Represented by the managing director: <Fill>name</Fill></p>
+      <p>Represented by the managing director: Christoph Hempel</p>
       <p>Email: <Fill>email address</Fill></p>
       <p>Register: Amtsgericht Braunschweig, HRB 209350</p>
-      <p>Responsible for content under § 18(2) MStV: the managing director, address as above.</p>
+      <p>Responsible for content under § 18(2) MStV: Christoph Hempel, address as above.</p>
       <p>GrantMax was built by Team 2 at the Claude Impact Lab Munich on 10 December 2026. The source code is open under the MIT licence.</p>
       <p>Independent service. Not affiliated with the European Union, any government or any funding body. Results are a first reading, not legal or tax advice. Only the funding body or the buyer decides whether a company can apply or win.</p>
 
