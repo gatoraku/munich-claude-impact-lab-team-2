@@ -38,3 +38,9 @@ test("process steps and profit are not conditions of an entitlement", () => {
   expect(isProcessStep(mark("ask", true, "Earns income", "Steuerpflichtige mit Einkünften aus Gewerbebetrieb"))).toBe(true);
   expect(isProcessStep(mark("ask", true, "R&D project with a technical risk", "Forschungs- und Entwicklungsvorhaben"))).toBe(false);
 });
+
+test("a registered office in Germany is a real condition, registering on the portal is not", () => {
+  expect(isProcessStep({ requirement: "Registered office or tax liability in Germany", quote: "in Deutschland steuerpflichtig" })).toBe(false);
+  expect(isProcessStep({ requirement: "Registered on the BSFZ portal", quote: "" })).toBe(true);
+  expect(isProcessStep({ requirement: "Register with the portal first", quote: "" })).toBe(true);
+});

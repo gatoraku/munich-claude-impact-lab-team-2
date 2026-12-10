@@ -132,8 +132,12 @@ const PURPOSES: [string, RegExp][] = [
   ["training", /training|schulung/i],
 ];
 
+/** The topic names this file reads from profile.details. A screen that asks its own questions must send exactly these. */
+export const FACT_TOPICS = ["Purpose", "Project start", "Staff", "Yearly turnover", "Linked companies", "Earlier public funding", "Research and development", "Year founded"] as const;
+type FactTopic = (typeof FACT_TOPICS)[number];
+
 function factsOf(profile: Profile, goal?: SearchGoal): Facts {
-  const answer = (topic: string) => profile.details?.findLast((d) => d.topic.trim().toLowerCase() === topic.toLowerCase())?.detail.trim() || null;
+  const answer = (topic: FactTopic) => profile.details?.findLast((d) => d.topic.trim().toLowerCase() === topic.toLowerCase())?.detail.trim() || null;
   const start = answer("Project start");
   const links = answer("Linked companies");
   const research = answer("Research and development");

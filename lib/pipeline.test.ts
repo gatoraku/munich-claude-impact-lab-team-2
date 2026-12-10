@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import examples from "../data/examples.json";
 import type { AskJson } from "./claude";
 import { once } from "./http";
-import { asSeller, checkableFirst, matchProfile, timeLeftFor } from "./pipeline";
-import type { Profile, RequirementMark, Tender } from "./types";
+import { asSeller, checkableFirst, directFirst, matchProfile, timeLeftFor } from "./pipeline";
+import type { GrantMatch, Profile, RequirementMark, Tender } from "./types";
 
 const profile = (examples as unknown as { profile: Profile }[])[0]!.profile;
 const today = "2026-12-10";
@@ -135,5 +135,13 @@ describe("tenders by what the company sells", () => {
     expect(seen.length).toBe(3);
     expect(seen.join(" ")).not.toMatch(/laser|Purpose|Project start/);
     expect(seen.join(" ")).toContain("Year founded");
+  });
+});
+
+describe("directFirst", () => {
+  test("what nobody can apply to directly comes last, the rest keeps its order", () => {
+    const row = (id: string, access?: GrantMatch["access"]) => ({ id, access });
+    const list = [row("call", "needs a call"), row("allowance", "plannable"), row("ipcei", "partner only"), row("a", "chance"), row("old")];
+    expect(directFirst(list).map((g) => g.id)).toEqual(["allowance", "a", "old", "call", "ipcei"]);
   });
 });

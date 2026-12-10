@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { askJson, type AskJson } from "./claude";
 import { fold, stateOf, type PlaceHints } from "./places";
-import type { CompanySize, Grant, Profile, SearchGoal, Tender } from "./types";
+import type { CompanySize, Grant, Profile, SearchGoal, Tender, GrantAccess } from "./types";
+import { factsFor } from "./facts";
 
 const CANDIDATES = 40; // a shorter list is read faster
 
@@ -52,6 +53,17 @@ export function deadlinePassed(grant: Grant, today: string): boolean {
 
 /** Whole frameworks, such as "Horizont Europa – Rahmenprogramm" or the EFRE regulation. Nobody applies to them directly, only to the calls and programmes under them. */
 export const isFramework = (grant: Pick<Grant, "title">) => /\bRahmen(?:programm|richtlinien?|verordnung)\b|Kohäsionsfonds|^Horizont Europa\b/.test(grant.title);
+
+/** How a company gets to the money of a programme. Rights come from our own research in data/programme-facts.json. */
+export function accessOf(grant: Pick<Grant, "id" | "title">): GrantAccess {
+  if (factsFor(grant.id)?.rights === "entitlement") return "plannable";
+  const name = `${grant.id} ${grant.title}`;
+  if (/ipcei/i.test(name)) return "partner only";
+  if (isFramework(grant) || /fei-richtlinie|\(FEI\)|digitales[- ]europa|digital europe/i.test(name)) return "needs a call";
+  return "chance";
+}
+/** No score for these: nobody can apply to them directly. */
+export const noDirectWay = (access: GrantAccess) => access === "needs a call" || access === "partner only";
 
 /** Doctors, dentists, lawyers and the like ("Freie Berufe"). The funding database lists them as a sector of their own. */
 const LIBERAL = /zahna?e?rzt|dentist|dental practice|arztpraxis|medical practice|doctor's practice|physiotherap|rechtsanw|kanzlei|law firm|steuerberat|tax advis|notar/;

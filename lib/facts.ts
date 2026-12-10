@@ -56,5 +56,5 @@ export function entitlementKind(grantId: string): string | null {
  * Process steps (registering on the BSFZ portal, submitting the claim) are never conditions, and a tax credit is
  * paid out even without profit or income. Marks like that are dropped for entitlement programmes.
  */
-const NOT_A_CONDITION = /\bBSFZ\b|regist|submit|\bAntrag\b|application (?:is |was |has been )?(?:filed|made|sent)|Einkünfte|earns? (?:an? )?(?:income|profit)|\bprofit|Gewinn/i;
+const NOT_A_CONDITION = /\bBSFZ\b|regist(?:er|ered|ering|ration) (?:on|at|with|in) (?:the |a )?(?:BSFZ|portal|online)|registrier|submit|\bAntrag\b|application (?:is |was |has been )?(?:filed|made|sent)|Einkünfte|earns? (?:an? )?(?:income|profit)|\bprofit|Gewinn/i;
 export const isProcessStep = (m: { requirement: string; quote: string }) => NOT_A_CONDITION.test(`${m.requirement} ${m.quote}`);

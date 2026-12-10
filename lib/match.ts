@@ -137,6 +137,7 @@ fit: whether the work itself suits the company and its search goal, leaving form
   If the profile names no services, fit is at most "partial", and the summary says we know too little about the company.
   "partial" needs real overlap in the work itself. The same industry, technology or a shared word is not enough: writing studies or guidelines about a technology is different work from building products with it.
   Regular deliveries or on-site work in another region are "weak" for a small local business such as a shop, a practice or a craft firm.
+  If the search goal is the company's own research and development, a tender that buys finished services or products is "weak": it does not pay for that. Only a tender that itself buys research or development can serve such a goal.
 
 summary: one sentence, or two if there is a search goal, under 35 words in total, on how well the company fits the work and what decides it. If there is a search goal, say whether this tender serves it and whether its length fits. Do not give a score or count requirements. If the notice states a deadline fewer than 10 days after today, say that time is short. If the notice says price alone decides, say so.
 
@@ -158,7 +159,7 @@ marks: the requirements that decide whether this company can bid, most decisive 
 tips: the one concrete action that would most improve this bid. None if every mark is "met".
 - markNumber: the position in marks (first is 1) of the "missing" or "ask" item it addresses.
 - action: one specific step under 25 words, such as adding a reference of the required size to the profile, getting a named certificate, or finding a partner.
-- A gap in references, staff or turnover can often be closed by relying on another company's capacity ("Eignungsleihe") or bidding together ("Bietergemeinschaft"). Explain the German term briefly, and say that a company lending its references must normally do that part of the work.
+- A gap in references, staff or turnover can sometimes be closed by relying on another company's capacity ("Eignungsleihe") or bidding together ("Bietergemeinschaft"). Suggest it only when the fit is "strong" and references, staff or turnover are the only gap. A certificate, an insurance or a security clearance cannot be borrowed. Explain the German term briefly, and say that a company lending its references must normally do that part of the work.
 - For "ask" items, suggest confirming and documenting the fact if it is true. Never suggest inventing or exaggerating experience.
 - why: under 12 words.`;
 
@@ -217,7 +218,7 @@ export async function checkTender(
     // "met" without any evidence is a question, not a yes.
     const status = m.status === "met" && !m.evidence.trim() ? "ask" : m.status;
     const proven = verifyQuotes([{ ...m, requirement: careful(m.requirement), evidence: careful(m.evidence), status }], tender)[0];
-    return proven && againstSize(proven, profile.size);
+    return proven && againstFacts(againstSize(proven, profile.size), profile, today);
   });
   const marks = slots.filter((m) => m !== undefined);
   // A required condition we could not prove is not shown, but it must still count as open. Otherwise the result looks too good.
@@ -226,6 +227,8 @@ export async function checkTender(
     .map((m): RequirementMark => ({ ...m, status: "ask" }));
   const tips = answer.tips
     .filter(({ markNumber }) => ["missing", "ask"].includes(slots[markNumber - 1]?.status ?? ""))
+    // Only references, staff and turnover can be borrowed from another company, never a certificate or an insurance.
+    .filter(({ markNumber, action }) => !(BORROWING.test(action) && NOT_BORROWABLE.test(slots[markNumber - 1]?.requirement ?? "")))
     .slice(0, MAX_TIPS)
     .map(({ action, why, impact }) => ({ action: careful(action), why: careful(why), impact }));
 
@@ -248,6 +251,41 @@ export function againstSize(mark: RequirementMark, size: Profile["size"]): Requi
   const strict = /weniger|unter|fewer|less|under/i.test(word); // "fewer than 250" excludes 250 itself, "up to 250" does not
   if (!number || !(strict ? limit <= 250 : limit < 250)) return mark;
   return { ...mark, status: "missing", evidence: "Your profile says 250 people or more." };
+}
+
+const BORROWING = /Eignungsleihe|Bietergemeinschaft|another company's (?:capacity|references)|joint bid/i;
+const NOT_BORROWABLE = /\bISO\b|certif|zertifi|insurance|versicherung|clearance|sicherheitsüberprüf|register/i;
+
+const MIN_STAFF = /\b(?:mindestens|wenigstens|at least|a minimum of)\s+(\d{1,4})\s+(?:\S+\s+){0,2}?(?:Beschäftigte|Mitarbeiter|Mitarbeitende|Vollzeit|Angestellte|employees|staff|FTE)/i;
+const FINANCIAL_YEARS = /\b(?:letzten|vergangenen|last|past|previous)\s+(zwei|drei|vier|fünf|two|three|four|five|[2-9])\s+(?:abgeschlossenen?\s+|closed\s+|completed\s+)?(?:Geschäftsjahr|financial year|business year|fiscal year)/i;
+const NUMBER_WORDS: Record<string, number> = { zwei: 2, drei: 3, vier: 4, fünf: 5, two: 2, three: 3, four: 4, five: 5 };
+/** The most people each size band can mean. "large" has no upper limit. */
+const AT_MOST: Partial<Record<Profile["size"], number>> = { micro: 9, small: 49, medium: 249 };
+/** A plain number the company gave us itself, by the topic names of lib/funding.ts. */
+const told = (profile: Profile, topic: string) => {
+  const text = profile.details?.findLast((d) => d.topic.trim().toLowerCase() === topic.toLowerCase())?.detail ?? "";
+  const number = /^\D{0,20}(\d{1,4})\b/.exec(text.trim())?.[1];
+  return number ? Number(number) : null;
+};
+
+/**
+ * Plain numbers that code can compare: a minimum number of staff against the company's size, and closed
+ * financial years against the year it was founded. Only an open point changes, only on the notice's own words,
+ * and only when the profile proves the gap.
+ */
+export function againstFacts(mark: RequirementMark, profile: Profile, today: string): RequirementMark {
+  if (mark.status !== "ask") return mark;
+  const staff = told(profile, "Staff") ?? AT_MOST[profile.size] ?? null;
+  const needed = Number(MIN_STAFF.exec(mark.quote)?.[1]);
+  if (staff !== null && needed > staff)
+    return { ...mark, status: "missing", evidence: `The notice asks for ${needed} people; your profile shows ${told(profile, "Staff") !== null ? staff : `at most ${staff}`}.` };
+  const founded = told(profile, "Year founded");
+  const word = FINANCIAL_YEARS.exec(mark.quote)?.[1]?.toLowerCase();
+  const years = word ? NUMBER_WORDS[word] ?? Number(word) : 0;
+  const age = founded !== null && founded > 1800 ? Number(today.slice(0, 4)) - founded : null;
+  if (age !== null && years > age)
+    return { ...mark, status: "missing", evidence: `Founded in ${founded}, so ${years} closed financial years do not exist yet. Ask the buyer which other proof it accepts.` };
+  return mark;
 }
 
 // ---------- 4. Verify quotes ----------
