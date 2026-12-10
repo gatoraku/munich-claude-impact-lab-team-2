@@ -7,7 +7,7 @@ import tenderData from "../data/tenders.json";
 import { UserError, type AskJson } from "./claude";
 import { chanceFor, competitionFor } from "./competition";
 import { eligibilityFor } from "./eligibility";
-import { moneyFor } from "./facts";
+import { moneyFor, statusWarning } from "./facts";
 import { recommendations, standardCheck, watchList } from "./funding";
 import { grantAsTender, grantWarning, homeState, shortlistGrants } from "./grants";
 import { CHECK_MS, SHORTLIST_MS, checkTender, shortlist } from "./match";
@@ -76,7 +76,7 @@ const SPARE = 2; // checked on top, because weak fits are dropped afterwards
 /** The first look has just asked TED, so its answer is usually cached. Otherwise our saved tenders are enough. */
 const TED_WAIT_MS = 1000;
 /** Our saved tenders are mostly IT. For other trades the live search is the main source, so it gets more time. */
-const TED_WAIT_OTHER_MS = 2500;
+const TED_WAIT_OTHER_MS = 3500;
 const ENOUGH_SAVED = 5;
 const liveTenders = (profile: Profile) => {
   const enough = searchSaved(profile.services.slice(0, 1).join(" "), tenders, { limit: ENOUGH_SAVED }).length >= ENOUGH_SAVED;
@@ -134,7 +134,7 @@ export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5
   const results = await Promise.allSettled(picked.map((grant) => inTime((async (): Promise<GrantMatch> => {
     const { fit, summary, marks, tips, unproven } = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
     const { score, eligibility } = judge(marks, unproven);
-    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant), money: moneyFor(grant.id) };
+    return { grant, fit, eligibility, score, summary, marks, tips, warning: grantWarning(grant) ?? statusWarning(grant.id), money: moneyFor(grant.id) };
   })(), checkMs)));
   const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
   if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");

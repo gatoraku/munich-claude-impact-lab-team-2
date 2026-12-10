@@ -28,6 +28,12 @@ const facts = (factData as unknown as { programmes: Record<string, ProgrammeFact
 /** The curated facts for a grant, or null when we have none. */
 export const factsFor = (grantId: string): ProgrammeFacts | null => facts[grantId] ?? null;
 
+/** What our research says when a programme is not clearly open, for the top of its card. Null when open or not researched. */
+export const statusWarning = (grantId: string): string | null => {
+  const f = factsFor(grantId);
+  return f && f.status !== "open" && f.statusNote ? careful(f.statusNote) : null;
+};
+
 /** "Rate not stated on page" is a note for us, not something to show as an amount. */
 const known = (text: string) => (/\bnot (?:stated|confirmed)|\bn\/a\b|sources conflict/i.test(text) ? null : careful(text) || null);
 
