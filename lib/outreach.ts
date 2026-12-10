@@ -1,8 +1,10 @@
 // The first message to a possible partner: a German draft to copy, and the same in English so the user knows what it says.
 // Plain code, no Claude call, so it works without wifi. Nothing is sent, and every fact comes from the profile or an official notice.
+import { abroadOf } from "./countries";
 import type { Partner } from "./partners";
 import type { Profile, TenderMatch } from "./types";
 
+/** For tenders outside Germany, both texts are the English one. */
 export interface PartnerMessage { german: string; english: string }
 
 const flat = (text: string) => text.replace(/\s+/g, " ").trim();
@@ -39,7 +41,7 @@ export function partnerMessage({ profile, match, partner }: {
     ...(certificate ? [`- ${proven}: ${certificate}`] : []),
   ];
 
-  return {
+  const message = {
     german: [
       "Betreff: Gemeinsames Angebot",
       "Guten Tag,",
@@ -63,4 +65,5 @@ export function partnerMessage({ profile, match, partner }: {
       `Kind regards\n[your name], ${us}\n[your phone number]`,
     ].join("\n\n"),
   };
+  return abroadOf(tender.id) ? { german: message.english, english: message.english } : message;
 }
