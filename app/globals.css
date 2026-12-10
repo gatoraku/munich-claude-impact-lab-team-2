@@ -551,8 +551,14 @@ h1.lp-title:focus-visible { outline: none; box-shadow: none; }
 @media (max-width: 760px) { .lp-story { grid-template-columns: 1fr; }  }
 .head-links { gap: 0 1rem; padding-top: 0; }
 .head-links a { display: inline-flex; align-items: center; min-height: 44px; }
-/* one column now: the old fixture preview is gone, the story below holds the real one */
-.start-grid { grid-template-columns: minmax(0, 760px); }
+/* The form on the left, what happens to the data on the right, the story over the full width below. */
+.start-grid { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.sources { grid-column: 1 / -1; }
+.start-aside { margin: 1.75rem 0 0; padding: 1.25rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.start-aside strong, .start-aside .clear-data { display: inline-flex; align-items: center; gap: 0.4rem; }
+.lp-visual, .lp-mini > *, .lp-slots > * { min-width: 0; }
+.lp-mini { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 820px) { .start-grid { grid-template-columns: minmax(0, 1fr); } .start-aside { margin-top: 0; } }
 
 /* ===== opening intro (app/components/Intro.tsx): transform and opacity only ===== */
 .gi { position: fixed; inset: 0; z-index: 50; background: var(--paper); overflow: hidden; pointer-events: none; animation: gi-fade 2.2s linear forwards; }

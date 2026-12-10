@@ -16,6 +16,7 @@ import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./val
 import { LandingHero, LandingStory } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteHead } from "./SiteHead";
+import { Lock, Trash2 } from "lucide-react";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
 const PURPOSES = ["Research & development", "Investment/equipment", "Digitalisation", "Energy/environment", "Consulting", "Hiring/staff", "Founding", "Market entry/export", "Training"];
@@ -71,7 +72,7 @@ export function App() {
   const [error, setError] = useState("");
   const [askText, setAskText] = useState(false);
   const [savedLabel, setSavedLabel] = useState("");
-  const [optionalOpen, setOptionalOpen] = useState(true);
+  const [optionalOpen, setOptionalOpen] = useState(false);
   const [filledProfile, setFilledProfile] = useState<Profile | null>(null);
   const [pages, setPages] = useState<PreviewPage[] | null | undefined>(undefined);
   const abortRef = useRef<AbortController | null>(null);
@@ -307,18 +308,18 @@ export function App() {
             <small className="counter num">{start.purposeText.length} / 500</small>
           </label>
           </div>
-          <div className="fineprint" id="privacy">
-            <strong>What leaves this page</strong>
+          {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
+        </form>
+        <aside className="fineprint start-aside" id="privacy">
+            <strong><Lock size={16} aria-hidden="true" /> What leaves this page</strong>
             <ul className="short-list">
               <li>Website address → the reader service Jina (Jina Reader, third party).</li>
               <li>Site text, profile fields, answers, purpose → {PROVIDER}.</li>
               <li>Public websites only. No confidential details.</li>
               <li>Nothing stored on our server. This tab keeps your address, description, profile, answers and results until you close it or clear them.</li>
             </ul>
-            <button type="button" className="link-btn clear-data" onClick={clearData}>Clear data in this tab</button>
-          </div>
-          {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
-        </form>
+            <button type="button" className="link-btn clear-data" onClick={clearData}><Trash2 size={16} aria-hidden="true" /> Clear data in this tab</button>
+        </aside>
         <LandingStory />
         <section className="sources" aria-label="Sources we read">
           <h2 className="rule-title"><span>Sources we read</span></h2>

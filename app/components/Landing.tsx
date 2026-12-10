@@ -15,8 +15,8 @@ export function LandingHero({ headingRef }: { headingRef: Ref<HTMLHeadingElement
     <section className="lp-hero" aria-label={BRAND}>
       <Max look="pip" pose="wave" size="clamp(72px, 9vw, 120px)" />
       <div>
-        <h1 className="lp-title" ref={headingRef} tabIndex={-1}>Find your website. Find the best grants.</h1>
-        <p className="lp-sentence">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 351 tenders.</p>
+        <h1 className="lp-title" ref={headingRef} tabIndex={-1}>Give us your website. Find the best grants.</h1>
+        <p className="lp-sentence">We read it, draft a profile you correct, and check it against 1,531 grants and 1,786 tenders.</p>
       </div>
     </section>
   );
