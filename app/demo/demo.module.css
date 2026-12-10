@@ -68,3 +68,4 @@
 .answer button:last-child[aria-pressed="true"] { border-color: var(--stop); background: var(--stop); }
 .hint { padding: 12px 16px; border-radius: 8px; background: var(--tint); }
 .urgent span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+.money { display: grid; gap: 4px; padding: 14px 16px; border-radius: 10px; background: var(--tint); }

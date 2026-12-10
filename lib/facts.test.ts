@@ -1,21 +1,13 @@
-/// <reference types="bun" />
 import { expect, test } from "bun:test";
+import cascadeData from "../data/grants-cascade.json";
 import grantData from "../data/grants.json";
 import factData from "../data/programme-facts.json";
-import standardData from "../data/standard-check.json";
-import { factsFor, purposesOf, standardCheck } from "./facts";
-import type { Grant } from "./types";
+import { factsFor, moneyFor } from "./facts";
 
-const grants = grantData as Grant[];
-const ids = new Set(grants.map((g) => g.id));
+const ids = new Set(grantData.map((g) => g.id));
 
 test("every curated id exists in grants.json, so a new download cannot silently orphan them", () => {
-  const listed = [
-    ...Object.keys(factData.programmes),
-    ...standardData.everyone,
-    ...Object.values(standardData.byState).flatMap((s) => [...s.digitalisation, ...s.stateBankLoans]),
-  ];
-  expect(listed.filter((id) => !ids.has(id))).toEqual([]);
+  expect(Object.keys(factData.programmes).filter((id) => !ids.has(id))).toEqual([]);
 });
 
 test("ZIM is paused and the Forschungszulage is an entitlement", () => {
@@ -24,12 +16,14 @@ test("ZIM is paused and the Forschungszulage is an entitlement", () => {
   expect(factsFor("no-such-grant")).toBeNull();
 });
 
-test("the standard check adds the state's own programmes", () => {
-  expect(standardCheck(null)).toHaveLength(2);
-  expect(standardCheck("Bayern")).toContain("fdb-land-bayern-digitalbonus");
+test("shows amounts, and never a note such as 'not stated' in their place", () => {
+  expect(moneyFor("fdb-land-bayern-digitalbonus")).toMatchObject({ rate: "Up to 50%", max: "Standard EUR 7,500; Plus EUR 30,000", confirmed: true });
+  expect(moneyFor("fdb-bund-bmbf-kmu-innovativ-ikt-30771")).toBeNull();
+  expect(moneyFor("no-such-grant")).toBeNull();
+  const shown = Object.keys(factData.programmes).flatMap((id) => { const m = moneyFor(id); return m ? [m.rate, m.max] : []; });
+  expect(shown.filter((s) => s && /not stated|not confirmed|n\/a|eligible/i.test(s))).toEqual([]);
 });
 
-test("purposes come from the Bereich keywords", () => {
-  const digitalbonus = grants.find((g) => g.id === "fdb-land-bayern-digitalbonus")!;
-  expect(purposesOf(digitalbonus)).toContain("digitalisation");
+test("calls for students are not offered to companies", () => {
+  expect(cascadeData.filter((g) => /scholarship/i.test(g.title))).toEqual([]);
 });

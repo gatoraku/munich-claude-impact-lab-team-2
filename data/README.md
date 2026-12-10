@@ -13,13 +13,11 @@ The repo's MIT licence covers our code, **not** the files in this folder. Fetche
 
 ## Curated files (written by the team, read through `lib/facts.ts`)
 
-These fill gaps in `grants.json` and never change it. All three are keyed by `Grant.id`, so they keep working after a new download as long as the ids stay the same; `lib/facts.test.ts` fails when an id goes missing.
+They fill gaps in `grants.json` and never change it. They are keyed by `Grant.id`, so they keep working after a new download as long as the ids stay the same; `lib/facts.test.ts` fails when an id goes missing.
 
 | File | What it adds | Where it comes from |
 |---|---|---|
 | `programme-facts.json` | For 48 entries (38 programmes): status (`open` / `paused` / `upcoming` / `unknown`), legal right vs. funder's decision, de-minimis (only when the programme text says so, with the quote), funding rate, maximum amount, next deadline, the official link, and whether it was verified | `docs/research/03-seed-programmes.csv` (researched 10 Dec 2026) and `docs/funding-logic.md`. Researched programmes we could not find in `grants.json` are listed under `_notInGrantsJson` |
-| `standard-check.json` | The programmes every company sees (Forschungszulage, BAFA consulting grant) plus, per German state, its state bank's loans and its digitalisation grant | Picked by hand from `grants.json`. Berlin, Mecklenburg-Vorpommern, Niedersachsen, Rheinland-Pfalz and Saarland have no clear digitalisation grant in the data, so that list is empty |
-| `purposes.json` | The 9 purposes from `docs/funding-logic.md`, mapped to the Förderdatenbank "Bereich" tags and EU call id prefixes. 1,270 of 1,531 programmes get at least one purpose | Written by hand |
 
 Amounts and rates are copied as the official source words them; many are "not stated", because the research did not fill gaps from memory. `verified: false` means part of the row comes from secondary sources such as IHK pages.
 

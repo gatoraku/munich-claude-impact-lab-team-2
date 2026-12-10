@@ -1,17 +1,13 @@
-// Curated extras for grants: status, amounts, rates, the standard check and the 9 purposes.
-// The data lives in data/programme-facts.json, data/standard-check.json and data/purposes.json (see data/README.md).
-// Nothing here changes Grant; callers look facts up by Grant.id.
+// Curated extras for grants: status, amounts and funding rates, researched by the team in data/programme-facts.json (see data/README.md).
+// Nothing here changes a Grant; look facts up by Grant.id.
 import factData from "../data/programme-facts.json";
-import purposeData from "../data/purposes.json";
-import standardData from "../data/standard-check.json";
-import type { Grant } from "./types";
-
-export type ProgrammeStatus = "open" | "paused" | "upcoming" | "unknown";
+import type { GrantMoney } from "./types";
+import { careful } from "./wording";
 
 export interface ProgrammeFacts {
   seedId: string; // row id in docs/research/03-seed-programmes.csv
   name: string;
-  status: ProgrammeStatus;
+  status: "open" | "paused" | "upcoming" | "unknown";
   statusNote: string; // why it is not open, in plain English; "" when open
   rights: "entitlement" | "discretion"; // a legal right to the money, or the funder decides
   deMinimis: boolean | null; // true when the programme text says it counts as de-minimis aid; null when it does not say
@@ -27,34 +23,18 @@ export interface ProgrammeFacts {
   checkedOn: string; // YYYY-MM-DD
 }
 
-export interface Purpose {
-  id: string;
-  label: string;
-  bereich: string[]; // Förderdatenbank areas, stored in Grant.keywords as "Bereich: …"
-  euIdPrefixes: string[];
-}
-
 const facts = (factData as unknown as { programmes: Record<string, ProgrammeFacts> }).programmes;
-const standard = standardData as unknown as {
-  everyone: string[];
-  byState: Record<string, { digitalisation: string[]; stateBankLoans: string[] }>;
-};
-export const PURPOSES = (purposeData as unknown as { purposes: Purpose[] }).purposes;
 
 /** The curated facts for a grant, or null when we have none. */
-export function factsFor(grantId: string): ProgrammeFacts | null {
-  return facts[grantId] ?? null;
-}
+export const factsFor = (grantId: string): ProgrammeFacts | null => facts[grantId] ?? null;
 
-/** Programmes every company sees, plus those of its German state; ids into data/grants.json. */
-export function standardCheck(state: string | null): string[] {
-  const own = state ? standard.byState[state] : undefined;
-  return [...standard.everyone, ...(own?.stateBankLoans ?? []), ...(own?.digitalisation ?? [])];
-}
+/** "Rate not stated on page" is a note for us, not something to show as an amount. */
+const known = (text: string) => (/\bnot (?:stated|confirmed)|\bn\/a\b|sources conflict/i.test(text) ? null : careful(text) || null);
 
-/** Ids of the purposes a grant serves; empty when it serves none of the 9. */
-export function purposesOf(grant: Pick<Grant, "id" | "keywords">): string[] {
-  return PURPOSES.filter(
-    (p) => p.bereich.some((b) => grant.keywords.includes(`Bereich: ${b}`)) || p.euIdPrefixes.some((e) => grant.id.startsWith(e)),
-  ).map((p) => p.id);
+/** How much a programme pays, for the screen. Null when we know neither the rate nor the amount. */
+export function moneyFor(grantId: string): GrantMoney | null {
+  const f = factsFor(grantId);
+  if (!f) return null;
+  const [rate, max] = [known(f.fundingRate), known(f.maxAmount)];
+  return rate || max ? { rate, max, confirmed: f.verified, checkedOn: f.checkedOn, sourceUrl: f.sourceUrl } : null;
 }

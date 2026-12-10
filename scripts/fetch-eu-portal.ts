@@ -82,6 +82,9 @@ const uniq = (items: string[]) => [...new Set(items.map((s) => s.trim()).filter(
 
 // ---------- Cascade calls → Grant ----------
 
+/** Money for individuals, not for companies. */
+const FOR_PEOPLE = /scholarship|\bmaster(?:'s)? (?:students|degree)|for students|artistic mobility/i;
+
 function cascadeCall(meta: Meta): Grant | null {
   const deadline = (meta.deadlineDate ?? []).map((d) => d.slice(0, 10)).filter((d) => d >= today).sort()[0];
   // The portal keeps many calls "open" long after their deadline, so the date decides.
@@ -89,6 +92,7 @@ function cascadeCall(meta: Meta): Grant | null {
   if (!deadline || !callId) return null;
   const acronym = first(meta, "projectAcronym").trim();
   const title = text(first(meta, "caName") || first(meta, "callTitle"));
+  if (FOR_PEOPLE.test(title)) return null;
   const description = text([first(meta, "description"), first(meta, "destinationDetails")].join("\n"));
   const budget = Number(first(meta, "budget"));
   return {
@@ -150,13 +154,14 @@ function euTender(meta: Meta): Tender | null {
 // ---------- Write ----------
 
 const [rawCalls, rawTenders] = await Promise.all([all(CASCADE), all(TENDER)]);
-const calls = rawCalls.map(cascadeCall).filter((g): g is Grant => g !== null);
-const tenders = rawTenders.map(euTender).filter((t): t is Tender => t !== null);
+const byId = <T extends { id: string }>(list: T[]) => [...new Map(list.map((x) => [x.id, x])).values()].sort((a, b) => (a.id < b.id ? -1 : 1));
+// The portal lists many calls more than once.
+const calls = byId(rawCalls.map(cascadeCall).filter((g): g is Grant => g !== null));
+const tenders = byId(rawTenders.map(euTender).filter((t): t is Tender => t !== null));
 // Far fewer than today's ~100 each means the portal has changed. Better to stop than to publish a half-empty list.
 if (calls.length < 20 || tenders.length < 20)
   throw new Error(`Only ${calls.length} cascade calls and ${tenders.length} EU tenders were usable. Not writing anything.`);
 
-const byId = <T extends { id: string }>(list: T[]) => [...new Map(list.map((x) => [x.id, x])).values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 const leftover = /[\w.+-]+@[\w-]+\.[a-z]{2,}|\+\d{2}[\s(\d]/i;
 for (const [name, list] of [["cascade calls", calls], ["EU tenders", tenders]] as const) {
   const hits = list.filter((x) => leftover.test(JSON.stringify(x)));
@@ -165,6 +170,6 @@ for (const [name, list] of [["cascade calls", calls], ["EU tenders", tenders]] a
 
 // One entry per line keeps changes readable in git.
 const lines = (list: object[]) => `[\n${list.map((x) => JSON.stringify(x)).join(",\n")}\n]\n`;
-await writeFile(new URL("../data/grants-cascade.json", import.meta.url), lines(byId(calls)));
-await writeFile(new URL("../data/tenders-eu.json", import.meta.url), lines(byId(tenders)));
+await writeFile(new URL("../data/grants-cascade.json", import.meta.url), lines(calls));
+await writeFile(new URL("../data/tenders-eu.json", import.meta.url), lines(tenders));
 console.log(`${calls.length} open cascade calls (of ${rawCalls.length} listed) and ${tenders.length} open EU tenders (of ${rawTenders.length} listed).`);

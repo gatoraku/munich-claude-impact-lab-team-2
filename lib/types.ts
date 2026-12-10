@@ -161,6 +161,16 @@ export interface GrantMatch {
   marks: RequirementMark[];
   tips: Tip[];
   warning: string | null; // e.g. applications are paused; show it at the top
+  money?: GrantMoney | null; // how much it pays, for the programmes our team has researched
+}
+
+/** Copied by the team as the source words it. Show "please confirm" when `confirmed` is false. */
+export interface GrantMoney {
+  rate: string | null;
+  max: string | null;
+  confirmed: boolean; // false when part of it comes from secondary sources
+  checkedOn: string; // YYYY-MM-DD
+  sourceUrl: string;
 }
 
 // API: POST /api/first-look {companyName, purpose, durationMonths} -> FirstLook (lib/first-look.ts), public data only

@@ -55,6 +55,7 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 - **Grant:** `grant.title`, `grant.funder`, `grant.deadline` or `grant.deadlineNote`, and a link to `grant.url`
 - **Warning:** `warning` at the top, for example when applications are paused
+- **Grants only, `money`:** funding `rate` and `max` amount for the programmes our team has researched, with `sourceUrl`. It may be missing. When `confirmed` is false, add "please confirm"
 - **Can we apply?** `eligibility`, shown the same way as for tenders
 - **Fit:** `score`, `summary`, `marks` and `tips`, as for tenders. There is no competition or chance: we have no such data for grants, and most are judged against the rules, not against other applicants.
 - **Standard check:** `standard`, four programmes we check for every company, each `fits`, `does not fit` or `ask`, with the reason
