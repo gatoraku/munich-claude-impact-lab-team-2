@@ -1,0 +1,8 @@
+{
+  "name": "grantmax",
+  "description": "Public tenders and grants for small companies, inside Claude",
+  "owner": { "name": "Team 2, Claude Impact Lab Munich" },
+  "plugins": [
+    { "name": "grantmax", "source": "./plugin", "description": "The GrantMax connector and the application helper in one plugin" }
+  ]
+}
