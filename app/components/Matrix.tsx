@@ -7,6 +7,7 @@ import { langOf, licenceOf } from "./validate";
 import { Star } from "./Stars";
 import { findQuote } from "./quote";
 import { exportFileName, matrixToMarkdown } from "@/lib/export";
+import { Analysis } from "./Analysis";
 
 const ICON = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: false } as const;
 
@@ -145,6 +146,8 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
         <span><strong className="num">{watch.length}</strong> paused, prepare now</span>
         <span><strong className="num">{notChecked}</strong> not checked</span>
       </div>
+
+      {rows.length > 0 && <Analysis company={company} profileLines={profileLines} rows={rows} />}
 
       {notes.length > 0 && (
         <div className="notes" role="status">
