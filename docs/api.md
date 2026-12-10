@@ -109,10 +109,20 @@ Profiles are public and written by the companies themselves, so show "not checke
 | Field | What to show |
 |---|---|
 | `summary` | How open the tender is to small companies, in two sentences |
-| `hurdles` | Up to 5 rules that may keep small companies away, with the `quote`, a fairer `suggestion`, a German draft (`wordingDe`) and the `law` |
+| `hurdles` | Up to 8 rules that may keep small companies away, with the `quote`, a fairer `suggestion`, a German draft (`wordingDe`) and the `law` |
 | `alreadyGood` | What already helps small companies |
 | `market` | Bids and winners in similar past contracts, and the office's own history. Any part may be null |
 | `note` | Always show it: this is a suggestion, not a finding that a rule is unlawful |
+
+### Best fits
+
+`POST /api/buyer-fits` takes the same body and finds companies that may fit. It takes about 5 seconds and is never cached, so a company that just joined shows up.
+
+| Field | What to show |
+|---|---|
+| `joined` | Companies that joined and are interested: what fits, with the tender's `quote` and the company's own line (`wrote`), and what is still open. Mark `example: true` as "Example" |
+| `notAsked` | Companies that won similar contracts but have not joined. Say that nobody asked them |
+| `problem` | A message when Claude could not check the joined companies, otherwise null |
 
 ## Application coach
 
