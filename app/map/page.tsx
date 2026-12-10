@@ -120,11 +120,11 @@ export default function MapPage() {
 
       <h1 className="page-title">Database map</h1>
       <p style={{ color: "var(--ink-2)", maxWidth: "65ch" }}>
-        Programmes and tenders in Karolina&apos;s snapshot of 10 Dec 2026, grouped by theme and place. One dot stands for one programme at one hub it is linked to, so a programme can appear at several hubs. Not a live count.
+        Snapshot of 10 Dec 2026. Programmes and tenders grouped by theme and place. One dot stands for one programme at one hub it is linked to, so a programme can appear at several hubs. Not a live count.
       </p>
       {data && (
         <p style={{ fontVariantNumeric: "tabular-nums" }}>
-          In the snapshot (built {data.built}): {data.counts.grants.toLocaleString("en-GB")} grants, {data.counts.cascade} cascade calls, {data.counts.tenders} tenders.
+          In the snapshot (built {data.built}): {data.counts.grants.toLocaleString("en-GB")} grants, {data.counts.cascade} cascade calls, {data.counts.tenders} tenders on this map.
           {" "}<a href="/data/graph-credit.txt">Data credit</a>
         </p>
       )}
@@ -157,8 +157,7 @@ export default function MapPage() {
             <p style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
               Demo companies:
               {data.companies.map((c) => (
-                <button key={c.name} type="button" onClick={() => setCompany({ name: c.name, ids: c.matches.map((m) => m.id) })}
-                  style={{ padding: "8px 12px", minHeight: 44, cursor: "pointer" }}>
+                <button key={c.name} type="button" className="btn btn-quiet" onClick={() => setCompany({ name: c.name, ids: c.matches.map((m) => m.id) })}>
                   {c.name} (demo company)
                 </button>
               ))}
@@ -167,7 +166,7 @@ export default function MapPage() {
           {company && (
             <p>
               Company marker: <strong>{company.name}</strong> — {matchedIds.size} matched programmes, their themes are highlighted in green.
-              {" "}<button type="button" onClick={() => setCompany(null)} style={{ padding: "8px 12px", minHeight: 44, cursor: "pointer" }}>Clear marker</button>
+              {" "}<button type="button" className="btn btn-quiet" onClick={() => setCompany(null)}>Clear marker</button>
             </p>
           )}
 
@@ -215,7 +214,7 @@ export default function MapPage() {
 
       <footer style={{ borderTop: "1px solid var(--line)", marginTop: 40, paddingTop: 16, color: "var(--ink-2)" }}>
         <p>Independent service. Not affiliated with the European Union or any funding body. Results are a first reading, not advice.</p>
-        <p>Map data and idea: Karolina (issue 31, branch data-graph), snapshot built 2026-12-10. The marker just appears; nothing moves under reduced motion.</p>
+        <p>Snapshot of 10 Dec 2026. The marker just appears; nothing moves under reduced motion.</p>
         <p><a href="/imprint">Imprint</a> · <a href="/imprint#privacy">Privacy note</a></p>
       </footer>
     </main>

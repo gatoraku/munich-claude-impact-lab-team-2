@@ -104,10 +104,19 @@ export function App() {
   const go = (next: string) => { setError(""); setQuery({ step: next === "start" ? null : next }, true); window.scrollTo(0, 0); };
   const fillExample = (ex: SavedExample) => { setAskText(false); setSavedLabel(""); setStart({ url: ex.address, companyName: ex.profile.companyName }); };
   const showSaved = (ex: SavedExample) => {
-    const [purpose, ...rest] = ex.goal.purpose.split(": ");
+    const [rawPurpose, ...rest] = ex.goal.purpose.split(": ");
+    const norm = (v: string) => v.toLowerCase().replace(/&/g, "and").replace(/\//g, "or").replace(/\s+/g, " ").trim();
+    const purpose = PURPOSES.find((p) => norm(p) === norm(rawPurpose)) ?? "";
+    const yn = (topic: string) => {
+      const d = (ex.profile.details ?? []).find((x) => x.topic.toLowerCase().includes(topic));
+      const v = (d?.detail ?? "").toLowerCase();
+      return (v.startsWith("yes") ? "yes" : v.startsWith("no") ? "no" : v ? "unsure" : "") as YesNo;
+    };
+    const deMin = (ex.profile.details ?? []).find((x) => x.topic.toLowerCase().includes("de-minimis"));
     setS((p) => ({
       ...p, profile: ex.profile, rows: ex.rows, notes: ex.notes,
-      start: { ...p.start, url: ex.address, companyName: ex.profile.companyName, purpose: PURPOSES.includes(purpose) ? purpose : "", purposeText: PURPOSES.includes(purpose) ? rest.join(": ") : ex.goal.purpose, duration: ex.goal.durationMonths ? String(ex.goal.durationMonths) : "" },
+      answers: { started: yn("started"), group: yn("partner") || yn("group") || yn("linked"), deMinimis: yn("de-minimis"), deMinimisAmount: deMin?.detail.split("about ")[1] ?? "" },
+      start: { ...p.start, url: ex.address, companyName: ex.profile.companyName, purpose, purposeText: purpose ? rest.join(": ") : ex.goal.purpose, duration: ex.goal.durationMonths ? String(ex.goal.durationMonths) : "" },
     }));
     setSavedLabel(SAVED_LABEL);
     go("matrix");

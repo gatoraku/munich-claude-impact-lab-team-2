@@ -58,7 +58,7 @@ export const sampleRows: MatrixRow[] = [
     keyword: { topic: c("met", "Match score 74"), region: c("met", "Buyer in München"), size: c("ask", "Check the selection criteria"), timing: c("met", "Until 2027-01-20"), type: c("info", "tender") },
   },
   {
-    kind: "grant", id: "fdb-bafa-beratung", title: "Förderung von Unternehmensberatungen für KMU", org: "Bundesamt für Wirtschaft und Ausfuhrkontrolle (BAFA)",
+    kind: "grant", id: "fdb-bafa-beratung", title: "Consulting grant for SMEs", org: "Bundesamt für Wirtschaft und Ausfuhrkontrolle (BAFA)",
     level: "federal", fundingTypes: ["grant"], deadline: null, url: "https://www.foerderdatenbank.de/", source: credit,
     original: "Antragsberechtigt sind kleine und mittlere Unternehmen sowie Freiberufler mit Sitz und Geschäftsbetrieb in Deutschland.\n\nGefördert werden Beratungen zu wirtschaftlichen, finanziellen, personellen und organisatorischen Fragen der Unternehmensführung.",
     score: 61, fit: "possible", headline: "Possible fit, some points open",

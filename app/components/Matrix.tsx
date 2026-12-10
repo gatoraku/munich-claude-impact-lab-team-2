@@ -65,13 +65,14 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
   const [open, setOpen] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [exported, setExported] = useState("");
+  const [exportOk, setExportOk] = useState(true);
 
   // Export everything we have, never only the filtered rows.
   const exportDoc = () => {
     const today = new Date().toLocaleDateString("sv-SE"); // local yyyy-mm-dd
     return { today, md: matrixToMarkdown({ companyName: company, purpose: purpose ?? "", rows, notes, today, profileLines }) };
   };
-  const say = (msg: string) => { setExported(msg); setTimeout(() => setExported((m) => (m === msg ? "" : m)), 5000); };
+  const say = (msg: string, ok = true) => { setExportOk(ok); setExported(msg); setTimeout(() => setExported((m) => (m === msg ? "" : m)), 5000); };
   async function copyMarkdown() {
     const { md } = exportDoc();
     try {
@@ -83,7 +84,7 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
       document.body.appendChild(ta); ta.select();
       const ok = document.execCommand("copy");
       ta.remove();
-      if (!ok) { say("Copying was blocked by the browser. Use Download .md instead."); return; }
+      if (!ok) { say("Copying was blocked by the browser. Use Download .md instead.", false); return; }
     }
     say("Copied as Markdown. All " + rows.length + " rows, not only the filtered ones.");
   }
@@ -137,11 +138,11 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
           <button type="button" className="btn btn-quiet" onClick={onEdit}>Edit the profile</button>
         </div>
       </div>
-      <p className="export-status" role="status" aria-live="polite">{exported && <><span aria-hidden="true">✓ </span>{exported}</>}</p>
+      <p className="export-status" role="status" aria-live="polite">{exported && <><span aria-hidden="true">{exportOk ? "✓ " : "✕ "}</span>{exported}</>}</p>
 
       <div className="summary-bar" role="group" aria-label="Summary">
         <span><strong className="num">{fits}</strong> likely or possible fits</span>
-        <span><strong className="num">{confirm}</strong> points to confirm</span>
+        <span><strong className="num">{confirm}</strong> rows to confirm</span>
         <span><strong className="num">{watch.length}</strong> paused, prepare now</span>
         <span><strong className="num">{notChecked}</strong> not checked</span>
       </div>
