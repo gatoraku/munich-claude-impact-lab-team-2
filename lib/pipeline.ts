@@ -1,0 +1,58 @@
+import awardData from "../data/awards.json";
+import grantData from "../data/grants.json";
+import nationalData from "../data/tenders-national.json";
+import tenderData from "../data/tenders.json";
+import { UserError } from "./claude";
+import { chanceFor, competitionFor } from "./competition";
+import { eligibilityFor } from "./eligibility";
+import { grantAsTender, grantWarning, shortlistGrants } from "./grants";
+import { checkTender, shortlist } from "./match";
+import { scoreMatch } from "./score";
+import { mergeTenders, searchTenders } from "./ted";
+import type { Award, Grant, GrantMatch, GrantsResponse, MatchResponse, Profile, SearchGoal, Tender, TenderMatch } from "./types";
+
+const tenders = [...(tenderData as Tender[]), ...(nationalData as Tender[])];
+const grants = grantData as Grant[];
+const awards = awardData as Award[];
+
+/** The same tender can come from two sources with different ids. The first one wins. */
+function oncePerTitle(list: Tender[]): Tender[] {
+  const seen = new Set<string>();
+  return list.filter((t) => {
+    const key = `${t.title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "")}|${t.deadline}`;
+    return !seen.has(key) && seen.add(key);
+  });
+}
+
+/** Profile in, best open tenders out: search live, shortlist, check in parallel, score, add competition. */
+export async function matchProfile(profile: Profile, goal?: SearchGoal, limit = 5): Promise<MatchResponse> {
+  // What the user is looking for leads the live search, before the company's general services.
+  const wanted = goal?.purpose.trim() ? { ...profile, services: [goal.purpose, ...profile.services] } : profile;
+  // Live results first; the saved copy keeps working when TED is slow or down.
+  const all = oncePerTitle(mergeTenders(await searchTenders(wanted), tenders));
+  const picked = await shortlist(profile, all, { limit, goal });
+  const results = await Promise.allSettled(picked.map(async (tender): Promise<TenderMatch> => {
+    const { summary, marks, tips } = await checkTender(profile, tender, { goal });
+    const score = scoreMatch(marks);
+    const competition = competitionFor(tender, awards, { excludeCompany: profile.companyName });
+    return { tender, eligibility: eligibilityFor(marks), score, summary, marks, tips, competition, chance: chanceFor(marks, score, competition) };
+  }));
+  // One failed check should not cost the user the other four.
+  const matches = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
+  if (picked.length && !matches.length) throw new UserError("We could not check the tenders just now. Please try again.");
+  return { matches: matches.sort((a, b) => (b.score ?? -1) - (a.score ?? -1)) };
+}
+
+/** Profile in, best grants out. A separate call, so the screen can load tenders and grants side by side. */
+export async function matchGrants(profile: Profile, goal?: SearchGoal, limit = 5): Promise<GrantsResponse> {
+  const picked = await shortlistGrants(profile, grants, { limit, goal });
+  const results = await Promise.allSettled(picked.map(async (grant): Promise<GrantMatch> => {
+    const check = await checkTender(profile, grantAsTender(grant), { goal, kind: "grant" });
+    return { grant, eligibility: eligibilityFor(check.marks), score: scoreMatch(check.marks), ...check, warning: grantWarning(grant) };
+  }));
+  const found = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : (console.error(r.reason), [])));
+  if (picked.length && !found.length) throw new UserError("We could not check the grants just now. Please try again.");
+  // Paused programmes are still worth preparing for, but never belong on top.
+  const rank = (g: GrantMatch) => (g.warning ? -2 : (g.score ?? -1));
+  return { grants: found.sort((a, b) => rank(b) - rank(a)) };
+}

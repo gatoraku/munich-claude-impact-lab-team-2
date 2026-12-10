@@ -1,0 +1,77 @@
+# Backend guide for the front end
+
+Four calls, all `POST` with JSON. All types are in [`lib/types.ts`](../lib/types.ts), so import them in your components.
+
+The user gets a quick first look from public data, then a proper check once they tell us more.
+
+| Step | Call | Send | Get back |
+|---|---|---|---|
+| 1. First look, a few seconds, no Claude | `/api/first-look` | `{ "companyName": "Example GmbH", "purpose": "penetration testing", "durationMonths": 24 }`, optionally `"city"` and `"website"` | `FirstLook`: public facts about the company, up to 5 tenders, up to 5 grants, and `detailsNeeded` |
+| 2. Read the company | `/api/profile` | `{ "companyName": "Example GmbH", "url": "example.de" }`, or `"text"` with a description instead of `"url"` | `Profile` |
+| 3. Let the user correct it and answer `detailsNeeded` | none | | the `Profile`, with answers in `details: [{ "topic": "References", "detail": "..." }]` |
+| 4. Proper check, tenders | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "penetration testing", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
+| 4. Proper check, grants | `/api/grants` | the same as `/api/match` | `{ "grants": GrantMatch[] }`, best first, up to 5 |
+
+Call `/api/match` and `/api/grants` at the same time, so each list appears as soon as it is ready.
+
+**Ask the user five things on the start screen:**
+
+| # | Question | Field | Required |
+|---|---|---|---|
+| 1 | Company name | `companyName` | Yes |
+| 2 | What are you looking for? | `purpose` | Yes |
+| 3 | Company website | `website` | No, but it gives much better results |
+| 4 | City | `city` | No, but many grants depend on the state |
+| 5 | For how long, in months? | `durationMonths` | No, send `null` |
+
+`/api/profile` takes the website as `url`, and `/api/match` and `/api/grants` take 2 and 5 as `goal`. Everything else is asked after the first look.
+
+`goal` is optional. Without it, we match on the company profile alone.
+
+If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The message is written for users, so you can show it as it is.
+
+## What to show in the first look
+
+- **Call it a first look,** and show `note`. It is not a judgement on whether the company qualifies.
+- **Company facts:** `company.facts` with their source and `examples` when there are any, and `company.manualChecks` as links. "unknown" is neutral, so don't colour it red.
+- **Tenders:** `view` is `strong` when the company has won similar contracts, otherwise `possible`. Show `reasons`.
+- **Grants:** `grants[].grant`, with `warning` at the top when there is one.
+- **Next step:** turn `detailsNeeded` into a short form. Each question has an `input` type, `options` or a `unit`, and a `why` line. Let the user skip any of them. `askedBy` says how many of the shown tenders ask for it.
+
+## What to show for each match
+
+- **Tender:** `tender.title`, `tender.buyer`, `tender.deadline`, `tender.durationMonths` when known, and a link to `tender.url`
+- **Can we apply?** `eligibility.headline` and `eligibility.reason`, first and largest. `eligibility.blocking` lists what stands in the way.
+- **Score:** `score` from 0 to 100. `null` means the notice lists no requirements we can check.
+- **Requirements:** `marks`, each `met`, `missing` or `ask`, with the `quote` from the notice and our `evidence`
+- **Improve your profile:** `tips`, with `impact` high, medium or low
+- **Competition:** `competition.competitors` with real past wins, `typicalBids`, `singleBidShare`, and `basis`, which explains the numbers
+- **Your chance:** `chance.level` and `chance.reasons`
+
+## What to show for each grant
+
+- **Grant:** `grant.title`, `grant.funder`, `grant.deadline` or `grant.deadlineNote`, and a link to `grant.url`
+- **Warning:** `warning` at the top, for example when applications are paused
+- **Can we apply?** `eligibility`, shown the same way as for tenders
+- **Fit:** `score`, `summary`, `marks` and `tips`, as for tenders. There is no competition or chance, because that data doesn't exist for grants.
+- **Credit:** `grant.source`. Show programme texts word for word, separate from Claude's explanations (see [`data/README.md`](../data/README.md)).
+- Hide keywords that start with `Bereich:`, `Branche:` or `Größe:`. They are database labels.
+
+## Wording that keeps us honest
+
+- Say **"likely competitors"**. They won similar contracts before; we don't know who will bid.
+- Say **"looks eligible"**, never "you are eligible". Only the buyer or funding body decides.
+- Say **"estimated chance"**, and show the reasons next to it.
+- Link to the official notice, because some requirements are only in the tender documents.
+
+## Run it
+
+```bash
+cp .env.example .env   # add your Claude API key, never commit it
+bun install
+bun run dev
+```
+
+`bun run data` refreshes the tenders and past awards, and `bun run data:grants` the grants. Neither needs a key.
+
+Put screens in `app/` and `components/`. The logic lives in `lib/`.
