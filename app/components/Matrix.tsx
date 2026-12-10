@@ -5,6 +5,9 @@ import type { Cell, MatrixRow } from "@/lib/matrix";
 import { SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { Star } from "./Stars";
 import { findQuote } from "./quote";
+import { exportFileName, matrixToMarkdown } from "@/lib/export";
+
+const ICON = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, focusable: false } as const;
 
 const EXPERT: [keyof MatrixRow["expert"], string][] = [["applicant", "Who may apply"], ["purpose", "Purpose"], ["size", "Size"], ["region", "Region"], ["timing", "Timing"], ["status", "Status"]];
 const KEYWORD: [keyof MatrixRow["keyword"], string][] = [["topic", "Topic"], ["region", "Region"], ["size", "Size"], ["timing", "Timing"], ["type", "Funding type"]];
@@ -45,7 +48,7 @@ function ExpertCellView({ row, colKey, cell }: { row: MatrixRow; colKey: keyof M
   );
 }
 
-export function Matrix({ rows, notes, company, purpose, onEdit }: { rows: MatrixRow[]; notes: string[]; company: string; purpose?: string; onEdit: () => void }) {
+export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: { rows: MatrixRow[]; notes: string[]; company: string; purpose?: string; profileLines?: string[]; onEdit: () => void }) {
   const q = useSearchParams();
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { headingRef.current?.focus(); }, []);
@@ -60,6 +63,38 @@ export function Matrix({ rows, notes, company, purpose, onEdit }: { rows: Matrix
   const set = (k: string, v: string, dflt: string) => setQuery({ [k]: v === dflt ? null : v });
   const [open, setOpen] = useState<string | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [exported, setExported] = useState("");
+
+  // Export everything we have, never only the filtered rows.
+  const exportDoc = () => {
+    const today = new Date().toLocaleDateString("sv-SE"); // local yyyy-mm-dd
+    return { today, md: matrixToMarkdown({ companyName: company, purpose: purpose ?? "", rows, notes, today, profileLines }) };
+  };
+  const say = (msg: string) => { setExported(msg); setTimeout(() => setExported((m) => (m === msg ? "" : m)), 5000); };
+  async function copyMarkdown() {
+    const { md } = exportDoc();
+    try {
+      await navigator.clipboard.writeText(md);
+    } catch {
+      // No clipboard API (older browser or not a secure origin): select a hidden textarea and copy that.
+      const ta = document.createElement("textarea");
+      ta.value = md; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand("copy");
+      ta.remove();
+      if (!ok) { say("Copying was blocked by the browser. Use Download .md instead."); return; }
+    }
+    say("Copied as Markdown. All " + rows.length + " rows, not only the filtered ones.");
+  }
+  function downloadMarkdown() {
+    const { md, today } = exportDoc();
+    const url = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = exportFileName(company, today);
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    say("Downloaded " + a.download + ".");
+  }
 
   const cols = view === "keyword" ? KEYWORD : EXPERT;
   const shown = rows.filter((r) =>
@@ -88,8 +123,19 @@ export function Matrix({ rows, notes, company, purpose, onEdit }: { rows: Matrix
           <h1 ref={headingRef} tabIndex={-1}>Possible fits for {company || "your company"}</h1>
           {purpose && <p className="purpose-line">Purpose: {purpose}</p>}
         </div>
-        <button type="button" className="btn btn-quiet" onClick={onEdit}>Edit the profile</button>
+        <div className="head-actions">
+          <button type="button" className="btn btn-quiet" onClick={copyMarkdown}>
+            <svg {...ICON}><rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" /></svg>
+            Copy as Markdown
+          </button>
+          <button type="button" className="btn btn-quiet" onClick={downloadMarkdown}>
+            <svg {...ICON}><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M4 21h16" /></svg>
+            Download .md
+          </button>
+          <button type="button" className="btn btn-quiet" onClick={onEdit}>Edit the profile</button>
+        </div>
       </div>
+      <p className="export-status" role="status" aria-live="polite">{exported && <><span aria-hidden="true">✓ </span>{exported}</>}</p>
 
       <div className="summary-bar" role="group" aria-label="Summary">
         <span><strong className="num">{fits}</strong> possible fits</span>

@@ -435,7 +435,12 @@ export function App() {
       {screen === "matrix" && s.rows && s.profile && (
         <>
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
-          <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")} onEdit={() => go("review")} />
+          <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
+            profileLines={[
+              s.profile.city ? "City: " + s.profile.city + (s.profile.country ? ", " + s.profile.country : "") : "",
+              "Size: " + (SIZES.find(([v]) => v === s.profile!.size)?.[1] ?? "Not sure yet"),
+              clean(s.profile.services).length ? "Services: " + clean(s.profile.services).slice(0, 8).join(", ") : "",
+            ].filter(Boolean)} onEdit={() => go("review")} />
         </>
       )}
       <footer className="site-foot">
