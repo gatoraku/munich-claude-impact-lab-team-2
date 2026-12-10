@@ -84,7 +84,7 @@ describe("verifyQuotes", () => {
 });
 
 describe("shortlist", () => {
-  const open = tenders.filter((t) => t.deadline >= today);
+  const open = tenders.filter((t) => t.deadline > today); // nobody can still write a bid on the last day
   const longRunning = tenders.filter((t) => t.deadline > "2028").map((t) => t.id);
   const normal = open.filter((t) => t.deadline < "2028").map((t) => t.id);
 
@@ -93,9 +93,9 @@ describe("shortlist", () => {
     const lastDay = { ...move, id: "2-2026", deadline: today };
     const { ask, calls } = fake({ ids: [normal[3], "999-2026", "1-2026", normal[3], "2-2026", normal[0]] });
     const result = await shortlist(profile, [closed, lastDay, ...open], { ask, today });
-    expect(result.map((t) => t.id)).toEqual([normal[3], "2-2026", normal[0]]);
+    expect(result.map((t) => t.id)).toEqual([normal[3], normal[0]]);
     expect(calls[0].system).not.toContain("\n1-2026 |");
-    expect(calls[0].system).toContain("\n2-2026 |");
+    expect(calls[0].system).not.toContain("\n2-2026 |");
   });
 
   test("keeps at most one long-running system and respects the limit", async () => {

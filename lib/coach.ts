@@ -1,5 +1,6 @@
 // The application coach: how to improve one application, and how the company compares with past winners.
 // Claude writes the advice. Code attaches every fact it can (requirement, quote, profile fact, winner), so those cannot be made up.
+import { careful } from "./wording";
 import { z } from "zod";
 import { askJson, UserError, type AskJson } from "./claude";
 import { grantAsTender } from "./grants";
@@ -138,16 +139,6 @@ const TextsSchema = z.object({
 });
 
 // ---------- 2. Checks on what Claude wrote ----------
-
-/** Our legal notes rule this word out. The prompt asks for it too; this is the safety net. */
-const careful = (text: string) =>
-  text.trim()
-    .replace(/\s*\((?:facts?|points?|winners?|lines?) \d+(?:(?:,| and) \d+)*\)/gi, "") // our own numbering, which the user never sees
-    .replace(/\beligible (costs?|expenses|activities|projects?)\b/gi, "fundable $1")
-    .replace(/\ban eligible\b/gi, "a possibly fitting")
-    .replace(/\bineligible\b/gi, "not accepted")
-    .replace(/\beligible\b/gi, "a possible fit")
-    .replace(/\beligibility\b/gi, "fit");
 
 const flat = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const digits = (text: string) => (text.match(/\d+(?:[.,]\d+)*/g) ?? []).map((n) => n.replace(/[.,]/g, ""));

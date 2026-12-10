@@ -200,10 +200,10 @@ test("the Impressum completes a short name, also when the name is only in the fo
 });
 
 test.each([
-  ["another company", "Anders GmbH", IMPRINT, null, "does not clearly name"],
-  ["a longer name", "Muster GmbH", IMPRINT.replace("Muster GmbH", "Hans Muster GmbH"), null, "does not clearly name"],
-  ["a limited partnership", "Muster GmbH", IMPRINT.replace("Muster GmbH", "Muster GmbH & Co. KG"), null, "does not clearly name"],
-  ["only the web agency", "Muster GmbH", IMPRINT.replace("Muster GmbH", "Kunde AG") + "\nUmsetzung: Muster GmbH", null, "does not clearly name"],
+  ["another company", "Anders GmbH", IMPRINT, null, "could not read this company"],
+  ["a longer name", "Muster GmbH", IMPRINT.replace("Muster GmbH", "Hans Muster GmbH"), null, "could not read this company"],
+  ["a limited partnership", "Muster GmbH", IMPRINT.replace("Muster GmbH", "Muster GmbH & Co. KG"), null, "could not read this company"],
+  ["only the web agency", "Muster GmbH", IMPRINT.replace("Muster GmbH", "Kunde AG") + "\nUmsetzung: Muster GmbH", null, "could not read this company"],
   ["another city", "Muster GmbH", IMPRINT, "Kiel", "another city"],
 ])("an Impressum with %s is not used", async (_, name, imprint, city, text) => {
   const c = await own(name, imprint, city);
