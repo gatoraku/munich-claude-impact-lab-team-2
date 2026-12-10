@@ -89,11 +89,6 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
             {heroForm}
             <div className={css.intro}>
               <p className={css.what}>GrantMax finds public grants and tenders for small companies. You see the official sentence behind every point.</p>
-              <ol className={css.flow} aria-label="How it works, in short">
-                <li><span><Globe size={20} aria-hidden="true" /></span><b>Your website</b></li>
-                <li><span><PencilLine size={20} aria-hidden="true" /></span><b>A profile you correct</b></li>
-                <li><span><ListChecks size={20} aria-hidden="true" /></span><b>Grants and tenders that fit</b><small>each with the official source</small></li>
-              </ol>
             </div>
             <ul className={css.facts} aria-label="At a glance">
               <li><Database size={16} aria-hidden="true" /> 1,531 grants and 1,786 tenders from Germany and the EU</li>
