@@ -7,7 +7,7 @@
    "purpose": "penetration testing and IT security",
    "durationMonths": 24
   },
-  "savedAt": "2026-12-10T09:50:33.563Z",
+  "savedAt": "2026-12-10T09:54:56.803Z",
   "firstLook": {
    "company": {
     "facts": [
@@ -427,7 +427,10 @@
       "awardCriteria": [],
       "estimatedValueEur": null,
       "durationMonths": 24,
-      "url": "https://ted.europa.eu/en/notice/-/detail/807367-2026"
+      "url": "https://ted.europa.eu/en/notice/-/detail/807367-2026",
+      "matchedTerms": [
+       "Cybersicherheitsportals"
+      ]
      },
      "view": "possible",
      "reasons": [
@@ -606,89 +609,10 @@
       "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-digitale-sicherheit.html",
       "source": "Förderdatenbank des Bundes, BMWE"
      },
-     "warning": null
-    },
-    {
-     "grant": {
-      "id": "fdb-bund-bmbf-plattform-privatheit",
-      "title": "Förderung von Forschungsvorhaben „Plattform Privatheit – IT -Sicherheit schützt Privatheit und stützt Demokratie“",
-      "funder": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
-      "level": "federal",
-      "regions": [],
-      "fundingTypes": [
-       "grant"
-      ],
-      "summary": "Wenn Sie die Herausforderungen des verantwortungsbewussten Umgangs mit digitaler Technologie erforschen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.",
-      "description": "Das Bundesministerium unterstützt Forschungsvorhaben zum Umgang mit der Digitalisierung. Gefördert werden Verbundvorhaben, die sich beispielsweise einem oder mehreren der folgenden Themenfelder zuordnen lassen: Grundrechte und informationelle Selbstbestimmung schützen: Bürgerinnen und Bürger bei der Wahrnehmung des Grundrechts auf informationelle Selbstbestimmung unterstützen, Datenschutz technisch umsetzen, privatsphäreschonende Geschäftsmodelle entwickeln, Zukunftstechnologien privatsphäreschonend gestalten (? Privacy by Design ?), Technik- und Datenschutzfolgenabschätzungen durchführen, Risikoabschätzungen vornehmen. Technik nach demokratischen Werten souverän gestalten: Standards, Normen und Kennzeichnungen weiterentwickeln, Werte in die Technikentwicklung einfließen lassen (? Values by Design ?), individuellen Umgang mit Daten besser verstehen. Sie erhalten die Förderung als Zuschuss für einen Zeitraum von normalerweise bis zu 3 Jahren. Als Unternehmen der gewerblichen Wirtschaft und als Forschungseinrichtung mit einem wirtschaftlichen Vorhaben erhalten Sie meistens 40 % Ihrer förderfähigen Kosten als Zuschuss. Als kleines oder mittleres Unternehmen (KMU) können Sie unter bestimmten Voraussetzungen einen Bonus erhalten. Hierfür müssen Sie die Kriterien der EU für KMU erfüllen. Als Hochschule oder außeruniversitäre Einrichtung können Sie bis zu 100 % der zuwendungsfähigen Ausgaben erhalten. Wenn Sie als Hochschule oder Uniklinik ein nichtwirtschaftliches Forschungsvorhaben planen, können Sie zusätzlich zu Ihren zuwendungsfähigen Ausgaben eine Projektpauschale in Höhe von 20 % erhalten.\n\nDas Förderverfahren ist zweistufig. Bitte reichen Sie in der 1. Stufe Ihre Projektskizze bei dem Projektträger ein. In der 2. Verfahrensstufe werden Sie für Ihre positiv bewertete Projektskizze aufgefordert, einen förmlichen Förderantrag vorzulegen. Für die Erstellung Ihrer Projektskizze und Ihres Antrags nutzen Sie bitte das elektronische Antragssystem easy-Online (siehe weiterführende Links).",
-      "requirements": "Antragsberechtigt sind Unternehmen der gewerblichen Wirtschaft, Hochschulen, außeruniversitäre Forschungseinrichtungen und Wissenschaftseinrichtungen, Behörden und deren Forschungseinrichtungen, andere Institutionen, die Forschung betreiben, Kommunen und deren Einrichtungen, Verbände, Vereine und Non-Profit-Organisationen. Weitere Voraussetzungen: Antragstellende benötigen zum Zeitpunkt der Auszahlung eine Betriebsstätte, Niederlassung oder sonstige Einrichtung in Deutschland. Die Ergebnisse Ihres Vorhabens werden Sie nur in der Bundesrepublik Deutschland oder dem europäischen Wirtschaftsraum und der Schweiz nutzen. Ihr Vorhaben ist durch ein hohes wissenschaftlich-technisches sowie wirtschaftliches Risiko gekennzeichnet und übertrifft den Stand der Technik deutlich. Die Antragstellenden besitzen die Bereitschaft zur interdisziplinären Zusammenarbeit mit anderen geförderten Verbünden und Initiativen. Ihre Zusammenarbeit im Verbundprojekt regeln Sie in einer schriftlichen Kooperationsvereinbarung.",
-      "deadline": null,
-      "deadlineNote": "Projektskizzen können jederzeit eingereicht werden. Bewertungsstichtag für eingereichte Projektskizzen ist der 15.03. des jeweiligen Jahres. Der letzte Stichtag ist der 15.03.2026. Nach dem letzten Stichtag eingereichte Projektskizzen werden nicht mehr berücksichtigt.",
-      "keywords": [
-       "FuE",
-       "Forschungsvorhaben",
-       "Privacy",
-       "Privatheit",
-       "Datenschutz",
-       "Selbstbestimmung",
-       "Schutzrecht",
-       "Standards",
-       "Normen",
-       "Kennzeichnung",
-       "Technikentwicklung",
-       "Values by Design",
-       "Bereich: Forschung & Innovation (themenspezifisch)",
-       "Bereich: Digitalisierung",
-       "Bereich: Information & Kommunikation",
-       "Branche: Dienstleistungen",
-       "Branche: Produzierendes Gewerbe",
-       "Größe: Großes Unternehmen",
-       "Größe: Kleines Unternehmen",
-       "Größe: Kleinstunternehmen",
-       "Größe: Mittleres Unternehmen"
-      ],
-      "applyBeforeStart": false,
-      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/plattform-privatheit.html",
-      "source": "Förderdatenbank des Bundes, BMWE"
-     },
-     "warning": null
-    },
-    {
-     "grant": {
-      "id": "fdb-bund-bmds-digital-to-tech-products",
-      "title": "Förderung „Digital-Tech-to-Product“",
-      "funder": "Bundesministerium für Digitales und Staatsmodernisierung (BMDS)",
-      "level": "federal",
-      "regions": [],
-      "fundingTypes": [
-       "grant"
-      ],
-      "summary": "Das Bundesministerium unterstützt Vorhaben zur Entwicklung von innovativen Software oder digitale Technologien bei Unternehmen und Hochschulen.",
-      "description": "Sie können finanzielle Unterstützung erhalten, wenn Sie produktorientierte Softwarelösungen und digitale Technologien zur vorkommerziellen Marktreife entwickeln. Die Förderung schließt die Finanzierungslücke zwischen Forschung und Markteinführung und stärkt die digitale Souveränität Deutschlands und Europas. Gefördert werden vorwiegend produktorientierte Innovationsprojekte nach erfolgreicher technologischer Demonstration (ab TRL 6) bis zur Marktreife ( TRL 8). Nachgeordnet sind auch Entwicklungen ab dem Nachweis der Machbarkeit ( Proof of Concept , TRL 4 und 5) förderfähig. Die Vorhaben müssen konkrete Aktivitäten in der Technologieentwicklung (Prototypen, Minimal Viable Products ), in Verwertungs- und Skalierungsmaßnahmen sowie in der Stärkung digitaler Souveränitätskriterien (Sicherheit, Interoperabilität, Offenheit, Vermeidung von Abhängigkeiten) umfassen. Reine Grundlagenforschung oder die bloße Beschaffung von Standard-Hardware (wie Servern oder Mobilfunkanlagen) werden nicht gefördert. Die maximale Projektlaufzeit beträgt bis zu 36 Monate. Die Förderung wird als nicht rückzahlbarer Zuschuss im Rahmen einer Projektförderung gewährt. Die konkrete Förderhöhe und Förderquote unterscheiden sich nach der Rechtsform der Beteiligten: Unternehmen (insbesondere KMU ): Die Zuwendung erfolgt als Anteilfinanzierung auf Kosten- oder Ausgabenbasis nach Maßgabe des EU -Beihilferechts (Artikel 25, 28 AGVO oder De-minimis-Verordnung). Bei Kostenbasis müssen Unternehmen eine angemessene Eigenbeteiligung von mindestens 20 % der zuwendungsfähigen Projektkosten erbringen. Bei Förderung auf Ausgabenbasis wird eine Eigenbeteiligung von bis zu 20 % der Ausgaben erwartet. Für kleine und mittlere Unternehmen (KMU) sowie für Verbundvorhaben können nach den beihilferechtlichen Vorgaben erhöhte Fördersätze gewährt werden. Hochschulen: Für Hochschulen bemisst sich die Zuwendung nach den zuwendungsfähigen, projektbezogenen Ausgaben. Diese können individuell mit bis zu 100 % vollfinanziert werden (gemäß den Verwaltungsvorschriften zu § 44 Bundeshaushaltsordnung). Eine Pflicht zur finanziellen Eigenbeteiligung entfällt in diesem Fall. Außeruniversitäre Forschungseinrichtungen: Einrichtungen, die von Bund oder Ländern grundfinanziert werden, erhalten eine Förderung für ihre zusätzlichen projektbedingten Ausgaben oder Kosten im nichtwirtschaftlichen Bereich und müssen eine Eigenbeteiligung von mindestens 20 % einbringen.\n\nDas Verfahren zur Beantragung und Gewährung der Förderung ist zweistufig aufgebaut: 1. Verfahrensstufe (Vorlage und Auswahl von Projektskizzen) Sie erstellen eine Projektskizze nach den vorgegebenen Gliederungsanforderungen. Bei Verbundprojekten reicht die von den Partnern benannte koordinierende Stelle die Skizze in Abstimmung mit allen Projektbeteiligten ein. Unternehmen ohne Vollfinanzierung fügen der Skizze zwingend detaillierte Nachweise zur Bonitätsprüfung bei (Handelsregisterauszug, Angaben zu Eigenkapital, Umsatz, Jahresergebnis, Beschäftigtenzahl sowie Geschäftsplan). Für Hochschulen entfallen diese Bonitätsnachweise. Sie reichen die Projektskizze fristgerecht über das elektronische Antragssystem „easy-Online“ (siehe weiterführende Links) ein. Der Projektträger und ein unabhängiges Gutachtendengremium bewerten Ihre Skizze anhand der Kriterien Marktfähigkeit (Impact), digitale Souveränität, Innovativität und Umsetzungsansatz. Das Ergebnis der Bewertung wird Ihnen schriftlich mitgeteilt. 2. Verfahrensstufe (Förmliche Antragstellung und Entscheidungsverfahren) Wurde Ihre Skizze positiv bewertet, werden Sie schriftlich zur Einreichung eines förmlichen Förderantrags aufgefordert. Sie erstellen den Vollantrag elektronisch über das Antragssystem „easy-Online“ (siehe weiterführende Links) und reichen die detaillierten Arbeits-, Zeit- und Ausgabenpläne sowie die Kooperationsvereinbarung bei Verbundprojekten ein. Die Bewilligungsbehörde prüft den Antrag sowie die Gesamtfinanzierung abschließend. Bei positiver Entscheidung erhalten Sie einen rechtsverbindlichen Zuwendungsbescheid.",
-      "requirements": "Folgende rechtliche Voraussetzungen müssen erfüllt sein: Sie müssen zum Zeitpunkt der Auszahlung einen Sitz im Inland oder im Europäischen Wirtschaftsraum (EWR) unterhalten. Am Projektbeitrag muss ein erhebliches Bundesinteresse Deutschlands bestehen. Ihr Vorhaben muss einen nachgewiesenen Beitrag zur Stärkung der digitalen Souveränität und Verringerung technologischer Abhängigkeiten leisten. Die technische Durchführbarkeit muss bereits durch einen erfolgreichen Machbarkeitsnachweis ( Proof of Concept ) belegt sein. Das Projekt muss auf einen klar belegten Markt- oder gesellschaftlichen Bedarf ausgerichtet sein (Market-Pull-Prinzip) und ein tragfähiges Verwertungskonzept besitzen. Sie müssen die bestehenden Software-, Daten-, Cloud- und Schnittstellenkomponenten des Technologie-Stacks sowie die Eigentümerstrukturen transparent offenlegen. Bei Einzelvorhaben sind ausschließlich kleine und mittlere Unternehmen (KMU) antragsberechtigt. Hochschulen und Forschungseinrichtungen dürfen Anträge ausschließlich im Rahmen von Verbundvorhaben gemeinsam mit Unternehmen stellen. Unternehmen müssen eine Eigenbeteiligung von mindestens 20 % der zuwendungsfähigen Kosten erbringen und ihre Bonität nachweisen. Hochschulen und Forschungseinrichtungen müssen gewährleisten, dass keine unzulässigen mittelbaren Beihilfen an wirtschaftlich tätige Verbundpartner fließen. Bei geplanten Ausgründungen ( Spin-offs ) ist eine markt- und beihilferechtskonforme Ausgründungsstrategie vorzulegen. Geförderte Ergebnisse müssen für die Dauer von mindestens 5 Jahren nach Ablauf des Bewilligungszeitraums in Deutschland oder im EWR wirtschaftlich verwertet werden. Ausschlussgründe : Privatpersonen und Personengesellschaften . Reine Vorhaben der Grundlagenforschung . Projekte, welche ausschließlich dem Aufbau von Infrastruktur oder der Anschaffung betrieblicher Standard-Hardware dienen (wie etwa Mobilfunkanlagen, Server, Rechenzentren, Netzwerkinfrastruktur oder Speichersysteme) . Unternehmen in Schwierigkeiten gemäß den beihilferechtlichen Vorgaben der Allgemeinen Gruppenfreistellungsverordnung (AGVO) . Unternehmen, die einer Rückforderungsanordnung der Europäischen Kommission aufgrund früherer unzulässiger Beihilfen nicht Folge geleistet haben . Antragstellende, über deren Vermögen ein Insolvenzverfahren beantragt oder eröffnet worden ist . Antragstellende, die zur Abgabe der Vermögensauskunft nach § 802c Zivilprozessordnung (ZPO) oder § 284 Abgabenordnung (AO) verpflichtet sind oder bei denen diese abgenommen wurde . Vorhaben, mit denen vor der Bewilligung bereits begonnen wurde, einschließlich des vorzeitigen Abschlusses von Lieferungs- oder Leistungsverträgen .",
-      "deadline": null,
-      "deadlineNote": "Die Einreichung von Förderanträgen ist an gesonderte Förderaufrufe gebunden . Der erste Förderaufruf endete am 11.10.2026 . Termine für nachfolgende Förderaufrufe werden auf der Internetseite des Bundesministeriums bekannt gegeben .",
-      "keywords": [
-       "Digital-Tech-to-Product",
-       "Digitalförderung",
-       "Innovationsförderung",
-       "Technologieförderung",
-       "Softwareförderung",
-       "KMU-Förderung",
-       "Verbundförderung",
-       "Digitale Souveränität",
-       "IT-Sicherheit",
-       "Prototypenentwicklung",
-       "Bereich: Forschung & Innovation (themenspezifisch)",
-       "Bereich: Information & Kommunikation",
-       "Größe: Großes Unternehmen",
-       "Größe: Kleines Unternehmen",
-       "Größe: Mittleres Unternehmen",
-       "Größe: Kleinstunternehmen"
-      ],
-      "applyBeforeStart": false,
-      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMDS/digital-to-tech-products.html",
-      "source": "Förderdatenbank des Bundes, BMWE"
-     },
+     "matched": [
+      "cybersecurity"
+     ],
+     "general": false,
      "warning": null
     },
     {
@@ -732,46 +656,50 @@
       "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-digitalisierung-nrw.html",
       "source": "Förderdatenbank des Bundes, BMWE"
      },
+     "matched": [
+      "digitalisation"
+     ],
+     "general": true,
      "warning": null
     },
     {
      "grant": {
-      "id": "fdb-land-nrw-mid-innovation-assistent-nrw",
-      "title": "Förderung im Rahmen von Mittelstand Innovativ & Digital (MID) im Teilprogramm MID -Assistent/in",
-      "funder": "Land Nordrhein-Westfalen, NRW.BANK",
-      "level": "state",
-      "regions": [
-       "Nordrhein-Westfalen"
-      ],
+      "id": "fdb-bund-bmwi-erp-foerderkredit-digitalisierung-865244",
+      "title": "ERP -Förderkredit Digitalisierung",
+      "funder": "Bundesministerium für Wirtschaft und Energie (BMWE)",
+      "level": "federal",
+      "regions": [],
       "fundingTypes": [
+       "loan",
        "grant"
       ],
-      "summary": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Assistent/in vom: 10.12.2025 geändert am: 15.05.2026 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Der Wartesaal für das Teilprogramm MID -Assistent/in öffnet am 27.08.2026 um 10:00 Uhr. Es werden damit zusätzliche 25 Anmeldungen für 2026 ermöglicht. Weblink zur Richtlinie",
-      "description": "Richtlinie zur Durchführung des Förderprogramms „Mittelstand Innovativ & Digital (MID)“ zum Teilprogramm MID -Assistent/in vom: 10.12.2025 geändert am: 15.05.2026 Ministerium für Wirtschaft, Industrie, Klimaschutz und Energie des Landes Nordrhein-Westfalen Der Wartesaal für das Teilprogramm MID -Assistent/in öffnet am 27.08.2026 um 10:00 Uhr. Es werden damit zusätzliche 25 Anmeldungen für 2026 ermöglicht. Weblink zur Richtlinie",
+      "summary": "KfW -Merkblatt – ERP -Förderkredit Digitalisierung? (511) Weblink zum KfW-Merkblatt (PDF, barrierefrei) KfW -Merkblatt – ERP -Förderkredit Digitalisierung mit Haftungsfreistellung? (512) Weblink zum KfW-Merkblatt (PDF, barrierefrei)",
+      "description": "KfW -Merkblatt – ERP -Förderkredit Digitalisierung? (511) Weblink zum KfW-Merkblatt (PDF, barrierefrei) KfW -Merkblatt – ERP -Förderkredit Digitalisierung mit Haftungsfreistellung? (512) Weblink zum KfW-Merkblatt (PDF, barrierefrei)",
       "requirements": "",
       "deadline": null,
       "deadlineNote": "",
       "keywords": [
-       "Hochschulabsolventen",
-       "Digitalisierung",
-       "Innovation",
-       "Technologietransfer",
-       "Bereich: Forschung & Innovation (themenoffen)",
+       "erp",
+       "european",
+       "recovery",
+       "program",
+       "digitalisierung",
+       "kredit",
        "Bereich: Digitalisierung",
-       "Branche: Dienstleistungen",
-       "Branche: Produzierendes Gewerbe",
-       "Branche: Kultur- & Kreativwirtschaft",
-       "Branche: Handwerk",
-       "Branche: Handel",
-       "Branche: Gastgewerbe & Tourismus",
-       "Branche: Freie Berufe",
+       "Bereich: Unternehmensfinanzierung",
+       "Größe: Kleines Unternehmen",
        "Größe: Kleinstunternehmen",
-       "Größe: Kleines Unternehmen"
+       "Größe: Mittleres Unternehmen",
+       "Größe: Großes Unternehmen"
       ],
       "applyBeforeStart": false,
-      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/NRW/mid-innovation-assistent-nrw.html",
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/erp-foerderkredit-digitalisierung-865244.html",
       "source": "Förderdatenbank des Bundes, BMWE"
      },
+     "matched": [
+      "digitalisation"
+     ],
+     "general": true,
      "warning": null
     }
    ],
@@ -908,7 +836,7 @@
    "purpose": "Intranet",
    "durationMonths": 36
   },
-  "savedAt": "2026-12-10T09:51:44.243Z",
+  "savedAt": "2026-12-10T09:54:59.591Z",
   "firstLook": {
    "company": {
     "facts": [
@@ -1288,7 +1216,7 @@
    "purpose": "software for noise mapping and environmental data",
    "durationMonths": null
   },
-  "savedAt": "2026-12-10T09:51:45.860Z",
+  "savedAt": "2026-12-10T09:55:01.325Z",
   "firstLook": {
    "company": {
     "facts": [
@@ -1441,12 +1369,7 @@
       ],
       "estimatedValueEur": null,
       "durationMonths": 60,
-      "url": "https://ted.europa.eu/en/notice/-/detail/821297-2026",
-      "matchedTerms": [
-       "Geodatenservice",
-       "GIS",
-       "Geoinformationssystems"
-      ]
+      "url": "https://ted.europa.eu/en/notice/-/detail/821297-2026"
      },
      "view": "possible",
      "reasons": [
@@ -1548,10 +1471,7 @@
       ],
       "estimatedValueEur": null,
       "durationMonths": 48,
-      "url": "https://ted.europa.eu/en/notice/-/detail/850484-2026",
-      "matchedTerms": [
-       "Messnetzzentrale"
-      ]
+      "url": "https://ted.europa.eu/en/notice/-/detail/850484-2026"
      },
      "view": "possible",
      "reasons": [
@@ -1600,10 +1520,7 @@
       "awardCriteria": [],
       "estimatedValueEur": null,
       "durationMonths": 48,
-      "url": "https://ted.europa.eu/en/notice/-/detail/850231-2026",
-      "matchedTerms": [
-       "Umweltfachanwendungen"
-      ]
+      "url": "https://ted.europa.eu/en/notice/-/detail/850231-2026"
      },
      "view": "possible",
      "reasons": [
@@ -1647,11 +1564,7 @@
       ],
       "estimatedValueEur": 256674.9,
       "durationMonths": 57,
-      "url": "https://ted.europa.eu/en/notice/-/detail/833504-2026",
-      "matchedTerms": [
-       "Geodatenaustauschplattform",
-       "GIS"
-      ]
+      "url": "https://ted.europa.eu/en/notice/-/detail/833504-2026"
      },
      "view": "possible",
      "reasons": [
@@ -1706,10 +1619,7 @@
       ],
       "estimatedValueEur": null,
       "durationMonths": 48,
-      "url": "https://ted.europa.eu/en/notice/-/detail/804302-2026",
-      "matchedTerms": [
-       "geodatenbasierte"
-      ]
+      "url": "https://ted.europa.eu/en/notice/-/detail/804302-2026"
      },
      "view": "possible",
      "reasons": [
@@ -1728,9 +1638,9 @@
    "grants": [
     {
      "grant": {
-      "id": "fdb-land-bayern-innovationsgutscheine-ku-handwerk",
-      "title": "Innovationsgutscheine für kleine Unternehmen/Handwerksbetriebe",
-      "funder": "Land Bayern, Projektträger Bayern",
+      "id": "fdb-land-bayern-digitalbonus",
+      "title": "Digitalbonus Bayern",
+      "funder": "Land Bayern, zuständige Bezirksregierung Bayern",
       "level": "state",
       "regions": [
        "Bayern"
@@ -1738,201 +1648,78 @@
       "fundingTypes": [
        "grant"
       ],
-      "summary": "Wenn Sie als kleines Unternehmen oder Handwerksbetrieb gemeinsam mit einer Forschungseinrichtung an technischen oder technologischen Innovationen arbeiten, können Sie unter bestimmten Voraussetzungen einen Innovationsgutschein erhalten.",
-      "description": "Der Freistaat Bayern unterstützt Sie als kleines Unternehmen oder Handwerksbetrieb bei einem Kooperationsprojekt mit einer externen Forschungs- und Entwicklungseinrichtung. Die Förderung erfolgt durch die Vergabe von Innovationsgutscheinen. Die Innovationsgutscheine können Sie in 2 Varianten erhalten: Der Innovationsgutschein standard dient Ihnen zur Planung, Entwicklung und Umsetzung neuer Produkte, Produktionsverfahren oder Dienstleistungen. Sie können ihn auch zur Verbesserung bestehender Produkte, Produktionsverfahren und Dienstleistungen im Bereich technischer oder technologischer Innovationen einsetzen. Der Innovationsgutschein spezial ermöglicht es Ihnen, Projekte mit einem erhöhten Finanzbedarf durchzuführen, die eine hochspezialisierte Begleitung benötigen. Sie erhalten die Förderung als Zuschuss in folgender Höhe: Beim Innovationsgutschein standard erhalten Sie 40 Prozent bei förderfähigen Ausgaben zwischen EUR 4.000 und EUR 30.000. Der Fördersatz erhöht sich um jeweils 10 Prozent auf maximal 60 Prozent, wenn Sie Ihren Sitz in einer Region mit besonderem Handlungsbedarf (Anlage) haben, eine Hochschule oder vergleichbare außeruniversitäre Forschungseinrichtung beauftragen oder zu den Kleinstunternehmen mit weniger als 10 Mitarbeiterinnen und Mitarbeitern zählen. Beim Innovationsgutschein spezial erhalten Sie 50 Prozent bei förderfähigen Ausgaben zwischen EUR 30.000 und EUR 80.000. Ihnen können innerhalb von 3 Jahren maximal 3 Innovationsgutscheine bewilligt werden. Wenn Sie sich mit anderen Unternehmen zu einem größeren Vorhaben der Forschung und Entwicklung ( FuE ) zusammenschließen, können Sie maximal 4 Innovationsgutscheine kumulieren. Richten Sie Ihren Antrag bitte vor Beginn der Maßnahme unter Verwendung des Online-Antragsystems an den Projektträger Bayern, Bayern Innovativ – Bayerische Gesellschaft für Innovation und Wissenstransfer mbH.",
-      "requirements": "Antragsberechtigt sind kleine Unternehmen und Handwerksbetriebe der gewerblichen Wirtschaft gemäß KMU -Definition der EU und Angehörige der Freien Berufe mit Betriebsstätte oder Niederlassung in Bayern sowie Existenzgründerinnen und Existenzgründer, die Unternehmen mit einer Betriebstätte oder Niederlassung in Bayern gründen werden. Die Förderung ist an folgende Bedingungen geknüpft: Förderfähig sind Ausgaben für die Leistungen der externen Forschungs- und Entwicklungseinrichtungen. Sie können mit der Förderung folgende Einrichtungen aus dem Bereich Forschung und Entwicklung ( FuE ) konsultieren: öffentliche Institute und Gesellschaften der Grundlagenforschung und der angewandten Forschung, privatwirtschaftliche Einrichtungen und Unternehmen, die vergleichbare Entwicklungsdienstleistungen in Bezug auf Ihr Vorhaben anbieten. Für die Gewährung des Innovationsgutscheins standard muss eine technische Innovation vorliegen und die technische Kompetenz des FuE -Dienstleisters gegeben sein. Für die Gewährung des Innovationsgutscheins spezial muss das positive Votum eines unabhängigen Fachmanns oder einer unabhängigen Fachfrau vorliegen, Ihr Vorhaben voraussichtlich neue Arbeitsplätze in Bayern schaffen und eine universitäre oder vergleichbare Forschungseinrichtung beauftragt werden. Die Unternehmensgründung muss spätestens bei der Förderabrechnung formal erfolgt und eine Betriebsstätte oder Niederlassung in Bayern vorhanden sein. Von der Förderung sind unter anderem ausgeschlossen: FuE -Dienstleistungen durch Betriebsangehörige, durch unmittelbar oder mittelbar verbundene Unternehmen oder durch Familienmitglieder, klassische Unternehmensberatungen und Unternehmercoachings, das Outsourcing von FuE -Tätigkeiten, die in der Regel betriebsintern erfolgen, die Entsendung von Forschungspersonal ins Unternehmen und der Kauf von Maschinen, Geräten, Hard - und Software . Sie können die Förderung nicht mit weiteren Finanzierungshilfen des Bundes, des Landes oder der EU für das Innovationsvorhaben kumulieren.",
+      "summary": "Richtlinien zum Förderprogramm „Digitalbonus“ vom: 27.06.2024 zuletzt geändert am: 07.10.2025 Bekanntmachung des Bayerischen Staatsministeriums für Wirtschaft, Landesentwicklung und Energie Az. 24-7305/224 ( BayMBl. Nr. 315) Um im Interesse aller Antragsteller einen kontinuierlichen Programmverlauf zu gewährleisten, wird pro Monat ein festes Kontingent an Anträgen festgelegt.",
+      "description": "Richtlinien zum Förderprogramm „Digitalbonus“ vom: 27.06.2024 zuletzt geändert am: 07.10.2025 Bekanntmachung des Bayerischen Staatsministeriums für Wirtschaft, Landesentwicklung und Energie Az. 24-7305/224 ( BayMBl. Nr. 315) Um im Interesse aller Antragsteller einen kontinuierlichen Programmverlauf zu gewährleisten, wird pro Monat ein festes Kontingent an Anträgen festgelegt. Ist es ausgeschöpft, können Anträge wieder im Folgemonat gestellt werden. Der Start erfolgt jeweils um 10:00 Uhr am ersten Werktag des Monats, wobei ein Samstag nicht als Werktag gilt. Weblink zur Richtlinie",
+      "requirements": "",
       "deadline": null,
       "deadlineNote": "",
       "keywords": [
-       "Innovationsförderung",
-       "Markteinführung",
-       "Machbarkeitsstudien",
-       "Werkstoff- und Designstudien",
-       "Softwareentwicklung",
-       "Prototypenbau",
-       "Produkttest",
-       "Bereich: Forschung & Innovation (themenoffen)",
+       "digitale Transformation",
+       "Modernisierung",
+       "IT-Sicherheit",
+       "Hackerangriff",
+       "Digitalisierung",
+       "Software",
+       "Hardware",
+       "Bereich: Unternehmensfinanzierung",
+       "Bereich: Digitalisierung",
        "Branche: Dienstleistungen",
-       "Branche: Freie Berufe",
        "Branche: Gastgewerbe & Tourismus",
        "Branche: Handel",
        "Branche: Handwerk",
        "Branche: Kultur- & Kreativwirtschaft",
        "Branche: Produzierendes Gewerbe",
-       "Größe: Kleinstunternehmen",
-       "Größe: Kleines Unternehmen"
-      ],
-      "applyBeforeStart": true,
-      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/innovationsgutscheine-ku-handwerk.html",
-      "source": "Förderdatenbank des Bundes, BMWE"
-     },
-     "warning": null
-    },
-    {
-     "grant": {
-      "id": "fdb-bund-bmds-digital-to-tech-products",
-      "title": "Förderung „Digital-Tech-to-Product“",
-      "funder": "Bundesministerium für Digitales und Staatsmodernisierung (BMDS)",
-      "level": "federal",
-      "regions": [],
-      "fundingTypes": [
-       "grant"
-      ],
-      "summary": "Das Bundesministerium unterstützt Vorhaben zur Entwicklung von innovativen Software oder digitale Technologien bei Unternehmen und Hochschulen.",
-      "description": "Sie können finanzielle Unterstützung erhalten, wenn Sie produktorientierte Softwarelösungen und digitale Technologien zur vorkommerziellen Marktreife entwickeln. Die Förderung schließt die Finanzierungslücke zwischen Forschung und Markteinführung und stärkt die digitale Souveränität Deutschlands und Europas. Gefördert werden vorwiegend produktorientierte Innovationsprojekte nach erfolgreicher technologischer Demonstration (ab TRL 6) bis zur Marktreife ( TRL 8). Nachgeordnet sind auch Entwicklungen ab dem Nachweis der Machbarkeit ( Proof of Concept , TRL 4 und 5) förderfähig. Die Vorhaben müssen konkrete Aktivitäten in der Technologieentwicklung (Prototypen, Minimal Viable Products ), in Verwertungs- und Skalierungsmaßnahmen sowie in der Stärkung digitaler Souveränitätskriterien (Sicherheit, Interoperabilität, Offenheit, Vermeidung von Abhängigkeiten) umfassen. Reine Grundlagenforschung oder die bloße Beschaffung von Standard-Hardware (wie Servern oder Mobilfunkanlagen) werden nicht gefördert. Die maximale Projektlaufzeit beträgt bis zu 36 Monate. Die Förderung wird als nicht rückzahlbarer Zuschuss im Rahmen einer Projektförderung gewährt. Die konkrete Förderhöhe und Förderquote unterscheiden sich nach der Rechtsform der Beteiligten: Unternehmen (insbesondere KMU ): Die Zuwendung erfolgt als Anteilfinanzierung auf Kosten- oder Ausgabenbasis nach Maßgabe des EU -Beihilferechts (Artikel 25, 28 AGVO oder De-minimis-Verordnung). Bei Kostenbasis müssen Unternehmen eine angemessene Eigenbeteiligung von mindestens 20 % der zuwendungsfähigen Projektkosten erbringen. Bei Förderung auf Ausgabenbasis wird eine Eigenbeteiligung von bis zu 20 % der Ausgaben erwartet. Für kleine und mittlere Unternehmen (KMU) sowie für Verbundvorhaben können nach den beihilferechtlichen Vorgaben erhöhte Fördersätze gewährt werden. Hochschulen: Für Hochschulen bemisst sich die Zuwendung nach den zuwendungsfähigen, projektbezogenen Ausgaben. Diese können individuell mit bis zu 100 % vollfinanziert werden (gemäß den Verwaltungsvorschriften zu § 44 Bundeshaushaltsordnung). Eine Pflicht zur finanziellen Eigenbeteiligung entfällt in diesem Fall. Außeruniversitäre Forschungseinrichtungen: Einrichtungen, die von Bund oder Ländern grundfinanziert werden, erhalten eine Förderung für ihre zusätzlichen projektbedingten Ausgaben oder Kosten im nichtwirtschaftlichen Bereich und müssen eine Eigenbeteiligung von mindestens 20 % einbringen.\n\nDas Verfahren zur Beantragung und Gewährung der Förderung ist zweistufig aufgebaut: 1. Verfahrensstufe (Vorlage und Auswahl von Projektskizzen) Sie erstellen eine Projektskizze nach den vorgegebenen Gliederungsanforderungen. Bei Verbundprojekten reicht die von den Partnern benannte koordinierende Stelle die Skizze in Abstimmung mit allen Projektbeteiligten ein. Unternehmen ohne Vollfinanzierung fügen der Skizze zwingend detaillierte Nachweise zur Bonitätsprüfung bei (Handelsregisterauszug, Angaben zu Eigenkapital, Umsatz, Jahresergebnis, Beschäftigtenzahl sowie Geschäftsplan). Für Hochschulen entfallen diese Bonitätsnachweise. Sie reichen die Projektskizze fristgerecht über das elektronische Antragssystem „easy-Online“ (siehe weiterführende Links) ein. Der Projektträger und ein unabhängiges Gutachtendengremium bewerten Ihre Skizze anhand der Kriterien Marktfähigkeit (Impact), digitale Souveränität, Innovativität und Umsetzungsansatz. Das Ergebnis der Bewertung wird Ihnen schriftlich mitgeteilt. 2. Verfahrensstufe (Förmliche Antragstellung und Entscheidungsverfahren) Wurde Ihre Skizze positiv bewertet, werden Sie schriftlich zur Einreichung eines förmlichen Förderantrags aufgefordert. Sie erstellen den Vollantrag elektronisch über das Antragssystem „easy-Online“ (siehe weiterführende Links) und reichen die detaillierten Arbeits-, Zeit- und Ausgabenpläne sowie die Kooperationsvereinbarung bei Verbundprojekten ein. Die Bewilligungsbehörde prüft den Antrag sowie die Gesamtfinanzierung abschließend. Bei positiver Entscheidung erhalten Sie einen rechtsverbindlichen Zuwendungsbescheid.",
-      "requirements": "Folgende rechtliche Voraussetzungen müssen erfüllt sein: Sie müssen zum Zeitpunkt der Auszahlung einen Sitz im Inland oder im Europäischen Wirtschaftsraum (EWR) unterhalten. Am Projektbeitrag muss ein erhebliches Bundesinteresse Deutschlands bestehen. Ihr Vorhaben muss einen nachgewiesenen Beitrag zur Stärkung der digitalen Souveränität und Verringerung technologischer Abhängigkeiten leisten. Die technische Durchführbarkeit muss bereits durch einen erfolgreichen Machbarkeitsnachweis ( Proof of Concept ) belegt sein. Das Projekt muss auf einen klar belegten Markt- oder gesellschaftlichen Bedarf ausgerichtet sein (Market-Pull-Prinzip) und ein tragfähiges Verwertungskonzept besitzen. Sie müssen die bestehenden Software-, Daten-, Cloud- und Schnittstellenkomponenten des Technologie-Stacks sowie die Eigentümerstrukturen transparent offenlegen. Bei Einzelvorhaben sind ausschließlich kleine und mittlere Unternehmen (KMU) antragsberechtigt. Hochschulen und Forschungseinrichtungen dürfen Anträge ausschließlich im Rahmen von Verbundvorhaben gemeinsam mit Unternehmen stellen. Unternehmen müssen eine Eigenbeteiligung von mindestens 20 % der zuwendungsfähigen Kosten erbringen und ihre Bonität nachweisen. Hochschulen und Forschungseinrichtungen müssen gewährleisten, dass keine unzulässigen mittelbaren Beihilfen an wirtschaftlich tätige Verbundpartner fließen. Bei geplanten Ausgründungen ( Spin-offs ) ist eine markt- und beihilferechtskonforme Ausgründungsstrategie vorzulegen. Geförderte Ergebnisse müssen für die Dauer von mindestens 5 Jahren nach Ablauf des Bewilligungszeitraums in Deutschland oder im EWR wirtschaftlich verwertet werden. Ausschlussgründe : Privatpersonen und Personengesellschaften . Reine Vorhaben der Grundlagenforschung . Projekte, welche ausschließlich dem Aufbau von Infrastruktur oder der Anschaffung betrieblicher Standard-Hardware dienen (wie etwa Mobilfunkanlagen, Server, Rechenzentren, Netzwerkinfrastruktur oder Speichersysteme) . Unternehmen in Schwierigkeiten gemäß den beihilferechtlichen Vorgaben der Allgemeinen Gruppenfreistellungsverordnung (AGVO) . Unternehmen, die einer Rückforderungsanordnung der Europäischen Kommission aufgrund früherer unzulässiger Beihilfen nicht Folge geleistet haben . Antragstellende, über deren Vermögen ein Insolvenzverfahren beantragt oder eröffnet worden ist . Antragstellende, die zur Abgabe der Vermögensauskunft nach § 802c Zivilprozessordnung (ZPO) oder § 284 Abgabenordnung (AO) verpflichtet sind oder bei denen diese abgenommen wurde . Vorhaben, mit denen vor der Bewilligung bereits begonnen wurde, einschließlich des vorzeitigen Abschlusses von Lieferungs- oder Leistungsverträgen .",
-      "deadline": null,
-      "deadlineNote": "Die Einreichung von Förderanträgen ist an gesonderte Förderaufrufe gebunden . Der erste Förderaufruf endete am 11.10.2026 . Termine für nachfolgende Förderaufrufe werden auf der Internetseite des Bundesministeriums bekannt gegeben .",
-      "keywords": [
-       "Digital-Tech-to-Product",
-       "Digitalförderung",
-       "Innovationsförderung",
-       "Technologieförderung",
-       "Softwareförderung",
-       "KMU-Förderung",
-       "Verbundförderung",
-       "Digitale Souveränität",
-       "IT-Sicherheit",
-       "Prototypenentwicklung",
-       "Bereich: Forschung & Innovation (themenspezifisch)",
-       "Bereich: Information & Kommunikation",
-       "Größe: Großes Unternehmen",
        "Größe: Kleines Unternehmen",
-       "Größe: Mittleres Unternehmen",
        "Größe: Kleinstunternehmen"
       ],
       "applyBeforeStart": false,
-      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMDS/digital-to-tech-products.html",
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/digitalbonus.html",
       "source": "Förderdatenbank des Bundes, BMWE"
      },
+     "matched": [
+      "digitalisation"
+     ],
+     "general": true,
      "warning": null
     },
     {
      "grant": {
-      "id": "fdb-land-bayern-neugruendungen-im-bereich-digitalisierung",
-      "title": "Förderung von Unternehmensneugründungen im Bereich Digitalisierung (Start?Zuschuss!)",
-      "funder": "Land Bayern, Bayerisches Staatsministerium für Wirtschaft, Landesentwicklung und Energie",
-      "level": "state",
-      "regions": [
-       "Bayern"
-      ],
-      "fundingTypes": [
-       "grant"
-      ],
-      "summary": "Wenn Sie in Bayern ein innovatives Technologieunternehmen im Bereich Digitalisierung gründen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.",
-      "description": "Der Freistaat Bayern unterstützt Sie bei Ihrer Existenzgründung im Bereich Digitalisierung. Sie erhalten eine Anlaufförderung ?Start?Zuschuss!?, wenn Ihr Unternehmen als eine der 20 innovativsten Existenzgründungen im Bereich Digitalisierung in Bayern ausgewählt wird. Mit der Anlaufförderung können Sie Ihre Ausgaben finanzieren für Miete und Personal, Markteinführung des Produkts, Forschung und Entwicklung. Sie bekommen die Förderung als Zuschuss über einen Zeitraum von 12 Monaten. Die Höhe des Zuschusses beträgt 50 % Ihrer zuwendungsfähigen Ausgaben, maximal jedoch bis zu 36.000 EUR .\n\nDas Verfahren ist zweistufig. In der 1. Stufe senden Sie Ihre Bewerbung im Rahmen besonderer Förderaufrufe über das Online -Antragsportal an das Bayerische Staatsministerium für Wirtschaft, Landesentwicklung und Energie (siehe weiterführende Links). Eine externe Jury bewertet Ihre Bewerbung . In der 2. Stufe stellen die ausgewählten Unternehmen den Online-Förderantrag bei der zuständigen Regierung.",
-      "requirements": "Teilnahmeberechtigt sind Existenzgründerinnen und Existenzgründer, deren Gründung maximal 2 Jahre zurückliegt (maßgeblich ist der jeweilige Stichtag des Bewerbungsfristendes) und die zum Bewerbungsfristende den Unternehmenssitz oder eine Niederlassung in Bayern haben. Die Förderung ist an folgende Bedingungen geknüpft: Sie müssen für Ihr Unternehmen ein besonders zukunftsfähiges innovatives Geschäftsmodell im Bereich Digitalisierung vorlegen. Sämtliche Ausgaben müssen mit der Neugründung Ihres Unternehmens einhergehen und einen Bezug zu dieser Neugründung aufweisen.",
-      "deadline": null,
-      "deadlineNote": "Sie finden die Bewerbungszeiträume und Fristen zu den jeweiligen Förderaufrufen auf der Web seite ?Gründerland Bayern – Start?Zuschuss!? (siehe weiterführende Links).",
-      "keywords": [
-       "Techfirmen",
-       "Digitalisierung",
-       "Startkapital",
-       "Gründungsförderung",
-       "Start-ups",
-       "Start?Zuschuss!",
-       "Start?",
-       "Zuschuss!",
-       "Start Zuschuss",
-       "StartZuschuss",
-       "Bereich: Existenzgründung & -festigung",
-       "Bereich: Forschung & Innovation (themenoffen)",
-       "Bereich: Digitalisierung",
-       "Branche: Dienstleistungen",
-       "Branche: Kultur- & Kreativwirtschaft",
-       "Größe: Großes Unternehmen",
-       "Größe: Kleines Unternehmen",
-       "Größe: Kleinstunternehmen",
-       "Größe: Mittleres Unternehmen"
-      ],
-      "applyBeforeStart": false,
-      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/neugruendungen-im-bereich-digitalisierung.html",
-      "source": "Förderdatenbank des Bundes, BMWE"
-     },
-     "warning": null
-    },
-    {
-     "grant": {
-      "id": "fdb-land-bayern-verbundforschungsprogramm-bayvfp-digitalisierung",
-      "title": "Bayerisches Verbundforschungsprogramm (BayVFP) – Digitalisierung",
-      "funder": "Land Bayern, Bayern Innovativ GmbH",
-      "level": "state",
-      "regions": [
-       "Bayern"
-      ],
-      "fundingTypes": [
-       "grant"
-      ],
-      "summary": "Wenn Sie als Unternehmen in Zusammenarbeit mit anderen Partnern aus der Wirtschaft und Wissenschaft ein Forschungs- und Entwicklungsvorhaben im Bereich der Digitalisierung planen, können Sie unter bestimmten Voraussetzungen einen Zuschuss erhalten.",
-      "description": "Der Freistaat Bayern unterstützt im Rahmen des Bayerischen Verbundforschungsprogramms (BayVFP) Forschungs- und Entwicklungsvorhaben von Unternehmen und von mit Unternehmen kooperierenden Forschungseinrichtungen im Bereich der Digitalisierung. Sie bekommen die Förderung für ein industriegeführtes vorwettbewerbliches Verbundprojekt zu den Schwerpunkten Informations- und Kommunikationstechnik und elektronische Systeme. Auf dem Gebiet der Informations- und Kommunikationstechnik sind vor allem folgende Themen förderfähig: Hardware- und Softwareengineering, Daten- beziehungsweise Wissensmanagement, Mensch-Maschine-Kommunikation, Echtzeitsysteme und eingebettete Systeme, Datennetze für intelligente Infrastrukturen (zum Beispiel Energie, Mobilität und andere), Automatisierung und intelligente Produktion, Kommunikationsnetze, technische Informationstechnologie-Dienstleistungen, Informationstechnologie-Sicherheit, Quantentechnologie. Auf dem Gebiet der elektronischen Systeme sind vor allem folgende Themen förderfähig: Entwurf komplexer elektronischer und informationstechnologischer Systeme, Systemintegration, Fertigungstechnologien für elektronische Systeme, Nano-, Mikro-, Opto- und Leistungselektronik, Mikrosysteme, Sensorik, Aktorik, Mechatronische Systeme, Mess-, Steuer- und Regelungstechnik, Entwicklung von elektronischen Geräten und Baugruppen, Quantentechnologie. Sie erhalten die Förderung als Zuschuss. Die Höhe des Zuschusses beträgt für Sie als Unternehmen der gewerblichen Wirtschaft bei industrieller Forschung maximal 50 % und bei experimenteller Entwicklung maximal 25 % Ihrer zuwendungsfähigen Ausgaben. Für ein Verbundvorhaben kann Ihnen auf den jeweiligen Fördersatz ein Zuschlag von bis zu 15 % gewährt werden, maximal jedoch nur bis zu einer Höhe von 50 % der zuwendungsfähigen Ausgaben des Teilvorhabens. Als Hochschule, außeruniversitäre Forschungseinrichtung sowie gleichgestellte Organisationseinheit können Sie unter bestimmten Voraussetzungen höhere Fördersätze erhalten. Thematische Schwerpunkte und Fördergegenstände sowie Wertungskriterien werden im Rahmen von besonderen Förderaufrufen festgelegt.\n\nProjektvorschläge richten Sie bitte zu den in den Förderaufrufen veröffentlichten Terminen an den jeweiligen Projektträger. Dabei wird empfohlen, dass Sie frühzeitig mit dem Förderlotsen Bayern Innovativ – Bayerische Gesellschaft für Innovation und Wissenstransfer mbH (siehe Ansprechpunkt) oder mit dem fachlich zuständigen Projektträger, der VDI / VDE Innovation + Technik GmbH Kontakt ausfnehmen. Die Antragstellung erfolgt über die Internetplattform ELAN-FIPS (siehe weiterführende Links).",
-      "requirements": "Antragsberechtigt sind Unternehmen der gewerblichen Wirtschaft mit Sitz oder Niederlassung in Bayern, außeruniversitäre Forschungseinrichtungen, staatliche Hochschulen und Einrichtungen staatlicher Hochschulen in Bayern sowie sonstige Antragsteller mit Sitz oder Niederlassung in Bayern, die über die fachliche Qualifikation und Kapazität zur Durchführung des Vorhabens verfügen. Als kleines oder mittleres Unternehmen (KMU) gemäß der Definition der Europäischen Union werden Sie bevorzugt gefördert. Die Förderung ist an folgende Bedingungen geknüpft: Die Förderung erfolgt auf Grundlage des Bayerischen Verbundforschungsprogramms (BayVFP). Ihr Verbundvorhaben ist als mehrjähriges Projekt mit mehreren Partnern angelegt, das möglichst weite Teile einer Wertschöpfungs- und/oder Technologiekette abdeckt.",
-      "deadline": null,
-      "deadlineNote": "",
-      "keywords": [
-       "Forschung",
-       "Innovation",
-       "Digitalisierung",
-       "Zuschüsse",
-       "Bereich: Forschung & Innovation (themenspezifisch)",
-       "Bereich: Digitalisierung",
-       "Bereich: Mobilität",
-       "Branche: Dienstleistungen",
-       "Branche: Produzierendes Gewerbe",
-       "Größe: Kleinstunternehmen",
-       "Größe: Kleines Unternehmen",
-       "Größe: Mittleres Unternehmen",
-       "Größe: Großes Unternehmen"
-      ],
-      "applyBeforeStart": false,
-      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Land/Bayern/verbundforschungsprogramm-bayvfp-digitalisierung.html",
-      "source": "Förderdatenbank des Bundes, BMWE"
-     },
-     "warning": null
-    },
-    {
-     "grant": {
-      "id": "fdb-bund-bmbf-richtlinie-zur-foerderung-von-zuwendungen-fuer-di",
-      "title": "Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster",
-      "funder": "Bundesministerium für Forschung, Technologie und Raumfahrt (BMFTR)",
+      "id": "fdb-bund-bmwi-erp-foerderkredit-digitalisierung-865244",
+      "title": "ERP -Förderkredit Digitalisierung",
+      "funder": "Bundesministerium für Wirtschaft und Energie (BMWE)",
       "level": "federal",
       "regions": [],
       "fundingTypes": [
+       "loan",
        "grant"
       ],
-      "summary": "Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 20.09.2021 Bundesministerium für Bildung und Forschung BAnz AT 14.10.2021 B5 Weblink zur Förderrichtlinie Änderungder Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 15.11.2023 Bundesministerium für Bildung und Forschung BAnz AT 12.12.2023 B8 Weblink zur 1.",
-      "description": "Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 20.09.2021 Bundesministerium für Bildung und Forschung BAnz AT 14.10.2021 B5 Weblink zur Förderrichtlinie Änderungder Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 15.11.2023 Bundesministerium für Bildung und Forschung BAnz AT 12.12.2023 B8 Weblink zur 1. Änderung Zweite Änderung der Richtlinie zur Förderung von Projekten im Rahmen der europäischen EUREKA -Cluster vom: 07.11.2025 Bundesministerium für Forschung, Technologie und Raumfahrt BAnz AT 01.12.2025 B2 Weblink zur 2. Änderung",
+      "summary": "KfW -Merkblatt – ERP -Förderkredit Digitalisierung? (511) Weblink zum KfW-Merkblatt (PDF, barrierefrei) KfW -Merkblatt – ERP -Förderkredit Digitalisierung mit Haftungsfreistellung? (512) Weblink zum KfW-Merkblatt (PDF, barrierefrei)",
+      "description": "KfW -Merkblatt – ERP -Förderkredit Digitalisierung? (511) Weblink zum KfW-Merkblatt (PDF, barrierefrei) KfW -Merkblatt – ERP -Förderkredit Digitalisierung mit Haftungsfreistellung? (512) Weblink zum KfW-Merkblatt (PDF, barrierefrei)",
       "requirements": "",
       "deadline": null,
       "deadlineNote": "",
       "keywords": [
-       "Forschungsförderung",
-       "Entwicklungsförderung",
-       "EUREKA",
-       "Cluster",
-       "Inter-Cluster",
-       "Software Engineering",
-       "Digitalisierung",
-       "Datentechnik",
-       "Prozesssimulation",
-       "Usability",
-       "Software",
-       "Künstliche Intelligenz",
-       "KI",
-       "Bereich: Forschung & Innovation (themenspezifisch)",
+       "erp",
+       "european",
+       "recovery",
+       "program",
+       "digitalisierung",
+       "kredit",
        "Bereich: Digitalisierung",
-       "Bereich: Mobilität",
-       "Bereich: Information & Kommunikation",
-       "Branche: Dienstleistungen",
-       "Branche: Produzierendes Gewerbe",
-       "Größe: Großes Unternehmen",
+       "Bereich: Unternehmensfinanzierung",
        "Größe: Kleines Unternehmen",
        "Größe: Kleinstunternehmen",
-       "Größe: Mittleres Unternehmen"
+       "Größe: Mittleres Unternehmen",
+       "Größe: Großes Unternehmen"
       ],
       "applyBeforeStart": false,
-      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMBF/richtlinie-zur-foerderung-von-zuwendungen-fuer-di.html",
+      "url": "https://www.foerderdatenbank.de/FDB/Content/DE/Foerderprogramm/Bund/BMWi/erp-foerderkredit-digitalisierung-865244.html",
       "source": "Förderdatenbank des Bundes, BMWE"
      },
+     "matched": [
+      "digitalisation"
+     ],
+     "general": true,
      "warning": null
     }
    ],

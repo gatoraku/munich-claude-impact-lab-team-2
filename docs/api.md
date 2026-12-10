@@ -37,7 +37,7 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 - **Call it a first look,** and show `note`. It is not a judgement on whether the company qualifies.
 - **Company facts:** `company.facts` with their source and `examples` when there are any, and `company.manualChecks` as links. "unknown" is neutral, so don't colour it red.
 - **Tenders:** `view` is `strong` when the company has won similar contracts, otherwise `possible`. Show `reasons`.
-- **Grants:** `grants[].grant`, with `warning` at the top when there is one.
+- **Grants:** `grants[].grant`, with `warning` at the top when there is one. `matched` says why it is shown. Put those with `general: true` in their own group, such as "Useful for most companies".
 - **Next step:** turn `detailsNeeded` into a short form. Each question has an `input` type, `options` or a `unit`, and a `why` line. Let the user skip any of them. `askedBy` says how many of the shown tenders ask for it.
 
 ## What to show for each match

@@ -6,7 +6,7 @@ import awardData from "../data/awards.json";
 import grantData from "../data/grants.json";
 import { competitionFor, withoutLegalForm } from "./competition";
 import { checkCompany, type CompanyCheck } from "./credibility";
-import { grantWarning, rankGrants } from "./grants";
+import { grantWarning, matchGrants } from "./grants";
 import { mergeTenders, oncePerTitle, searchSaved, searchTenders } from "./ted";
 import type { Award, Competition, Grant, Profile, SearchGoal, Tender } from "./types";
 
@@ -35,7 +35,8 @@ export interface DetailRequest {
 export interface FirstLook {
   company: CompanyCheck;
   tenders: FirstLookTender[];
-  grants: { grant: Grant; warning: string | null }[];
+  /** matched: the words that led to this grant. general: a broad programme many firms can use, whatever the project. */
+  grants: { grant: Grant; matched: string[]; general: boolean; warning: string | null }[];
   detailsNeeded: DetailRequest[];
   note: string;
 }
@@ -126,8 +127,12 @@ export async function firstLook(
   const open = oncePerTitle(mergeTenders(found, saved));
   const tenders = searchSaved(input.purpose, open, { limit: limit + 3, today }) // a few spares, so a better length can win
     .map((hit) => view(hit.tender, hit.matched, input.companyName, input, awards)).sort((a, b) => rank(a) - rank(b)).slice(0, limit);
-  const funding = rankGrants(wanted, grants, today, { goal: input }).slice(0, limit * 2)
-    .map((grant) => ({ grant, warning: grantWarning(grant) }))
+  // What the user typed wins. Otherwise the company's own Impressum tells us the state, which decides many grants.
+  const place = input.city?.trim()
+    ? { city: input.city }
+    : { city: company.imprint?.town, postcode: company.imprint?.postcode, registerCity: company.imprint?.registerCourt };
+  const funding = matchGrants(input.purpose, grants, place, { today, limit: limit * 2 })
+    .map((hit) => ({ ...hit, warning: grantWarning(hit.grant) }))
     .sort((a, b) => Number(!!a.warning) - Number(!!b.warning)).slice(0, limit);
   return { company, tenders, grants: funding, detailsNeeded: detailsNeeded(tenders.map((t) => t.tender), funding.map((f) => f.grant)), note: NOTE };
 }
