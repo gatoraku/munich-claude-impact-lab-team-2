@@ -194,7 +194,7 @@ export default function Buyer() {
                 {market && market.typicalBids !== null && (
                   <div className={css.numbers}>
                     {market.ownHistory && <NumberBox icon={Landmark} value={percent(market.ownHistory.singleBidShare)} word="Only one bid, your office" onClick={() => setNumbers(true)} />}
-                    {market.singleBidShare !== null && <NumberBox icon={Gavel} value={percent(market.singleBidShare)} word="Only one bid, similar contracts" onClick={() => setNumbers(true)} />}
+                    {market.singleBidShare !== null && <NumberBox icon={Gavel} value={percent(market.singleBidShare)} word="Only one bid, similar lots" onClick={() => setNumbers(true)} />}
                     <NumberBox icon={Users} value={String(market.typicalBids)} word="Bids are typical" onClick={() => setNumbers(true)} />
                   </div>
                 )}
