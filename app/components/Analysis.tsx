@@ -1,5 +1,5 @@
 "use client";
-import { ArrowUp, CalendarClock, CircleHelp, Coins, Compass, FileText, Landmark } from "lucide-react";
+import { ArrowUp, Building2, MapPin, Wrench, CalendarClock, CircleHelp, Coins, Compass, FileText, Landmark } from "lucide-react";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { MatrixRow } from "@/lib/matrix";
 import { FlowGraph } from "./motion/FlowGraph";
@@ -32,6 +32,7 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
   const stats = pipelineStats(rows);
   const servicesLine = profileLines.find((l) => l.startsWith("Services:"));
   const serviceList = useMemo(() => (servicesLine ? servicesLine.slice("Services:".length).split(",").map((x) => x.trim()).filter(Boolean) : NO_SERVICES), [servicesLine]);
+  const city = profileLines.find((l) => l.startsWith("City:"))?.slice("City:".length).split(",")[0].replace(/\d+/g, "").trim();
   const topServices = serviceList.slice(0, 3);
   const rowById = useMemo(() => new Map(rows.map((r) => [r.id, r])), [rows]);
   const view = useMemo(() => (data ? buildGraphView(data, serviceList, rows, true) : null), [data, serviceList, rows]);
@@ -43,11 +44,11 @@ export function Analysis({ company, profileLines = [], rows, litId = null, onLit
   return (
     <section className="analysis" aria-labelledby="analysis-head">
       <h2 id="analysis-head" className="rule-title"><span>How we analysed it</span></h2>
-      <p className="analysis-companyline">
-        <strong>{company || "Your company"}</strong>
-        {profileLines.filter((l) => l !== servicesLine).map((l) => <span key={l}> · {l}</span>)}
-        {topServices.length > 0 && <span> · Top services: {topServices.join(", ")}</span>}
-      </p>
+      <div className="company-strip">
+        <strong><Building2 size={20} aria-hidden="true" />{company || "Your company"}</strong>
+        {city && <span><MapPin size={16} aria-hidden="true" />{city}</span>}
+        {topServices.slice(0, 2).map((s) => <span key={s} title={s}><Wrench size={16} aria-hidden="true" />{s.replace(/\s*\(.*$/, "").replace(/ (for|and) .*$/, "")}</span>)}
+      </div>
       {failed && <p role="alert">The database graph data could not be loaded. The table above still holds every result.</p>}
       {!data && !failed && <p role="status">Loading the database graph…</p>}
       {data && view && (
