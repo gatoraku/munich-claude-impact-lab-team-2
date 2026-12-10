@@ -114,6 +114,6 @@
 .scene { display: flex; align-items: flex-end; gap: clamp(8px, 2vw, 24px); }
 .scene > :last-child { flex: 1; min-width: 0; }
 .indep { margin: 0.6rem 0 0; font-size: 0.8125rem; line-height: 1.4; color: #5A6673; } /* muted ink: 5.61:1 on paper, see contrast.md */
-/* On the navy hero/act bands the paper-ink colour fails contrast; lift to story ink-2 (8.49:1 on navy), same words. */
+/* The hero and act bands are light now: a darker ink keeps the line easy to read (over 7:1). */
 :global(.hero-pile) .indep,
-:global(.act) .indep { color: #A8B6D4; }
+:global(.act) .indep { color: #46525E; }

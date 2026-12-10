@@ -26,7 +26,7 @@
 :where(.theme) button { cursor: pointer; } :where(.theme) button:disabled { cursor: not-allowed; opacity: .55; }
 .theme :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-.head { flex: none; width: 100%; max-width: 1320px; margin: 0 auto; padding: 1.25rem var(--s6) 0; } .head > header { margin-bottom: 0; }
+.head { flex: none; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 var(--s6); } .head > header { margin-bottom: 0; }
 
 .band { display: grid; gap: var(--s2); } .band p { margin: 0; }
 

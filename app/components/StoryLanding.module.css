@@ -257,3 +257,26 @@
 .stage svg { color: var(--accent); }
 .stage + .read { margin-top: 0.5rem; }
 @media (max-width: 640px) { .reading :global(.hero-sample-body) { grid-template-columns: 1fr; height: auto; } .reading :global(.hero-sample-shot) { height: 200px; } .reading :global(.hero-sample-text) { height: 130px; } }
+
+/* The website field and its button stand apart. */
+.heroForm :global(.hero-field) { align-items: flex-end; gap: 0.75rem; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }
+.heroForm :global(.hero-field):focus-within { box-shadow: none; }
+.heroForm :global(.hero-label) > span { padding: 0 0 0.4rem 0.2rem; font-size: 0.875rem; }
+.heroForm :global(.hero-label) input { min-height: 60px; padding: 0 1.1rem; background: #fff; border: 1px solid #CFD8DE; border-radius: 14px; box-shadow: var(--c-shadow); }
+.heroForm :global(.hero-label) input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 85, 110, 0.18); }
+.heroForm :global(.btn.hero-btn) { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 60px; padding: 0 1.6rem; border-radius: 14px; box-shadow: 0 10px 22px -12px rgb(47 85 110 / 0.7); }
+@media (max-width: 640px) { .heroForm :global(.btn.hero-btn) { width: 100%; min-height: 54px; } }
+/* Tidier example card. */
+.quote mark > span { display: none; }
+.join { margin: 1.4rem 0 1.25rem; }
+.moment .check { padding: 1rem 0; } .moment .ev { color: var(--muted); }
+.moment .foot { margin-top: 0; padding-top: 0.9rem; }
+@media (max-width: 640px) { .join > div > span { display: none; } }
+/* From Hugo's build/story-modern, in our colours: the drifting grid and the glow behind Max. */
+.hero { position: relative; } .hero > :not(.grid) { position: relative; z-index: 1; }
+.grid { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55; background-image: linear-gradient(to right, #DCE5EA 1px, transparent 1px), linear-gradient(to bottom, #DCE5EA 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(90% 34rem at 50% 0, #000 20%, transparent 75%); mask-image: radial-gradient(90% 34rem at 50% 0, #000 20%, transparent 75%); animation: drift 32s linear infinite; }
+@keyframes drift { to { background-position: 48px 48px, 48px 48px; } }
+.orb { position: relative; display: inline-flex; isolation: isolate; }
+.orb::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: 190%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1) 45%, transparent 70%); animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: translate(-50%, -50%) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .grid, .orb::before { animation: none; } }

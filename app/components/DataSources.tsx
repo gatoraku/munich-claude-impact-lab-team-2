@@ -8,6 +8,46 @@ import { useInView } from "./motion/useInView";
 interface Source { name: string; note?: string }
 interface Country { code: string; flag: string; name: string; beta?: boolean; count: string; sources: Source[] }
 
+/** A cheap SVG arc "globe" motif (aceternity 3d-globe, rebuilt flat): the five source regions as
+ *  points on a stylised meridian grid, each joined by an arc to the central search node. No 3D
+ *  library, pure SVG; decorative only (aria-hidden) — the country facts live in the grid below. */
+function ArcGlobe() {
+  // Hand-placed points on a 320x180 field, roughly west->east: US, CA, UK, EU, DE.
+  const hub = { x: 160, y: 150 };
+  const pts: { x: number; y: number; code: string; beta?: boolean }[] = [
+    { x: 54, y: 70, code: "US", beta: true },
+    { x: 92, y: 44, code: "CA", beta: true },
+    { x: 188, y: 40, code: "UK", beta: true },
+    { x: 226, y: 58, code: "EU" },
+    { x: 262, y: 78, code: "DE" },
+  ];
+  const arc = (p: { x: number; y: number }) => {
+    const mx = (hub.x + p.x) / 2, my = (hub.y + p.y) / 2 - 46; // lift the control point for a globe-like curve
+    return `M${hub.x} ${hub.y} Q${mx} ${my} ${p.x} ${p.y}`;
+  };
+  return (
+    <svg className="ds-globe" viewBox="0 0 320 180" aria-hidden="true" role="presentation">
+      {/* stylised meridians/parallels — a hint of a globe, not a map */}
+      <g className="ds-globe-grid">
+        <ellipse cx="160" cy="92" rx="138" ry="78" />
+        <ellipse cx="160" cy="92" rx="92" ry="78" />
+        <ellipse cx="160" cy="92" rx="46" ry="78" />
+        <line x1="22" y1="92" x2="298" y2="92" />
+        <path d="M22 92 Q160 20 298 92" />
+        <path d="M22 92 Q160 164 298 92" />
+      </g>
+      {pts.map((p, i) => (
+        <path key={"a" + p.code} className="ds-globe-arc" pathLength={1} style={{ ["--i" as string]: i }} d={arc(p)} />
+      ))}
+      {pts.map((p) => (
+        <circle key={"p" + p.code} className={"ds-globe-pt" + (p.beta ? " ds-globe-beta" : "")} cx={p.x} cy={p.y} r={p.beta ? 3 : 4} />
+      ))}
+      {pts.map((p) => <text key={"t" + p.code} x={p.x} y={p.y - 9} textAnchor="middle">{p.code}</text>)}
+      <circle className="ds-globe-hub" cx={hub.x} cy={hub.y} r="5.5" />
+    </svg>
+  );
+}
+
 // Real sources, grouped by country exactly as data/README.md lists them.
 const COUNTRIES: Country[] = [
   {
@@ -85,6 +125,8 @@ export function DataSources() {
       <p className="ds-kicker"><Database size={14} aria-hidden="true" /> WHERE WE LOOK</p>
       <h2 id="ds-head" className="ds-head">Grants and public tenders, across borders.</h2>
       <p className="ds-sub">We cover Germany, the EU, the United Kingdom, the United States and Canada, from official sources.</p>
+
+      <ArcGlobe />
 
       <ul className="ds-stats" aria-label="What is in the snapshot">
         {STATS.map((s, i) => (

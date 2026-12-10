@@ -9,7 +9,7 @@ import { Analysis } from "./Analysis";
 import { StatusMark } from "./ui";
 import { DataSources } from "./DataSources";
 import { WaysToUse } from "./WaysToUse";
-import { ArrowRight, ExternalLink, FileSearch, ListOrdered, Workflow, Globe, ListChecks, PencilLine, Rocket, UserRoundCheck } from "lucide-react";
+import { ArrowRight, ExternalLink, FileSearch, ListOrdered, Workflow, Globe, ListChecks, PencilLine, Rocket } from "lucide-react";
 import Max from "./max/Max";
 import css from "./StoryLanding.module.css";
 
@@ -50,27 +50,22 @@ const shown = [grant.marks.find((m) => m.status === "met"), grant.marks.find((m)
 const host = ex.address.replace("https://", "");
 
 // Words to tint in the official sentences. A phrase that is not in the sentence is skipped.
-const TINTS = [{ text: "innovativen Produkts" }, { text: "zivilen Zwecken" }, { text: "kleine und mittlere Unternehmen" }];
+const TINTS = [{ text: "innovativen Produkts" }, { text: "zivilen Zwecken" }];
 
 function HeroMoment() {
   return (
     <figure className={css.moment} aria-label="Example: one requirement, checked against a company profile">
       <div className={css.bar}><Globe size={16} aria-hidden="true" />{host}<span>Max reads the website</span></div>
       <div className={css.reading}><PreviewSample /></div>
-      <p className={css.stage}><UserRoundCheck size={16} aria-hidden="true" /> Claude fills in the profile</p>
-      <ul className={css.read} aria-label="What we read">
-        <li style={{ ["--i" as string]: 0 }}>{ex.profile.companyName}</li>
-        {ex.profile.city && <li style={{ ["--i" as string]: 1 }}>{ex.profile.city}</li>}
-        <li style={{ ["--i" as string]: 2 }}>Cryostats for quantum devices</li>
-      </ul>
-      <div className={css.join}><FlowLine from="Company" to="Official text" verb="Checked against" /></div>
+      <div className={css.join}><FlowLine from={ex.profile.companyName} to="Official text" verb="Checked against" /></div>
       <p className={css.grant}>{grant.title}</p>
       {shown.map((m, i) => (
         <div key={m.requirement} className={css.check} style={{ ["--i" as string]: 3 + i * 2 }}>
           <StatusMark cell={{ status: m.status, note: m.requirement } as Parameters<typeof StatusMark>[0]["cell"]} />
           <p className={css.req}>{m.requirement}</p>
-          <div className={css.quote} lang="de"><ReaderSweep text={m.quote} phrases={TINTS} /></div>
-          <p className={css.ev}><b>{m.status === "met" ? "Your profile: " : "Still open: "}</b>{m.evidence}</p>
+          {m.status === "met"
+            ? <div className={css.quote} lang="de"><ReaderSweep text={m.quote} phrases={TINTS} /></div>
+            : <p className={css.ev}>Still open: team size, turnover and owners.</p>}
         </div>
       ))}
       <figcaption className={css.foot}>
@@ -91,6 +86,7 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
   return (
     <div className={"story " + css.root}>
       <section className={css.hero} aria-label="Start">
+        <span className={css.grid} aria-hidden="true" />
         <div className={css.heroGrid}>
           <div className={css.heroForm + " hero-pile"}>
             {heroForm}
@@ -145,7 +141,7 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
 
       <section className={css.close} aria-labelledby="close-h">
         <p className={css.closeLabel}><Rocket size={14} aria-hidden="true" /> TRY IT</p>
-        <span aria-hidden="true"><Max pose="wave" look="pip" size={72} /></span>
+        <span className={css.orb} aria-hidden="true"><Max pose="wave" look="pip" size={72} /></span>
         <h2 id="close-h">Give us your website. Try it yourself.</h2>
         <p>We read your public pages as plain text. No login needed.</p>
         <a href="#start-field"><Globe size={18} aria-hidden="true" /> Enter your website <ArrowRight size={18} aria-hidden="true" /></a>
