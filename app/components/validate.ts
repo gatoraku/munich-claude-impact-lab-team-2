@@ -1,5 +1,6 @@
 // Checks every field the screens read, so a malformed API answer or saved session never reaches the UI.
 import { EXPERT_COLUMNS, KEYWORD_COLUMNS, type MatrixRow } from "@/lib/matrix";
+import type { Recommendation, StandardCheck, WatchItem } from "@/lib/funding";
 import type { Profile } from "@/lib/types";
 
 export const WRONG = "The answer looked wrong, please try again";
@@ -41,6 +42,25 @@ export function validateMatrix(data: unknown): asserts data is { rows: MatrixRow
   if (!isObj(data) || !Array.isArray(data.rows) || !isStrArr(data.notes) || !data.rows.every(isRow)) throw new Error(WRONG);
 }
 
+// ---------- the funding expert's cards (standard check, watch list, recommendations) ----------
+
+/** Sent by /api/matrix next to the rows when the grants check worked. Missing in older answers and the saved examples. */
+export interface Expert { standard: StandardCheck[]; watchList: WatchItem[]; recommendations: Recommendation[] }
+
+const isLink = (l: unknown) => isObj(l) && isStr(l.label) && isStr(l.url);
+const keep = <T,>(v: unknown, ok: (x: Obj) => boolean): T[] => (Array.isArray(v) ? v.filter((x) => isObj(x) && ok(x)) : []) as T[];
+
+/** The expert's cards from an answer or a saved session, sound items only; null when there is nothing to show. */
+export function expertOf(data: unknown): Expert | null {
+  if (!isObj(data)) return null;
+  const e: Expert = {
+    standard: keep<StandardCheck>(data.standard, (s) => isStr(s.id) && isStr(s.name) && oneOf(s.status, ["fits", "does not fit", "ask"]) && isStr(s.reason) && isStr(s.right) && isStrArr(s.terms) && isStr(s.link)),
+    watchList: keep<WatchItem>(data.watchList, (w) => isStr(w.id) && isStr(w.name) && isStr(w.expected) && isStr(w.certainty) && isStr(w.note) && isStr(w.source) && Array.isArray(w.links) && w.links.every(isLink)),
+    recommendations: keep<Recommendation>(data.recommendations, (r) => isStr(r.id) && isStr(r.title) && isStr(r.action) && oneOf(r.kind, ["urgent", "tip", "question"])),
+  };
+  return e.standard.length || e.watchList.length || e.recommendations.length ? e : null;
+}
+
 // ---------- saved session (sessionStorage), versioned ----------
 
 export const SAVED_VERSION = 1;
@@ -59,7 +79,7 @@ export function readSaved<T>(raw: string | null): T | null {
     && (profile === null || isProfile(profile))
     && (rows === null || (Array.isArray(rows) && rows.every(isRow)))
     && isStrArr(notes);
-  return ok ? ({ start, answers, profile, rows, notes } as T) : null;
+  return ok ? ({ start, answers, profile, rows, notes, expert: expertOf(o.expert) } as T) : null;
 }
 
 // ---------- per-record source details ----------

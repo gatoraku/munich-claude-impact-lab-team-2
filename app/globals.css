@@ -256,6 +256,9 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .watch { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
 .watch a { font-weight: 600; }
 .watch p { margin: 0.15rem 0 0; font-size: var(--text-sm); color: var(--ink-2); }
+.expert-list p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.expert-tag { font-size: var(--text-xs); color: var(--ink-2); }
+.recs-live { margin-top: 1rem; }
 .recs { margin-top: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
 .recs summary { padding: 0.875rem 1.25rem; min-height: 44px; font-weight: 600; cursor: pointer; border-radius: var(--r-lg); }
 .recs ol { margin: 0; padding: 0 1.25rem 1.25rem 2.75rem; display: grid; gap: 0.5rem; font-size: var(--text-sm); }

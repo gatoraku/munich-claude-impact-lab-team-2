@@ -3,7 +3,7 @@ import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react
 import { useSearchParams } from "next/navigation";
 import type { Cell, MatrixRow } from "@/lib/matrix";
 import { KEYWORD_HIT, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
-import { langOf, licenceOf } from "./validate";
+import { langOf, licenceOf, type Expert } from "./validate";
 import { Star } from "./Stars";
 import { findQuote } from "./quote";
 import { exportFileName, matrixToMarkdown } from "@/lib/export";
@@ -20,6 +20,7 @@ const FILTERS = {
   fit: [["all", "Any fit"], ["fits", "Likely or possible fit"], ["likely", "Good possible fit"], ["possible", "Possible fit"], ["unlikely", "Probably not a fit"], ["unknown", "Can't tell yet"]],
 } as const;
 const LEVEL: Record<string, string> = { eu: "EU", federal: "Federal", state: "State" };
+const CHECK_STATUS: Record<Expert["standard"][number]["status"], string> = { fits: "Basic rules match", ask: "To confirm", "does not fit": "Does not fit" };
 const RECOMMENDATIONS: [string, string][] = [
   ["Do research and make it visible", "Run development as planned projects with a novelty claim and a technical risk, and show it publicly."],
   ["Think European", "Find a partner in another European country and check EU calls such as Eurostars alongside German ones."],
@@ -49,7 +50,7 @@ function ExpertCellView({ row, colKey, cell }: { row: MatrixRow; colKey: keyof M
   );
 }
 
-export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: { rows: MatrixRow[]; notes: string[]; company: string; purpose?: string; profileLines?: string[]; onEdit: () => void }) {
+export function Matrix({ rows, notes, expert = null, company, purpose, profileLines, onEdit }: { rows: MatrixRow[]; notes: string[]; expert?: Expert | null; company: string; purpose?: string; profileLines?: string[]; onEdit: () => void }) {
   const q = useSearchParams();
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { headingRef.current?.focus(); }, []);
@@ -254,10 +255,29 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
       <div className="star-divider" aria-hidden="true"><Star size={12} /><Star size={12} /><Star size={12} /></div>
 
       <div className="below">
+        {!!expert?.standard.length && (
+          <section className="card" aria-labelledby="standard">
+            <h2 id="standard">Always worth checking</h2>
+            <ul className="watch expert-list">
+              {expert.standard.map((c) => (
+                <li key={c.id}>
+                  <SafeLink href={c.link}>{c.name}</SafeLink> <span className="expert-tag">{CHECK_STATUS[c.status]} · {c.right}</span>
+                  <p title={[c.reason, ...c.terms].join(" ")}>{c.reason}{c.terms[0] ? " " + c.terms[0] : ""}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section className="card" aria-labelledby="watch">
-          <h2 id="watch">Watch list: prepare now</h2>
-          {watch.length === 0 ? <p className="muted">No paused programmes in these results.</p> : (
-            <ul className="watch">
+          <h2 id="watch">Watch list – prepare now</h2>
+          {watch.length === 0 && !expert?.watchList.length ? <p className="muted">No paused programmes in these results.</p> : (
+            <ul className="watch expert-list">
+              {expert?.watchList.map((w) => (
+                <li key={w.id}>
+                  <SafeLink href={w.links[0]?.url ?? w.source}>{w.name}</SafeLink>
+                  <p title={w.note + " " + w.prepare}>Expected: {w.expected} ({w.certainty}). {w.note}</p>
+                </li>
+              ))}
               {watch.map((r) => (
                 <li key={r.id}>
                   <SafeLink href={r.url}>{r.title}</SafeLink>
@@ -275,10 +295,19 @@ export function Matrix({ rows, notes, company, purpose, profileLines, onEdit }: 
         </section>
       </div>
 
-      <details className="recs">
-        <summary>Eleven ways to open up more funding</summary>
-        <ol>{RECOMMENDATIONS.map(([t, d]) => <li key={t}><strong>{t}.</strong> {d}</li>)}</ol>
-      </details>
+      {expert?.recommendations.length ? (
+        <section className="card recs-live" aria-labelledby="more-funding">
+          <h2 id="more-funding">How to get more funding</h2>
+          <ul className="watch expert-list">
+            {expert.recommendations.map((r) => <li key={r.id}><p title={r.action}><strong>{r.title}.</strong> {r.action}</p></li>)}
+          </ul>
+        </section>
+      ) : (
+        <details className="recs">
+          <summary>Eleven ways to open up more funding</summary>
+          <ol>{RECOMMENDATIONS.map(([t, d]) => <li key={t}><strong>{t}.</strong> {d}</li>)}</ol>
+        </details>
+      )}
     </div>
   );
 }

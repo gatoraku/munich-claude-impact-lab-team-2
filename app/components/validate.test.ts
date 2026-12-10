@@ -2,7 +2,8 @@ import { expect, test } from "bun:test";
 import { sampleProfile, sampleRows } from "./fixture";
 import { SAVED_EXAMPLES } from "./saved/examples";
 import { HEAD_LINKS } from "./links";
-import { hostOf, langOf, licenceOf, readSaved, SAVED_VERSION, validateMatrix, validateProfile, WRONG } from "./validate";
+import { recommendations, standardCheck, watchList } from "@/lib/funding";
+import { expertOf, hostOf, langOf, licenceOf, readSaved, SAVED_VERSION, validateMatrix, validateProfile, WRONG } from "./validate";
 
 const good = () => ({ rows: structuredClone(sampleRows), notes: [] as string[] });
 
@@ -63,4 +64,13 @@ test("licence only for the Förderdatenbank, host and language per record", () =
 
 test("header links point at the three pages from main", () => {
   expect(HEAD_LINKS.map(([p]) => p)).toEqual(["/", "/map", "/calls", "/join", "/buyer"]);
+});
+
+test("expert cards: real ones pass, missing or broken ones degrade to null", () => {
+  const e = expertOf({ standard: standardCheck(sampleProfile), watchList: watchList(), recommendations: recommendations(sampleProfile) });
+  expect(e?.standard.length).toBe(4);
+  expect(e?.watchList.length).toBe(watchList().length);
+  expect(expertOf({ rows: [], notes: [] })).toBeNull(); // saved examples have no expert cards
+  expect(expertOf({ standard: [{ name: 1 }], watchList: "x" })).toBeNull();
+  for (const ex of SAVED_EXAMPLES) expect(expertOf(ex)).toBeNull();
 });

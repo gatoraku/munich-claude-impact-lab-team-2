@@ -28,6 +28,8 @@ export function POST(req: Request) {
     }
     if (t.status === "fulfilled") rows.push(...t.value.matches.map((m) => tenderRow(m, profile, today)));
     else { console.error(t.reason); notes.push("Tenders could not be checked just now."); }
-    return { rows: sortRows(rows).map((r) => ({ ...r, title: englishName(r) })), notes };
+    // The funding expert's cards (standard check, watch list, recommendations) go to the screen below the table.
+    const expert = g.status === "fulfilled" ? { standard: g.value.standard, watchList: g.value.watchList, recommendations: g.value.recommendations } : {};
+    return { rows: sortRows(rows).map((r) => ({ ...r, title: englishName(r) })), notes, ...expert };
   });
 }

@@ -12,7 +12,7 @@ import type { PreviewPage } from "@/lib/preview";
 import { validPages } from "./motion/scan";
 import SAVED_PREVIEWS from "./saved/previews.json";
 import { Button, SafeLink, setQuery } from "./ui";
-import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
+import { expertOf, readSaved, SAVED_VERSION, validateMatrix, validateProfile, type Expert } from "./validate";
 import { LandingHero, LandingStory } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteHead } from "./SiteHead";
@@ -26,7 +26,7 @@ type YesNo = "" | (typeof YES_NO)[number][0];
 
 interface Start { url: string; companyName: string; purpose: string; purposeText: string; duration: string; text: string }
 interface Answers { started: YesNo; group: YesNo; deMinimis: YesNo; deMinimisAmount: string }
-interface Saved { start: Start; profile: Profile | null; answers: Answers; rows: MatrixRow[] | null; notes: string[] }
+interface Saved { start: Start; profile: Profile | null; answers: Answers; rows: MatrixRow[] | null; notes: string[]; expert?: Expert | null }
 
 const EMPTY: Saved = {
   start: { url: "", companyName: "", purpose: "", purposeText: "", duration: "", text: "" },
@@ -92,7 +92,7 @@ export function App() {
   useEffect(() => {
     if (!ready || !demo) return;
     if (step !== "start" && !s.profile) setS((p) => ({ ...p, profile: sampleProfile }));
-    if (step === "matrix" && !s.rows) setS((p) => ({ ...p, rows: sampleRows, notes: ["Demo data: these rows are examples, not a real check."] }));
+    if (step === "matrix" && !s.rows) setS((p) => ({ ...p, rows: sampleRows, notes: ["Demo data: these rows are examples, not a real check."], expert: null }));
   }, [ready, demo, step, s.profile, s.rows]);
   useEffect(() => {
     if (!busy) return;
@@ -106,7 +106,7 @@ export function App() {
   const showSaved = (ex: SavedExample) => {
     const [purpose, ...rest] = ex.goal.purpose.split(": ");
     setS((p) => ({
-      ...p, profile: ex.profile, rows: ex.rows, notes: ex.notes,
+      ...p, profile: ex.profile, rows: ex.rows, notes: ex.notes, expert: expertOf(ex),
       start: { ...p.start, url: ex.address, companyName: ex.profile.companyName, purpose: PURPOSES.includes(purpose) ? purpose : "", purposeText: PURPOSES.includes(purpose) ? rest.join(": ") : ex.goal.purpose, duration: ex.goal.durationMonths ? String(ex.goal.durationMonths) : "" },
     }));
     setSavedLabel(SAVED_LABEL);
@@ -199,7 +199,7 @@ export function App() {
       if (signal.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
       validateMatrix(res);
       setSavedLabel("");
-      setS((p) => ({ ...p, profile, rows: res.rows, notes: res.notes }));
+      setS((p) => ({ ...p, profile, rows: res.rows, notes: res.notes, expert: expertOf(res) }));
       go("matrix");
     } catch (err) {
       if ((err as Error).name === "AbortError") { setError(abortMessage()); return; }
@@ -407,7 +407,7 @@ export function App() {
       {screen === "matrix" && s.rows && s.profile && (
         <>
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
-          <Matrix rows={s.rows} notes={s.notes} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
+          <Matrix rows={s.rows} notes={s.notes} expert={s.expert ?? null} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
             profileLines={[
               s.profile.city ? "City: " + s.profile.city + (s.profile.country ? ", " + s.profile.country : "") : "",
               "Size: " + (SIZES.find(([v]) => v === s.profile!.size)?.[1] ?? "Not sure yet"),
