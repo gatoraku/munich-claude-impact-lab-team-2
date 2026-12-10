@@ -1,0 +1,112 @@
+// The shared contract. Change it only together with everyone who uses it.
+
+export type CompanySize = "micro" | "small" | "medium" | "large" | "unknown";
+
+export interface Reference {
+  client: string;
+  description: string;
+  publicSector: boolean;
+}
+
+/** The company's "CV", drafted by Claude and corrected by the user. */
+export interface Profile {
+  companyName: string;
+  website: string | null;
+  summary: string;
+  services: string[];
+  technologies: string[];
+  city: string | null;
+  country: string | null;
+  size: CompanySize;
+  references: Reference[];
+  certifications: string[];
+  languages: string[];
+  /** Questions the website did not answer, in plain English. */
+  openQuestions: string[];
+}
+
+/** An open call for bids from TED. Text is in the notice's original language, usually German. */
+export interface Tender {
+  id: string; // TED publication number, e.g. "858213-2026"
+  title: string;
+  titleEn: string | null;
+  buyer: string;
+  buyerCity: string | null;
+  publishedAt: string; // YYYY-MM-DD
+  deadline: string; // YYYY-MM-DD, the latest open lot deadline
+  cpv: string[];
+  descriptions: string[];
+  selectionCriteria: string[]; // what bidders must prove; may be empty
+  awardCriteria: string[];
+  estimatedValueEur: number | null;
+  url: string;
+}
+
+/** A past award notice from TED. */
+export interface Award {
+  id: string;
+  title: string;
+  buyer: string;
+  publishedAt: string;
+  cpv: string[];
+  winners: { name: string; size: CompanySize; city: string | null }[];
+  /** Number of tenders received, one entry per lot result that reports it. */
+  bidCounts: number[];
+  url: string;
+}
+
+export type MarkStatus = "met" | "missing" | "ask";
+
+export interface RequirementMark {
+  requirement: string; // short, plain English
+  status: MarkStatus;
+  /** Word-for-word text from the notice. Code drops any mark whose quote is not really there. */
+  quote: string;
+  /** Why we think so, from the company profile. */
+  evidence: string;
+  /** True when a bidder is excluded without it. */
+  mandatory: boolean;
+}
+
+export interface Tip {
+  action: string;
+  why: string;
+  impact: "high" | "medium" | "low";
+}
+
+export interface Competitor {
+  name: string;
+  size: CompanySize;
+  city: string | null;
+  wins: number;
+  examples: { awardId: string; title: string; buyer: string; publishedAt: string; url: string }[];
+}
+
+export interface Competition {
+  competitors: Competitor[]; // most relevant first, max 5
+  typicalBids: number | null; // median bids per lot in similar awards
+  singleBidShare: number | null; // 0..1
+  similarAwards: number; // how many awards this is based on
+  basis: string; // plain-English note on how "similar" was decided
+}
+
+export interface Chance {
+  level: "low" | "medium" | "high" | "unknown";
+  reasons: string[];
+}
+
+export interface TenderMatch {
+  tender: Tender;
+  score: number | null; // 0..100, null when the notice lists no requirements we can check
+  summary: string; // one or two sentences on the fit
+  marks: RequirementMark[];
+  tips: Tip[];
+  competition: Competition;
+  chance: Chance;
+}
+
+// API: POST /api/profile {url?: string, text?: string} -> Profile
+// API: POST /api/match   {profile: Profile}            -> {matches: TenderMatch[]}
+// Errors: any non-2xx returns {error: string}, safe to show to the user.
+export interface MatchResponse { matches: TenderMatch[] }
+export interface ApiError { error: string }

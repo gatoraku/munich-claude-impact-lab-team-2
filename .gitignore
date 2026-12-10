@@ -30,3 +30,7 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
