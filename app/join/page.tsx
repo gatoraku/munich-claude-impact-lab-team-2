@@ -1,6 +1,6 @@
 "use client";
 // For companies: publish a profile in three short steps, so that public offices can find you.
-import { ArrowLeft, ArrowRight, Building2, CalendarClock, Check, ChevronRight, CircleCheck, FileText, Globe, Handshake, IdCard, Info, ListChecks, LoaderCircle, MapPin, Megaphone, Search, ShieldCheck, Trash2, TriangleAlert, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, CalendarClock, Check, ChevronRight, CircleCheck, FileText, Globe, Handshake, IdCard, Info, ListChecks, LoaderCircle, MapPin, Megaphone, Search, ShieldCheck, Sparkles, Trash2, TriangleAlert, UserPlus, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Company } from "@/lib/registry";
@@ -17,6 +17,11 @@ import { TagField } from "./TagField";
 const EMPTY = { name: "", website: "", city: "", size: "small" as Company["size"], services: [] as string[], about: "", interests: [] as string[], references: [] as string[], certificates: [] as string[], openToPartners: true, mayPublish: false };
 const SIZES = { micro: "1 to 9", small: "10 to 49", medium: "50 to 249", large: "250 or more" } as const;
 const STEPS = ["Website", "Interests", "Check and publish"];
+const WHY: [LucideIcon, string, string][] = [
+  [Megaphone, "Offices find you", "They see who could do the work"],
+  [Handshake, "Partners find you", "Bid together when one point is missing"],
+  [Trash2, "You stay in control", "Free. Remove it later in this browser"],
+];
 const cut = (all: string[], items: number) => [...new Set(all.map((x) => x.trim().slice(0, 150)).filter(Boolean))].slice(0, items);
 const berlinDay = (time: Date) => time.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const joinedText = (iso: string) => (berlinDay(new Date(iso)) === berlinDay(new Date()) ? "Joined today" : `Joined ${new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" })}`);
@@ -88,22 +93,28 @@ export default function Join() {
       <div className={`${ui.box} ${css.fields}`} key={step}>
         {step === 0 && (
           <div className={`${ui.field} ${css.wide} ${css.first}`}>
+            <div className={css.lead}>
+              <h2>Start with your website</h2>
+              <p>Claude reads it and fills in your profile. You check everything before it is public.</p>
+            </div>
             <span><Icon of={Globe} /><label htmlFor="website">Website</label></span>
             <div className={css.with}>
               <input ref={website} id="website" aria-describedby="hint" inputMode="url" autoCapitalize="none" value={form.website} maxLength={200} onChange={(e) => { set({ website: e.target.value }); setHint(false); }} placeholder="example.de" />
-              <button type="button" className={ui.button} disabled={!!busy} onClick={fill}><Icon of={ListChecks} />Fill from website</button>
+              <button type="button" className={ui.button} disabled={!!busy} onClick={fill}><Icon of={Sparkles} />Create my profile</button>
             </div>
             <p id="hint" role="status" className={css.hint}>{hint && "Enter a website first."}</p>
           </div>
         )}
         {step === 1 && (
           <>
+            <div className={`${css.lead} ${css.wide}`}><h2>What are you looking for?</h2><p>Offices and partners see this first.</p></div>
             <div className={css.wide}><TagField word="Interests" hint="What you look for" icon={Search} required max={4} length={70} values={form.interests} onChange={(interests) => set({ interests })} /></div>
             <label className={`${css.check} ${css.wide}`}><input type="checkbox" checked={form.openToPartners} onChange={(e) => set({ openToPartners: e.target.checked })} /><Icon of={Handshake} />Open to partners</label>
           </>
         )}
         {step === 2 && (
           <>
+            <div className={`${css.lead} ${css.wide}`}><h2>Check your profile</h2><p>Correct what is wrong, then publish it.</p></div>
             <label className={ui.field}><span><Icon of={Building2} />Name</span><input required minLength={2} value={form.name} maxLength={120} onChange={(e) => set({ name: e.target.value })} /></label>
             <div className={css.pair}>
               <label className={ui.field}><span><Icon of={MapPin} />City</span><input value={form.city} maxLength={80} onChange={(e) => set({ city: e.target.value })} /></label>
@@ -126,11 +137,11 @@ export default function Join() {
         {step > 0 && <button type="button" className={ui.second} onClick={() => setStep(step - 1)}><Icon of={ArrowLeft} />Back</button>}
         {step === 2
           ? <button className={ui.button} disabled={!!busy}><Icon of={UserPlus} />Publish profile</button>
-          : <button className={step === 0 ? ui.second : ui.button} disabled={!!busy}>{step === 0 ? "Fill in myself" : "Next"}<Icon of={ArrowRight} /></button>}
+          : <button className={step === 0 ? ui.second : ui.button} disabled={!!busy}>{step === 0 ? "No website? Fill it in yourself" : "Next"}<Icon of={ArrowRight} /></button>}
       </div>
     </form>
     <aside className={css.side}>
-      <h2>Your public profile</h2><div className={`${ui.box} ${css.card}`}><Card of={{ ...form, interests: form.interests.join(", ") }} /></div>
+      <h2>This is what offices see</h2><Preview of={form} />
     </aside>
     </div>
   );
@@ -151,11 +162,15 @@ export default function Join() {
 
   return (
     <Page>
-      <div className={css.top}><Band title="Let offices find you." /></div>
+      <div className={css.top}>
+        <Band title="Create your company profile" />
+        <p>Public offices look for companies like yours. Show them what you do, in about two minutes.</p>
+        <ul className={css.why}>{WHY.map(([icon, title, text]) => <li key={title}><span className={ui.square}><Icon of={icon} size={20} /></span><span><b>{title}</b>{text}</span></li>)}</ul>
+      </div>
       {error && <p role="alert" className={ui.error}><Icon of={TriangleAlert} />{error}</p>}
       {busy && <p role="status" className={ui.busy}><Icon of={LoaderCircle} />{busy}</p>}
       {joined && tab === "all" && <p role="status" className={ui.done}><Icon of={CircleCheck} />Your profile is public.<Link href="/calls" className={css.next}><Icon of={Megaphone} />See open calls</Link></p>}
-      <Tabs label="Join" value={tab} onChange={setTab} tabs={[{ id: "add", word: "Your profile", icon: UserPlus, panel: add }, { id: "all", word: "Companies", icon: Users, count: all.length, panel: companies }]} />
+      <Tabs label="Join" value={tab} onChange={setTab} tabs={[{ id: "add", word: "Create profile", icon: UserPlus, panel: add }, { id: "all", word: "Companies", icon: Users, count: all.length, panel: companies }]} />
       {shown && (
         <Dialog title={shown.name} icon={Building2} onClose={() => setShown(null)}>
           <div className={css.full}>
@@ -171,6 +186,28 @@ export default function Join() {
         </Dialog>
       )}
     </Page>
+  );
+}
+
+/** The profile as it will look. It fills in while you type; grey lines stand for what is still missing. */
+function Preview({ of: f }: { of: typeof EMPTY }) {
+  const first = f.name.trim().split(/\s+/).slice(0, 2).map((w) => Array.from(w)[0]?.toUpperCase()).join("");
+  const line = (width: string) => <i className={css.ghost} style={{ width }} />;
+  return (
+    <div className={css.preview}>
+      <div className={css.cover} />
+      <div className={css.body}>
+        <span className={css.avatar}>{first || <Icon of={Building2} size={26} />}</span>
+        <b className={css.who}>{f.name || line("60%")}</b>
+        <p className={ui.line}><span><Icon of={MapPin} size={16} />{f.city || "City"}</span><span><Icon of={Users} size={16} />{SIZES[f.size]} people</span></p>
+        {f.about ? <p className={css.about}>{f.about}</p> : <p className={css.about}>{line("100%")}{line("78%")}</p>}
+        <h3><Icon of={ListChecks} size={16} />Services</h3>
+        {f.services.length ? <ul className={ui.tags}>{f.services.slice(0, 5).map((x) => <li key={x} className={ui.tag}>{x}</li>)}</ul> : <p className={css.ghosts}>{line("84px")}{line("120px")}{line("64px")}</p>}
+        <h3><Icon of={Search} size={16} />Looking for</h3>
+        {f.interests.length ? <ul className={ui.tags}>{f.interests.map((x) => <li key={x} className={ui.tag}>{x}</li>)}</ul> : <p className={css.ghosts}>{line("110px")}{line("72px")}</p>}
+        <p className={css.foot}>{f.openToPartners && <span><Icon of={Handshake} size={16} />Open to partners</span>}<span><Icon of={Info} size={16} />Not checked by us</span></p>
+      </div>
+    </div>
   );
 }
 

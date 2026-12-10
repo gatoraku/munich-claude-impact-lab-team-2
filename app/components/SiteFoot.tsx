@@ -51,7 +51,7 @@ export function SiteFoot({ slim = false }: { slim?: boolean }) {
       </div>
       <div className={css.base}>
         <p>{DISCLAIMER}</p>
-        <p className={css.source}><span>MIT licence</span><a href={REPO} className={css.git}><GitHubMark />Source code on GitHub</a></p>
+        <p className={css.source}><span>© 2026 GrantMax · MIT licence</span><a href={REPO} className={css.git}><GitHubMark />Source code on GitHub</a></p>
       </div>
     </footer>
   );

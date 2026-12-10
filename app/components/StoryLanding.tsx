@@ -8,7 +8,6 @@ import { StatusMark } from "./ui";
 import { DataSources } from "./DataSources";
 import { WaysToUse } from "./WaysToUse";
 import Max from "./max/Max";
-import { INDEPENDENCE } from "./max/brand";
 
 // The 7-act scroll: one continuous page that tells HOW THE PRODUCT WORKS and shows the real app
 // steps animating as you scroll. It re-sequences components that already exist (Intro-style pile,
@@ -137,7 +136,6 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
       <section className="story-close">
         <span className="story-close-max" aria-hidden="true"><Max pose="wave" look="pip" size={64} /></span>
         <p className="story-close-line">Your results come with one button: Continue in Claude.</p>
-        <p className="story-close-indep">{INDEPENDENCE} Results are a first reading, not advice.</p>
       </section>
     </div>
   );

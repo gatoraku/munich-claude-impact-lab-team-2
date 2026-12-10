@@ -1006,3 +1006,4 @@ body { overflow-x: clip; }
 .review-side .q-title { font: 600 1.0625rem/1.35 var(--font-serif); }
 .review-side .q .q .q-title { font: 600 var(--text-sm)/1.4 var(--font-sans); }
 .rv-card .field > span:has(> .sr-only) small { margin: 0; }
+.story + footer { margin-top: 0; }
