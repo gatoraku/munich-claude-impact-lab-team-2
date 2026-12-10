@@ -4,7 +4,7 @@ import { eligibilityFor } from "@/lib/eligibility";
 import type { CoachResponse } from "@/lib/coach";
 import type { TenderHistory } from "@/lib/history";
 import type { PartnersResponse } from "@/lib/partners";
-import type { Eligibility, GrantMatch, MarkStatus, TenderMatch } from "@/lib/types";
+import type { Eligibility, GrantMatch, MarkStatus, RequirementMark, TenderMatch } from "@/lib/types";
 import { CircleCheck, CircleHelp, CircleX } from "lucide-react";
 
 export type Match = TenderMatch | GrantMatch;
@@ -24,6 +24,8 @@ export const titleOf = (m: Match) => (isTender(m) ? m.tender.title : m.grant.tit
 export const fromOf = (m: Match) => (isTender(m) ? m.tender.buyer : m.grant.funder);
 export const urlOf = (m: Match) => (isTender(m) ? m.tender.url : m.grant.url);
 export const deadlineOf = (m: Match) => (isTender(m) ? m.tender.deadline : m.grant.deadline);
+/** What the fit bar shows: the required points, or all points if none is marked as required. */
+export const pointsOf = (marks: RequirementMark[]) => { const must = marks.filter((m) => m.mandatory); return must.length ? must : marks; };
 export const reminderFor = (m: Match) => deadlineFile({ id: idOf(m), title: titleOf(m), from: fromOf(m), deadline: deadlineOf(m), url: urlOf(m) });
 
 export const day = (iso: string) => new Date(iso.slice(0, 10)).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });

@@ -1,10 +1,11 @@
 "use client";
 // For companies: publish a profile in three short steps, so that public offices can find you.
-import { ArrowLeft, ArrowRight, Building2, CalendarClock, CircleCheck, FileText, Globe, Handshake, IdCard, Info, ListChecks, LoaderCircle, MapPin, Search, ShieldCheck, Trash2, TriangleAlert, UserPlus, Users, type LucideIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, Building2, CalendarClock, Check, ChevronRight, CircleCheck, FileText, Globe, Handshake, IdCard, Info, ListChecks, LoaderCircle, MapPin, Search, ShieldCheck, Trash2, TriangleAlert, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import type { Company } from "@/lib/registry";
 import type { Profile } from "@/lib/types";
 import { Dialog } from "../ui/Dialog";
+import { How } from "../ui/How";
 import { Icon } from "../ui/Icon";
 import { Page } from "../ui/Page";
 import { Tabs } from "../ui/Tabs";
@@ -14,7 +15,7 @@ import { TagField } from "./TagField";
 
 const EMPTY = { name: "", website: "", city: "", size: "small" as Company["size"], services: [] as string[], about: "", interests: [] as string[], references: [] as string[], certificates: [] as string[], openToPartners: true, mayPublish: false };
 const SIZES = { micro: "1 to 9", small: "10 to 49", medium: "50 to 249", large: "250 or more" } as const;
-const STEPS = [{ word: "Website", icon: Globe }, { word: "Interests", icon: Search }, { word: "Check and publish", icon: CircleCheck }];
+const STEPS = ["Website", "Interests", "Check and publish"];
 const cut = (all: string[], items: number) => [...new Set(all.map((x) => x.trim().slice(0, 150)).filter(Boolean))].slice(0, items);
 const berlinDay = (time: Date) => time.toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" });
 const joinedText = (iso: string) => (berlinDay(new Date(iso)) === berlinDay(new Date()) ? "Joined today" : `Joined ${new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" })}`);
@@ -35,6 +36,8 @@ export default function Join() {
   const [mine, setMine] = useState<Record<string, string>>({}); // profile id → key, only in this browser
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [hint, setHint] = useState(false); // "Fill from website" without a website
+  const website = useRef<HTMLInputElement>(null);
   const [joined, setJoined] = useState<Company | null>(null);
 
   const load = () => fetch("/api/companies").then((r) => r.json()).then((d) => setAll(d.companies)).catch(() => setError("No connection. Please try again."));
@@ -47,7 +50,11 @@ export default function Join() {
     try { await work(); } catch (e) { setError((e as Error).message); } finally { setBusy(null); }
   }
 
-  const fill = () => run("Reading your website…", async () => {
+  function fill() {
+    if (form.website.trim()) return read();
+    setHint(true); website.current?.focus();
+  }
+  const read = () => run("Reading your website…", async () => {
     const p = await send<Profile>("POST", "/api/profile", { url: form.website });
     set({
       name: p.companyName, city: p.city ?? "", size: p.size === "unknown" ? form.size : p.size, services: cut(p.services, 6), about: p.summary.slice(0, 400),
@@ -72,18 +79,20 @@ export default function Join() {
   });
 
   const add = (
+    <div className={css.both}>
     <form className={css.form} onSubmit={(e) => { e.preventDefault(); if (step === 2) publish(); else setStep(step + 1); }}>
       <ol className={css.steps}>
-        {STEPS.map(({ word, icon }, i) => <li key={word} aria-current={i === step ? "step" : undefined} data-done={i < step}><Icon of={i < step ? CircleCheck : icon} />{word}</li>)}
+        {STEPS.map((word, i) => <li key={word} aria-current={i === step ? "step" : undefined} data-done={i < step}><i>{i < step ? <Icon of={Check} size={16} /> : i + 1}</i>{word}</li>)}
       </ol>
-      <div className={css.fields} key={step}>
+      <div className={`${ui.box} ${css.fields}`} key={step}>
         {step === 0 && (
           <div className={`${ui.field} ${css.wide} ${css.first}`}>
             <span><Icon of={Globe} /><label htmlFor="website">Website</label><small>We read it for you</small></span>
             <div className={css.with}>
-              <input id="website" inputMode="url" autoCapitalize="none" value={form.website} maxLength={200} onChange={(e) => set({ website: e.target.value })} placeholder="example.de" />
-              <button type="button" className={ui.button} disabled={!!busy || !form.website.trim()} onClick={fill}><Icon of={ListChecks} />Fill from website</button>
+              <input ref={website} id="website" aria-describedby="hint" inputMode="url" autoCapitalize="none" value={form.website} maxLength={200} onChange={(e) => { set({ website: e.target.value }); setHint(false); }} placeholder="example.de" />
+              <button type="button" className={ui.button} disabled={!!busy} onClick={fill}><Icon of={ListChecks} />Fill from website</button>
             </div>
+            <p id="hint" role="status" className={css.hint}>{hint && "Enter a website first."}</p>
           </div>
         )}
         {step === 1 && (
@@ -106,33 +115,38 @@ export default function Join() {
           </>
         )}
       </div>
+      {step === 2 && (
+        <div className={css.consent}>
+          <label className={css.check}><input type="checkbox" required checked={form.mayPublish} onChange={(e) => set({ mayPublish: e.target.checked })} />Show my profile to public offices</label>
+          <p className={ui.note}>Your profile is public. Add no contact data.</p>
+        </div>
+      )}
       <div className={css.bar}>
-        {step === 2 && (
-          <>
-            <label className={css.check}><input type="checkbox" required checked={form.mayPublish} onChange={(e) => set({ mayPublish: e.target.checked })} />Show my profile to public offices</label>
-            <p className={ui.note}>Your profile is public. Add no contact data.</p>
-          </>
-        )}
         {step > 0 && <button type="button" className={ui.second} onClick={() => setStep(step - 1)}><Icon of={ArrowLeft} />Back</button>}
         {step === 2
           ? <button className={ui.button} disabled={!!busy}><Icon of={UserPlus} />Publish profile</button>
           : <button className={step === 0 ? ui.second : ui.button} disabled={!!busy}>{step === 0 ? "Fill in myself" : "Next"}<Icon of={ArrowRight} /></button>}
       </div>
     </form>
+    <aside className={css.side}>
+      {step === 0 && <div className={`${ui.box} ${css.how}`}><h2>How it works</h2><How /></div>}
+      <div className={css.preview}><h2>Your public profile</h2><div className={`${ui.box} ${css.card}`}><Card of={{ ...form, interests: form.interests.join(", ") }} /></div></div>
+    </aside>
+    </div>
   );
 
+  const examples = all.filter((c) => c.example).length;
   const companies = (
-    <ul className={css.cards}>
-      {all.map((c) => (
-        <li key={c.id}>
-          <h3>{c.name}</h3>
-          <Facts of={c} />
-          <div className={ui.tags}>{c.services.slice(0, 3).map((s) => <span key={s} className={ui.tag}>{s}</span>)}</div>
-          <Checked of={c} />
-          <button type="button" className={ui.second} aria-label={`Details of ${c.name}`} onClick={() => setShown(c)}><Icon of={IdCard} />Details</button>
-        </li>
-      ))}
-    </ul>
+    <>
+      {examples > 0 && <p className={css.info}><Icon of={Info} />{examples} invented examples</p>}
+      <ul className={`${ui.boxes} ${css.cards}`}>
+        {all.map((c) => (
+          <li key={c.id}>
+            <button type="button" className={`${ui.box} ${ui.pick} ${css.card}`} data-new={c.id === joined?.id} onClick={() => setShown(c)}><Card of={c} isNew={c.id === joined?.id} /><Icon of={ChevronRight} size={20} /></button>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 
   return (
@@ -157,6 +171,21 @@ export default function Join() {
         </Dialog>
       )}
     </Page>
+  );
+}
+
+/** The same card in the list and, while you type, as a preview. An empty part shows a dashed field. */
+function Card({ of: c, isNew }: { of: Pick<Company, "name" | "city" | "size" | "services" | "interests" | "openToPartners"> & Partial<Company>; isNew?: boolean }) {
+  return (
+    <>
+      <span className={ui.square}><Icon of={Building2} /></span>
+      <span className={css.text}>
+        {c.name ? <b>{c.name}</b> : <span className={css.gap}>Name</span>}
+        <span className={ui.line}>{c.city ? <span><Icon of={MapPin} size={16} />{c.city}</span> : <span className={css.gap}>City</span>}{c.openToPartners && <span><Icon of={Handshake} size={16} />Open to partners</span>}</span>
+        {c.services.length ? <span className={ui.tags}>{c.services.slice(0, 2).map((x) => <span key={x} className={ui.tag}>{x}</span>)}</span> : <span className={css.gap}>Services</span>}
+        <span className={ui.line}>{isNew && <span className={css.new}><Icon of={UserPlus} size={16} />Joined just now</span>}<span>{c.example ? "Invented example" : "Not checked by us"}</span></span>
+      </span>
+    </>
   );
 }
 
