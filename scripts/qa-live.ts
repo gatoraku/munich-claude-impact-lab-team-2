@@ -1,3 +1,4 @@
+export {}; // makes this file a module so top-level await type-checks
 // Live QA: one company through /api/profile then /api/matrix, the same bodies the screens send.
 // Usage: bun scripts/qa-live.ts <slug> <companyName> <url> "<purpose>"
 // Writes docs/qa-live/<slug>.json. One company per run, no retries (each run costs model calls).
