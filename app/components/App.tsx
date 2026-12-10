@@ -17,6 +17,7 @@ import { Button, SafeLink, setQuery } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
 import { LandingHero, LandingStory } from "./Landing";
 import { Intro } from "./Intro";
+import { SiteFoot } from "./SiteFoot";
 import { SiteHead } from "./SiteHead";
 import { ClaudeHandoff } from "./ClaudeHandoff";
 import { ArrowLeft, ArrowRight, Building2, Clock, ListChecks, Lock, MapPin, ShieldCheck, Trash2, X } from "lucide-react";
@@ -251,7 +252,7 @@ export function App() {
             <div className="hero-field">
               <label className="field hero-label">
                 <span>Website address</span>
-                <input type="url" required maxLength={500} inputMode="url" autoComplete="url" placeholder="https://example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
+                <input type="text" required maxLength={500} inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} placeholder="example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
               </label>
               <Button type="submit" busy={(busy as string) === "profile"} className="hero-btn">Read the website</Button>
             </div>
@@ -413,11 +414,7 @@ export function App() {
           <ClaudeHandoff profile={s.profile} rows={s.rows} />
         </>
       )}
-      <footer className="site-foot">
-        <div className="foot-stars" aria-hidden="true">{[0, 1, 2, 3, 4, 5, 6].map((i) => <Star key={i} size={10} />)}</div>
-        <p>Independent service. Not affiliated with the European Union or any funding body. Results are a first reading, not advice.</p>
-        <p className="foot-links"><a href="/imprint">Imprint</a> · <a href="/imprint#privacy">Privacy note</a></p>
-      </footer>
+      <SiteFoot />
     </main>
   );
 }
