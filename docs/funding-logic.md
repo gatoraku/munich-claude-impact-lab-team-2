@@ -40,11 +40,34 @@ Steps 1 + 2 are inputs. Steps 3–7 are the engine.
 - **Purpose picker – 9 purposes:** Research & development · Investment/equipment · Digitalisation · Energy/environment · Consulting · Hiring/staff · Founding · Market entry/export · Training
 - **Standard check – always shown, for every company:** Forschungszulage · BAFA consulting grant · KfW/LfA (or the state bank of the company's federal state) loans · the state digitalisation grant of the company's federal state (Bavaria: Digitalbonus). On top of that, **all programmes** in the database are matched.
 
+## Paused and upcoming programmes: the watch list
+
+Programmes are stopped at short notice and reopen later. They are still valuable: the company can **prepare now** and apply on day one.
+
+- **ZIM** (*Zentrales Innovationsprogramm Mittelstand*): application stop since **7 Jul 2026**, reopening targeted for **early 2027**, depending on the 2027 federal budget. Show as **"Prepare now – expected to reopen"**, never as "apply now". Lower score, but never excluded.
+- Same treatment for closed recurring calls (e.g. BIK, BayVFP Digitalisierung, LIFE): status **upcoming**, with the last known cut-off.
+- Later: "notify me when it reopens".
+
+## Recommendations: how to become fundable
+
+Like "improve your CV" on a job site: besides the matches, the app tells the company what would open up **more** funding. Each recommendation has a trigger, an action and the programmes it unlocks.
+
+| # | Recommendation | Trigger (from profile) | What to do | Unlocks |
+|---|---|---|---|---|
+| 1 | **Do research – and make it visible** | Technical product, but few R&D signals on the website | Run development as projects with a plan, a novelty claim and a technical risk; document them. Show it publicly: tech blog, publications, patents, researchers in the team. | Forschungszulage (needs systematic R&D), ZIM, KMU-innovativ, EIC – and our own profile then detects it |
+| 2 | **Think European** | Company has R&D, but no international partner | Find a partner in another European country; check EU calls alongside German ones. EU funding does not depend on the German federal budget. | **Eurostars**, EIC, Horizon Europe calls |
+| 3 | **Cooperate with a university or research institute** | No research partner visible | Bring in a university, Fraunhofer/Max Planck institute or other research partner. | ZIM cooperation projects (when reopened), Innovationsgutschein (Bavaria; other states have similar vouchers **[open]**), KMU-innovativ collaborative projects; contract research counts 70% in the Forschungszulage; EXIST/FLÜGGE for spin-offs |
+| … | **[open]** further recommendations from the expert | | | |
+
+### Eurostars
+
+European R&D programme (Eureka, co-funded by the EU) for innovative SMEs. Project led by an R&D-performing SME, **at least two partners from two different Eurostars countries**. Each partner is funded by its own country; in Germany by the BMFTR via DLR-PT, and large companies are not funded. Usually two cut-offs a year; next **4 Mar 2027**. German funding rate and cap: **[open]**, not on the official page. Source: `research/03-seed-programmes.csv`.
+
 ## What this means for the user flow
 
 1. **Website → profile** (step 1, with confidence). No extra input needed for a first look.
 2. **Four short questions** (see Decisions): purpose (9-item picker, pre-selected from the website, plus free text), already started?, size + group, de-minimis. Without the purpose, results are only "programmes this company may apply to", not "programmes that fit your project".
-3. **Results** per programme: fit on eligibility (step 1), fit on purpose (step 3), *Anspruch*/*Ermessen* label, status (open / paused / upcoming), deadline, and the blocking checks (steps 6–7) as "before you apply".
+3. **Results** per programme (plus a **Recommendations** block and the **watch list** below the matches): fit on eligibility (step 1), fit on purpose (step 3), *Anspruch*/*Ermessen* label, status (open / paused / upcoming), deadline, and the blocking checks (steps 6–7) as "before you apply".
 
 ## Expert knowledge to add **[open]**
 
