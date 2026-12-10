@@ -10,16 +10,16 @@ export function useInView<T extends HTMLElement = HTMLDivElement>(
   options: { rootMargin?: string; threshold?: number } = {},
 ): [React.RefObject<T | null>, boolean] {
   const ref = useRef<T>(null);
-  const reduced =
-    typeof window !== "undefined" &&
-    typeof matchMedia === "function" &&
-    matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const [inView, setInView] = useState(reduced);
+  // Seed false so the server render and the first client render agree (no hydration mismatch).
+  // The reduced-motion check runs in the effect below, client-only.
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el || inView) return;
-    if (typeof IntersectionObserver === "undefined") { setInView(true); return; }
+    // Reduced-motion users (and environments without IntersectionObserver): reveal immediately.
+    const reduced = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || typeof IntersectionObserver === "undefined") { setInView(true); return; }
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
