@@ -35,7 +35,7 @@ export function deadlineFile(
   const lines = [
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Team 2//Tender deadlines//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:deadline-${safeId}@tender-match.invalid`,
+    `UID:deadline-${safeId}@grantmax.invalid`,
     `DTSTAMP:${compact(Date.parse(today))}T000000Z`,
     `DTSTART;VALUE=DATE:${compact(start)}`,
     `DTEND;VALUE=DATE:${compact(start + DAY)}`,

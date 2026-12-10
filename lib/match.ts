@@ -1,3 +1,4 @@
+import { restrictionOf } from "./access";
 import { careful } from "./wording";
 import { z } from "zod";
 import { askJson, type AskJson } from "./claude";
@@ -49,7 +50,7 @@ const shortlistRulesAbroad = (name: string) => SHORTLIST_RULES
   .replace("You match companies to open public tenders in Germany.", `You match companies to open public tenders in ${name}.`)
   .replace("- Always return the number of ids asked for, even if the last ones fit less well. Copy ids exactly.", "- Return fewer ids than asked for if the rest are about other work. A shared word or industry is not enough. Copy ids exactly.")
   // Most notices abroad list no requirements, so a limit on them would leave almost nothing.
-  .replace('Pick at most two with "checkable: no".', 'Most notices here say "checkable: no", and you may pick as many of those as fit.');
+  .replace('Pick at most two with "checkable: no".', 'Most notices here say "checkable: no", and you may pick as many of those as fit.\n- "restricted" means that only certain companies may bid, often only small ones from that country. Pick these last, unless the profile shows that the company is based there.');
 
 // Judged by the notice itself, not by today's date, so the cached text does not change from day to day.
 const isLongRunning = (t: Tender) => Date.parse(t.deadline) - Date.parse(t.publishedAt) > 365 * DAY;
@@ -62,7 +63,9 @@ function tenderLine(t: Tender): string {
     oneLine(t.titleEn ?? t.title, 200), // titleEn is "Germany – category – original title"
     `buyer: ${oneLine(t.buyer, 80)}`,
     `CPV: ${t.cpv.slice(0, 5).join(" ")}`,
-    `checkable: ${t.selectionCriteria.length ? "yes" : "no"}`,
+    // A set-aside is listed as a criterion, but it says nothing about the work.
+    `checkable: ${t.selectionCriteria.length > (restrictionOf(t) ? 1 : 0) ? "yes" : "no"}`,
+    ...(restrictionOf(t) && !restrictionOf(t)!.mild ? ["restricted"] : []),
     `deadline: ${t.deadline.slice(0, 10)}`,
     ...(t.durationMonths ? [`months: ${t.durationMonths}`] : []),
     ...(isLongRunning(t) ? ["long-running: yes"] : []),
@@ -174,7 +177,7 @@ export const rulesAbroad = (rules: string, name: string) => rules
   .replace(/- A gap in references, staff or turnover can.*\n/, "- A gap in references, staff or turnover can sometimes be closed with a partner or subcontractor. Say that the tender documents decide whether this counts.\n- Give amounts in the currency of the notice. Never convert them.\n- Make no claim about whether a foreign company may bid.\n")
   .replace(/Never suggest "Eignungsleihe" or "Bietergemeinschaft"\./, "Never suggest a joint bid.");
 
-const NO_REQUIREMENTS = "The notice lists no requirements we can check, so please read the official documents.";
+export const NO_REQUIREMENTS = "The notice lists no requirements we can check, so please read the official documents.";
 const NOTHING_VERIFIED = "We could not confirm any requirement word for word in the notice, so please read the official documents.";
 
 /** A pound or dollar value is never shown as euros. */

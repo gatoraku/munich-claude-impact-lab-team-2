@@ -124,9 +124,10 @@ function Points({ marks, mine, answer, open }: Answering & { marks: RequirementM
 function Fit({ match, ...rest }: Answering & { match: Match }) {
   const [open, setOpen] = useState(false);
   const level = LEVEL[match.eligibility.level];
-  const warning = isTender(match) ? undefined : match.warning;
+  const { warning } = match;
   return (
     <>
+      {warning && isTender(match) && <p className={ui.error} style={{ position: "static" }}><Icon of={TriangleAlert} />{warning}</p>}
       <p className={css.lead}><span className={css.state} data-status={warning ? "ask" : level.status}>{warning && <Icon of={TriangleAlert} />}{level.word}</span><button type="button" className={css.inline} onClick={() => setOpen(true)}><Icon of={Info} size={16} />More</button></p>
       <Points marks={match.marks} {...rest} />
       {open && <Dialog title={level.word} icon={Info} onClose={() => setOpen(false)}><div className={css.stack}>{warning && <p className={css.state} data-status="ask"><Icon of={TriangleAlert} />{warning}</p>}<p>{match.summary}</p></div></Dialog>}

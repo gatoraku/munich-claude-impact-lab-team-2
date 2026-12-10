@@ -153,6 +153,8 @@ export interface TenderMatch {
   chance: Chance;
   /** Worked out by code from the deadline and the marks. Missing in older saved results. */
   timeLeft?: TimeLeft;
+  /** Only certain companies may bid, such as US small businesses. Show it at the top. Outside Germany only. */
+  warning?: string;
 }
 
 export interface TimeLeft {

@@ -22,7 +22,8 @@ import { answered, call, clock, count, day, deadlineOf, fromOf, idOf, pointsOf, 
 import { Waiting } from "./Waiting";
 
 /** All but Germany are a test. Add a country here when lib/countries.ts has its data. */
-const COUNTRIES = { DE: "Germany", UK: "United Kingdom" } as const;
+const COUNTRIES = { DE: "Germany", UK: "UK", US: "USA", CA: "Canada" } as const;
+const CITY = { DE: "Munich", UK: "Leeds", US: "Denver", CA: "Toronto" } as const;
 
 const EMPTY = { companyName: "", website: "", about: "", city: "", purpose: "", months: "", country: "DE" as keyof typeof COUNTRIES };
 const PATHS = { history: "/api/history", partners: "/api/partners", coach: "/api/coach" } as const;
@@ -146,6 +147,10 @@ export default function Find() {
   const current = sorted?.find((m) => idOf(m) === picked) ?? sorted?.[0] ?? null;
   const id = current && idOf(current);
   const left = shownKind === "tenders" ? status : grants;
+  const other = shownKind === "tenders" ? programmes : tenders;
+  const none = form.country === "CA" && shownKind === "grants" ? "No grant list for Canada yet."
+    : other?.length === 0 ? "Nothing fits today. Try other words."
+    : `No open ${shownKind === "tenders" ? "tender" : "grant"} fits today.${other ? ` Look at ${shownKind === "tenders" ? "grants" : "tenders"}.` : ""}`;
   const gap = left?.partial ? `Some ${shownKind} could not be checked.` : left?.weak ? `${left.weak} ${left.weak === 1 ? "was" : "were"} about other work.` : null;
   const urgent = grants?.recommendations.find((r) => r.kind === "urgent");
 
@@ -188,10 +193,11 @@ export default function Find() {
         {alert}
         <form onSubmit={checkLive} className={`${ui.box} ${css.form}`}>
           <div className={`${css.switch} ${css.wide}`} role="group" aria-label="Country">
-            {(Object.keys(COUNTRIES) as (keyof typeof COUNTRIES)[]).map((c) => <button key={c} type="button" aria-pressed={form.country === c} onClick={() => switchTo(c)}>{COUNTRIES[c]}{c !== "DE" && <i>Beta</i>}</button>)}
+            {(Object.keys(COUNTRIES) as (keyof typeof COUNTRIES)[]).map((c) => <button key={c} type="button" aria-pressed={form.country === c} onClick={() => switchTo(c)}>{COUNTRIES[c]}</button>)}
           </div>
+          {abroad && <p className={`${ui.note} ${css.wide}`}><b>Beta.</b> Saved notices, not a live search.</p>}
           <label className={ui.field}><span><Icon of={Building2} />Company</span><input required minLength={2} maxLength={120} value={form.companyName} onChange={(e) => set({ companyName: e.target.value })} placeholder={abroad ? "Example Ltd" : "Example GmbH"} /></label>
-          <label className={ui.field}><span><Icon of={MapPin} />City</span><input maxLength={80} value={form.city} onChange={(e) => set({ city: e.target.value })} placeholder={abroad ? "Leeds" : "Munich"} /></label>
+          <label className={ui.field}><span><Icon of={MapPin} />City</span><input maxLength={80} value={form.city} onChange={(e) => set({ city: e.target.value })} placeholder={CITY[form.country]} /></label>
           <div className={`${ui.field} ${css.wide}`}>
             <span>
               <Icon of={describe ? IdCard : Globe} /><label htmlFor="who">{describe ? "Describe your company" : "Website"}</label>
@@ -239,7 +245,7 @@ export default function Find() {
             </div>
             {shownKind === "grants" && urgent && <button type="button" className={css.urgent} onClick={() => setTip(urgent)}><Icon of={TriangleAlert} /><span>{urgent.title}</span></button>}
             {!sorted && (checking ? <p role="status" className={ui.busy}><Icon of={LoaderCircle} />Checking each requirement…</p> : <p className={ui.note}>Nothing to show.</p>)}
-            {sorted?.length === 0 && <p className={ui.note}>No open {shownKind === "tenders" ? "tender fits today. Look at grants." : "grant fits today. Look at tenders."}</p>}
+            {sorted?.length === 0 && <p className={ui.note}>{none}</p>}
             {sorted && gap && <p className={`${ui.note} ${css.gapNote}`}>{gap}</p>}
             <div className={`${ui.boxes} ${css.list}`}>{sorted?.map((m) => <Row key={idOf(m)} match={m} on={m === current} pick={() => { setPicked(idOf(m)); location.hash ||= "fit"; }} />)}</div>
             {abroad && credit && <p className={css.credit}>{credit} <button type="button" className={css.inline} onClick={() => setAbout(true)}><Icon of={Info} size={16} />About the beta</button></p>}

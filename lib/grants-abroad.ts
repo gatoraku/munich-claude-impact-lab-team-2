@@ -81,12 +81,15 @@ const UK_GENERAL = [
   { id: "uk-gov-start-up-loans", matched: "founding", asked: /start (?:a|my|our) |starting a|new business|found a|startup|start up/ },
 ];
 
+/** US programmes list who may apply. Many are only for universities or public bodies. */
+const FOR_COMPANIES = /unrestricted|small business|for[- ]profit|\bothers?\b/i;
+
 /** Programmes open to a company at this place. A programme for a region we cannot confirm is left out. */
 function usableFor(country: CountryAbroad, grants: Grant[], place: PlaceHints, purpose: string): Grant[] {
   const where = fold(place.city ?? "");
   const city = fold((place.city ?? "").split(",")[0]!).trim();
   const here = country === "UK" ? ukRegions(place) : [];
-  const applies = (g: Grant) => (country === "UK" ? appliesInUk(g, here, city) : !g.regions.length || g.regions.some((r) => where.includes(fold(r))));
+  const applies = (g: Grant) => (country === "UK" ? appliesInUk(g, here, city) : (!g.regions.length || g.regions.some((r) => where.includes(fold(r)))) && FOR_COMPANIES.test(g.requirements));
   return grants.filter((g) => applies(g) && NARROW.every(([group, named]) => !group.test(g.title) || named.test(purpose)));
 }
 

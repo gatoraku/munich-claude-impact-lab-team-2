@@ -1,5 +1,6 @@
 // Our search as tools for AI chats (Claude, ChatGPT and others), through the Model Context Protocol.
 // Read-only, public data, and no Claude call of ours: the chat's own AI reads the answers. Address: /api/mcp
+import { restrictionOf } from "./access";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import awardData from "../data/awards.json";
@@ -41,7 +42,7 @@ const safely = <A>(run: (input: A) => Promise<unknown>) => async (input: A) => {
 };
 
 const value = (t: Tender) => (t.estimatedValue ? money(t.estimatedValue) : t.estimatedValueEur ? money({ amount: t.estimatedValueEur, currency: "EUR" }) : "not stated");
-const brief = (t: Tender) => ({ id: t.id, title: t.title, titleEnglish: t.titleEn ?? undefined, buyer: t.buyer, city: t.buyerCity ?? undefined, deadline: t.deadline, value: value(t), officialNotice: t.url });
+const brief = (t: Tender) => ({ id: t.id, title: t.title, titleEnglish: t.titleEn ?? undefined, buyer: t.buyer, city: t.buyerCity ?? undefined, deadline: t.deadline, value: value(t), whoMayBid: restrictionOf(t)?.warning, officialNotice: t.url });
 const briefGrant = (g: Grant) => ({ id: g.id, title: g.title, funder: g.funder, regions: g.regions.length ? g.regions : undefined, deadline: g.deadline ?? (g.deadlineNote || "not stated"), pays: moneyFor(g.id) ?? undefined, officialPage: g.url });
 const won = ({ competitors, typicalBids }: Competition) => ({
   typicalNumberOfBids: typicalBids ?? "not known",
@@ -69,7 +70,7 @@ const look = (input: { what: string; city?: string; months?: number; country: Co
 const credit = (from: Country) => (from === "DE" ? undefined : COUNTRIES[from]?.credit);
 
 export function createMcpServer(site: string): McpServer {
-  const server = new McpServer({ name: "tender-match", title: "Tender match", version: "1.0.0", websiteUrl: `${site}/demo` }, { instructions: INSTRUCTIONS });
+  const server = new McpServer({ name: "grantmax", title: "GrantMax", version: "1.0.0", websiteUrl: `${site}/demo` }, { instructions: INSTRUCTIONS });
 
   server.registerTool("find_tenders", {
     title: "Find open public tenders", annotations: { title: "Find open public tenders", ...ReadOnly },

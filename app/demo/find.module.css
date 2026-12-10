@@ -33,7 +33,7 @@
 .tools > div:last-child { display: flex; gap: var(--s2); align-items: center; justify-content: space-between; min-height: 44px; color: var(--ink-2); font-size: 14px; } .tools span { display: inline-flex; gap: var(--s1); align-items: center; font-variant-numeric: tabular-nums; }
 .switch { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 10px; background: var(--line); }
 .switch button { display: flex; gap: var(--s2); align-items: center; justify-content: center; min-height: 40px; padding: 0 var(--s2); border: 0; border-radius: 8px; background: none; white-space: nowrap; color: var(--ink-2); font-weight: 500; }
-.switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 700; } .switch.wide { grid-template-columns: 2fr 3fr; } .switch i { font-size: 14px; font-style: normal; }
+.switch button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 700; } .switch.wide { grid-template-columns: repeat(4, 1fr); }
 .list { padding-bottom: var(--s4); }
 .result { flex-direction: column; gap: var(--s1); } .result[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
 .result b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
