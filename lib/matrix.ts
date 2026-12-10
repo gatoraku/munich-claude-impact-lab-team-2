@@ -42,6 +42,8 @@ export interface MatrixRow {
 
 /** Order matters: the first pattern that fits wins, anything else counts as "who may apply". */
 const BUCKETS: [Exclude<ExpertColumn, "status">, RegExp][] = [
+  // Our own wording for a proven reference (lib/match.ts). It shows that the work itself suits the company.
+  ["purpose", /^has won\b/i],
   // Who may apply comes first, so "only municipalities may apply for digital training" is about the applicant, not the topic.
   ["applicant", /\b(applicants?|may apply|can apply|eligible to apply|municipalit\w*|associations?|non-?profit|legal form|universit\w*|public bod\w*|sole trader|gmbh)\b/i],
   ["size", /\b(sme|kmu|small|medium|micro|employees?|headcount|turnover|balance sheet|company size)\b/i],

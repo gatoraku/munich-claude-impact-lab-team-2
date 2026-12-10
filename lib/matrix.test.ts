@@ -105,3 +105,9 @@ test("the amount is short, and says nothing when we do not know it", () => {
   expect(shortMoney(money(null, "EUR 36,000 (one year)"))).toBe("€36,000");
   expect(shortMoney(null)).toBeNull();
 });
+
+test("a proven reference counts for the purpose, and its open part stays open", () => {
+  const marks = [{ requirement: "Has won cleaning for a public client", status: "met" }, { requirement: "Three completed references, 10 person-days each", status: "ask" }].map((m) => ({ quote: "q", evidence: "e", mandatory: true, ...m })) as RequirementMark[];
+  const cells = expertCells(marks, { status: "met", note: "" });
+  expect([cells.purpose.status, cells.applicant.status]).toEqual(["met", "ask"]);
+});
