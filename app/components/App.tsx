@@ -7,6 +7,7 @@ import { sampleProfile, sampleRows } from "./fixture";
 import { SAVED_EXAMPLES, SAVED_LABEL, type SavedExample } from "./saved/examples";
 import { Matrix } from "./Matrix";
 import { Star, Stars } from "./Stars";
+import { Loading } from "./Loading";
 import { Button, SafeLink, setQuery } from "./ui";
 
 // Christoph's nine purposes (docs/funding-logic.md on main).
@@ -81,6 +82,7 @@ export function App() {
   const [askText, setAskText] = useState(false);
   const [savedLabel, setSavedLabel] = useState("");
   const [optionalOpen, setOptionalOpen] = useState(true);
+  const [filledProfile, setFilledProfile] = useState<Profile | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const retryRef = useRef<(() => void) | null>(null);
   const timedOutRef = useRef(false);
@@ -138,7 +140,7 @@ export function App() {
     const signal = beginRequest(() => readSite());
     try {
       const body = { companyName: start.companyName.trim().slice(0, 2000) || undefined, url: askText ? undefined : start.url.trim() || undefined, text: askText ? start.text.trim().slice(0, 2000) : undefined };
-      const profile = demo ? (await wait(700), { ...sampleProfile, website: start.url || sampleProfile.website, companyName: start.companyName || sampleProfile.companyName }) : await post<Profile>("/api/profile", body, signal);
+      const profile = demo ? (await wait(params.get("slow") === "1" ? 8000 : 2800), { ...sampleProfile, website: start.url || sampleProfile.website, companyName: start.companyName || sampleProfile.companyName }) : await post<Profile>("/api/profile", body, signal);
       if (signal.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
       validateProfile(profile);
       if (!profile.summary.trim() && clean(profile.services).length === 0) {
@@ -147,7 +149,12 @@ export function App() {
       }
       setSavedLabel("");
       setS((p) => ({ ...p, profile, rows: null, notes: [] }));
+      setFilledProfile(profile);
+      setBusy("");
+      await wait(650);
+      setFilledProfile(null);
       go("review");
+      return;
     } catch (err) {
       if ((err as Error).name === "AbortError") { setError(abortMessage()); return; }
       setError((err as Error).message);
@@ -183,7 +190,7 @@ export function App() {
     const goal: SearchGoal = { purpose, durationMonths: months >= 1 && months <= 240 ? months : null };
     try {
       if (JSON.stringify({ profile, goal }).length >= 60_000) throw new Error("The profile is too long. Shorten a field and try again.");
-      const res = demo ? (await wait(900), { rows: sampleRows, notes: ["Demo data: these rows are examples, not a real check."] }) : await post<{ rows: MatrixRow[]; notes: string[] }>("/api/matrix", { profile, goal }, signal);
+      const res = demo ? (await wait(params.get("slow") === "1" ? 8000 : 3400), { rows: sampleRows, notes: ["Demo data: these rows are examples, not a real check."] }) : await post<{ rows: MatrixRow[]; notes: string[] }>("/api/matrix", { profile, goal }, signal);
       if (signal.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
       validateMatrix(res);
       setSavedLabel("");
@@ -236,7 +243,10 @@ export function App() {
         )}
       </div>
 
-      {screen === "start" && (
+      {((busy as string) === "profile" || filledProfile) && <Loading stage="A" address={start.url} seconds={seconds} filled={filledProfile} />}
+      {(busy as string) === "matrix" && <Loading stage="B" seconds={seconds} />}
+
+      {screen === "start" && !busy && !filledProfile && (
         <div className="start-grid">
         <form className="start-form" onSubmit={readSite}>
           <h1 className="page-title" ref={headingRef} tabIndex={-1}>Which grants and tenders could fit your company?</h1>
@@ -247,7 +257,7 @@ export function App() {
                 <span>Website address</span>
                 <input type="url" required inputMode="url" autoComplete="url" placeholder="https://example.com" value={start.url} onChange={(e) => setStart({ url: e.target.value })} />
               </label>
-              <Button type="submit" busy={busy === "profile"} className="hero-btn">Read the website</Button>
+              <Button type="submit" busy={(busy as string) === "profile"} className="hero-btn">Read the website</Button>
             </div>
           ) : (
             <label className="field">
@@ -305,7 +315,7 @@ export function App() {
               <li>Nothing stored on our server. The profile stays in this tab.</li>
             </ul>
           </div>
-          {askText && <Button type="submit" busy={busy === "profile"}>Draft the profile</Button>}
+          {askText && <Button type="submit" busy={(busy as string) === "profile"}>Draft the profile</Button>}
         </form>
         <aside className="showpiece" aria-label="Example result">
           <div className="showpiece-stars"><Stars size={360} /></div>
@@ -334,7 +344,7 @@ export function App() {
         </div>
       )}
 
-      {screen === "review" && s.profile && (() => {
+      {screen === "review" && (busy as string) !== "matrix" && s.profile && (() => {
         const prof = s.profile;
         const readCount = [prof.companyName, prof.summary, prof.services.join(""), prof.technologies.join(""), prof.city ?? "", prof.country ?? "", prof.size !== "unknown" ? "x" : "", prof.certifications.join("")].filter((v) => v.trim()).length;
         const answered = [start.purpose ? 1 : 0, s.answers.started ? 1 : 0, s.answers.group ? 1 : 0, s.answers.deMinimis ? 1 : 0].reduce((a, b) => a + b, 0);
@@ -401,7 +411,7 @@ export function App() {
           <div className="sticky-bar">
             <span className="sticky-note">Fields, answers and purpose go to the model provider (Anthropic Claude, or OpenRouter and its model provider). No confidential details.</span>
             <button type="button" className="btn btn-quiet" onClick={() => go("start")}>Back</button>
-            <Button type="submit" busy={busy === "matrix"}>Approve and match</Button>
+            <Button type="submit" busy={(busy as string) === "matrix"}>Approve and match</Button>
           </div>
         </form>
         );
