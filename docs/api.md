@@ -78,7 +78,7 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 ## Who won it last time
 
-`POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts for the same service by the same buyer, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
+`POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts by the same buyer that look similar, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
 
 ## Partner finder
 
@@ -91,6 +91,16 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 | `note` | Always show it: nobody was asked, and joint bids have legal limits |
 
 Say "companies with a matching public record", not "partners who are available".
+
+## Company profiles
+
+| Call | What it does |
+|---|---|
+| `GET /api/companies` | All published profiles, newest first, then our invented examples (`example: true`) |
+| `POST /api/companies` | Publishes a profile: `name`, `website`, `city`, `size`, `services`, `about`, `interests`, `references`, `certificates`, `openToPartners`, and `mayPublish: true`. Returns `{ company, key }` |
+| `DELETE /api/companies` | Removes it again, with `{ id, key }` |
+
+Profiles are public and written by the companies themselves, so show "not checked by us". Email addresses and phone numbers are refused.
 
 ## Buyer check, for public offices
 
@@ -138,4 +148,4 @@ bun run dev
 
 `bun run data` refreshes the tenders and past awards, and `bun run data:grants` the grants. Neither needs a key.
 
-Put screens in `app/` and `components/`. The logic lives in `lib/`.
+Put screens in `app/`. The logic lives in `lib/`.
