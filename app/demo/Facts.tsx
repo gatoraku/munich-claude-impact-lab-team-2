@@ -1,5 +1,5 @@
 "use client";
-import { BadgeCheck, ExternalLink, FlaskConical, MapPin, ShieldCheck, TriangleAlert } from "lucide-react";
+import { ExternalLink, MapPin, ShieldCheck, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import type { FirstLook } from "@/lib/first-look";
 import { Dialog } from "../ui/Dialog";
@@ -14,16 +14,13 @@ export function Facts({ look, city, change }: { look: FirstLook; city: string | 
   const { facts, manualChecks } = look.company;
   const number = (label: RegExp, pattern: RegExp) => facts.filter((f) => f.status !== "unknown" && label.test(f.label)).map((f) => f.value.match(pattern)?.[1]).find(Boolean);
   const contracts = number(/public contracts/i, /in (\d+) award/);
-  const projects = number(/EU research/i, /in (\d+) project/);
   const wrongCity = facts.some((f) => /impressum/i.test(f.label) && /^Not matched/.test(f.value));
   return (
-    <div className={`${ui.line} ${css.facts}`}>
-      {wrongCity
-        ? <button type="button" className={css.inline} onClick={change}><Icon of={TriangleAlert} />Check the city</button>
-        : <button type="button" className={css.inline} onClick={change} aria-label={`City: ${city || "not given"}. Change`}><Icon of={MapPin} />{city || "Add city"}</button>}
-      {contracts && <span><Icon of={BadgeCheck} /><span>{contracts} <span className={css.wideOnly}>public </span>{contracts === "1" ? "contract" : "contracts"}</span></span>}
-      {projects && <span className={css.wideOnly}><Icon of={FlaskConical} />{count(Number(projects), "EU project")}</span>}
-      <button type="button" className={css.inline} onClick={() => setOpen(true)}><Icon of={ShieldCheck} />All facts</button>
+    <>
+      <p className={`${ui.line} ${css.facts}`}>
+        <button type="button" className={css.inline} onClick={change} aria-label={wrongCity ? undefined : `City: ${city || "not given"}. Change`}><Icon of={wrongCity ? TriangleAlert : MapPin} />{wrongCity ? "Check the city" : city || "Add city"}</button>
+        <button type="button" className={css.inline} onClick={() => setOpen(true)}><Icon of={ShieldCheck} />{contracts ? count(Number(contracts), "public contract") : "Public facts"}</button>
+      </p>
       {open && (
         <Dialog title="Public facts" icon={ShieldCheck} onClose={() => setOpen(false)}>
           <ul className={css.factList}>
@@ -33,6 +30,6 @@ export function Facts({ look, city, change }: { look: FirstLook; city: string | 
           <p className={ui.line}>{manualChecks.map((c) => <a key={c.url} href={c.url} target="_blank" rel="noreferrer" title={c.why}><Icon of={ExternalLink} size={16} />{c.label}</a>)}</p>
         </Dialog>
       )}
-    </div>
+    </>
   );
 }

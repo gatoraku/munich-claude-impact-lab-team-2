@@ -4,6 +4,6 @@
 .steps li { display: flex; gap: 14px; align-items: center; min-height: 60px; border-top: 1px solid var(--line); } .steps li:last-child { border-bottom: 1px solid var(--line); }
 .steps svg { color: var(--accent); }
 .phone { display: flex; justify-content: center; padding: 8px 24px 32px; }
-@media (max-width: 860px) { .page { grid-template: auto / minmax(0, 1fr); } }
+@media (max-width: 860px) { .page { grid-template: auto / minmax(0, 1fr); gap: 24px; } .phone { order: -1; } }
 /* On a real phone, a phone inside a phone makes no sense. */
 @media (max-width: 500px) { .phone { display: none; } }

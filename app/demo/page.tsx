@@ -7,9 +7,9 @@ import type { SavedExample } from "@/lib/examples";
 import type { FirstLook } from "@/lib/first-look";
 import type { Recommendation } from "@/lib/funding";
 import type { GrantsResponse, MarkStatus, Profile, TenderMatch } from "@/lib/types";
+import { Band } from "../ui/Band";
 import { Dialog } from "../ui/Dialog";
 import { FitBar } from "../ui/FitBar";
-import { How } from "../ui/How";
 import { Icon } from "../ui/Icon";
 import { Page } from "../ui/Page";
 import { Split } from "../ui/Split";
@@ -17,7 +17,7 @@ import ui from "../ui/theme.module.css";
 import { Facts } from "./Facts";
 import css from "./find.module.css";
 import { Result } from "./Result";
-import { answered, call, clock, count, day, deadlineOf, fromOf, idOf, isTender, pointsOf, saveFile, titleOf, type Answers, type Extra, type Match } from "./shared";
+import { answered, call, clock, count, day, deadlineOf, fromOf, idOf, pointsOf, saveFile, titleOf, type Answers, type Extra, type Match } from "./shared";
 import { Waiting } from "./Waiting";
 
 /** All but Germany are a test. Turn this on when the backend knows `country`. */
@@ -168,10 +168,9 @@ export default function Find() {
   if (asking) return (
     <Page>
       <div className={css.start}>
-        <header><h1>Find tenders and grants that fit.</h1><p className={css.sub}>See what is missing, and who could help.</p></header>
+        <Band title="Find public work that fits." text="Tenders, grants and partners." bar />
         {alert}
-        <div className={css.both}>
-          <form onSubmit={checkLive} className={`${ui.box} ${css.form}`}>
+        <form onSubmit={checkLive} className={`${ui.box} ${css.form}`}>
           {SHOW_COUNTRIES && (
             <fieldset className={`${css.options} ${css.wide}`}>
               <legend><Icon of={MapPin} />Country</legend>
@@ -193,12 +192,10 @@ export default function Find() {
           <label className={ui.field}><span><Icon of={CalendarClock} />Months</span><input type="number" min={1} max={240} value={form.months} onChange={(e) => set({ months: e.target.value })} placeholder="24" /></label>
           <button className={ui.button}><Icon of={Search} />Check live</button>
         </form>
-          <div className={`${ui.box} ${css.how}`}><h2>How it works</h2><How /></div>
-        </div>
         {examples.length > 0 && (
           <section className={css.examples}>
-            <h2>Or open a saved example</h2>
-            <div>{examples.map((x) => <button key={x.input.companyName} type="button" className={`${ui.box} ${ui.pick}`} onClick={() => showSaved(x)}><span className={ui.square}><Icon of={Building2} /></span><span className={css.example}><b>{x.input.companyName}</b><span>{x.matches?.length ? count(x.matches.length, "tender") : count(x.grants?.grants.length ?? 0, "grant")}</span></span></button>)}</div>
+            <h2>Saved examples</h2>
+            <div>{examples.map((x) => <button key={x.input.companyName} type="button" className={`${ui.box} ${ui.pick} ${css.example}`} onClick={() => showSaved(x)}><b>{x.input.companyName}</b><span>{x.matches?.length ? count(x.matches.length, "tender") : count(x.grants?.grants.length ?? 0, "grant")}</span></button>)}</div>
           </section>
         )}
       </div>
@@ -255,8 +252,6 @@ function Row({ match, on, pick }: { match: Match; on: boolean; pick: () => void 
   const number = (status: MarkStatus) => points.filter((m) => m.status === status).length;
   return (
     <button type="button" className={`${ui.box} ${ui.pick} ${css.result}`} aria-pressed={on} onClick={pick}>
-      <span className={ui.square}><Icon of={isTender(match) ? Gavel : Coins} /></span>
-      <span className={css.resultText}>
         <b>{titleOf(match)}</b>
         <span className={css.meta}>{deadline ? day(deadline) : "See programme"} · {fromOf(match)}</span>
         {points.length > 0 && (
@@ -265,7 +260,6 @@ function Row({ match, on, pick }: { match: Match; on: boolean; pick: () => void 
             {(["met", "ask", "missing"] as const).map((status) => number(status) > 0 && <i key={status} data-status={status}>{number(status)} {WORD[status]}</i>)}
           </span>
         )}
-      </span>
     </button>
   );
 }

@@ -7,7 +7,7 @@ const hurdle = (requirement: string, over: Partial<Hurdle> = {}): Hurdle =>
   ({ requirement, quote: `Zitat ${requirement}`, kind: "references", effect: "high", why: "Why.", suggestion: "Accept more.", wordingDe: "Es genügt [..].", law: null, turnoverTimesValue: null, ...over });
 const check: BuyerCheck = {
   tender: { id: "1", title: "Prüfung der Webseite", buyer: "Stadt Beispiel", deadline: "", estimatedValueEur: null, url: "https://example.org/1" },
-  summary: "Fairly open. <img src=x>", alreadyGood: [],
+  headline: "Fairly open", summary: "Short. <img src=x>", alreadyGood: [],
   hurdles: [hurdle("Old references", { law: { name: "§ 46 (3) no. 1 VgV", says: "Three years at most.", url: "https://example.org/law" } }), hurdle("Only public clients")],
   market: { typicalBids: 4, singleBidShare: 0.2, winners: { small: 1, medium: 1, large: 1 }, ownHistory: { lots: 81, singleBidShare: 0.395 } },
   note: "A suggestion, not legal advice.",

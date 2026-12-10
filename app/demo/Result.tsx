@@ -1,6 +1,6 @@
 "use client";
-// One tender or grant: the fit bar at the top, then tabs with boxes. Details open in a window.
-import { BadgeCheck, Building2, CalendarClock, CalendarPlus, Check, CircleHelp, CircleX, Euro, ExternalLink, FileDown, FileText, Handshake, ListChecks, LoaderCircle, Mail, MapPin, Quote, Scale, Send, Trophy, TriangleAlert, Users, type LucideIcon } from "lucide-react";
+// One tender or grant: the fit bar is the one big thing, then tabs. Longer texts open in a window.
+import { CalendarClock, CalendarPlus, Check, CircleHelp, Euro, ExternalLink, FileDown, FileText, Handshake, Info, ListChecks, LoaderCircle, Mail, Quote, Send, Trophy, TriangleAlert, Users, X } from "lucide-react";
 import { useState } from "react";
 import type { Improvement } from "@/lib/coach";
 import { partnerMessage } from "@/lib/outreach";
@@ -48,12 +48,11 @@ export function Result({ tab, setTab, match, profile, extra, mine, working, find
     <>
       <header className={css.head}>
         <h2 title={titleOf(match)}>{titleOf(match)}</h2>
-        <p className={ui.line}>
-          <span className={css.from}><Icon of={Building2} /><em>{fromOf(match)}</em></span>
-          {deadline && <span><Icon of={CalendarClock} />{day(deadline)}</span>}
-          <a href={urlOf(match)} target="_blank" rel="noreferrer"><Icon of={ExternalLink} />Official page</a>
+        <p>
+          <span title={fromOf(match)}>{fromOf(match)}</span>
+          {deadline && <b><Icon of={CalendarClock} size={16} />{day(deadline)}</b>}
+          <a href={urlOf(match)} target="_blank" rel="noreferrer"><Icon of={ExternalLink} size={16} />Notice</a>
         </p>
-        {!isTender(match) && match.warning && <p className={css.warning}><Icon of={TriangleAlert} />{match.warning}</p>}
       </header>
       <Cover marks={match.marks} partner={partner} open={setQuote} action={isTender(match) && missing.size > 0 && !partner && tab !== "partners" && (
         <button type="button" className={ui.button} disabled={working("partners")} onClick={() => { setTab("partners"); if (!extra.partners) find("partners"); }}>
@@ -76,26 +75,23 @@ export function Result({ tab, setTab, match, profile, extra, mine, working, find
   );
 }
 
-/** One field per required point. A chosen partner fills the missing ones it has a public record of. */
+const WORDS = { missing: "missing", partner: "with a partner", met: "shown", ask: "open" } as const;
+
+/** One field per required point, and the count. A chosen partner fills the missing ones it has a public record of. */
 function Cover({ marks, partner, open, action }: { marks: RequirementMark[]; partner: Partner | null; open: (requirement: string) => void; action: React.ReactNode }) {
-  const points = pointsOf(marks);
-  const byPartner = (m: RequirementMark) => m.status === "missing" && !!partner?.mayHelpWith.some((h) => h.requirement === m.requirement);
+  const points = pointsOf(marks).map((m) => ({ ...m, status: m.status === "missing" && partner?.mayHelpWith.some((h) => h.requirement === m.requirement) ? "partner" as const : m.status }));
+  const counts = (["missing", "partner", "met", "ask"] as const).map((status) => ({ status, n: points.filter((m) => m.status === status).length })).filter((c) => c.n);
+  if (!points.length) return <p className={`${css.cover} ${ui.note}`}>No points to check in the notice.</p>;
   return (
     <section className={css.cover} aria-label="Required points">
+      <FitBar plain points={points.map((m) => ({ status: m.status, label: `${m.requirement}. ${m.status === "partner" ? `Ask ${partner!.name}` : MARK[m.status].word}` }))} onPick={(i) => open(points[i]!.requirement)} />
       <div>
-        {points.length
-          ? <FitBar points={points.map((m) => ({ status: byPartner(m) ? "partner" : m.status, label: `${m.requirement}. ${byPartner(m) ? `Ask ${partner!.name}` : MARK[m.status].word}` }))} onPick={(i) => open(points[i]!.requirement)} />
-          : <p className={ui.note}>No points to check in the notice.</p>}
-        <p aria-live="polite" className={css.helps}>{partner && <><b>{shortName(partner.name)}</b> has a public record of {count(partner.mayHelpWith.length, "missing point")}. Ask first.</>}</p>
+        <p className={css.count}>{counts.map((c) => <span key={c.status} data-status={c.status}>{c.n} {WORDS[c.status]}</span>)}</p>
+        {action}
       </div>
-      {action}
+      <p aria-live="polite">{partner && <><b>{shortName(partner.name)}</b> has a public record. Ask first.</>}</p>
     </section>
   );
-}
-
-/** The head of a box: an icon, a title and one short line. */
-function Head({ icon, title, children }: { icon: LucideIcon; title: string; children?: React.ReactNode }) {
-  return <div className={css.boxHead}><span className={ui.square}><Icon of={icon} /></span><div><b>{title}</b>{children}</div></div>;
 }
 
 interface Answering { mine: Record<string, MarkStatus>; answer: Props["answer"]; open: (requirement: string) => void }
@@ -104,15 +100,17 @@ function Points({ marks, mine, answer, open }: Answering & { marks: RequirementM
   return (
     <ul className={`${ui.boxes} ${css.grid}`}>
       {marks.map((m) => (
-        <li key={m.requirement} className={`${ui.box} ${css.point}`}>
-          <p><span className={ui.status} data-status={m.status}><Icon of={MARK[m.status].icon} />{MARK[m.status].word}</span><button type="button" className={css.inline} onClick={() => open(m.requirement)}><Icon of={Quote} size={16} />Official text</button></p>
-          <b>{m.requirement}</b>
-          {(m.status === "ask" || mine[m.requirement]) && (
-            <div className={css.answer} role="group" aria-label={`Do you have this? ${m.requirement}`}>
-              <button type="button" aria-pressed={mine[m.requirement] === "met"} onClick={() => answer(m.requirement, "met")}><Icon of={Check} />Yes</button>
-              <button type="button" aria-pressed={mine[m.requirement] === "missing"} onClick={() => answer(m.requirement, "missing")}><Icon of={CircleX} />No</button>
-            </div>
-          )}
+        <li key={m.requirement} className={ui.box}>
+          <b className={css.name}>{m.requirement}</b>
+          <div className={css.answer}>
+            {m.status === "ask" || mine[m.requirement] ? (
+              <div role="group" aria-label={`Do you have this? ${m.requirement}`}>
+                <button type="button" aria-pressed={mine[m.requirement] === "met"} onClick={() => answer(m.requirement, "met")}><Icon of={Check} />Yes</button>
+                <button type="button" aria-pressed={mine[m.requirement] === "missing"} onClick={() => answer(m.requirement, "missing")}><Icon of={X} />No</button>
+              </div>
+            ) : <span className={css.state} data-status={m.status}><Icon of={MARK[m.status].icon} />{MARK[m.status].word}</span>}
+            <button type="button" className={css.inline} onClick={() => open(m.requirement)}><Icon of={Quote} size={16} />Official text</button>
+          </div>
         </li>
       ))}
     </ul>
@@ -120,13 +118,14 @@ function Points({ marks, mine, answer, open }: Answering & { marks: RequirementM
 }
 
 function Fit({ match, ...rest }: Answering & { match: Match }) {
+  const [open, setOpen] = useState(false);
   const level = LEVEL[match.eligibility.level];
+  const warning = isTender(match) ? undefined : match.warning;
   return (
     <>
-      <p className={css.level}><span className={ui.status} data-status={level.status}>{level.word}</span></p>
-      <details className={css.summary}><summary><span>{match.summary}</span></summary></details>
-      {match.marks.length > 0 && <h3>Do you have this?</h3>}
+      <p className={css.lead}><span className={css.state} data-status={warning ? "ask" : level.status}>{warning && <Icon of={TriangleAlert} />}{level.word}</span><button type="button" className={css.inline} onClick={() => setOpen(true)}><Icon of={Info} size={16} />More</button></p>
       <Points marks={match.marks} {...rest} />
+      {open && <Dialog title={level.word} icon={Info} onClose={() => setOpen(false)}><div className={css.stack}>{warning && <p className={css.state} data-status="ask"><Icon of={TriangleAlert} />{warning}</p>}<p>{match.summary}</p></div></Dialog>}
     </>
   );
 }
@@ -138,46 +137,40 @@ function Busy({ words }: { words: string }) {
 const bids = (n: number) => (Number.isInteger(n) ? count(n, "bid") : `${Math.floor(n)} to ${Math.ceil(n)} bids`);
 
 function Past({ match, extra, busy, find }: { match: TenderMatch; extra: Extra; busy: boolean; find: () => void }) {
-  const { competitors, typicalBids, singleBidShare } = match.competition;
+  const { competitors, typicalBids } = match.competition;
   const { history } = extra;
   return (
     <>
-      <h3 className={css.first}>Past winners here</h3>
+      <h3 className={css.first}>This buyer before</h3>
       {busy && <Busy words="Searching past contracts…" />}
       {!history && !busy && <button type="button" className={ui.second} onClick={find}><Icon of={Trophy} />Find past winners</button>}
       {history && (history.rounds.length ? (
-        <>
-          <ul className={`${ui.boxes} ${css.grid}`}>
-            {history.rounds.map((r) => (
-              <li key={r.id} className={ui.box}>
-                <Head icon={Trophy} title={r.winners.join(", ") || "Name not published"}><a href={r.url} target="_blank" rel="noreferrer" lang="de" title={r.title}>{r.title}</a></Head>
-                <p className={ui.tags}><span className={ui.tag}>{r.confidence === "same service" ? "Same service" : "Similar service"}</span><span className={ui.tag}>{day(r.publishedAt)}</span>{r.bids.length > 0 && <span className={ui.tag}>{r.bids.map(bids).join(", ")}</span>}</p>
-              </li>
-            ))}
-          </ul>
-          <p className={`${ui.note} ${css.after}`}>Same buyer. Notices name winners only.</p>
-        </>
+        <ul className={`${ui.boxes} ${css.grid}`}>
+          {history.rounds.map((r) => (
+            <li key={r.id} className={ui.box}>
+              <b className={css.name}>{r.winners.join(", ") || "Name not published"}</b>
+              <p className={css.quiet}>{[r.confidence === "same service" ? "Same service" : "Similar service", r.publishedAt.slice(0, 4), ...r.bids.slice(0, 1).map(bids)].join(" · ")}</p>
+              <a href={r.url} target="_blank" rel="noreferrer" title={r.title} className={css.link}><Icon of={ExternalLink} size={16} />Official notice</a>
+            </li>
+          ))}
+        </ul>
       ) : <p className={ui.note}>No earlier contract found.</p>)}
-      {(competitors.length > 0 || typicalBids !== null) && <h3>Similar contracts elsewhere</h3>}
-      {(typicalBids !== null || !!singleBidShare) && (
-        <div className={css.numbers}>
-          {typicalBids !== null && <p><b>{bids(typicalBids).replace(/ bids?$/, "")}</b>{typicalBids === 1 ? "bid is typical" : "bids are typical"}</p>}
-          {!!singleBidShare && <p><b>{Math.round(singleBidShare * 100)}%</b>got only one bid</p>}
-        </div>
-      )}
       {competitors.length > 0 && (
         <>
+          <h3>Others in this field</h3>
           <ul className={`${ui.boxes} ${css.grid}`}>
-            {competitors.map((c) => (
+            {competitors.slice(0, 4).map((c) => (
               <li key={c.name} className={ui.box}>
-                <Head icon={Building2} title={c.name}>{c.examples[0] && <a href={c.examples[0].url} target="_blank" rel="noreferrer" lang="de" title={c.examples[0].title}>{c.examples[0].title}</a>}</Head>
-                <p className={ui.tags}><span className={ui.tag}>{count(c.wins, "contract")} won</span></p>
+                <b className={css.name}>{c.name}</b>
+                <p className={css.quiet}>{count(c.wins, "similar contract")} won</p>
+                {c.examples[0] && <a href={c.examples[0].url} target="_blank" rel="noreferrer" title={c.examples[0].title} className={css.link}><Icon of={ExternalLink} size={16} />Official notice</a>}
               </li>
             ))}
           </ul>
-          <p className={`${ui.note} ${css.after}`}>From public data. We don&rsquo;t know who will bid.</p>
         </>
       )}
+      {typicalBids !== null && <p className={css.after}>{bids(typicalBids)} {typicalBids === 1 ? "is" : "are"} typical.</p>}
+      <p className={`${ui.note} ${css.after}`}>Public notices name winners only.</p>
     </>
   );
 }
@@ -192,51 +185,52 @@ function Partners({ match, profile, extra, missing, possible, chosen, choose, bu
   if (busy) return <Busy words="Reading past contracts…" />;
   // Nothing is missing yet, so ask here: one "No" shows the companies that could help.
   const asked = match.marks.filter((m) => m.status === "ask");
-  if (!missing.size) return asked.length ? <><p className={css.lead}>Do you have this? Say &ldquo;No&rdquo; and see who could help.</p><Points marks={asked} mine={mine} answer={answer} open={see} /></> : <p>You have every point. No partner needed.</p>;
+  if (!missing.size) return asked.length ? <><p className={css.lead}><b>Do you have this?</b></p><Points marks={asked} mine={mine} answer={answer} open={see} /></> : <p>No partner needed.</p>;
   if (!extra.partners) return <button type="button" className={ui.button} onClick={find}><Icon of={Handshake} />Find partners</button>;
   const others = extra.partners.gaps.filter((g) => missing.has(g.requirement) && !(g.partnerCanHelp && g.kind === "references"));
   const current = possible.find((p) => p.name === open?.name);
   return (
     <>
-      <p className={css.lead}>{possible.length ? "They have similar public contracts. Not asked yet." : "No company with a matching public record."}</p>
+      <p className={css.lead}><b>{possible.length ? "They won similar contracts" : "No matching public record"}</b>{possible.length > 0 && <span className={css.quiet}>Not asked yet</span>}</p>
       <ul className={`${ui.boxes} ${css.grid}`}>
         {possible.slice(0, all ? undefined : SHORT).map((p) => (
-          <li key={p.name} className={`${ui.box} ${css.partner}`} data-chosen={p.name === chosen}>
-            <Head icon={Building2} title={p.name}><p className={ui.line}>{p.city && <span><Icon of={MapPin} size={16} />{p.city}</span>}{p.size !== "unknown" && <span><Icon of={Users} size={16} />{p.size[0]!.toUpperCase() + p.size.slice(1)}</span>}</p></Head>
-            <p className={ui.tags}><span className={ui.tag}><Icon of={BadgeCheck} size={16} />{count(p.proof.length, "public contract")}</span>{p.mayCompete && <span className={ui.tag}>May bid itself</span>}</p>
+          <li key={p.name} className={ui.box} data-chosen={p.name === chosen}>
+            <b className={css.name}>{p.name}</b>
+            <p className={css.quiet}>{[p.city, count(p.proof.length, "public contract")].filter(Boolean).join(" · ")}</p>
             <div className={css.row}>
               {p.name === chosen
                 ? <button type="button" className={ui.button} onClick={() => setOpen({ name: p.name, start: "message" })}><Icon of={Mail} />Write a message</button>
                 : <button type="button" className={ui.second} onClick={() => choose(p.name)}><Icon of={Handshake} />Choose</button>}
-              <button type="button" className={css.inline} onClick={() => setOpen({ name: p.name, start: "why" })}><Icon of={CircleHelp} />Why</button>
+              <button type="button" className={css.inline} onClick={() => setOpen({ name: p.name, start: "why" })}><Icon of={CircleHelp} size={16} />Why</button>
             </div>
           </li>
         ))}
       </ul>
-      {!all && possible.length > SHORT && <button type="button" className={`${ui.second} ${css.moreButton}`} onClick={() => setAll(true)}><Icon of={Users} />Show {possible.length - SHORT} more</button>}
-      {others.length > 0 && <ul className={`${ui.boxes} ${css.others}`}>{others.map((g) => <li key={g.requirement} className={ui.box}><Head icon={g.partnerCanHelp ? Handshake : FileText} title={g.requirement}><p className={css.two}>{g.how}</p></Head></li>)}</ul>}
-      <p className={`${ui.note} ${css.after}`}>{extra.partners.note}</p>
-      {open && current && <PartnerWindow partner={current} start={open.start} draft={profile && partnerMessage({ profile, match, partner: current })} onClose={() => setOpen(null)} />}
+      {!all && possible.length > SHORT && <button type="button" className={`${ui.second} ${css.after}`} onClick={() => setAll(true)}><Icon of={Users} />Show {possible.length - SHORT} more</button>}
+      {others.map((g) => <details key={g.requirement} className={`${ui.box} ${css.more} ${css.after}`}><summary><Icon of={g.partnerCanHelp ? Handshake : FileText} /><span className={css.oneLine}>{g.requirement}</span></summary><p>{g.how}</p></details>)}
+      {open && current && <PartnerWindow partner={current} note={extra.partners.note} start={open.start} draft={profile && partnerMessage({ profile, match, partner: current })} onClose={() => setOpen(null)} />}
     </>
   );
 }
 
 function Money({ match: { grant, money } }: { match: GrantMatch }) {
+  const [open, setOpen] = useState(false);
   return (
     <>
       {money ? (
         <>
-          <ul className={`${ui.boxes} ${css.grid}`}>
-            {money.rate && <li className={ui.box}><Head icon={Scale} title="Pays"><p>{money.rate}</p></Head></li>}
-            {money.max && <li className={ui.box}><Head icon={Euro} title="Amount"><p>{money.max}</p></Head></li>}
-          </ul>
-          <p className={`${ui.line} ${css.after}`}>
-            {!money.confirmed && <span className={ui.status} data-status="ask"><Icon of={TriangleAlert} />Please confirm</span>}
-            <a href={money.sourceUrl} target="_blank" rel="noreferrer"><Icon of={ExternalLink} />Source</a><span>Checked {day(money.checkedOn)}</span>
+          <button type="button" className={`${ui.box} ${ui.pick} ${css.money}`} onClick={() => setOpen(true)}>
+            {money.rate && <span><b>Pays</b><span className={css.two}>{money.rate}</span></span>}
+            {money.max && <span><b>Amount</b><span className={css.two}>{money.max}</span></span>}
+          </button>
+          <p className={css.lead}>
+            <a href={money.sourceUrl} target="_blank" rel="noreferrer" className={css.link}><Icon of={ExternalLink} size={16} />Source, {day(money.checkedOn)}</a>
+            {!money.confirmed && <span className={css.state} data-status="ask"><Icon of={TriangleAlert} />Please confirm</span>}
           </p>
         </>
-      ) : <p>No amount in our data. See the official page.</p>}
-      <p className={`${ui.note} ${css.after}`}>Text: {grant.source}</p>
+      ) : <p>No amount in our data.</p>}
+      <p className={ui.note}>Text: {grant.source}</p>
+      {open && money && <Dialog title="Money" icon={Euro} onClose={() => setOpen(false)}><div className={css.stack}>{money.rate && <><h3>Pays</h3><p>{money.rate}</p></>}{money.max && <><h3>Amount</h3><p>{money.max}</p></>}</div></Dialog>}
     </>
   );
 }
@@ -245,40 +239,34 @@ const EFFORT = { today: "Today", "this week": "This week", longer: "Takes longer
 
 function Apply({ match, extra, working, find }: { match: Match; extra: Extra; working: Props["working"]; find: Props["find"] }) {
   const [open, setOpen] = useState<Improvement | "draft" | "past" | null>(null);
-  const deadline = deadlineOf(match);
   const reminder = reminderFor(match);
   const { coach } = extra;
   return (
     <>
-      <div className={`${ui.box} ${css.actions}`}>
-        <Head icon={CalendarClock} title={deadline ? day(deadline) : "See programme"}><p className={ui.note}>Deadline</p></Head>
-        <div className={css.row}>
-          {reminder && <button type="button" className={ui.second} onClick={() => saveFile(reminder.filename, reminder.text, "text/calendar")}><Icon of={CalendarPlus} />Add to calendar</button>}
-          <button type="button" className={ui.second} disabled={working("pack")} onClick={() => find("pack")}><Icon of={working("pack") ? LoaderCircle : FileDown} />Download pack</button>
-        </div>
+      <div className={css.row}>
+        {reminder && <button type="button" className={ui.second} onClick={() => saveFile(reminder.filename, reminder.text, "text/calendar")}><Icon of={CalendarPlus} />Add to calendar</button>}
+        <button type="button" className={ui.second} disabled={working("pack")} aria-label="Download pack" onClick={() => find("pack")}><Icon of={working("pack") ? LoaderCircle : FileDown} />Download</button>
       </div>
-      <h3>Your next steps</h3>
+      <h3>Next steps</h3>
       {working("coach") && <Busy words="Writing, about 10 seconds…" />}
       {!coach && !working("coach") && <button type="button" className={ui.button} onClick={() => find("coach")}><Icon of={ListChecks} />Get next steps</button>}
       {coach && (
         <>
-          <ul className={`${ui.boxes} ${css.grid}`}>
-            {coach.improvements.map((i, n) => (
-              <li key={i.action}><button type="button" className={`${ui.box} ${ui.pick}`} onClick={() => setOpen(i)}><span className={ui.square}><b>{n + 1}</b></span><span className={css.step}><span className={css.three}>{i.action}</span><span className={ui.tag}>{EFFORT[i.effort]}</span></span></button></li>
-            ))}
-          </ul>
+          <ol className={css.steps}>
+            {coach.improvements.map((i, n) => <li key={i.action}><button type="button" onClick={() => setOpen(i)}><b>{n + 1}</b><span className={css.oneLine}>{i.action}</span><span className={css.quiet}>{EFFORT[i.effort]}</span></button></li>)}
+          </ol>
           <div className={`${css.row} ${css.after}`}>
-            {coach.draft && <button type="button" className={ui.second} onClick={() => setOpen("draft")}><Icon of={FileText} />Draft in German</button>}
-            {coach.comparison.summary && <button type="button" className={ui.second} onClick={() => setOpen("past")}><Icon of={Trophy} />Past winners and you</button>}
+            {coach.draft && <button type="button" className={ui.second} onClick={() => setOpen("draft")}><Icon of={FileText} />German draft</button>}
+            {coach.comparison.summary && <button type="button" className={ui.second} onClick={() => setOpen("past")}><Icon of={Trophy} />Past winners</button>}
           </div>
-          <p className={`${ui.note} ${css.after}`}>Written with AI. Check the official documents.</p>
+          <p className={`${ui.note} ${css.after}`}>Written with AI. Please check.</p>
         </>
       )}
-      {open === "draft" && coach?.draft && <Dialog title="Draft in German" icon={FileText} onClose={() => setOpen(null)}><Message draft={coach.draft} /></Dialog>}
+      {open === "draft" && coach?.draft && <Dialog title="German draft" icon={FileText} onClose={() => setOpen(null)}><Message draft={coach.draft} /></Dialog>}
       {open === "past" && coach && <Dialog title="Past winners and you" icon={Trophy} onClose={() => setOpen(null)}><div className={css.stack}><p>{coach.comparison.summary}</p><ul className={css.plain}>{coach.comparison.winners.map((w) => <li key={w.name}><b>{w.name}</b><p>{w.comparison}</p></li>)}</ul></div></Dialog>}
       {open && typeof open === "object" && (
         <Dialog title="Next step" icon={ListChecks} onClose={() => setOpen(null)}>
-          <div className={css.stack}><p>{open.action}</p><h3><Icon of={CircleHelp} />Why</h3><p>{open.why}</p>{open.quote ? <blockquote lang="de" className={css.quote}>{open.quote}</blockquote> : <p className={ui.note}>Not stated in the notice.</p>}</div>
+          <div className={css.stack}><p><b>{open.action}</b></p><p>{open.why}</p>{open.quote ? <blockquote lang="de" className={css.quote}>{open.quote}</blockquote> : <p className={ui.note}>Not stated in the notice.</p>}</div>
         </Dialog>
       )}
     </>
