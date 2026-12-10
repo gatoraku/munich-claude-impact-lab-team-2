@@ -19,7 +19,7 @@ export function SiteFoot({ slim = false }: { slim?: boolean }) {
       <div className={css.columns}>
         <div className={css.about}>
           <p className={css.name}><Stars size={36} />GrantMax</p>
-          <p>Public grants and tenders, checked against your company.</p>
+          <p>Public grants and tenders from Germany, the EU, the UK, the US and Canada.</p>
           <p>Built at the Claude Impact Lab Munich, December 2026.</p>
         </div>
         <nav aria-label="Service">

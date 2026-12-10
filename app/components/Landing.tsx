@@ -1,4 +1,4 @@
-import { Globe } from "lucide-react";
+import { Globe, MapPin, Plug } from "lucide-react";
 import type { Ref } from "react";
 import { SAVED_EXAMPLES } from "./saved/examples";
 import { StatusMark } from "./ui";
@@ -18,8 +18,35 @@ export function LandingHero({ headingRef }: { headingRef: Ref<HTMLHeadingElement
       <div>
         <h1 className="lp-title" ref={headingRef} tabIndex={-1}>Give us your website. Find the best grants.</h1>
         <p className="lp-sentence">We read it, draft a profile you correct, and check it against 1,531 grants and 1,786 tenders from Germany and the EU.</p>
-        <p className="lp-where"><Globe size={16} aria-hidden="true" /><span>United Kingdom, United States and Canada: 3,247 more tenders, in Claude with <a href="https://github.com/gatoraku/munich-claude-impact-lab-team-2#readme">our connector</a> (beta).</span></p>
+        <p className="lp-where"><Globe size={16} aria-hidden="true" /><span>We cover <b>Germany, the EU, the UK, the US and Canada</b>. <a href="#countries">What is where</a></span></p>
       </div>
+    </section>
+  );
+}
+
+// Counts from data/ on 10 Dec 2026. The website searches Germany and the EU; the others are in the connector only (lib/countries.ts).
+const COVERAGE = [
+  { place: "Germany and the EU", what: "1,531 grants, 1,786 tenders", sources: "Förderdatenbank, EU Funding & Tenders Portal, TED", where: "On this website" },
+  { place: "United Kingdom", what: "168 grants, 1,569 tenders", sources: "Find a Tender, Contracts Finder", where: "In Claude, beta" },
+  { place: "United States", what: "167 grants, 1,000 tenders", sources: "Grants.gov, SAM.gov", where: "In Claude, beta" },
+  { place: "Canada", what: "678 tenders", sources: "CanadaBuys", where: "In Claude, beta" },
+];
+
+export function Coverage() {
+  return (
+    <section className="cover" id="countries" aria-labelledby="countries-title">
+      <h2 id="countries-title" className="rule-title"><span>Countries we cover</span></h2>
+      <ul>
+        {COVERAGE.map((c, i) => (
+          <li key={c.place}>
+            <h3><MapPin size={18} aria-hidden="true" />{c.place}</h3>
+            <p className="num">{c.what}</p>
+            <p className="cover-sources">{c.sources}</p>
+            <p className="cover-where">{i ? <Plug size={16} aria-hidden="true" /> : <Globe size={16} aria-hidden="true" />}{c.where}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="sources-line">For the UK, the US and Canada, <a href="https://github.com/gatoraku/munich-claude-impact-lab-team-2#readme">add our connector to Claude</a>. Data as of 10 Dec 2026. Sources are not partners or endorsers.</p>
     </section>
   );
 }
