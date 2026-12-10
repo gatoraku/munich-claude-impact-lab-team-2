@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { pickPages, readSite } from "./reader";
+import { pickPages, readScreenshotUncached, readSite } from "./reader";
 
 const home = new URL("https://example.de/");
 
@@ -16,4 +16,11 @@ test("IP literals and private hosts are refused before any request", async () =>
   await expect(readSite("http://127.0.0.1")).rejects.toThrow();
   await expect(readSite("https://[::1]/")).rejects.toThrow();
   await expect(readSite("http://10.0.0.5")).rejects.toThrow();
+});
+
+test("the screenshot refuses the same private and IP-literal hosts before any request", async () => {
+  await expect(readScreenshotUncached("http://127.0.0.1")).rejects.toThrow();
+  await expect(readScreenshotUncached("https://[::1]/")).rejects.toThrow();
+  await expect(readScreenshotUncached("http://10.0.0.5")).rejects.toThrow();
+  await expect(readScreenshotUncached("not a url")).rejects.toThrow();
 });

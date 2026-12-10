@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { PreviewPage } from "@/lib/preview";
+import type { Screenshot } from "@/lib/reader";
 import type { Profile } from "@/lib/types";
 import { Stars } from "../Stars";
 import { planScan } from "./scan";
@@ -20,11 +21,13 @@ interface Box { x: number; y: number; w: number; h: number }
 interface Wire { x1: number; y1: number; x2: number; y2: number }
 
 /**
- * The website being read: a plain browser frame with the real address, the real excerpts typeset as a page,
- * and our star arc as a lamp passing over them. The lamp is decoration paced by the text; the profile slots
- * are filled only by the model's answer (`filled`), and a slot is wired to the text only where its exact value is found.
+ * The website being read: a plain browser frame showing the real page — its screenshot when one arrives,
+ * the real excerpts typeset as a page otherwise — with our star arc as a lamp passing over it. Beside or
+ * below, the real text excerpts under "What we read (plain text)". The lamp is decoration paced by the text;
+ * the profile slots are filled only by the model's answer (`filled`), and a slot is wired to the text only
+ * where its exact value is found.
  */
-export function Scanner({ address, pages, filled, reduced }: { address: string; pages: PreviewPage[] | undefined; filled: Profile | null; reduced: boolean }) {
+export function Scanner({ address, pages, shot, filled, reduced }: { address: string; pages: PreviewPage[] | undefined; shot?: Screenshot | undefined; filled: Profile | null; reduced: boolean }) {
   const plan = useMemo(() => planScan(pages ?? [], filled ? SLOTS.map(([, , find]) => find(filled)) : []), [pages, filled]);
   const total = plan.reduce((n, p) => n + p.chunks.length, 0);
   const [at, setAt] = useState(0);
@@ -80,13 +83,28 @@ export function Scanner({ address, pages, filled, reduced }: { address: string; 
   }, [shown, total, done, filled, plan, tick, reduced]);
 
   let n = 0; // running chunk index across pages
+  // How far the lamp has swept, 0..1, so the band over the picture keeps pace with the text being read.
+  const sweep = total ? (done ? 1 : shown / total) : (done ? 1 : 0);
+  // Keep the picture's shape so the frame never distorts the page; cap how tall it may get.
+  const shotRatio = shot && shot.width > 0 && shot.height > 0 ? shot.height / shot.width : null;
   return (
-    <div className={"scan" + (filled ? " scan-filled" : "") + (reduced ? " scan-still" : "")} ref={wrapRef}>
+    <div className={"scan" + (shot ? " scan-has-shot" : "") + (filled ? " scan-filled" : "") + (reduced ? " scan-still" : "")} ref={wrapRef}>
       <figure className="scan-browser">
         <div className="scan-bar" aria-hidden="true">
           <span className="scan-dots"><i /><i /><i /></span>
           <span className="scan-address num">{address || "Website"}</span>
         </div>
+        {shot ? (
+          <div className="scan-shot" style={shotRatio ? { aspectRatio: `1 / ${Math.min(shotRatio, 1.15)}` } : undefined}>
+            {/* The real picture of the page; the lamp band sweeps down it in step with the text. */}
+            <img className="scan-shot-img" src={shot.image} alt={`Screenshot of ${shortUrl(address)}`} />
+            {!reduced && (
+              <div className="shot-lamp" aria-hidden="true" style={{ top: `calc(${(sweep * 100).toFixed(2)}% - 1.25rem)` }}>
+                <span className="shot-lamp-stars"><Stars size={26} /></span>
+              </div>
+            )}
+          </div>
+        ) : (
         <div className="scan-doc" ref={docRef} tabIndex={pages ? 0 : undefined} aria-label={pages ? "Text read from the website" : undefined} role={pages ? "region" : undefined}>
           {!pages ? (
             <div className="scan-page scan-skeleton">
@@ -119,12 +137,50 @@ export function Scanner({ address, pages, filled, reduced }: { address: string; 
             </div>
           )}
         </div>
+        )}
         <figcaption className="scan-caption">
-          {pages
-            ? <>The lamp shows where we read: {plan.length} {plan.length === 1 ? "page" : "pages"} from the site, as plain text. Marked phrases only look like facts. The profile fields are filled by the model after reading{done && !filled ? "; it is still working" : ""}.</>
+          {pages || shot
+            ? <>The lamp shows where we read{pages ? <>: {plan.length} {plan.length === 1 ? "page" : "pages"} from the site, as plain text</> : ""}. {shot ? "The picture is the real page; m" : "M"}arked phrases only look like facts. The profile fields are filled by the model after reading{done && !filled ? "; it is still working" : ""}.</>
             : <>Fetching the pages of this website. Their text appears here as it arrives.</>}
         </figcaption>
       </figure>
+
+      {shot && (
+        <div className="scan-read">
+          <p className="scan-read-label">What we read <span>(plain text)</span></p>
+          <div className="scan-read-doc" ref={docRef} tabIndex={pages ? 0 : undefined} aria-label={pages ? "Text read from the website" : undefined} role={pages ? "region" : undefined}>
+            {!pages ? (
+              <div className="scan-page scan-skeleton">
+                <span className="scan-skel-title" />
+                {Array.from({ length: 5 }, (_, i) => <span key={i} className="scan-skel-line" style={{ width: [96, 88, 92, 70, 84][i] + "%" }} />)}
+                <p className="scan-skel-word">Reading the text</p>
+              </div>
+            ) : plan.map((p) => (
+              <article key={p.url} className="scan-page">
+                <p className="scan-url num">{shortUrl(p.url)}</p>
+                {p.title && <h3 className="scan-title">{p.title}</h3>}
+                <p className="scan-text">
+                  {p.chunks.map((parts) => {
+                    const i = n++;
+                    return (
+                      <span key={i} data-chunk={i} className={i < shown ? "chunk read" : i === shown && !done ? "chunk now" : "chunk"}>
+                        {parts.map((x, k) => x.mark === undefined ? x.text
+                          : x.mark === "fact" ? <mark key={k} className="fact">{x.text}</mark>
+                          : <mark key={k} className="hit" data-slot={x.mark}>{x.text}<span className="hit-badge" aria-hidden="true">{x.mark + 1}</span></mark>)}
+                      </span>
+                    );
+                  })}
+                </p>
+              </article>
+            ))}
+            {lamp && !reduced && (
+              <div className="lamp" aria-hidden="true" style={{ transform: `translate(${lamp.x}px, ${lamp.y}px)`, width: lamp.w, height: lamp.h }}>
+                <span className="lamp-stars"><Stars size={30} /></span>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       <div className="scan-slots load-panel">
         <p className="load-caption">Profile</p>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { PreviewPage } from "@/lib/preview";
+import type { Screenshot } from "@/lib/reader";
 import type { Profile } from "@/lib/types";
 import { Stars } from "./Stars";
 import { Scanner, SLOTS } from "./motion/Scanner";
@@ -24,7 +25,7 @@ function useReducedMotion() {
 const SLOW_PREVIEW_S = 15; // no pages by then: the plain list below, without an error
 
 /** Show the work, honestly: real elapsed time, steps that always happen, real data only when it arrives. */
-export function Loading({ stage, address, seconds, filled, pages }: { stage: "A" | "B"; address?: string; seconds: number; filled?: Profile | null; pages?: PreviewPage[] | null }) {
+export function Loading({ stage, address, seconds, filled, pages, shot }: { stage: "A" | "B"; address?: string; seconds: number; filled?: Profile | null; pages?: PreviewPage[] | null; shot?: Screenshot | null }) {
   const reduced = useReducedMotion();
 
   const clock = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
@@ -55,7 +56,7 @@ export function Loading({ stage, address, seconds, filled, pages }: { stage: "A"
         <span className="verb-chip">{verb}</span>
       </div>
 
-      {scan ? <Scanner address={address ?? ""} pages={pages ?? undefined} filled={filled ?? null} reduced={reduced} /> : stage === "A" ? (
+      {scan ? <Scanner address={address ?? ""} pages={pages ?? undefined} shot={shot ?? undefined} filled={filled ?? null} reduced={reduced} /> : stage === "A" ? (
         <div className="pair">
           <div className="load-panel">
             <p className="browser-bar num">{address || "https://example.com"}</p>

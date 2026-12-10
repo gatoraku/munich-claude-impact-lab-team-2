@@ -27,6 +27,18 @@ const FACTS = [
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
+/**
+ * Some sites scramble the letters of their Impressum in the HTML (a cheap anti-bot trick) and re-order them
+ * with CSS, so a sighted visitor reads it fine but the extracted plain text is nonsense. We detect that by the
+ * mid-word capitals it leaves behind ("lmWhlie", "oeicauhBsserls") and skip the page rather than show gibberish.
+ */
+export function looksScrambled(words: string[]): boolean {
+  const long = words.filter((w) => w.replace(/[^A-Za-zÄÖÜäöüß]/g, "").length >= 4);
+  if (long.length < 5) return false;
+  const midCap = long.filter((w) => /[a-zäöüß].*[A-ZÄÖÜ]/.test(w)).length;
+  return midCap / long.length >= 0.4;
+}
+
 // ponytail: the reader output still carries a few markdown and header leftovers; trimmed here for display. Real fix: lib/preview.ts clean().
 const tidy = (s: string) => s.replace(/!?\[([^\]]*)\]\(\s*/g, "$1 ").replace(/^\s*Final URL:\s*/i, "").replace(/\bhttps?\b:?\/*\S*/g, " ").replace(/\s+/g, " ").trim();
 
@@ -86,6 +98,7 @@ export function planScan(pages: PreviewPage[], slots: string[][] = [], size = 70
     seen.push(words);
     words = words.slice(cut);
     if (!words.length) continue; // the same text as a page above: nothing new to show
+    if (looksScrambled(words)) continue; // the site obfuscates this page (e.g. a scrambled Impressum): skip, do not show nonsense
     const text = words.join(" ");
     const lower = text.toLowerCase();
     const ranges: Range[] = [];
