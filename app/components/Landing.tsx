@@ -1,6 +1,8 @@
-import type { Ref } from "react";
+"use client";
+import { useEffect, useRef, type CSSProperties, type Ref } from "react";
 import { SAVED_EXAMPLES } from "./saved/examples";
 import { StatusMark } from "./ui";
+import Max from "./max/Max";
 import MaxScene from "./max/MaxScene";
 import { BRAND } from "./max/brand";
 
@@ -15,46 +17,102 @@ export function LandingHero({ headingRef }: { headingRef: Ref<HTMLHeadingElement
     <section className="lp-hero" aria-label={BRAND}>
       <MaxScene look="pip">
         <h1 className="lp-title" ref={headingRef} tabIndex={-1}>Find your website. Find the best grants.</h1>
-        <p className="lp-sentence">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 351 tenders.</p>
+        <p className="lp-sentence">Give us your website: we read it, draft a profile you correct, and check it against 1,531 grants and 1,786 tenders.</p>
       </MaxScene>
     </section>
   );
 }
 
+// Scroll story: one pinned stage per step. Each element has a window [a, b] (0 to 1) of its step's scroll travel.
+// Browsers with CSS scroll-driven animations use them (see globals.css); elsewhere the listener below sets --p per step.
+// Phone width and reduced motion: no pinning, no motion, every step stacked in its final state.
+const win = (a: number, b: number) => ({ "--a": a, "--b": b }) as CSSProperties;
+const STATIC = "(max-width: 760px), (prefers-reduced-motion: reduce)";
+const LINES = [92, 78, 86, 64, 90, 72, 84, 58, 76];
+
 export function LandingStory() {
+  const root = useRef<HTMLElement>(null);
   const p = ex.profile;
+  const rows = [...ex.rows].sort((x, y) => met(y) - met(x)).slice(0, 3);
+
+  useEffect(() => {
+    if (CSS.supports("animation-timeline", "view()") || matchMedia(STATIC).matches) return;
+    const tracks = [...root.current!.querySelectorAll<HTMLElement>(".ss-step")];
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      for (const t of tracks) {
+        const r = t.getBoundingClientRect();
+        const travel = r.height - innerHeight;
+        t.style.setProperty("--p", String(travel > 0 ? Math.min(1, Math.max(0, -r.top / travel)) : 1));
+      }
+    };
+    const on = () => { raf ||= requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", on, { passive: true });
+    addEventListener("resize", on);
+    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(raf); };
+  }, []);
+
+  const tryIt = () => {
+    const input = document.querySelector<HTMLInputElement>('input[type="url"]');
+    input?.scrollIntoView({ block: "center" });
+    input?.focus({ preventScroll: true });
+  };
+
   return (
-    <section className="lp-story" aria-label="How it works">
-      <article className="lp-step">
-        <h2><span className="lp-n num">1</span> Read</h2>
-        <p>We read your home page and a few pages such as the imprint, as plain text.</p>
-        <div className="lp-visual" aria-label={"Example: what was read from " + ex.address.replace("https://", "")} role="img">
-          <div className="lp-lines" aria-hidden="true"><i /><i /><i className="s" /><i /><i className="s" /></div>
-          <ul className="lp-chips">{p.services.slice(0, 3).map((t) => <li key={t}>{t}</li>)}</ul>
-        </div>
-      </article>
-      <article className="lp-step">
-        <h2><span className="lp-n num">2</span> Check</h2>
-        <p>You correct the drafted profile before anything is compared.</p>
-        <dl className="lp-visual lp-slots" aria-label="Example profile">
-          <div><dt>Company</dt><dd>{p.companyName}</dd></div>
-          <div><dt>Place</dt><dd>{p.city ?? "Not found"}</dd></div>
-          <div className="open"><dt>To confirm</dt><dd>{p.openQuestions[0]}</dd></div>
-        </dl>
-      </article>
-      <article className="lp-step">
-        <h2><span className="lp-n num">3</span> Match</h2>
-        <p>Each programme&rsquo;s requirements next to your profile, with a link to the original.</p>
-        <div className="lp-visual lp-mini" aria-label="Example matrix">
-          {[...ex.rows].sort((a, b) => met(b) - met(a)).slice(0, 3).map((r) => (
-            <div key={r.id} className="lp-mrow">
-              <span className="lp-mtitle">{r.title}</span>
-              <span className="lp-marks">{COLS.map(([k, label]) => <span key={k}><StatusMark cell={r.expert[k]} /><span className="sr-only">{label}</span></span>)}</span>
+    <section className="ss" ref={root} aria-label="How it works">
+      <article className="ss-step">
+        <div className="ss-stage">
+          <div className="ss-side" aria-hidden="true"><Max look="pip" pose="read" size={88} className="sa sa-down" /></div>
+          <div className="ss-text">
+            <h2><span className="lp-n num">1</span> Read</h2>
+            <p>We read your home page and a few pages such as the imprint, as plain text.</p>
+          </div>
+          <div className="ss-visual" role="img" aria-label={"Example: a page being read, then the services found on " + ex.address.replace("https://", "")}>
+            <div className="ss-page">
+              <b className="ss-page-title" />
+              {LINES.map((w, i) => <i key={i} className="sa sa-ink" style={{ width: w + "%", ...win(0.04 + i * 0.07, 0.14 + i * 0.07) }} />)}
+              <span className="ss-scan sa sa-scan" style={win(0.02, 0.72)} />
             </div>
-          ))}
+            <ul className="lp-chips">{p.services.slice(0, 3).map((t, i) => <li key={t} className="sa sa-rise" style={win(0.72 + i * 0.08, 0.84 + i * 0.08)}>{t}</li>)}</ul>
+          </div>
         </div>
       </article>
-      <p className="lp-note">Examples from a saved run, 10 Dec 2026.</p>
+      <article className="ss-step">
+        <div className="ss-stage">
+          <div className="ss-side" aria-hidden="true"><Max look="pip" pose="think" size={88} className="sa sa-down" /></div>
+          <div className="ss-text">
+            <h2><span className="lp-n num">2</span> Check</h2>
+            <p>You correct the drafted profile before anything is compared.</p>
+          </div>
+          <dl className="ss-visual lp-slots" aria-label="Example profile">
+            <div className="sa sa-rise" style={win(0.05, 0.25)}><dt>Company</dt><dd>{p.companyName}</dd></div>
+            <div className="sa sa-rise" style={win(0.23, 0.43)}><dt>Place</dt><dd>{p.city ?? "Not found"}</dd></div>
+            <div className="sa sa-rise" style={win(0.41, 0.61)}><dt>Services</dt><dd>{p.services[0]}</dd></div>
+            <div className="open sa sa-rise" style={win(0.62, 0.84)}><dt>To confirm</dt><dd>{p.openQuestions[0]}</dd></div>
+          </dl>
+        </div>
+      </article>
+      <article className="ss-step">
+        <div className="ss-stage">
+          <div className="ss-side" aria-hidden="true"><Max look="pip" pose="happy" size={88} className="sa sa-down" /></div>
+          <div className="ss-text">
+            <h2><span className="lp-n num">3</span> Match</h2>
+            <p>Each programme&rsquo;s requirements next to your profile, with a link to the original.</p>
+            <button type="button" className="btn ss-cta" onClick={tryIt}>Try it with your website</button>
+          </div>
+          <div className="ss-visual lp-mini" role="img" aria-label="Example matrix from a saved run, 10 Dec 2026">
+            {rows.map((r, i) => (
+              <div key={r.id} className="lp-mrow sa sa-rise" style={win(0.05 + i * 0.2, 0.2 + i * 0.2)}>
+                <span className="lp-mtitle">{r.title}</span>
+                <span className="lp-marks">{COLS.map(([k], j) => <span key={k} className="sa sa-pop" style={win(0.2 + i * 0.2 + j * 0.04, 0.32 + i * 0.2 + j * 0.04)}><StatusMark cell={r.expert[k]} /></span>)}</span>
+              </div>
+            ))}
+            <p className="lp-note">Saved run, 10 Dec 2026.</p>
+          </div>
+        </div>
+      </article>
     </section>
   );
 }

@@ -45,3 +45,24 @@ Shots: max-blue-looks-1440/390.jpg, max-blue-beam-1440.jpg, max-blue-landing-144
 - The independence line sits under the hero text, beside Max, at 13 px muted ink.
 - Weak: the beam is a flat yellow triangle (1.5:1 on paper, outline carries it). Navy eyes on blue are 3.05:1, fine for decoration only. Max sits two inches under the header's seven-star arc; the rule only names the footer one. The lab's "Three looks" row puts three Maxes side by side, which is a lab view, not a page group.
 - Not checked: reduced motion with the OS setting, a real 390 px device, the beam sweep in motion.
+
+## Round 4: scroll story (10 Dec 2026)
+
+Base: merged `origin/release/main-candidate` (merging `origin/main` conflicted in `Landing.tsx`). Research: `landing-scroll-flocta.md`. Shots: landing-scroll-1440-1/2/3.jpg (Read at 40 percent of its travel, Check at 55, Match at 80) and landing-scroll-390-1/2/3.jpg. The 1440 shots are a 1440 px iframe scaled to 66 percent, because the browser window would not go wider than 955 px.
+
+Built (`Landing.tsx` `LandingStory`, CSS block "scroll story" in `globals.css`)
+- Three steps, each 190 vh tall with a sticky 100 vh stage. Inside, every element has a window `[a, b]` of the step's travel. All motion is opacity, translate or scale.
+- Read: a page of lines fills in while a navy lantern line moves down it, then the services found appear as chips. Check: profile slots rise in one by one, the open question last. Match: three programme rows rise in, then each mark pops in.
+- Max sits in the left rail of each stage and slides down it as you scroll, in the read, think, then happy pose. Pose changes at the step change, not within a step.
+- Driver: where `animation-timeline: view()` exists, a named view timeline per step with `animation-range: contain a% contain b%`. Elsewhere, the same keyframes are paused and moved with a negative delay from one number `--p` per step, set by a passive scroll listener (rAF). One set of keyframes, two drivers.
+- 760 px and below, or reduced motion: no pinning, no animation, all steps stacked in their final state, side Max and scan line hidden. DOM order is step 1, 2, 3, so keyboard and screen reader order is natural; the visuals are `role="img"` with a label.
+- The address field is always reachable: it is above the story, and step 3 has a "Try it with your website" button that scrolls to the field and focuses it.
+- Layout fix: the start grid is one full-width column now, with only the form capped at 760 px.
+- Hero line now says 1,786 tenders, as main does.
+
+Seen in a real browser: sticky pinning, the three visuals at partial progress, Max's three poses, 390 px stacked and static (`position: static`, animation none, no sideways scroll), and the fallback math (with the timeline forced off, `--p` 0, 0.3, 0.5, 1 gave line opacity 0.25, 0.625, 1, 1 and a scan offset of 0, 105, 180, 262 px).
+
+Weak
+- Pose does not change inside a step. The visual is a stylised card, not the real scanner; Kiro's scanner is not on this branch.
+- Three steps pinned for about 4.5 screens of scrolling plus the form above; it is long for someone who just wants the field.
+- The Match marks are mostly "?" because the saved real runs are.
