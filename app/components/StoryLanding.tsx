@@ -7,7 +7,7 @@ import { Analysis } from "./Analysis";
 import { StatusMark } from "./ui";
 import { DataSources } from "./DataSources";
 import { WaysToUse } from "./WaysToUse";
-import { ArrowRight, BadgeCheck, ExternalLink, FileSearch, Globe, ListChecks, MapPin, PencilLine, Plug, Quote, ScanText } from "lucide-react";
+import { ArrowRight, BadgeCheck, ExternalLink, FileSearch, Info, ListOrdered, Workflow, Globe, ListChecks, MapPin, PencilLine, Plug, Quote, ScanText } from "lucide-react";
 import css from "./StoryLanding.module.css";
 
 // The 7-act scroll: one continuous page that tells HOW THE PRODUCT WORKS and shows the real app
@@ -29,7 +29,7 @@ const profileLines = [
 ].filter(Boolean);
 
 /** One act section: reveals on scroll, carries a small-caps label + heading, then its visual. */
-function Act({ n, label, heading, children, wide }: { n: number; label: string; heading: ReactNode; children: ReactNode; wide?: boolean }) {
+function Act({ n, label, heading, children, wide }: { n: number; label: ReactNode; heading: ReactNode; children: ReactNode; wide?: boolean }) {
   const [ref, inView] = useInView<HTMLElement>();
   return (
     <section ref={ref} className={"act act-" + n + (wide ? " act-wide" : "") + (inView ? " in-view" : "")} aria-labelledby={"act-" + n + "-h"}>
@@ -97,7 +97,7 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
         </div>
       </section>
 
-      <Act n={5} label="HOW IT WORKS" heading={<>Three steps. You stay in charge.</>} wide>
+      <Act n={5} label={<><Workflow size={14} aria-hidden="true" /> HOW IT WORKS</>} heading={<>Three steps. You stay in charge.</>} wide>
         <ol className={css.steps}>
           {STEPS.map(({ icon: I, title, text }, i) => (
             <li key={title}>
@@ -128,13 +128,13 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
             ))}
           </div>
         </div>
-        <p className="act-honesty">Saved example, 10 December 2026. An open point never counts as a pass.</p>
+        <p className="act-honesty"><Info size={16} aria-hidden="true" /><span>Saved example, 10 December 2026. An open point never counts as a pass.</span></p>
       </Act>
 
-      <Act n={6} label="YOUR RESULT" heading={<>The few that may fit, first.</>} wide>
+      <Act n={6} label={<><ListOrdered size={14} aria-hidden="true" /> YOUR RESULT</>} heading={<>The few that may fit, first.</>} wide>
         <p className="act-lede">Max, our guide, puts the closest grants and tenders at the top, so you know where to look first.</p>
         <Analysis company={ex.profile.companyName} profileLines={profileLines} rows={ex.rows} />
-        <p className="act-honesty">Saved example, 10 December 2026. The colour shows similar words, not a rating.</p>
+        <p className="act-honesty"><Info size={16} aria-hidden="true" /><span>Saved example, 10 December 2026. The colour shows similar words, not a rating.</span></p>
       </Act>
 
       <DataSources />
