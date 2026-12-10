@@ -166,11 +166,11 @@ export default function Demo() {
         <div className={css.work}>
           <nav className={css.list} aria-label="Results">
             <h2>Tenders</h2>
-            {shownTenders ? shownTenders.map((m) => <Row key={m.tender.id} title={m.tender.title} from={m.tender.buyer} until={day(m.tender.deadline)} match={m} on={open === m.tender.id} pick={() => setOpen(m.tender.id)} />)
+            {shownTenders ? shownTenders.map((m) => <Row key={m.tender.id} title={m.tender.title} from={m.tender.buyer} until={`Apply by ${day(m.tender.deadline)}`} match={m} on={open === m.tender.id} pick={() => setOpen(m.tender.id)} />)
               : look?.tenders.map((t) => <div key={t.tender.id} className={css.early}><b>{t.tender.title}</b><span>{t.tender.buyer}</span></div>)}
             {matches?.length === 0 && <p className={css.none}>No open tender fits well today.</p>}
             <h2>Grants</h2>
-            {shownGrants ? shownGrants.map((g) => <Row key={g.grant.id} title={g.grant.title} from={g.grant.funder} until={g.grant.deadline ? day(g.grant.deadline) : "see programme"} match={g} on={open === g.grant.id} pick={() => setOpen(g.grant.id)} />)
+            {shownGrants ? shownGrants.map((g) => <Row key={g.grant.id} title={g.grant.title} from={g.grant.funder} until={g.grant.deadline ? `Apply by ${day(g.grant.deadline)}` : "Deadline: see programme"} match={g} on={open === g.grant.id} pick={() => setOpen(g.grant.id)} />)
               : look?.grants.map((g) => <div key={g.grant.id} className={css.early}><b>{g.grant.title}</b><span>{g.grant.funder}</span></div>)}
             {grants?.grants.length === 0 && <p className={css.none}>No open grant fits well today.</p>}
             {urgent && <div className={css.urgent}><b>{urgent.title}</b><span>{urgent.action}</span></div>}
@@ -228,7 +228,7 @@ function Row({ title, from, until, match, on, pick }: { title: string; from: str
   return (
     <button type="button" className={css.row} aria-pressed={on} onClick={pick}>
       <b>{title}</b><span>{from}</span>
-      <small>Apply by {until}{match.marks.length > 0 && <> · {met > 0 && <i data-status="met">{met} met</i>} {toConfirm > 0 && <i data-status="ask">{toConfirm} open</i>} {missing > 0 && <i data-status="missing">{missing} missing</i>}</>}</small>
+      <small>{until}{match.marks.length > 0 && <> · {met > 0 && <i data-status="met">{met} met</i>} {toConfirm > 0 && <i data-status="ask">{toConfirm} open</i>} {missing > 0 && <i data-status="missing">{missing} missing</i>}</>}</small>
     </button>
   );
 }
