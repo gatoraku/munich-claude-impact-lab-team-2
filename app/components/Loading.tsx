@@ -1,11 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
 import type { PreviewPage } from "@/lib/preview";
+import type { Screenshot } from "@/lib/reader";
 import type { Profile } from "@/lib/types";
 import { Stars } from "./Stars";
 import { Clock } from "lucide-react";
 import { Icon } from "../ui/Icon";
 import { Scanner, SLOTS } from "./motion/Scanner";
+import { LookingMap } from "./Analysis";
 
 // Timed lists say what we usually do, in the present tense. Nothing here is marked done: only the preview and the profile arriving are real events.
 const PAGES = ["We try the home page", "We try the imprint (Impressum)", "We try an about page", "We try a products or services page", "We try a careers page"];
@@ -26,7 +28,7 @@ function useReducedMotion() {
 const SLOW_PREVIEW_S = 15; // no pages by then: the plain list below, without an error
 
 /** Show the work, honestly: real elapsed time, steps that always happen, real data only when it arrives. */
-export function Loading({ stage, address, seconds, filled, pages }: { stage: "A" | "B"; address?: string; seconds: number; filled?: Profile | null; pages?: PreviewPage[] | null }) {
+export function Loading({ stage, address, seconds, filled, pages, shot }: { stage: "A" | "B"; address?: string; seconds: number; filled?: Profile | null; pages?: PreviewPage[] | null; shot?: Screenshot | null }) {
   const reduced = useReducedMotion();
 
   // pages: undefined = still coming, null = failed or nothing usable. The scanner shows only text that really arrived.
@@ -55,7 +57,7 @@ export function Loading({ stage, address, seconds, filled, pages }: { stage: "A"
         <span className="verb-chip">{verb}</span>
       </div>
 
-      {scan ? <Scanner address={address ?? ""} pages={pages ?? undefined} filled={filled ?? null} reduced={reduced} /> : stage === "A" ? (
+      {scan ? <Scanner address={address ?? ""} pages={pages ?? undefined} shot={shot ?? undefined} filled={filled ?? null} reduced={reduced} /> : stage === "A" ? (
         <div className="pair">
           <div className="load-panel">
             <p className="browser-bar num">{address || "https://example.com"}</p>
@@ -90,6 +92,7 @@ export function Loading({ stage, address, seconds, filled, pages }: { stage: "A"
           <ul className="load-steps load-steps-b">
             {STEPS_B.map((s) => <li key={s}><span>{s}</span></li>)}
           </ul>
+          <LookingMap />
           <figure className="sample-rows">
             <div className="sample" aria-hidden="true">
               {Array.from({ length: 10 }, (_, i) => (

@@ -25,3 +25,10 @@ test("only well-formed http(s) pages pass", () => {
   expect(validPages(null)).toBeNull();
   expect(validPages({ pages: [] })).toBeNull();
 });
+
+test("a page the site scrambles (letter-shuffled Impressum) is skipped, not shown as nonsense", () => {
+  const real = "Wilhelm Bauschlosserei GmbH Reiffensteinstraße 6 85622 Feldkirchen bei München Deutschland Meisterbetrieb seit 1946";
+  const scrambled = "Seitenbetreiber lmWhlie oeicauhBsserls rssteRfneifieaßa encrklFhdei nhcüMne nDtlsudchea";
+  const pages = planScan([page("https://a.de/", real), page("https://a.de/impressum", scrambled)]);
+  expect(pages.map((p) => p.url)).toEqual(["https://a.de/"]); // the scrambled page is dropped
+});

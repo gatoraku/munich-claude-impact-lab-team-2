@@ -16,6 +16,12 @@ test("reader header lines and skip links are dropped", () => {
   const p = toPreview("## https://a.de/\nTitle: A\nURL Source: https://a.de/\nMarkdown Content:\nSkip to content\nHello world");
   expect(p[0]!.excerpt).toBe("Hello world");
 });
+test("an inline Final URL header does not leak into the title or excerpt", () => {
+  const p = toPreview("## https://a.de/\nFinal URL: Zum Inhalt springen AWARE7 Leistungen Offensive Security");
+  expect(p[0]!.title).not.toContain("Final URL");
+  expect(p[0]!.excerpt).not.toContain("Final URL");
+  expect(p[0]!.excerpt).toBe("Zum Inhalt springen AWARE7 Leistungen Offensive Security");
+});
 test("a non-http address and empty pages are dropped", () => {
   expect(toPreview("## javascript:alert(1)\nx")).toEqual([]);
   expect(toPreview("")).toEqual([]);

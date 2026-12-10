@@ -11,15 +11,18 @@ import { Matrix } from "./Matrix";
 import { Star, Stars } from "./Stars";
 import { Loading } from "./Loading";
 import type { PreviewPage } from "@/lib/preview";
+import type { Screenshot } from "@/lib/reader";
 import { validPages } from "./motion/scan";
 import SAVED_PREVIEWS from "./saved/previews.json";
-import { Button, SafeLink, setQuery } from "./ui";
+import SAVED_SHOTS from "./saved/shots.json";
+import { Button, SafeLink, setQuery, StatusMark, statusLabel } from "./ui";
 import { readSaved, SAVED_VERSION, validateMatrix, validateProfile } from "./validate";
-import { Coverage, LandingHero, LandingStory } from "./Landing";
+import { LandingHero } from "./Landing";
 import { Intro } from "./Intro";
 import { SiteFoot } from "./SiteFoot";
 import { SiteHead } from "./SiteHead";
-import { ClaudeHandoff } from "./ClaudeHandoff";
+import { ClaudeHandoffBar } from "./ClaudeHandoff";
+import { StoryLanding } from "./StoryLanding";
 import { ArrowLeft, ArrowRight, Building2, ChevronRight, Clock, Eye, FileText, Globe, ListChecks, Lock, MapPin, ShieldCheck, Trash2, X } from "lucide-react";
 import { Icon } from "../ui/Icon";
 
@@ -61,6 +64,13 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const host = (u: string) => { try { return new URL(/^https?:\/\//i.test(u.trim()) ? u.trim() : "https://" + u.trim()).hostname.replace(/^www\./, ""); } catch { return ""; } };
 // Demo and offline: the real pages read from the saved examples on 10 Dec 2026.
 const savedPreview = (u: string) => validPages({ pages: Object.entries(SAVED_PREVIEWS).find(([k]) => host(k) === host(u))?.[1] });
+// Demo and offline: a saved real picture of the home page, labelled as saved, never claimed as live.
+const savedShot = (u: string): Screenshot | null => validShot((SAVED_SHOTS as Record<string, Screenshot>)[Object.keys(SAVED_SHOTS).find((k) => host(k) === host(u)) ?? ""]);
+// Trust boundary: a screenshot is only shown when it is a data-URL image with sane dimensions.
+const validShot = (r: unknown): Screenshot | null => {
+  const s = r as Screenshot | null;
+  return s && typeof s.image === "string" && /^data:image\//.test(s.image) && typeof s.width === "number" && typeof s.height === "number" ? s : null;
+};
 const lines = (s: string) => s.split("\n");
 const clean = (a: string[]) => a.map((x) => x.trim()).filter(Boolean);
 
@@ -78,6 +88,7 @@ export function App() {
   const [optionalOpen, setOptionalOpen] = useState(false);
   const [filledProfile, setFilledProfile] = useState<Profile | null>(null);
   const [pages, setPages] = useState<PreviewPage[] | null | undefined>(undefined);
+  const [shot, setShot] = useState<Screenshot | null | undefined>(undefined);
   const abortRef = useRef<AbortController | null>(null);
   const retryRef = useRef<(() => void) | null>(null);
   const timedOutRef = useRef(false);
@@ -141,10 +152,17 @@ export function App() {
     // The pages being read, sent at the same time as the profile call; usually back first. Failure is silent: the plain loading list stays.
     const url = start.url.trim();
     setPages(askText || !url ? null : undefined);
+    setShot(askText || !url ? null : undefined);
     if (!askText && url) {
       const mine = (r: PreviewPage[] | null) => { if (!signal.aborted && abortRef.current?.signal === signal) setPages(r); };
-      if (demo) wait(1500).then(() => mine(savedPreview(url)));
-      else post<unknown>("/api/preview", { url }, signal).then((r) => mine(validPages(r)), () => mine(null));
+      const mineShot = (r: Screenshot | null) => { if (!signal.aborted && abortRef.current?.signal === signal) setShot(r); };
+      if (demo) {
+        wait(1500).then(() => mine(savedPreview(url)));
+        wait(1200).then(() => mineShot(savedShot(url)));
+      } else {
+        post<unknown>("/api/preview", { url }, signal).then((r) => mine(validPages(r)), () => mine(null));
+        post<Screenshot>("/api/preview/screenshot", { url }, signal).then((r) => mineShot(validShot(r)), () => mineShot(null));
+      }
     }
     const saved = SAVED_EXAMPLES.find((ex) => host(ex.address) === host(url));
     try {
@@ -239,15 +257,16 @@ export function App() {
         )}
       </div>
 
-      {((busy as string) === "profile" || filledProfile) && <Loading stage="A" address={start.url} seconds={seconds} filled={filledProfile} pages={pages} />}
+      {((busy as string) === "profile" || filledProfile) && <Loading stage="A" address={start.url} seconds={seconds} filled={filledProfile} pages={pages} shot={shot} />}
       {(busy as string) === "matrix" && <Loading stage="B" seconds={seconds} />}
 
       {screen === "start" && !busy && !filledProfile && (
         <>
         <Intro />
+        <StoryLanding heroForm={
+        <>
         <LandingHero headingRef={headingRef} />
-        <div className="start-grid">
-        <form className="start-form" onSubmit={readSite}>
+        <form className="start-form" id="start-field" onSubmit={readSite}>
           {!askText ? (
             <div className="hero-field">
               <label className="field hero-label">
@@ -318,9 +337,8 @@ export function App() {
             </ul>
             <button type="button" className="link-btn clear-data" onClick={clearData}><Trash2 size={16} aria-hidden="true" /> Clear data in this tab</button>
         </aside>
-        <LandingStory />
-        <Coverage />
-        </div>
+        </>
+        } />
         </>
       )}
 
@@ -399,6 +417,7 @@ export function App() {
 
       {screen === "matrix" && s.rows && s.profile && (
         <>
+          <ClaudeHandoffBar profile={s.profile} rows={s.rows} />
           {savedLabel && <p className="saved-label" role="status">{savedLabel}</p>}
           <Matrix rows={s.rows} notes={s.notes} overview={s.overview} company={s.profile.companyName} purpose={[start.purpose, start.purposeText].filter(Boolean).join(": ")}
             profileLines={[
@@ -406,7 +425,6 @@ export function App() {
               "Size: " + (SIZES.find(([v]) => v === s.profile!.size)?.[1] ?? "Not sure yet"),
               clean(s.profile.services).length ? "Services: " + clean(s.profile.services).slice(0, 8).join(", ") : "",
             ].filter(Boolean)} onEdit={() => go("review")} />
-          <ClaudeHandoff profile={s.profile} rows={s.rows} />
         </>
       )}
       <SiteFoot />

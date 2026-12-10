@@ -16,7 +16,8 @@ Recommended: **Pip**. The star silhouette is never broken by a pose, so he stays
 
 ## Shared parts
 
-- Body: cream to soft white radial gradient (#FFFDF8 to #EBDDC8), navy outline (#14213D, the ink token), an inner shade overlay, a soft highlight top left, a ground shadow. Coral cheeks (#F08A7A).
+- Colour (owner decision 10 Dec 2026, Codex reviewed, option A): body solid blue #2F6FAE, navy #14213D outline, eyes, mouth and legs. Yellow #F2C94C only for the cheeks, the lantern window and the beam, each with a navy outline. No cream, no gradient, no highlight on the body; only the navy ground shadow remains.
+- Small sizes: at 48px and below the lantern and beam are dropped (CSS container query on the Max box, so it also works for sizes given as clamp()).
 - Face: two big eyes with highlights, a small smile, a blink every 4.2s.
 - Accessory: a small lantern, "the search lamp". In the read pose he lifts it and sweeps a soft cone of light.
 - 3D feel: the rig is stacked SVG layers (back limbs, body, face, front) inside a CSS perspective box. Each layer sits at its own translateZ, and the rig sways a few degrees in Y, so the face moves more than the body (parallax). The happy jump spins him once in Y; the face layer has backface-visibility hidden, so the back of the star is blank, like a real object.
@@ -25,7 +26,7 @@ Recommended: **Pip**. The star silhouette is never broken by a pose, so he stays
 ## Staying clear of the EU flag and emblem
 
 - One star, never twelve, never a ring or an arc of stars around him.
-- Cream and navy, never yellow or gold; never on a blue field.
+- Blue body, never a yellow or gold body; yellow only on cheeks, lantern window and beam, never in a ring, an arc or a group, and never near the footer seven-star decoration; never placed on a blue field.
 - He has a face, limbs and a lantern: a character, not a symbol.
 - Never next to the words "European Union" as a logo.
 - Never shaped or placed like a rating star; never the only progress signal (text always says what is happening); always aria-hidden.
@@ -37,3 +38,19 @@ Transform and opacity only. Loops are the mascot's equivalent of the loader (mot
 ## Libraries the owner listed
 
 shadcn/ui, 21st.dev, Magic UI, Aceternity, React Bits, Motion Primitives, Animate UI, Cult UI, affectUI and libraries.dev were used as reference for patterns only (idle breathing and thinking dots from bot avatars, layered parallax, spring-like rise). None is installed: the brief and the hackathon rules forbid new dependencies and copied code, and most of them need Tailwind and Motion, which this repo does not use.
+
+## Contrast (computed 10 Dec 2026, WCAG 2.x relative luminance)
+
+| Pair | Ratio | Use | Result |
+|---|---|---|---|
+| Navy #14213D on blue #2F6FAE | 3.05:1 | eyes and mouth on the body | Pass for non-text (3:1); decoration, meaning is never carried by the face |
+| Navy #14213D on yellow #F2C94C | 10.07:1 | outline of cheeks, lantern, beam | Pass |
+| Blue #2F6FAE on paper #FAF8F3 | 4.94:1 | body against the page | Pass (3:1 non-text) |
+| Blue #2F6FAE on white #FFFFFF | 5.24:1 | body on cards | Pass |
+| Yellow #F2C94C on blue #2F6FAE | 3.30:1 | cheeks on the body | Pass (3:1), and each has a navy outline |
+| Yellow #F2C94C on paper #FAF8F3 | 1.50:1 | the beam on the page | Fails 3:1 on its own; the navy 2.5 px outline carries the shape |
+| Muted #5B6475 on paper #FAF8F3 | 5.61:1 | independence line beside Max | Pass (text 4.5:1) |
+
+## Independence line
+
+`INDEPENDENCE` in `app/components/max/brand.ts` is shown as visible text beside Max in `MaxScene` (so the landing hero and the lab) and is still in the page footer.

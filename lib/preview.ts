@@ -4,6 +4,7 @@ export interface PreviewPage { url: string; title: string; excerpt: string; char
 const clean = (s: string) => s
   .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1") // links and images keep only their words
   .replace(/^(Title|URL Source|Published Time|Markdown Content|Warning):.*$/gm, " ")
+  .replace(/\bFinal URL:\s*/gi, " ") // the reader sometimes inlines this header before the body; drop the label, keep the text
   .replace(/Skip to content/gi, " ")
   .replace(/\bImage \d+:\s*/g, "")
   .replace(/https?:\/\/\S+/g, "")
