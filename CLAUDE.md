@@ -15,4 +15,4 @@ Context for everyone's Claude Code on this repo.
 - If you add a dependency, add it to the project's dependency file and note how to run things in the README.
 
 ## Stack
-Next.js (App Router), React and TypeScript, run with Bun. Claude API for reading and matching. Data in `data/` as JSON, no database. API guide: `docs/api.md`. Hosting is not decided yet.
+Next.js (App Router), React and TypeScript, run with Bun. Claude API for reading and matching. Data in `data/` as JSON, no database. API guide: `docs/api.md`. Code map: `lib/README.md`. Documents: `docs/README.md`. Hosting is not decided yet.

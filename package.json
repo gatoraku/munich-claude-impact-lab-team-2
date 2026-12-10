@@ -9,8 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "data": "bun scripts/fetch-ted.ts && bun scripts/fetch-oev.ts",
-    "data:grants": "bun scripts/fetch-grants.ts",
-    "data:examples": "bun scripts/save-examples.ts"
+    "data:grants": "bun scripts/fetch-grants.ts && bun scripts/fetch-eu-portal.ts",
+    "data:examples": "bun scripts/save-examples.ts && bun scripts/save-buyer-examples.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",

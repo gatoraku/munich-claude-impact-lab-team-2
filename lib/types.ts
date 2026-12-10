@@ -1,5 +1,7 @@
 // The shared contract. Change it only together with everyone who uses it.
 
+import type { Recommendation, StandardCheck, WatchItem } from "./funding";
+
 export type CompanySize = "micro" | "small" | "medium" | "large" | "unknown";
 
 export interface Reference {
@@ -123,6 +125,9 @@ export interface Chance {
   reasons: string[];
 }
 
+/** How well the work or the programme suits the company and its search goal, before any requirement is checked. */
+export type TopicFit = "strong" | "partial" | "weak";
+
 /** The plain answer to "can we apply?", worked out by code from the marks. Never a legal decision. */
 export interface Eligibility {
   level: "likely" | "possible" | "unlikely" | "unknown";
@@ -136,8 +141,9 @@ export interface Eligibility {
 
 export interface TenderMatch {
   tender: Tender;
+  fit: TopicFit; // weak ones are left out of the results
   eligibility: Eligibility;
-  score: number | null; // 0..100, null when the notice lists no requirements we can check
+  score: number | null; // 0..100, null when there is nothing to check or nothing is confirmed yet
   summary: string; // one or two sentences on the fit
   marks: RequirementMark[];
   tips: Tip[];
@@ -148,12 +154,23 @@ export interface TenderMatch {
 /** One funding programme or EU call, checked against the profile. */
 export interface GrantMatch {
   grant: Grant;
+  fit: TopicFit; // weak ones are left out of the results
   eligibility: Eligibility;
-  score: number | null; // 0..100, null when the programme lists no conditions we can check
+  score: number | null; // 0..100, null when there is nothing to check or nothing is confirmed yet
   summary: string;
   marks: RequirementMark[];
   tips: Tip[];
   warning: string | null; // e.g. applications are paused; show it at the top
+  money?: GrantMoney | null; // how much it pays, for the programmes our team has researched
+}
+
+/** Copied by the team as the source words it. Show "please confirm" when `confirmed` is false. */
+export interface GrantMoney {
+  rate: string | null;
+  max: string | null;
+  confirmed: boolean; // false when part of it comes from secondary sources
+  checkedOn: string; // YYYY-MM-DD
+  sourceUrl: string;
 }
 
 // API: POST /api/first-look {companyName, purpose, durationMonths} -> FirstLook (lib/first-look.ts), public data only
@@ -162,5 +179,13 @@ export interface GrantMatch {
 // API: POST /api/grants  {profile: Profile, goal?: SearchGoal}                -> {grants: GrantMatch[]}
 // Errors: any non-2xx returns {error: string}, safe to show to the user.
 export interface MatchResponse { matches: TenderMatch[] }
-export interface GrantsResponse { grants: GrantMatch[] }
+export interface GrantsResponse {
+  grants: GrantMatch[];
+  /** Four programmes our funding expert checks for every company, whatever the match says. */
+  standard: StandardCheck[];
+  /** Paused or upcoming programmes for this state. Nothing here can be applied for today. */
+  watchList: WatchItem[];
+  /** What would open up more funding. */
+  recommendations: Recommendation[];
+}
 export interface ApiError { error: string }

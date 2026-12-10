@@ -12,19 +12,19 @@ const MAX_TEXT_CHARS = 20_000;
 /** Everything in `Profile` except `website`, which code fills in. */
 export const profileSchema = z.object({
   companyName: z.string().describe("Legal name if stated (usually in the Impressum), otherwise the name used on the site. Empty if unknown."),
-  summary: z.string().describe("Two or three plain sentences on what the company does and for whom."),
-  services: z.array(z.string()).describe("What it sells, as short noun phrases, most important first, at most 12."),
-  technologies: z.array(z.string()).describe("Named products, languages, platforms and standards it works with, at most 20."),
+  summary: z.string().describe("Two short plain sentences on what the company does and for whom."),
+  services: z.array(z.string()).describe("What it sells, as short noun phrases, most important first, at most 10."),
+  technologies: z.array(z.string()).describe("Named products, languages, platforms and standards it works with, at most 12."),
   city: z.string().nullable().describe("City of the registered office."),
   country: z.string().nullable().describe("Country of the registered office, in English."),
   size: z.enum(["micro", "small", "medium", "large", "unknown"]),
   references: z.array(
     z.object({
       client: z.string().describe("Client name as written, or the description given if the client is anonymous."),
-      description: z.string().describe("What was done for this client. Empty if the text only names them."),
+      description: z.string().describe("What was done for this client, under 12 words. Empty if the text only names them."),
       publicSector: z.boolean().describe("True only if the client is clearly a public body or publicly owned."),
     }),
-  ).describe("Named clients or projects, most relevant to public tenders first, at most 10."),
+  ).describe("Named clients or projects, most relevant to public tenders first, at most 8."),
   certifications: z.array(z.string()).describe("Certificates the company itself is stated to hold."),
   languages: z.array(z.string()).describe("Working languages the text states, in English. The language of the website alone is not evidence."),
   openQuestions: z.array(z.string()),
@@ -39,7 +39,7 @@ Rules:
 - List a certificate only if the text says this company holds it. Working with a standard, advising clients on it, "based on ISO 27001" or a data centre partner's certificate does not count.
 - List a reference only if the text presents it as a client or project. Technology partners, suppliers and memberships are not references.
 - size follows the EU bands by headcount: micro under 10, small under 50, medium under 250, large 250 or more. Use "unknown" if no headcount is given.
-- openQuestions: the 3 to 6 most useful questions about things German tenders usually require and this text does not answer, most important first. Typical topics: ISO 27001 or other certificates, public-sector references from the last three years with contract size, headcount, yearly turnover, German-speaking staff, liability insurance, security clearance. Skip anything already answered. Address the company as "you" and keep each to one short sentence.
+- openQuestions: the 3 or 4 most useful questions about things German tenders usually require and this text does not answer, most important first. Typical topics: ISO 27001 or other certificates, public-sector references from the last three years with contract size, headcount, yearly turnover, German-speaking staff, liability insurance, security clearance. Skip anything already answered. Address the company as "you" and keep each to one short sentence.
 - Write in plain English, but keep proper names (companies, products, authorities, places) as they are.
 - Do not include names, email addresses or phone numbers of people anywhere.`;
 

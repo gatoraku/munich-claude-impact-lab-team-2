@@ -10,9 +10,9 @@ The user gets a quick first look from public data, then a proper check once they
 | 2. Read the company | `/api/profile` | `{ "companyName": "Example GmbH", "url": "example.de" }`, or `"text"` with a description instead of `"url"` | `Profile` |
 | 3. Let the user correct it and answer `detailsNeeded` | none | | the `Profile`, with answers in `details: [{ "topic": "References", "detail": "..." }]` |
 | 4. Proper check, tenders | `/api/match` | `{ "profile": { ... }, "goal": { "purpose": "penetration testing", "durationMonths": 24 } }` | `{ "matches": TenderMatch[] }`, best first, up to 5 |
-| 4. Proper check, grants | `/api/grants` | the same as `/api/match` | `{ "grants": GrantMatch[] }`, best first, up to 5 |
+| 4. Proper check, grants | `/api/grants` | the same as `/api/match` | `{ "grants": GrantMatch[], "standard", "watchList", "recommendations" }`, best first, up to 5 |
 
-**For the demo:** `GET /api/examples` returns three saved real companies with their results, so the screens work even if the wifi or a source fails. Always show `savedAt`. The proper checks in it stay `null` until we have the API key.
+**For the demo:** `GET /api/examples` returns three saved real companies with their results, so the screens work even if the wifi or a source fails. Always show `savedAt`. It also holds the proper checks and, in `history`, earlier winners by tender id. `partners` and `coach` hold saved answers for the first tenders, also by tender id.
 
 Call `/api/match` and `/api/grants` at the same time, so each list appears as soon as it is ready.
 
@@ -44,7 +44,8 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 - **Tender:** `tender.title`, `tender.buyer`, `tender.deadline`, `tender.durationMonths` when known, and a link to `tender.url`
 - **Can we apply?** `eligibility.headline` and `eligibility.reason`, first and largest. `eligibility.blocking` lists what stands in the way.
-- **Score:** `score` from 0 to 100. `null` means the notice lists no requirements we can check.
+- **Score:** `score` from 0 to 100. `null` means there is nothing to check, or nothing is confirmed yet. Then show `eligibility.reason` instead of a number.
+- **Topic:** `fit`, `strong` or `partial`. Weak fits are left out, so the list can have fewer than five, or none.
 - **Requirements:** `marks`, each `met`, `missing` or `ask`, with the `quote` from the notice and our `evidence`
 - **Improve your profile:** `tips`, with `impact` high, medium or low
 - **Competition:** `competition.competitors` with real past wins, `typicalBids`, `singleBidShare`, and `basis`, which explains the numbers
@@ -54,10 +55,67 @@ If a call fails, the answer is `{ "error": "..." }` with a non-2xx status. The m
 
 - **Grant:** `grant.title`, `grant.funder`, `grant.deadline` or `grant.deadlineNote`, and a link to `grant.url`
 - **Warning:** `warning` at the top, for example when applications are paused
+- **Grants only, `money`:** funding `rate` and `max` amount for the programmes our team has researched, with `sourceUrl`. It may be missing. When `confirmed` is false, add "please confirm"
 - **Can we apply?** `eligibility`, shown the same way as for tenders
-- **Fit:** `score`, `summary`, `marks` and `tips`, as for tenders. There is no competition or chance, because that data doesn't exist for grants.
+- **Fit:** `score`, `summary`, `marks` and `tips`, as for tenders. There is no competition or chance: we have no such data for grants, and most are judged against the rules, not against other applicants.
+- **Standard check:** `standard`, four programmes we check for every company, each `fits`, `does not fit` or `ask`, with the reason
+- **Watch list:** `watchList`, paused or upcoming programmes. Show them in their own block as "Prepare now", never as open.
+- **Recommendations:** `recommendations`, cards that open up more funding. Put `kind: "urgent"` first.
 - **Credit:** `grant.source`. Show programme texts word for word, separate from Claude's explanations (see [`data/README.md`](../data/README.md)).
 - Hide keywords that start with `Bereich:`, `Branche:` or `Größe:`. They are database labels.
+
+## Make it feel fast
+
+| Step | Typical time |
+|---|---|
+| `/api/first-look` | 2 to 3 seconds |
+| `/api/profile` | 5 to 6 seconds |
+| `/api/match` and `/api/grants`, side by side | 5 to 6 seconds |
+
+- **Start early:** send `/api/profile` together with `/api/first-look`. The same request is answered only once and kept for 30 minutes, so asking again later is instant and free.
+- **Don't wait for both lists:** show tenders and grants each as soon as they arrive.
+- **Demo companies:** `/api/examples` has their full results, with no waiting.
+
+## Who won it last time
+
+`POST /api/history` with `{ "tender": ... }`, one unchanged tender. You get `{ "rounds": [...], "note" }`: earlier contracts for the same service by the same buyer, with `winners`, `bids` per lot, `valueEur` when published, and a link. It takes 1 to 5 seconds, so call it when the user opens a tender. Many tenders have no earlier round. Always show `note`: the notices name who won, not everyone who applied.
+
+## Partner finder
+
+`POST /api/partners` with `{ "profile", "goal", "match" }`, where `match` is one unchanged tender result. It takes 2 to 6 seconds. Tenders only, not grants.
+
+| Field | What to show |
+|---|---|
+| `gaps` | Each requirement the company can't show yet, with the official `quote`. `partnerCanHelp` says whether another company could fill it, and `how` says what it would bring |
+| `partners` | Up to 6 companies that won similar public contracts. `mayHelpWith` lists the gaps, `proof` links to the official award notices. When `mayCompete` is true, show "may bid itself" |
+| `note` | Always show it: nobody was asked, and joint bids have legal limits |
+
+Say "companies with a matching public record", not "partners who are available".
+
+## Buyer check, for public offices
+
+`POST /api/buyer-check` with `{ "tenderId" }`, or `{ "title", "text", "estimatedValueEur" }` for a draft. It takes about 7 seconds. `GET /api/buyer-check?q=cloud` finds open tenders to try, and also returns saved `examples`.
+
+| Field | What to show |
+|---|---|
+| `summary` | How open the tender is to small companies, in two sentences |
+| `hurdles` | Up to 5 rules that may keep small companies away, with the `quote`, a fairer `suggestion`, a German draft (`wordingDe`) and the `law` |
+| `alreadyGood` | What already helps small companies |
+| `market` | Bids and winners in similar past contracts, and the office's own history. Any part may be null |
+| `note` | Always show it: this is a suggestion, not a finding that a rule is unlawful |
+
+## Application coach
+
+`POST /api/coach` with `{ "profile", "goal", "match", "question" }`. `match` is one unchanged tender or grant result. `goal` and `question` (up to 500 characters) are optional. It takes 10 to 15 seconds, so call it on a button click.
+
+| Field | What to show |
+|---|---|
+| `strengths` | `point`: what to put first. `fact`: the profile line behind it |
+| `improvements` | Most useful first: `action`, `why`, `effort` (`today`, `this week`, `longer`), `requirement` and `quote`. When `quote` is `null`, show "not stated in the notice" |
+| `comparison` | `summary`, `winners` (past winners only, not who will bid now) and `unknowns`. `winners` is empty for grants |
+| `draft` | First paragraph in `german` and `english`, with `[placeholders]` to fill in. `null` for the Forschungszulage |
+| `answer` | Reply to the question, or `null` |
+| `note` | Always show it |
 
 ## Application pack
 
