@@ -1087,7 +1087,7 @@ html { scroll-padding-top: 6rem; }
 @media (min-width: 821px) {
   .site-head, .page > .site-head { position: relative; align-items: center; min-height: 56px; padding: 0.35rem 0; border-bottom: 0; }
   .page > .site-head { position: sticky; margin-bottom: 1.25rem; }
-  .site-head::after { content: ""; position: absolute; bottom: 0; left: -50vw; right: -50vw; height: 1px; background: var(--line); }
+  .site-head::after { content: ""; position: absolute; bottom: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); height: 1px; background: var(--line); }
   .site-head .head-links a { min-height: 38px; padding: 0 0.75rem; }
   .page:has(> .story) > .site-head, .page:has(.hero-pile) > .site-head { margin-bottom: 0; }
 }

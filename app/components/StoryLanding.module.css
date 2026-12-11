@@ -280,3 +280,9 @@
 .orb::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; width: 190%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.1) 45%, transparent 70%); animation: breathe 3.2s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: translate(-50%, -50%) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .grid, .orb::before { animation: none; } }
+
+/* The prize, above the headline. */
+.winner { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0 0.5rem; padding: 0.4rem 1rem; border: 1px solid #E3CF94; border-radius: 999px; background: #FBF5E3; color: #5F4A12; font-size: 0.875rem; font-weight: 600; line-height: 1.35; }
+.winner svg { flex: none; color: #8A6A16; }
+.heroGrid > .winner { margin-bottom: 1.1rem; }
+@media (max-width: 640px) { .winner { gap: 0.4rem; padding: 0.35rem 0.7rem; font-size: 0.75rem; white-space: nowrap; } }
