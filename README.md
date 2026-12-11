@@ -6,6 +6,8 @@
 
 <a href="https://grantmax.vercel.app"><img src="docs/images/poster.png" alt="GrantMax, Team 2 at the Claude Impact Lab. The QR code opens grantmax.vercel.app" width="300"></a>
 
+![The start page: enter your website or try an example](docs/images/home.png)
+
 | | |
 |---|---|
 | 🌐 **Website** | [grantmax.vercel.app](https://grantmax.vercel.app) |
@@ -140,12 +142,15 @@ Open <https://grantmax.vercel.app>.
 4. 🏛️ Click **See the office's side**: the same tender, and which of its rules keep small companies away.
 5. 🌐 Enter your own website for a live check, in about 20 seconds.
 
+The live check needs a Claude API key on the server. If it is switched off on the public site, the saved examples and the map still work, and you can [run it yourself](#️-run-it).
+
 ## 🤖 How we built it with Claude
 
 - 👩‍💻 **Claude Code** wrote the code: several agents built separate parts at the same time, others reviewed them.
 - 📖 **Claude Sonnet 5.5** reads the website, picks fitting tenders and grants, and compares the requirements.
 - 🏷️ **Claude Haiku 5.5** picks the tenders worth a closer look, and gave the German tenders and grants their short English names.
 - 🧮 **Plain code does what must be exact:** it drops every quote that isn't in the official text, works out the result, and adds names and links from official notices.
+- 🕸️ **The graph** is drawn with the open source library [React Flow](https://reactflow.dev) (`@xyflow/react`).
 
 ## 📊 Data
 
@@ -214,7 +219,7 @@ bun run dev
 
 | Folder | What is in it |
 |---|---|
-| [`app/`](app) | The pages (`/`, `/map`, `/calls`, `/join`, `/buyer`) and the API |
+| [`app/`](app) | The pages (`/`, `/score`, `/map`, `/calls`, `/join`, `/buyer`) and the API |
 | [`lib/`](lib/README.md) | The logic, one file per job, with tests next to it |
 | [`data/`](data/README.md) | All data as JSON, with sources and terms |
 | [`docs/`](docs/README.md) | API guide, funding logic and our research |

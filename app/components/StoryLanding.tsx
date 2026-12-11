@@ -9,7 +9,7 @@ import { Analysis } from "./Analysis";
 import { StatusMark } from "./ui";
 import { DataSources } from "./DataSources";
 import { WaysToUse } from "./WaysToUse";
-import { ArrowRight, ExternalLink, FileSearch, ListOrdered, Workflow, Globe, ListChecks, PencilLine, Rocket } from "lucide-react";
+import { ArrowRight, ExternalLink, FileSearch, ListOrdered, Workflow, Globe, ListChecks, PencilLine, Rocket, Trophy } from "lucide-react";
 import Max from "./max/Max";
 import css from "./StoryLanding.module.css";
 
@@ -88,6 +88,7 @@ export function StoryLanding({ heroForm }: { heroForm: ReactNode }) {
       <section className={css.hero} aria-label="Start">
         <span className={css.grid} aria-hidden="true" />
         <div className={css.heroGrid}>
+          <p className={css.winner}><Trophy size={16} aria-hidden="true" /> Winning project, Claude Impact Lab Munich 2026</p>
           <div className={css.heroForm + " hero-pile"}>
             {heroForm}
             <div className={css.intro}>
