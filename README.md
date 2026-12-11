@@ -2,7 +2,7 @@
 
 **Public tenders and grants that may fit your company, with the official text behind every point.**
 
-🏆 Team 2 · Claude Impact Lab Munich · 10 December 2026 · 🆓 free to use · 🔓 open source
+🏆 **Winning project** at the Claude Impact Lab Munich · Team 2 · 10 December 2026 · 🆓 free to use · 🔓 open source
 
 <a href="https://grantmax.vercel.app"><img src="docs/images/poster.png" alt="GrantMax, Team 2 at the Claude Impact Lab. The QR code opens grantmax.vercel.app" width="300"></a>
 
